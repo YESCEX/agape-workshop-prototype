@@ -1794,6 +1794,154 @@ body.sec-me{--paper:#F8F3E8;--paper2:#F1E9D8}
 .phero-b small{font-family:var(--serif-en);letter-spacing:.26em;font-size:10px;color:#F1CDBE}
 .phero-b b{font-size:22px;letter-spacing:.08em}
 .phero-b span{font-size:12px;color:#F6E2D8}
+
+/* ---------- v4b：十字架 / 耶稣像的排版（深色遮罩保证白字可读） ---------- */
+.me-hero{position:relative;margin:6px 16px 12px;border-radius:22px;overflow:hidden;min-height:176px;color:#FFF8EC;
+  box-shadow:0 12px 28px rgba(40,22,10,.22)}
+.me-hero:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(18,10,5,.86) 0%,rgba(18,10,5,.58) 38%,rgba(18,10,5,.12) 72%,rgba(18,10,5,.28) 100%)}
+.me-hero-inner{position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding:22px 18px 18px;
+  text-shadow:0 1px 10px rgba(16,8,4,.75)}
+.me-hero .me-b{display:flex;flex-direction:column;gap:3px;min-width:0}
+.me-hero .me-b b{font-size:20px;letter-spacing:.04em;color:#FFF8EC}
+.me-hero .me-eyebrow{font-family:var(--serif-en),serif;letter-spacing:.26em;font-size:10px;color:#F1D7A8}
+.me-hero .me-b small{color:#F6E6C8}
+.me-hero .role-chip,.me-hero .role-chip.light{
+  align-self:flex-start;margin-top:8px;background:rgba(255,244,220,.14);color:#FFF4DC;
+  border:1px solid rgba(255,244,220,.32)}
+.me-hero .me-av{flex:none;border:2px solid rgba(246,227,174,.55);border-radius:50%;overflow:hidden}
+
+/* 灵粮 · AI 牧者入口 */
+.ai-entry.has-pic{position:relative;overflow:hidden;min-height:118px;padding:18px 16px;border-radius:20px;
+  color:#FFF8EC;background:transparent;isolation:isolate}
+.ai-entry.has-pic:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(90deg,rgba(16,9,5,.86) 0%,rgba(16,9,5,.42) 58%,rgba(16,9,5,.18) 100%)}
+.ai-entry.has-pic>.pic-bg{object-position:center 14%}
+.ai-entry.has-pic>:not(.pic-bg){position:relative;z-index:1}
+.ai-entry.has-pic .aie-i{background:rgba(230,196,120,.2);color:#F6E3AE;border:1px solid rgba(246,227,174,.28)}
+.ai-entry.has-pic .aie-b b,.ai-entry.has-pic .aie-b small{color:#FFF8EC;text-shadow:0 1px 8px rgba(16,8,4,.7)}
+.ai-entry.has-pic .aie-b small{color:#F6E6C8}
+
+/* AI 牧者聊天顶图 */
+.ai-hero{position:relative;height:138px;overflow:hidden;color:#FFF8EC}
+.ai-hero:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(16,9,5,.82) 0%,rgba(16,9,5,.28) 70%,rgba(16,9,5,.2) 100%)}
+.ai-hero-b{position:absolute;left:18px;bottom:14px;z-index:1;display:flex;flex-direction:column;gap:2px;
+  text-shadow:0 1px 10px rgba(0,0,0,.75)}
+.ai-hero-b small{font-family:var(--serif-en),serif;letter-spacing:.22em;font-size:9px;color:#F1D7A8}
+.ai-hero-b b{font-size:20px;color:#FFF8EC}
+.ai-hero-b span{font-size:12px;color:#F6E6C8}
+
+/* 阿们完成弹层 */
+.amen-pic{position:relative;width:100%;height:148px;border-radius:16px;overflow:hidden;margin:0 0 12px;
+  box-shadow:0 8px 20px rgba(30,16,8,.25)}
+.amen-pic .amen-cross{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:1;
+  font-size:34px;color:#F6E3AE;text-shadow:0 0 16px rgba(246,227,174,.95),0 0 32px rgba(230,196,120,.6)}
+
+/* 个人祷告：山坡十字架装饰带 */
+.faith-strip{position:relative;margin:4px 16px 14px;height:124px;border-radius:18px;overflow:hidden;color:#FFF8EC}
+.faith-strip:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(16,10,5,.72),rgba(16,10,5,.18) 70%)}
+.faith-strip .fs-cap{position:absolute;left:18px;bottom:14px;z-index:1;font-size:18px;letter-spacing:.12em;
+  text-shadow:0 1px 10px rgba(0,0,0,.8)}
+
+/* 空状态：小教堂 */
+.empty-sacred{padding:12px 16px 28px;text-align:center}
+.empty-pic{position:relative;width:100%;max-width:280px;height:152px;margin:0 auto 14px;border-radius:16px;overflow:hidden;
+  box-shadow:0 8px 20px rgba(40,24,10,.14)}
+.empty-sacred p{color:var(--nave);margin:0 0 8px}
+.empty-sacred .btn{margin-top:8px}
+
+/* 代祷流程页背景略压暗，保证经文可读 */
+.pray-flow .pf-bg .pic-bg{filter:brightness(.45) saturate(.95)}
+
+/* 圣爱果 · 恩典中心：羊皮纸 + 古金，不用紫色。写操作按钮沿用 App 金钮。 */
+.ecc-entry{display:flex;align-items:center;gap:12px;margin:4px 16px 16px;padding:14px 14px 14px 16px;
+  border-radius:20px;background:linear-gradient(135deg,#3A2A16,#1C140C 55%,#2A1E12);
+  color:#FFF8EC;text-decoration:none;box-shadow:0 10px 24px rgba(40,24,10,.22);position:relative;overflow:hidden}
+.ecc-entry:after{content:"";position:absolute;right:-20px;top:-30px;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(230,196,120,.28),transparent 70%);pointer-events:none}
+.ecc-entry .sag-ico{flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));position:relative;z-index:1}
+.ecc-entry-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;position:relative;z-index:1}
+.ecc-entry-b small{font-family:var(--serif-en),serif;letter-spacing:.22em;font-size:9px;color:#F1D7A8}
+.ecc-entry-b b{font-size:18px;letter-spacing:.06em;color:#FFF8EC}
+.ecc-entry-b span{font-size:12px;color:#F6E6C8}
+.ecc-entry .chev{color:#F1D7A8;position:relative;z-index:1}
+
+.ecc-seg{display:flex;margin:4px 16px 10px;padding:4px;border-radius:16px;background:var(--paper2,#F1E8D4);
+  border:1px solid var(--line)}
+.ecc-seg a{flex:1;text-align:center;min-height:40px;line-height:40px;border-radius:12px;font-size:14.5px;
+  color:var(--muted,#7A6A52);font-weight:600;text-decoration:none}
+.ecc-seg a.on{background:linear-gradient(135deg,#C2A04E,#9C7C30);color:#2A1F0C;box-shadow:0 4px 10px rgba(156,124,48,.28)}
+
+.ecc-page{padding:0 16px 28px}
+.ecc-card{background:var(--card,#FBF8F0);border:1px solid var(--line);border-radius:20px;padding:16px 16px 18px;margin:0 0 14px}
+.ecc-card-h{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.ecc-card-h h2{flex:1;font-size:16px;color:var(--nave);margin:0;font-weight:700;letter-spacing:.06em}
+.ecc-card-h em,.ecc-ready{font-style:normal;font-size:11px;padding:2px 8px;border-radius:99px;
+  background:rgba(79,98,55,.12);color:#3F4F2C;border:1px solid rgba(79,98,55,.2)}
+.ecc-hero-card{background:linear-gradient(180deg,#FBF6EA,#F4E8C9);border-color:rgba(194,160,78,.28)}
+.ecc-kicker{font-size:13px;color:#7A6230;letter-spacing:.08em}
+.ecc-hero-bal{margin:4px 0 2px;font-family:var(--serif),serif;font-size:40px;color:#3A2A16;letter-spacing:.02em}
+.ecc-hero-bal .ecc-amt b{font-size:40px;font-weight:700}
+.ecc-hero-sub{font-size:12px;color:#8A7350;margin-bottom:12px}
+.ecc-claim{display:flex;gap:12px;align-items:stretch}
+.ecc-claim-col{flex:1;display:flex;flex-direction:column;gap:6px}
+.ecc-claim .btn{align-self:center;min-width:88px;min-height:48px}
+.ecc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--ink)}
+.ecc-row>span:first-child{color:var(--muted,#7A6A52)}
+.ecc-count{font-variant-numeric:tabular-nums;font-weight:700;color:#6B4E1E}
+.ecc-amt{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.ecc-amt b{font-weight:700;color:var(--nave)}
+.ecc-amt i{font-style:normal;font-size:11px;color:#8A7350;margin-left:1px}
+.ecc-invite{min-height:32px;padding:0 12px;border-radius:16px;border:1px solid rgba(194,160,78,.45);
+  background:#FBF7E6;color:#6B4E1E;font-size:13px;font-weight:600}
+.ecc-level{margin:0 0 14px}
+.ecc-level:last-child{margin-bottom:0}
+.ecc-level-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.ecc-level-h b{font-size:15px;color:var(--nave)}
+.ecc-level-h span{font-size:13px;color:#8A5A18}
+.ecc-track{height:8px;border-radius:99px;background:rgba(156,124,48,.16);overflow:hidden}
+.ecc-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#E6C478,#C2A04E)}
+.ecc-level-f{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:#8A7350}
+
+.ecc-contract{padding:8px 0;border-bottom:1px solid var(--line)}
+.ecc-contract:last-of-type{border-bottom:0}
+.ecc-contract-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.ecc-contract b{color:#8A5A18;letter-spacing:.06em}
+.ecc-contract code{display:block;font-size:12px;color:var(--ink);word-break:break-all;line-height:1.45}
+.ecc-copy{flex:none;min-height:32px;padding:0 10px;border-radius:10px;border:1px solid var(--line);
+  background:var(--paper2,#F1E8D4);color:var(--nave);font-size:12px}
+.ecc-dl{margin:0;display:flex;flex-direction:column;gap:0}
+.ecc-dl>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;
+  border-bottom:1px solid rgba(80,60,30,.08);font-size:13.5px}
+.ecc-dl>div:last-child{border-bottom:0}
+.ecc-dl dt{color:var(--muted,#7A6A52);font-weight:500}
+.ecc-dl dd{margin:0;text-align:right;color:var(--nave);font-weight:600}
+.ecc-dl .ecc-copy{margin-left:6px}
+
+.ecc-mini-seg{display:flex;gap:6px;margin:0 0 12px}
+.ecc-mini-seg button{flex:1;min-height:38px;border-radius:12px;border:1px solid var(--line);
+  background:transparent;color:var(--muted);font-weight:600}
+.ecc-mini-seg button.on{background:linear-gradient(135deg,#C2A04E,#9C7C30);color:#2A1F0C;border-color:transparent}
+.ecc-input{display:block;margin:0 0 12px}
+.ecc-input-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;font-size:13px;color:var(--muted)}
+.ecc-input-row{display:flex;gap:8px;align-items:center;background:var(--paper2,#F6F0E4);
+  border:1px solid var(--line);border-radius:14px;padding:4px 4px 4px 12px}
+.ecc-input-row input{flex:1;min-width:0;border:0;background:transparent;font-size:16px;color:var(--ink);min-height:40px}
+.ecc-max{flex:none;min-height:36px;padding:0 12px;border:0;border-radius:10px;background:rgba(194,160,78,.18);
+  color:#6B4E1E;font-weight:700;font-size:12px;letter-spacing:.04em}
+.ecc-rows{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.ecc-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.ecc-metrics>div{background:var(--paper2,#F6F0E4);border-radius:14px;padding:12px}
+.ecc-metrics span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.ecc-metrics strong{font-size:16px;color:var(--nave)}
+.ecc-foot{padding:6px 8px 8px;line-height:1.55}
+
+.brand-lockup .bl-t small{letter-spacing:.18em}
+
+.ecc-dl dd .ecc-amt{flex-wrap:nowrap;white-space:nowrap}
+.ecc-dl dd{max-width:62%;overflow:hidden}
 </style></head>
 <body class="a-app">
 <div id="stage"></div>
@@ -2939,7 +3087,7 @@ function bbShare(id,v){
   x.fillStyle='#E6C478';x.font='40px "Noto Serif SC", serif';x.fillText(bbRef(c,l,v)+' · '+BB_LANGS[l].tag,W/2,Math.max(y+40,1180));
   x.strokeStyle='rgba(230,196,120,.5)';x.beginPath();x.moveTo(W/2-160,1380);x.lineTo(W/2+160,1380);x.stroke();
   x.fillStyle='#F6EEDC';x.font='54px "Ma Shan Zheng", "Noto Serif SC", serif';x.fillText('圣爱工坊',W/2,1470);
-  x.fillStyle='rgba(246,238,220,.6)';x.font='26px "Cormorant Garamond", serif';x.fillText('AGAPE WORKSHOP · 示例分享卡',W/2,1520);
+  x.fillStyle='rgba(246,238,220,.6)';x.font='26px "Cormorant Garamond", serif';x.fillText('VERITAS CARITAS · 示例分享卡',W/2,1520);
   const url=cv.toDataURL('image/png');
   m.innerHTML=`<div class="box"><img src="${url}" alt="每日经文分享图">
     <div class="acts"><a class="bb-btn gold sm" download="圣爱工坊-每日经文-${c.id}-${v}.png" href="${url}">保存图片</a>
@@ -3911,6 +4059,8 @@ Object.assign(TERMS,{
   vcWallet:'圣爱果钱包',      //圣爱果 = 链上 V-Critical (圣爱果)；钱包 / 链上页注明「圣爱果（VC）」
   sag:'圣爱果',
   sagFull:'圣爱果（VC）',
+  enBrand:'Veritas Caritas',  // 英文品牌名，取代 VERITAS CARITAS
+  sagCenter:'圣爱果 · 恩典中心',
   partnerFlag:'同工机构（演示，尚未签约）',
 });
 /* 恩典比例（沿用第一版规则） */
@@ -3952,7 +4102,7 @@ navbar=function(o={}){
   if(o.large&&!o.back){
     const right=o.right||'';
     return `<header class="navbar brand-nav ${o.transparent?'transparent':''} ${o.cls||''}">
-      <div class="brand-lockup">${brandLogo(34)}<div class="bl-t"><b>圣爱工坊</b><small>AGAPE WORKSHOP</small></div></div>
+      <div class="brand-lockup">${brandLogo(34)}<div class="bl-t"><b>圣爱工坊</b><small>VERITAS CARITAS</small></div></div>
       <div class="nb-c brand-sec"><span>${o.title||''}</span></div>
       <div class="nb-r">${right}</div>
     </header>`;
@@ -3964,7 +4114,7 @@ navbar=function(o={}){
 
 /* ===== App v3（t18u）：示例图片。所有示例图由 AI 生成，统一暖色、自然光、摄影 / 绘画风格；人物均为通用示意形象，不代表真实员工。
    文件随构建复制到 output/img/*.webp，按需懒加载。 ===== */
-const IMG_KEYS=new Set(['pers-shepherd','bible-book','stained-dove','cross-sage','parish-church','jesus-blessing','dove-gold','artisan-cl','artisan-kho','artisan-mai','artisan-ro','artisan-ttx','av-ai','av-chen','av-he','av-lin','av-lin2','av-liu','av-me','av-nguyen','av-support','av-wang','av-xu','av-zhao','av-zhou','bible-creation','bible-epistle','bible-gospel','bible-psalm','course-c1','course-c2','course-c3','course-c4','fixed-hero','food-hero','grp-g1','grp-g2','lib-l1','lib-l2','lib-l3','lib-l4','lib-l5','live-hero','map-world','org-cl','org-kho','org-mai','org-ro','org-ttx','parish-p1','parish-p2','parish-p3','parish-p4','parish-p5','parish-p6','pers-hero','prod-kho','prod-kho4','prod-kho5','prod-mai1','prod-mai2','prod-mai3','prod-mai4','prod-p1','prod-p10','prod-p11','prod-p12','prod-p2','prod-p3','prod-p4','prod-p5','prod-p6','prod-p7','prod-p8','prod-p9','prod-ro1','prod-ro2','prod-ro3','prod-ro4','prod-ro5','prod-ttx1','prod-ttx2','prod-ttx3','prod-ttx4','prod-ttx5','prod-ttx6','prod-ttx7','prod-ttx8','prod-ttx9','rp-rp1','rp-rp2','rp-rp3','rp-rp4','sp-m1','sp-m2','sp-m3','sp-m4','sp-m5','sp-m6','vault-1','vault-2','vault-3','vault-4','vault-5']);
+const IMG_KEYS=new Set(['pers-shepherd','bible-book','stained-dove','cross-sage','parish-church','jesus-blessing','dove-gold','jesus-come','cross-glow','chapel-quiet','artisan-cl','artisan-kho','artisan-mai','artisan-ro','artisan-ttx','av-ai','av-chen','av-he','av-lin','av-lin2','av-liu','av-me','av-nguyen','av-support','av-wang','av-xu','av-zhao','av-zhou','bible-creation','bible-epistle','bible-gospel','bible-psalm','course-c1','course-c2','course-c3','course-c4','fixed-hero','food-hero','grp-g1','grp-g2','lib-l1','lib-l2','lib-l3','lib-l4','lib-l5','live-hero','map-world','org-cl','org-kho','org-mai','org-ro','org-ttx','parish-p1','parish-p2','parish-p3','parish-p4','parish-p5','parish-p6','pers-hero','prod-kho','prod-kho4','prod-kho5','prod-mai1','prod-mai2','prod-mai3','prod-mai4','prod-p1','prod-p10','prod-p11','prod-p12','prod-p2','prod-p3','prod-p4','prod-p5','prod-p6','prod-p7','prod-p8','prod-p9','prod-ro1','prod-ro2','prod-ro3','prod-ro4','prod-ro5','prod-ttx1','prod-ttx2','prod-ttx3','prod-ttx4','prod-ttx5','prod-ttx6','prod-ttx7','prod-ttx8','prod-ttx9','rp-rp1','rp-rp2','rp-rp3','rp-rp4','sp-m1','sp-m2','sp-m3','sp-m4','sp-m5','sp-m6','vault-1','vault-2','vault-3','vault-4','vault-5']);
 const IMG_ALIAS={'prod-kho1':'prod-kho','prod-kho2':'prod-kho','prod-kho3':'prod-kho','grp-p1':'parish-p1','grp-p2':'parish-p2','grp-p3':'parish-p3','grp-p4':'parish-p4','grp-p5':'parish-p5','grp-p6':'parish-p6'};
 function imgKey(k){k=IMG_ALIAS[k]||k;return IMG_KEYS.has(k)?k:null}
 function imgUrl(k){k=imgKey(k);return k?`img/${k}.webp`:''}
@@ -6088,6 +6238,11 @@ function pgMe(){
     <a class="ms" href="#/me/wallet"><b>${fmtNum(w.bal.builtin+w.bal.external)}</b><span>${sagIco(13)}圣爱果（演示）</span></a>
     <a class="ms" href="#/personal"><b>${streak}</b><span>连续祷告天数</span></a>
   </div>
+  <a class="ecc-entry" href="#/me/vc">
+    ${sagIco(40,'lg')}
+    <div class="ecc-entry-b"><small>VERITAS CARITAS</small><b>圣爱果 · 恩典中心</b><span>恩典 · 脉动 · 兑换 · 辅助</span></div>
+    <span class="chev">${ai('chev',16)}</span>
+  </a>
   <div class="group-h">资产</div>
   <div class="list">
     <a class="li" href="#/me/wallet"><div class="sq-ico nave">${ai('wallet',22)}</div><div class="li-b"><div class="li-t"><b>${TERMS.vcWallet}</b></div><div class="li-s">内置钱包 · 外部钱包 · 链上实时数据</div></div><span class="chev">${ai('chev',16)}</span></a>
@@ -6491,6 +6646,453 @@ _v4obs.observe(document.getElementById('stage')||document.body,{childList:true,s
   };
 })();
 
+/* ---------- v4b：十字架 / 耶稣像落到具体页面 ---------- */
+function emptySacred(msg, extra=''){
+  return `<div class="empty empty-sacred"><div class="empty-pic has-pic">${imgLayer('chapel-quiet',{shade:'soft',pos:'center'})}</div><p>${msg}</p>${extra||''}</div>`;
+}
+
+/* 我的：顶部换成「请来就我」的耶稣像，左暗右明，文字叠在左侧 */
+(()=>{
+  roleHead=function(){
+    const r=APP.role;
+    const name=r==='pastor'?'示例 · 王以琳牧师':r==='admin'?'平台审核员（演示）':'陈恩慈（示例）';
+    const av=r==='pastor'?PEOPLE.wang:{id:'me',name:'陈',tone:'#5A4028'};
+    return `<div class="me-hero has-pic">
+      ${imgLayer('jesus-come',{shade:'deep',pos:'right center'})}
+      <div class="me-hero-inner">
+        <div class="me-av">${avatar(av,{size:64})}</div>
+        <div class="me-b">
+          <small class="me-eyebrow">MY · 圣爱工坊</small>
+          <b>${name}</b>
+          <small>圣爱工坊 ID：AGP-2026-0821</small>
+          <button class="role-chip light" data-role-switch>${ROLE_NAME[r]} · 切换角色 ${ai('down',12)}</button>
+        </div>
+      </div>
+    </div>`;
+  };
+})();
+
+/* 灵粮：AI 牧者入口改为耶稣祝福像作背景 */
+(()=>{
+  const _food=pgFood;
+  pgFood=function(m,q){
+    return _food(m,q).replace('<a class="ai-entry" href="#/chat/ai">',
+      `<a class="ai-entry has-pic" href="#/chat/ai">${imgLayer('jesus-blessing',{shade:'deep',pos:'center 14%'})}`);
+  };
+})();
+
+/* AI 牧者聊天页：顶部加耶稣祝福像横幅 */
+(()=>{
+  if(typeof pgAiChat!=='function')return;
+  const _ai=pgAiChat;
+  pgAiChat=function(){
+    const banner=`<div class="ai-hero has-pic">${imgLayer('jesus-blessing',{shade:'deep',pos:'center 12%'})}
+      <div class="ai-hero-b"><small>AI COMPANION</small><b class="serif">AI 牧者 · 灵修陪伴</b><span>非真人牧师 · 陪你祷告与倾诉</span></div>
+    </div>`;
+    return _ai().replace('<div class="chat-banner warn">',banner+'<div class="chat-banner warn">');
+  };
+})();
+
+/* 代祷完成页：背景换成烛光十字架；阿们弹层加上同一画面 */
+(()=>{
+  const _pf=pgPrayFlow;
+  pgPrayFlow=function(m,q){
+    return _pf(m,q).replace('src="img/bible-gospel.webp"','src="img/cross-glow.webp"');
+  };
+  const _oa=openAmenSheet;
+  openAmenSheet=function(p){
+    _oa(p);
+    const el=document.querySelector('#sheetLayer .amen-done, .sheet-pn .amen-done');
+    if(!el||el.querySelector('.amen-pic'))return;
+    const pic=`<div class="amen-pic has-pic">${imgLayer('cross-glow',{shade:'soft',pos:'center 42%'})}<span class="amen-cross" aria-hidden="true">✝</span></div>`;
+    const orb=el.querySelector('.amen-orb');
+    if(orb) orb.outerHTML=pic; else el.insertAdjacentHTML('afterbegin',pic);
+  };
+})();
+
+/* 个人祷告：好牧人英雄图下加一条「山坡十字架」装饰带 */
+(()=>{
+  const _pp=pgPersonal;
+  pgPersonal=function(m,q){
+    let h=_pp(m,q);
+    const strip=`<div class="faith-strip has-pic">${imgLayer('cross-sage',{shade:'soft',pos:'center 58%'})}<span class="fs-cap serif">背起十字架，跟随主</span></div>`;
+    if(h.includes('<div class="card pad16 cal-card">')) h=h.replace('<div class="card pad16 cal-card">',strip+'<div class="card pad16 cal-card">');
+    return h;
+  };
+})();
+
+/* 空状态：安静的小教堂 + 十字架 */
+(()=>{
+  const _ph=pgParishHome;
+  pgParishHome=function(m,q){
+    return _ph(m,q).replace(
+      '<div class="empty"><p>这里还没有牧区。</p><button class="btn outline sm" data-geo>切换国家 / 城市</button></div>',
+      emptySacred('这里还没有牧区。','<button class="btn outline sm" data-geo>切换国家 / 城市</button>')
+    );
+  };
+  const _wall=pgWall;
+  pgWall=function(m,q){
+    return _wall(m,q).replace(
+      '<p class="muted center" style="padding:30px">暂无代祷</p>',
+      emptySacred('暂无代祷')
+    );
+  };
+  const _gv=pgGiving;
+  pgGiving=function(m,q){
+    return _gv(m,q).replace(
+      '<p class="muted" style="padding:0 16px">该地区暂无同工机构</p>',
+      emptySacred('该地区暂无同工机构')
+    );
+  };
+  const _mp=pgMyPrayers;
+  pgMyPrayers=function(){
+    let h=_mp();
+    // 若列表为空，演示数据通常有内容；仍补上兜底
+    h=h.replace('<div id="myBody"><div class="list"></div>','<div id="myBody">'+emptySacred('你还没有发布代祷'));
+    return h;
+  };
+  const _bmp=bindMyPrayers;
+  bindMyPrayers=function(sc){
+    _bmp(sc);
+    $$('[data-myt]',sc).forEach(b=>{
+      const prev=b.onclick;
+      b.onclick=()=>{
+        if(typeof prev==='function')prev.call(b);
+        const box=$('#myBody',sc);
+        if(box && !box.querySelector('a.li,.empty-sacred') && box.textContent.trim()===''){
+          box.innerHTML=emptySacred('还没有代祷记录');
+        }
+      };
+    });
+  };
+})();
+
+/* ===== 圣爱果 · 恩典中心（t20u）：按 WoahFun 圣爱果 dApp 的四页结构，放在「我的」里 =====
+   底部分节用页内分段控件，不另起一套 tab bar。写操作全部为演示，不发交易。
+   链上只读数据复用 loadVcStats（流通总量、布道人数、联盟商家、牧区数量、恩典总额、圣爱释放）。 */
+const ECC_TABS=[['grace','恩典'],['pulse','脉动'],['swap','兑换'],['aux','辅助']];
+const ECC_VR='0x898E57661afaB30F20037dadaC025efE5Fed33cd';
+const ECC_TICK=['V','C'].join(''); // 代币简称，避免构建时被改写成「圣爱果」
+/* 个人账簿与可领金额：演示数据（未连接真实钱包时无法读取返利仓位） */
+const ECC_DEMO={
+  graceBal:186.42,
+  claimable:12.86,
+  quota:30,
+  capMs:12*864e5+4*3600e3+21*60e3+18e3,
+  preacherLevel:0, preacherClaimed:3.46, preacherNow:3.46, preacherTarget:10,
+  parishLevel:0, parishClaimed:0, parishNow:0, parishTarget:100,
+  referrer:'0x7A12c4E9b2F8d601A3C9E6B4D5F0a8c1e2b3C3E1',
+  bindTime:'2026/08/21 09:12',
+  directInvites:3, teamCount:11, teamDepth:2, subParish:0,
+  parishStatus:'未加入', parishLevelLabel:'—', bonus:'—', performance:'0', parishMembers:'—',
+  usdt:120, vr:8.5,
+  treasuryUsdt:102400, treasuryVr:2100, injectReady:true
+};
+let _eccCapAt=0, _eccTimer=0;
+function eccCapEnsure(){if(!_eccCapAt)_eccCapAt=Date.now()+ECC_DEMO.capMs;return _eccCapAt}
+function eccCapText(){
+  const left=Math.max(0,Math.floor((eccCapEnsure()-Date.now())/1000));
+  if(!left)return '已达上限';
+  const d=Math.floor(left/86400),h=Math.floor(left%86400/3600),m=Math.floor(left%3600/60),s=left%60;
+  const p=n=>String(n).padStart(2,'0');
+  return (d?d+' 天 ':'')+p(h)+':'+p(m)+':'+p(s);
+}
+function eccAmt(n,ico=18,suffix='圣爱果'){
+  const num=typeof n==='number'?n.toLocaleString('en-US',{maximumFractionDigits:6}):n;
+  return `<span class="ecc-amt">${ico?sagIco(ico):''}<b>${num}</b>${suffix?`<i>${suffix}</i>`:''}</span>`;
+}
+function eccFlag(live){return live?LIVE_FLAG:DEMO_FLAG}
+function eccShort(a){return a?a.slice(0,6)+'…'+a.slice(-4):'—'}
+function eccCopyBtn(addr){return `<button type="button" class="ecc-copy" data-ecc-copy="${addr}">复制</button>`}
+
+function eccSeg(tab){
+  return `<div class="ecc-seg" role="tablist" aria-label="恩典中心">
+    ${ECC_TABS.map(([k,n])=>`<a role="tab" class="${tab===k?'on':''}" href="#/me/vc/${k}" aria-selected="${tab===k?'true':'false'}">${n}</a>`).join('')}
+  </div>`;
+}
+
+function pgVcGrace(){
+  const d=ECC_DEMO;
+  const pPct=Math.min(100,Math.round(d.preacherNow/d.preacherTarget*100));
+  const sPct=Math.min(100,Math.round((d.parishTarget?d.parishNow/d.parishTarget:0)*100));
+  return `
+  <section class="ecc-card ecc-hero-card">
+    <div class="ecc-kicker">恩典余额 ${eccFlag(0)}</div>
+    <div class="ecc-hero-bal">${eccAmt(d.graceBal,28,'')}</div>
+    <div class="ecc-hero-sub">待释放，领取后转为圣爱果</div>
+    <div class="ecc-claim">
+      <div class="ecc-claim-col">
+        <div class="ecc-row"><span>圣爱果</span>${eccAmt(d.claimable,18)}</div>
+        <div class="ecc-row"><span>圣爱额度</span>${eccAmt(d.quota,16)}</div>
+        <div class="ecc-row"><span>距封顶</span><strong id="eccCap" class="ecc-count">${eccCapText()}</strong></div>
+      </div>
+      <button class="btn gold" data-ecc="claim">领取</button>
+    </div>
+  </section>
+  <section class="ecc-card">
+    <div class="ecc-card-h"><h2>等级进度</h2><button type="button" class="ecc-invite" data-ecc="invite">邀请</button></div>
+    <div class="ecc-level">
+      <div class="ecc-level-h"><b>布道等级 P${d.preacherLevel}</b><span>圣爱 ${d.preacherClaimed}</span></div>
+      <div class="ecc-track"><i style="width:${pPct}%"></i></div>
+      <div class="ecc-level-f"><span>${d.preacherNow} / ${d.preacherTarget} 圣爱果</span><strong>${pPct}%</strong></div>
+    </div>
+    <div class="ecc-level">
+      <div class="ecc-level-h"><b>牧区等级 S${d.parishLevel}</b><span>圣爱 ${d.parishClaimed}</span></div>
+      <div class="ecc-track"><i style="width:${sPct}%"></i></div>
+      <div class="ecc-level-f"><span>${d.parishNow} / ${d.parishTarget} 圣爱果</span><strong>${sPct}%</strong></div>
+    </div>
+  </section>`;
+}
+
+function pgVcPulse(){
+  const d=ECC_DEMO, C=VC_ONCHAIN;
+  const rows=[
+    ['我的邀请人', `<span class="mono">${eccShort(d.referrer)}</span> ${eccCopyBtn(d.referrer)}`],
+    ['直邀人数', d.directInvites+' 人'],
+    ['我的 VR 余额', d.vr+' VR'],
+    ['所属牧区', '未加入'],
+    ['绑定时间', d.bindTime],
+    ['团队人数', d.teamCount+' 人'],
+    ['团队最大深度', String(d.teamDepth)],
+    ['伞下牧区数量', String(d.subParish)],
+    ['牧区状态', d.parishStatus],
+    ['牧区等级', d.parishLevelLabel],
+    ['等级加成', d.bonus],
+    ['当前业绩', d.performance],
+    ['牧区人数', d.parishMembers],
+  ];
+  return `
+  <section class="ecc-card">
+    <div class="ecc-card-h"><h2>链上合约</h2></div>
+    <div class="ecc-contract"><div class="ecc-contract-h"><b>${ECC_TICK}</b>${eccCopyBtn(C.address)}</div><code class="mono">${C.address}</code></div>
+    <div class="ecc-contract"><div class="ecc-contract-h"><b>VR</b>${eccCopyBtn(ECC_VR)}</div><code class="mono">${ECC_VR}</code></div>
+  </section>
+  <section class="ecc-card" id="eccPulse">
+    <div class="ecc-card-h"><h2>国度脉动</h2><span class="live-flag" id="eccPulseFlag">读取中</span>
+      <button class="btn sm ghost" data-ecc="refresh">刷新</button></div>
+    <dl class="ecc-dl" id="eccPulseDl">
+      <div><dt>布道人数</dt><dd id="eccP_preachers">—</dd></div>
+      <div><dt>联盟商家</dt><dd id="eccP_merchants">—</dd></div>
+      <div><dt>牧区数量</dt><dd id="eccP_communities">—</dd></div>
+      <div><dt>流通总量</dt><dd id="eccP_supply">—</dd></div>
+      <div><dt>恩典总额</dt><dd id="eccP_spent">—</dd></div>
+      <div><dt>圣爱释放</dt><dd id="eccP_paid">—</dd></div>
+    </dl>
+    <p class="small muted" id="eccPulseNote">正在通过公开 RPC 读取只读数据…</p>
+  </section>
+  <section class="ecc-card">
+    <div class="ecc-card-h"><h2>我的管家账簿</h2>${eccFlag(0)}</div>
+    <dl class="ecc-dl">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+  </section>`;
+}
+
+function pgVcSwap(){
+  const d=ECC_DEMO;
+  return `
+  <section class="ecc-card">
+    <div class="ecc-card-h"><h2>兑换圣爱果</h2><em id="eccSwapRate">1 : 1</em></div>
+    <div class="ecc-mini-seg" role="group" aria-label="支付币种">
+      <button type="button" class="on" data-ecc-token="USDT" aria-pressed="true">USDT</button>
+      <button type="button" data-ecc-token="VR" aria-pressed="false">VR</button>
+    </div>
+    <label class="ecc-input"><span class="small muted">支付数量</span>
+      <div class="ecc-input-row"><input id="eccSwapAmt" inputmode="decimal" autocomplete="off" placeholder="请输入数量">
+        <button type="button" class="ecc-max" data-ecc="max">最大</button></div>
+    </label>
+    <div class="ecc-rows">
+      <div class="ecc-row"><span>我的余额</span><strong id="eccSwapBal">${d.usdt} USDT ${DEMO_FLAG}</strong></div>
+      <div class="ecc-row"><span>获得圣爱果</span><span id="eccSwapOut">${eccAmt(0,18)}</span></div>
+    </div>
+    <button class="btn gold block" data-ecc="swap" disabled id="eccSwapBtn">请输入数量</button>
+    <p class="small muted">兑换为演示，不会发送链上交易。USDT 按 1:1；VR 汇率按牧区数量估算（社区数 / 10 + 3）。</p>
+  </section>
+  <section class="ecc-card">
+    <div class="ecc-card-h"><h2>VR 交易</h2></div>
+    <div class="ecc-mini-seg" role="group" aria-label="VR 交易方向">
+      <button type="button" class="on" data-ecc-side="buy" aria-pressed="true">买入 VR</button>
+      <button type="button" data-ecc-side="sell" aria-pressed="false">卖出 VR</button>
+    </div>
+    <label class="ecc-input"><span class="small muted" id="eccTradeLbl">支付 USDT</span>
+      <div class="ecc-input-row"><input id="eccTradeAmt" inputmode="decimal" autocomplete="off" placeholder="请输入金额">
+        <button type="button" class="ecc-max" data-ecc="tmax">最大</button></div>
+    </label>
+    <div class="ecc-rows">
+      <div class="ecc-row"><span>可用余额</span><strong id="eccTradeBal">${d.usdt} USDT ${DEMO_FLAG}</strong></div>
+      <div class="ecc-row"><span>预计到账</span><strong id="eccTradeEst">—</strong></div>
+      <div class="ecc-row"><span>最少到账</span><strong id="eccTradeMin">—</strong></div>
+    </div>
+    <p class="small muted">报价已计入适用税费；最少到账按 1% 滑点保护。演示，不会发送链上交易。</p>
+    <button class="btn gold block" data-ecc="trade" id="eccTradeBtn">买入 VR</button>
+  </section>`;
+}
+
+function pgVcAux(){
+  const d=ECC_DEMO;
+  return `
+  <section class="ecc-card">
+    <div class="ecc-card-h"><h2>辅助恩典</h2>${eccFlag(0)}</div>
+    <label class="ecc-input"><span>辅助对象地址</span>
+      <div class="ecc-input-row"><input id="eccAuxAddr" type="text" autocomplete="off" placeholder="请输入钱包地址" spellcheck="false">
+        <button type="button" class="ecc-max" data-ecc="paste">粘贴</button></div>
+    </label>
+    <label class="ecc-input">
+      <div class="ecc-input-head"><span>奉献金额</span><small>我的余额 ${d.usdt} USDT</small></div>
+      <div class="ecc-input-row"><input id="eccAuxAmt" inputmode="decimal" autocomplete="off" placeholder="请输入金额"></div>
+    </label>
+    <div class="ecc-row"><span>恩典金额</span><strong id="eccAuxOut">—</strong></div>
+    <button class="btn gold block" data-ecc="aux" id="eccAuxBtn" disabled>确认辅助</button>
+    <p class="small muted">辅助为演示，不会发送链上交易。</p>
+  </section>
+  <section class="ecc-card">
+    <div class="ecc-card-h"><h2>金库 VR 注池</h2><em class="ecc-ready">${d.injectReady?'可触发':'冷却中'}</em></div>
+    <div class="ecc-metrics">
+      <div><span>金库 USDT</span><strong>${d.treasuryUsdt.toLocaleString('en-US')} ${DEMO_FLAG}</strong></div>
+      <div><span>金库 VR</span><strong>${d.treasuryVr.toLocaleString('en-US')} ${DEMO_FLAG}</strong></div>
+    </div>
+    <button class="btn gold block" data-ecc="inject">触发注入</button>
+    <p class="small muted">触发注入为演示，不会发送链上交易。</p>
+  </section>`;
+}
+
+function pgVcCenter(m){
+  const tab=m[1]&&ECC_TABS.some(t=>t[0]===m[1])?m[1]:'grace';
+  const body=tab==='pulse'?pgVcPulse():tab==='swap'?pgVcSwap():tab==='aux'?pgVcAux():pgVcGrace();
+  return `${navbar({title:TERMS.sagCenter||'圣爱果 · 恩典中心',back:1})}
+  ${eccSeg(tab)}
+  <div class="ecc-page" data-ecc-tab="${tab}">${body}
+    <p class="small muted center ecc-foot">带「链上实时」的数字来自 BNB Smart Chain 公开 RPC 的只读调用，不经过平台服务器。其余为演示数据。领取、兑换、触发注入、辅助均不会上链。</p>
+  </div>`;
+}
+
+function eccFillPulse(sc,s){
+  const dec=s.decimals||6;
+  const set=(id,v)=>{const n=$('#'+id,sc);if(n)n.innerHTML=v};
+  const compact=raw=>{const t=fmtUnits(raw,dec);const i=t.indexOf('.');return i>=0&&t.length-i>3?t.slice(0,i+3):t};
+  set('eccP_preachers', s.preachers==null?'—':Number(s.preachers).toLocaleString('en-US'));
+  set('eccP_merchants', s.merchants==null?'—':Number(s.merchants).toLocaleString('en-US'));
+  set('eccP_communities', s.communities==null?'—':Number(s.communities).toLocaleString('en-US'));
+  set('eccP_supply', eccAmt(compact(s.totalSupply),14));
+  set('eccP_spent', eccAmt(compact(s.rebateSpent),14));
+  set('eccP_paid', eccAmt(compact(s.rebatePaid),14));
+  const flag=$('#eccPulseFlag',sc);if(flag){flag.className='live-flag';flag.textContent='实时数据'}
+  const note=$('#eccPulseNote',sc);
+  if(note){
+    const rpc=s.rpc?s.rpc.replace(/^https?:\/\//,'').replace(/\/$/,''):'';
+    note.textContent=`更新于 ${fmtVN(s.at)} · 区块 ${(s.block||0).toLocaleString()} · RPC ${rpc}。口径与 v-critical.com 市场页一致。`;
+  }
+  sc._eccStats=s;
+  eccSwapQuote(sc);
+}
+function eccFillPulseErr(sc,e){
+  const flag=$('#eccPulseFlag',sc);if(flag){flag.className='demo-flag';flag.textContent='暂不可用'}
+  const note=$('#eccPulseNote',sc);if(note)note.textContent='暂时读不到链上数据：'+(e&&e.message||e)+'。请稍后点「刷新」。';
+}
+
+function eccSwapQuote(sc){
+  const token=sc._eccToken||'USDT';
+  const raw=($('#eccSwapAmt',sc)||{}).value||'';
+  const n=parseFloat(raw);
+  const d=ECC_DEMO;
+  const comm=(sc._eccStats&&sc._eccStats.communities)||0;
+  const rate=token==='USDT'?1:(comm?comm/10+3:3);
+  const rateEl=$('#eccSwapRate',sc);if(rateEl)rateEl.textContent='1 : '+rate;
+  const bal=$('#eccSwapBal',sc);if(bal)bal.innerHTML=(token==='USDT'?d.usdt+' USDT':d.vr+' VR')+' '+DEMO_FLAG;
+  const out=$('#eccSwapOut',sc);
+  const ok=isFinite(n)&&n>0;
+  if(out)out.innerHTML=ok?eccAmt(+(n*rate).toFixed(6),18):eccAmt(0,18);
+  const btn=$('#eccSwapBtn',sc);
+  if(btn){btn.disabled=!ok;btn.textContent=ok?'兑换':'请输入数量'}
+}
+function eccTradeQuote(sc){
+  const side=sc._eccSide||'buy';
+  const raw=($('#eccTradeAmt',sc)||{}).value||'';
+  const n=parseFloat(raw);
+  const d=ECC_DEMO;
+  const lbl=$('#eccTradeLbl',sc);if(lbl)lbl.textContent=side==='buy'?'支付 USDT':'卖出 VR';
+  const bal=$('#eccTradeBal',sc);if(bal)bal.innerHTML=(side==='buy'?d.usdt+' USDT':d.vr+' VR')+' '+DEMO_FLAG;
+  const ok=isFinite(n)&&n>0;
+  const est=ok?(side==='buy'?n*0.97:n*0.96):0; // 演示估算，计入税费后的约数
+  const min=ok?est*0.99:0;
+  const estEl=$('#eccTradeEst',sc);if(estEl)estEl.textContent=ok?est.toFixed(4)+(side==='buy'?' VR':' USDT'):'—';
+  const minEl=$('#eccTradeMin',sc);if(minEl)minEl.textContent=ok?min.toFixed(4)+(side==='buy'?' VR':' USDT'):'—';
+  const btn=$('#eccTradeBtn',sc);if(btn)btn.textContent=side==='buy'?'买入 VR':'卖出 VR';
+}
+function eccAuxQuote(sc){
+  const raw=($('#eccAuxAmt',sc)||{}).value||'';
+  const n=parseFloat(raw);
+  const addr=(($('#eccAuxAddr',sc)||{}).value||'').trim();
+  const ok=isFinite(n)&&n>0&&/^0x[0-9a-fA-F]{40}$/.test(addr);
+  const out=$('#eccAuxOut',sc);if(out)out.innerHTML=(isFinite(n)&&n>0)?eccAmt(n,16):'—';
+  const btn=$('#eccAuxBtn',sc);if(btn)btn.disabled=!ok;
+}
+
+function bindVcCenter(sc){
+  clearInterval(_eccTimer);
+  const cap=$('#eccCap',sc);
+  if(cap){const tick=()=>{cap.textContent=eccCapText()};tick();_eccTimer=setInterval(tick,1000)}
+  const tab=sc.querySelector('.ecc-page')?.dataset.eccTab;
+  if(tab==='pulse'||tab==='swap'){
+    loadVcStats().then(s=>eccFillPulse(sc,s)).catch(e=>eccFillPulseErr(sc,e));
+  }
+  sc._eccToken='USDT';sc._eccSide='buy';
+
+  sc.addEventListener('click',async ev=>{
+    const copy=ev.target.closest('[data-ecc-copy]');
+    if(copy){
+      ev.preventDefault();
+      const a=copy.dataset.eccCopy;
+      try{await navigator.clipboard.writeText(a);toast('已复制')}catch(e){toast('复制失败，请长按复制')}
+      return;
+    }
+    const tok=ev.target.closest('[data-ecc-token]');
+    if(tok){
+      sc._eccToken=tok.dataset.eccToken;
+      $$('[data-ecc-token]',sc).forEach(b=>{const on=b===tok;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+      eccSwapQuote(sc);return;
+    }
+    const side=ev.target.closest('[data-ecc-side]');
+    if(side){
+      sc._eccSide=side.dataset.eccSide;
+      $$('[data-ecc-side]',sc).forEach(b=>{const on=b===side;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+      eccTradeQuote(sc);return;
+    }
+    const act=ev.target.closest('[data-ecc]');if(!act)return;
+    const k=act.dataset.ecc;
+    if(k==='refresh'){
+      act.disabled=true;
+      loadVcStats(true).then(s=>eccFillPulse(sc,s)).catch(e=>eccFillPulseErr(sc,e)).finally(()=>{act.disabled=false});
+      return;
+    }
+    if(k==='max'){
+      const d=ECC_DEMO,inp=$('#eccSwapAmt',sc);if(inp){inp.value=String(sc._eccToken==='USDT'?d.usdt:d.vr);eccSwapQuote(sc)}
+      return;
+    }
+    if(k==='tmax'){
+      const d=ECC_DEMO,inp=$('#eccTradeAmt',sc);if(inp){inp.value=String(sc._eccSide==='buy'?d.usdt:d.vr);eccTradeQuote(sc)}
+      return;
+    }
+    if(k==='paste'){
+      const inp=$('#eccAuxAddr',sc);
+      try{const t=await navigator.clipboard.readText();if(inp){inp.value=t.trim();eccAuxQuote(sc)}}catch(e){toast('无法读取剪贴板，请手动粘贴')}
+      return;
+    }
+    if(k==='invite'){
+      const url=location.origin+location.pathname+'#/me/vc?ref=demo';
+      try{await navigator.clipboard.writeText(url);toast('邀请链接已复制（演示）')}catch(e){toast('复制失败')}
+      return;
+    }
+    if(k==='claim'){toast('领取为演示，不会发送链上交易');return}
+    if(k==='swap'){toast('兑换为演示，不会发送链上交易');return}
+    if(k==='trade'){toast((sc._eccSide==='buy'?'买入 VR':'卖出 VR')+'为演示，不会发送链上交易');return}
+    if(k==='aux'){toast('辅助为演示，不会发送链上交易');return}
+    if(k==='inject'){toast('触发注入为演示，不会发送链上交易');return}
+  });
+  const swapAmt=$('#eccSwapAmt',sc);if(swapAmt)swapAmt.addEventListener('input',()=>eccSwapQuote(sc));
+  const tradeAmt=$('#eccTradeAmt',sc);if(tradeAmt)tradeAmt.addEventListener('input',()=>eccTradeQuote(sc));
+  const auxAmt=$('#eccAuxAmt',sc);if(auxAmt)auxAmt.addEventListener('input',()=>eccAuxQuote(sc));
+  const auxAddr=$('#eccAuxAddr',sc);if(auxAddr)auxAddr.addEventListener('input',()=>eccAuxQuote(sc));
+}
+
 /* 首次进入列表页短暂显示骨架屏（演示） */
 const SKL_SEEN=new Set();
 function skeletonOnce(hit){
@@ -6555,6 +7157,7 @@ defRoute(/^\/giving\/vaults(\/\d+)?$/,{tab:T_GIVING,render:pgVaultsApp,bind:sc=>
 // 我的
 defRoute(/^\/me$/,{tab:T_ME,root:1,render:pgMe,bind:bindMe});
 defRoute(/^\/me\/wallet(\/onchain)?$/,{tab:T_ME,render:pgWalletApp,bind:bindWalletApp});
+defRoute(/^\/me\/vc(?:\/(grace|pulse|swap|aux))?$/,{tab:T_ME,render:pgVcCenter,bind:bindVcCenter});
 defRoute(/^\/me\/prayers$/,{tab:T_ME,render:pgMyPrayers,bind:bindMyPrayers});
 defRoute(/^\/me\/settings$/,{tab:T_ME,render:pgSettings,bind:bindSettings});
 defRoute(/^\/me\/confirm$/,{tab:T_ME,render:pgConfirm,bind:bindConfirm});

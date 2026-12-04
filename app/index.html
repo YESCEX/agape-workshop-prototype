@@ -2536,7 +2536,7 @@ function pgBibleHome(){
       <div class="bb-h"><h2>音乐与朗读</h2><span class="en">Music · Voice</span></div>
       <div class="bb-panel" style="font-size:13.5px;line-height:1.9;color:var(--bb-soft)">
         <div>♪ 四种氛围音乐按书卷自动切换：<b style="color:var(--bb-ink)">创世 · 宏大</b>（管风琴与钟声）、<b style="color:var(--bb-ink)">诗篇 · 安宁</b>（和声垫与竖琴拨弦）、<b style="color:var(--bb-ink)">福音 · 温暖</b>、<b style="color:var(--bb-ink)">书信 · 恩典</b>。全部由浏览器现场合成，默认关闭，点开才播放。${asked('q35')}</div>
-        <div>🔊 语音朗读按所选译本自动挑选对应语言的音色，可暂停、调速、换音色。${asked('q34')}</div>
+        <div>${ai('speaker',16)} 语音朗读按所选译本自动挑选对应语言的音色，可暂停、调速、换音色。${asked('q34')}</div>
       </div>
     </div>
     ${bbCredit()}
@@ -2650,7 +2650,7 @@ function pgBibleMeditate(id,q){
     </div>
     <div class="bb-med-ctl">
       <button class="bb-chip ${BibleMusic.enabled?'on':''}" id="bbMusic">♪ 背景音乐：${BibleMusic.profiles[c.mood].name}</button>
-      <button class="bb-chip" id="bbMRead">🔊 朗读本节</button>
+      <button class="bb-chip" id="bbMRead">${ai('speaker',16)} 朗读本节</button>
       <label class="bb-chip">停留 <select id="bbMHold" style="background:transparent;border:0;color:inherit"><option value="6">6 秒</option><option value="9" selected>9 秒</option><option value="15">15 秒</option></select></label>
     </div>
     <p class="bb-live">每一节经文缓缓亮起，随后留一段安静的空白，配合呼吸：吸气 4 秒、停留 1 秒、呼气 5 秒。</p>
@@ -3186,7 +3186,7 @@ function aiSceneHtml(key){
   if(s.verse)h+=`<div class="vr">「${s.verse.text}」<cite>${s.verse.ref} · 和合本${s.verse.link&&s.verse.link.startsWith('#/bible/read')?` <a href="${s.verse.link}">在圣经中阅读 →</a>`:` <a href="#/bible">打开圣经 →</a>`}</cite></div>`;
   if(s.after)h+=`<div style="margin-top:8px">${s.after}</div>`;
   const acts=[];
-  if(s.pray)acts.push(`<button data-aipray="${key}">🙏 一起祷告</button>`);
+  if(s.pray)acts.push(`<button data-aipray="${key}">${ai('pray',16)} 一起祷告</button>`);
   if(s.plaza)acts.push(`<a href="#/prayer/new">去代祷广场发起代祷</a>`);
   if(key==='confess')acts.push(`<a href="#/prayer/pastors">预约真人牧师</a>`);
   if(s.bible)acts.push(`<a href="#/bible/read/jhn3">在圣经中阅读</a><a href="#/bible/meditate/jhn3?v=16">默想这节</a>`);
@@ -3249,7 +3249,7 @@ function aiReply(text,preset){
   setTimeout(()=>{
     typing.remove();AI.busy=false;
     if(key==='crisis'){aiPush({who:'ai',html:aiCrisisCard()});return}
-    if(key==='default'){aiPush({who:'ai',html:AI_DEFAULT[AI.persona]+`<div class="ai-acts"><button data-aipray="default">🙏 一起祷告</button></div>`});return}
+    if(key==='default'){aiPush({who:'ai',html:AI_DEFAULT[AI.persona]+`<div class="ai-acts"><button data-aipray="default">${ai('pray',16)} 一起祷告</button></div>`});return}
     AI.lastScene=key;aiPush({who:'ai',html:aiSceneHtml(key)});
   },900);
 }
@@ -3811,6 +3811,7 @@ const A_ICO={
   gift:'<rect x="8" y="18" width="32" height="22" rx="2"/><path d="M6 12h36v6H6zM24 12v28"/><path d="M24 12c-4-6-11-6-10-1s8 1 10 1zM24 12c4-6 11-6 10-1s-8 1-10 1z"/>',
   image:'<rect x="6" y="9" width="36" height="30" rx="4"/><circle cx="17" cy="19" r="3"/><path d="M8 35l11-10 8 7 6-5 7 8"/>',
   pray:'<path d="M24 42c-3-8-10-12-10-22 0-5 3-9 3-14 3 2 5 7 5 12v8"/><path d="M24 42c3-8 10-12 10-22 0-5-3-9-3-14-3 2-5 7-5 12"/>',
+  speaker:'<path d="M8 18h7l9-8v28l-9-8H8z"/><path d="M30 17c3 3 3 11 0 14"/><path d="M35 12c6 6 6 18 0 24"/>',
   music:'<path d="M18 36V12l20-4v24"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/>',
   filter:'<path d="M6 10h36l-14 16v12l-8 4V26z"/>',
   doc:'<path d="M12 6h16l8 8v28H12z"/><path d="M28 6v8h8M18 24h12M18 30h12M18 36h8"/>',
@@ -4557,13 +4558,13 @@ function pgWallDetail(m){
     <div class="cmt-list">${comments.length?comments.map(c=>{const cp=person(c.pid);return `<div class="cmt">${avatar(cp,{size:34})}<div><div class="cmt-h"><b>${esc(cp.name)}</b><span>${c.time||''}</span></div><p>${esc(c.text)}</p></div></div>`}).join(''):'<p class="muted small">还没有留言。</p>'}</div>
   </div>
   <div class="bottom-bar">
-    <button class="btn ghost" data-amen-wall="${p.id}">🙏 阿们${APP.wallAmen[p.id]?' ✓':''}</button>
+    <button class="btn ghost" data-amen-wall="${p.id}">${ai('pray',16)} 阿们${APP.wallAmen[p.id]?' ✓':''}</button>
     <button class="btn gold" data-pray="${p.id}">${prayed?'再读一遍祷告词':ai('pray',18)+' 为 TA 祷告'}</button>
   </div>`;
 }
 function bindWallDetail(sc,m){
   $$('[data-pray]',sc).forEach(b=>b.onclick=()=>go('#/fellow/wall/'+b.dataset.pray+'/pray'));
-  const am=$('[data-amen-wall]',sc);if(am)am.onclick=()=>{APP.wallAmen[am.dataset.amenWall]=1;appSave();haptic();am.textContent='🙏 阿们 ✓';toast('已回应「阿们」')};
+  const am=$('[data-amen-wall]',sc);if(am)am.onclick=()=>{APP.wallAmen[am.dataset.amenWall]=1;appSave();haptic();am.innerHTML=`${ai('pray',16)} 阿们 ✓`;toast('已回应「阿们」')};
   const sh=$('[data-share]',sc);if(sh)sh.onclick=()=>openSheet(`<div class="act-list">
     <button class="act-i" data-shareto="chat">${ai('fellow',20)}<span>发送到聊天</span></button>
     <button class="act-i" data-shareto="group">${ai('parish',20)}<span>发送到牧区小组</span></button></div>`,{title:'分享代祷卡片'});
@@ -4802,7 +4803,7 @@ function bubbleHtml(msg,t,i){
   return `<div class="msg ${me?'me':'them'}" data-key="${key}">
     ${!me&&t.kind==='group'?avatar(sender,{size:36}):!me?avatar(t.kind==='ai'?PEOPLE.ai:sender,{size:36}):''}
     <div class="msg-b">${!me&&t.kind==='group'?`<div class="msg-name">${esc(sender.name)}${sender.pastor?' <i class="mini-pastor">牧师</i>':''}</div>`:''}${body}
-      ${amen?`<span class="amen-react">🙏 阿们 ${amen}</span>`:''}</div>
+      ${amen?`<span class="amen-react">${ai('pray',16)} 阿们 ${amen}</span>`:''}</div>
   </div>`;
 }
 function pgChat(m){
@@ -4863,7 +4864,7 @@ function bindChat(sc,m){
   vr.addEventListener('touchstart',vstartFn,{passive:false});vr.addEventListener('touchend',vend);
   vr.addEventListener('mousedown',vstartFn);vr.addEventListener('mouseup',vend);
   $('[data-emoji]',sc).onclick=()=>{
-    const el=openSheet(`<div class="emoji-grid">${['🙏','✝️','❤️','🕊️','😊','🌿','✨','🕯️','📖','💛','🤗','😇'].map(e=>`<button data-e="${e}">${e}</button>`).join('')}</div>`,{title:'表情'});
+    const el=openSheet(`<div class="emoji-grid">${['✝️','❤️','🕊️','😊','🌿','✨','🕯️','📖','💛','🤗','😇'].map(e=>`<button data-e="${e}">${e}</button>`).join('')}</div>`,{title:'表情'});
     el.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;tx.value+=b.dataset.e;closeSheet(el)});
   };
   // 长按气泡：阿们
@@ -4884,7 +4885,7 @@ function bindChat(sc,m){
   const nt=$('[data-notice]',sc);if(nt)nt.onclick=()=>openSheet(`<p class="sheet-text">本周五 20:00 全球联祷直播，小组一起线上参加，请提前预约提醒。</p><a class="btn gold block" href="#/live/room">进入直播间</a>`,{title:'牧区小组公告'});
 }
 async function reactMenu(key){
-  const r=await actionSheet([{id:'amen',label:'🙏 阿们',sub:'回应这条消息'},{id:'copy',label:'复制',ico:'copy'}]);
+  const r=await actionSheet([{id:'amen',label:`${ai('pray',16)} 阿们`,sub:'回应这条消息'},{id:'copy',label:'复制',ico:'copy'}]);
   if(r==='amen'){APP.reactions[key]=(APP.reactions[key]||0)+1;appSave();route2()}
 }
 function openPrayerCardPicker(tid){
@@ -4955,7 +4956,7 @@ function appAiReply(text,preset){
   setTimeout(()=>{
     typing.remove();AI.busy=false;
     if(key==='crisis')aiPush({who:'ai',html:aiCrisisCard()});
-    else if(key==='default')aiPush({who:'ai',html:AI_DEFAULT[AI.persona]+`<div class="ai-acts"><button data-aipray="default">🙏 一起祷告</button></div>`});
+    else if(key==='default')aiPush({who:'ai',html:AI_DEFAULT[AI.persona]+`<div class="ai-acts"><button data-aipray="default">${ai('pray',16)} 一起祷告</button></div>`});
     else {AI.lastScene=key;aiPush({who:'ai',html:aiSceneHtml(key)})}
     fixAiLinks(scroll);
     scroll.scrollTop=scroll.scrollHeight;
@@ -5483,7 +5484,7 @@ function pgLiveRoomApp(){
     <div class="room-input">
       <button class="ci-btn light" data-room-req aria-label="递交代祷">${ai('dove',22)}</button>
       <div class="ci-field dark"><input id="roomText" placeholder="一起祷告，说句阿们…"></div>
-      <button class="amen-btn" data-room-amen>🙏<i id="roomAmenN">${ROOM.amens}</i></button>
+      <button class="amen-btn" data-room-amen>${ai('pray',26)}<i id="roomAmenN">${ROOM.amens}</i></button>
     </div>
   </div>`;
 }
@@ -5498,7 +5499,7 @@ function bindLiveRoomApp(sc){
   const tx=$('#roomText',sc);
   tx.addEventListener('keydown',e=>{if(e.key==='Enter'&&tx.value.trim()){add('我',tx.value.trim());tx.value=''}});
   $('[data-room-amen]',sc).onclick=e=>{ROOM.amens++;$('#roomAmenN',sc).textContent=ROOM.amens;haptic(6);
-    const f=document.createElement('span');f.className='float-amen';f.textContent='🙏';f.style.right=(18+Math.random()*30)+'px';sc.closest('.pg').appendChild(f);setTimeout(()=>f.remove(),1600)};
+    const f=document.createElement('span');f.className='float-amen';f.innerHTML=ai('pray',26);f.style.right=(18+Math.random()*30)+'px';sc.closest('.pg').appendChild(f);setTimeout(()=>f.remove(),1600)};
   $('[data-room-req]',sc).onclick=()=>{
     const el=openSheet(`<label class="fld"><span>递交代祷事项（主领牧者会在直播中代祷）</span><textarea id="lrText" rows="3" placeholder="请为……祷告"></textarea></label><button class="btn gold block" data-lr-ok>递交</button>`,{title:'递交代祷'});
     el.addEventListener('click',e=>{if(e.target.closest('[data-lr-ok]')){const v=$('#lrText',el).value.trim();if(v)add('我','[代祷事项] '+v);closeSheet(el);toast('已递交（演示）')}});

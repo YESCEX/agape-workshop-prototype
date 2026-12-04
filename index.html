@@ -932,6 +932,326 @@ body.soc-live-room .ftr,body.soc-live-room .guide-fab,body.soc-live-room .guide-
   .lv-feed{min-height:90px;max-height:22vh}
   .lv-danmaku{top:30%;height:34%}
 }
+
+/* ===== 圣经（沉浸式多语言）与 AI 牧者：样式（本文件由 build 追加在 style.css 之后） ===== */
+@font-face{font-family:'Ma Shan Zheng';src:url('fonts/MaShanZheng-Bible.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+.bb-cal{font-family:'Ma Shan Zheng','Noto Serif SC',serif;font-weight:400;letter-spacing:.06em}
+body.bb-on .ftr,body.bb-on .guide-fab,body.bb-on .guide-tip,body.ai-on .guide-fab,body.ai-on .guide-tip{display:none!important}
+body.bb-on{background:#07090F}
+body.bb-on .hdr{background:rgba(8,10,16,.62);border-bottom-color:rgba(233,217,176,.14);backdrop-filter:blur(14px)}
+body.bb-on .logo .t1,body.bb-on .icon-btn{color:#F7EFDC}
+body.bb-on .icon-btn{border-color:rgba(233,217,176,.22);background:transparent}
+body.bb-on .sound{border-color:rgba(233,217,176,.22);background:transparent;color:#E9D9B0}
+body.bb-on .logo .t2{color:#C89B3C}
+
+.bb{--bb-ink:#F6EEDC;--bb-soft:rgba(246,238,220,.72);--bb-gold:#E6C478;--bb-line:rgba(230,196,120,.28);
+  position:relative;min-height:calc(100vh - 62px);color:var(--bb-ink);overflow:hidden;isolation:isolate;background:#07090F}
+.bb[data-theme="stars"]{background:radial-gradient(120% 70% at 50% 110%,#14213A 0%,#0A1020 45%,#05070D 100%)}
+.bb[data-theme="light"]{background:radial-gradient(90% 60% at 50% -10%,#4A3A1C 0%,#1E1A12 38%,#0B0A08 100%)}
+.bb[data-theme="glass"]{background:linear-gradient(180deg,#0B0A14,#120E1C 60%,#08070D)}
+.bb[data-theme="gold"]{background:radial-gradient(100% 70% at 50% 0%,#2A2114 0%,#14100B 50%,#080705 100%)}
+.bb[data-theme="parchment"]{--bb-ink:#3B2E22;--bb-soft:#6E5E4C;--bb-gold:#9A7424;--bb-line:rgba(154,116,36,.35);
+  background:radial-gradient(120% 80% at 50% 0%,#FBF6EA,#F1E7D2 70%,#E8DCC3)}
+.bb-fx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.bb-rays{position:absolute;left:50%;top:-30%;width:160vmax;height:160vmax;margin-left:-80vmax;z-index:0;pointer-events:none;opacity:0;
+  background:repeating-conic-gradient(from 0deg at 50% 30%,rgba(255,226,150,.16) 0deg 5deg,rgba(255,226,150,0) 7deg 16deg);
+  -webkit-mask-image:radial-gradient(circle at 50% 30%,#000 0%,rgba(0,0,0,.5) 30%,transparent 62%);mask-image:radial-gradient(circle at 50% 30%,#000 0%,rgba(0,0,0,.5) 30%,transparent 62%);
+  animation:bbSpin 140s linear infinite;transition:opacity 1.6s}
+.bb[data-theme="light"] .bb-rays{opacity:1}
+.bb[data-theme="gold"] .bb-rays{opacity:.45}
+@keyframes bbSpin{to{transform:rotate(360deg)}}
+.bb-glowtop{position:absolute;left:50%;top:-160px;width:520px;height:420px;margin-left:-260px;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,232,170,.42),rgba(255,214,120,.12) 45%,transparent 70%);filter:blur(6px);animation:bbBreathe 7s ease-in-out infinite}
+@keyframes bbBreathe{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+/* 彩窗 */
+.bb-glassfx{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s;overflow:hidden}
+.bb[data-theme="glass"] .bb-glassfx{opacity:1}
+.bb-glassfx i{position:absolute;border-radius:50%;filter:blur(38px);mix-blend-mode:screen;opacity:.55;animation:bbDrift 26s ease-in-out infinite alternate}
+.bb-glassfx i:nth-child(1){width:46vw;height:70vh;left:-6vw;top:-10vh;background:radial-gradient(circle,#B3263A,transparent 70%)}
+.bb-glassfx i:nth-child(2){width:40vw;height:60vh;left:26vw;top:10vh;background:radial-gradient(circle,#1F4FA8,transparent 70%);animation-delay:-8s}
+.bb-glassfx i:nth-child(3){width:44vw;height:64vh;right:-8vw;top:-4vh;background:radial-gradient(circle,#C89B3C,transparent 70%);animation-delay:-15s}
+.bb-glassfx i:nth-child(4){width:38vw;height:50vh;left:12vw;bottom:-20vh;background:radial-gradient(circle,#2E7D5B,transparent 70%);animation-delay:-4s}
+.bb-glassfx i:nth-child(5){width:30vw;height:40vh;right:18vw;bottom:-10vh;background:radial-gradient(circle,#6B3FA0,transparent 70%);animation-delay:-20s}
+.bb-glassfx::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,transparent 0 24%,rgba(10,8,6,.55) 24.3% 25%,transparent 25.3%),
+  linear-gradient(90deg,transparent 0 49.6%,rgba(10,8,6,.6) 49.8% 50.4%,transparent 50.6%),
+  linear-gradient(90deg,transparent 0 74.6%,rgba(10,8,6,.55) 74.8% 75.4%,transparent 75.6%),
+  linear-gradient(0deg,transparent 0 32%,rgba(10,8,6,.5) 32.2% 32.8%,transparent 33%),
+  linear-gradient(0deg,transparent 0 66%,rgba(10,8,6,.5) 66.2% 66.8%,transparent 67%)}
+@keyframes bbDrift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(6vw,5vh,0) scale(1.18)}}
+.bb-vig{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.bb[data-theme="parchment"] .bb-vig{background:radial-gradient(120% 90% at 50% 45%,transparent 60%,rgba(120,90,40,.18) 100%)}
+.bb-in{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:22px 20px 210px}
+
+/* 顶部工具条 */
+.bb-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.bb-top .sp{flex:1}
+.bb-back{color:var(--bb-soft);font-size:13px;padding:6px 4px}
+.bb-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--bb-line);color:var(--bb-ink);
+  background:rgba(255,255,255,.04);font-size:12.5px;white-space:nowrap;transition:.25s;line-height:1.2}
+.bb[data-theme="parchment"] .bb-chip{background:rgba(255,255,255,.5)}
+.bb-chip.on{background:linear-gradient(135deg,#E6C478,#C89B3C);color:#2A1F0C;border-color:transparent;font-weight:600}
+.bb-chip:hover{border-color:rgba(230,196,120,.7)}
+.bb-seg{display:inline-flex;border:1px solid var(--bb-line);border-radius:999px;overflow-x:auto;overflow-y:hidden;background:rgba(0,0,0,.18);max-width:100%;scrollbar-width:none}
+.bb-seg::-webkit-scrollbar{display:none}
+.bb-seg button{white-space:nowrap;flex:none}
+.bb-seg button{padding:7px 11px;font-size:12.5px;color:var(--bb-soft);border-right:1px solid var(--bb-line)}
+.bb-seg button:last-child{border-right:0}
+.bb-seg button.on{background:rgba(230,196,120,.22);color:var(--bb-ink)}
+.bb[data-theme="parchment"] .bb-seg{background:rgba(255,255,255,.45)}
+
+/* 大厅 */
+.bb-hero{text-align:center;padding:34px 0 26px;position:relative}
+.bb-hero .cross{display:block;margin:0 auto 6px;color:var(--bb-gold);opacity:0;animation:bbFade 2.2s ease .2s forwards}
+.bb-eyebrow{font-family:var(--serif-en);letter-spacing:.42em;text-transform:uppercase;font-size:12px;color:var(--bb-gold);opacity:0;animation:bbFade 2s ease 1.1s forwards}
+.bb-title{font-size:clamp(92px,28vw,168px);line-height:1.05;margin:6px 0 0;display:inline-block;position:relative;
+  background:linear-gradient(180deg,#FFF8E4 0%,#F1D89A 38%,#C89B3C 72%,#F6E3AE 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(230,196,120,.35));
+  clip-path:inset(0 100% 0 0);animation:bbInk 3s cubic-bezier(.6,.05,.3,1) .5s forwards}
+.bb[data-theme="parchment"] .bb-title{background:linear-gradient(180deg,#6B4E1C,#9A7424 60%,#4A3525);-webkit-background-clip:text;background-clip:text}
+.bb-brush{position:absolute;left:0;right:0;bottom:-4px;height:3px;background:linear-gradient(90deg,transparent,var(--bb-gold),transparent);transform:scaleX(0);animation:bbLine 1.6s ease 2.6s forwards}
+@keyframes bbInk{0%{clip-path:inset(0 100% 0 0);filter:blur(10px) drop-shadow(0 0 22px rgba(230,196,120,.35))}60%{filter:blur(1px) drop-shadow(0 0 26px rgba(230,196,120,.45))}100%{clip-path:inset(0 -5% 0 0);filter:blur(0) drop-shadow(0 0 22px rgba(230,196,120,.35))}}
+@keyframes bbLine{to{transform:scaleX(1)}}
+@keyframes bbFade{to{opacity:1}}
+.bb-sub{font-family:var(--serif-en);font-style:italic;font-size:19px;color:var(--bb-soft);margin-top:14px;opacity:0;animation:bbFade 2s ease 2.2s forwards}
+.bb-hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px;opacity:0;animation:bbUp 1.4s ease 2.8s forwards}
+@keyframes bbUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bb-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-size:14.5px;border:1px solid var(--bb-line);color:var(--bb-ink);background:rgba(255,255,255,.05);transition:.25s}
+.bb-btn.gold{background:linear-gradient(135deg,#F0D492,#C89B3C);color:#2A1F0C;border-color:transparent;font-weight:600;box-shadow:0 8px 30px rgba(200,155,60,.28)}
+.bb-btn:hover{transform:translateY(-1px)}
+.bb-btn.sm{padding:8px 14px;font-size:13px}
+.bb-btn[disabled]{opacity:.45;pointer-events:none}
+
+.bb-sec{margin-top:34px}
+.bb-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.bb-h h2{color:var(--bb-ink);font-size:22px}
+.bb-h .en{color:var(--bb-gold);font-size:13px}
+.bb-books{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bb-book{position:relative;display:block;border-radius:18px;padding:18px 16px 16px;border:1px solid var(--bb-line);overflow:hidden;min-height:170px;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));transition:transform .35s,border-color .35s,box-shadow .35s}
+.bb[data-theme="parchment"] .bb-book{background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(255,250,238,.4))}
+.bb-book:hover{transform:translateY(-3px);border-color:rgba(230,196,120,.7);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.bb-book .m{font-size:11.5px;letter-spacing:.2em;color:var(--bb-gold);font-family:var(--serif-en);text-transform:uppercase}
+.bb-book .zh{font-size:34px;line-height:1.25;margin-top:6px;color:var(--bb-ink)}
+.bb-book .ln{font-family:var(--serif);font-size:13.5px;color:var(--bb-soft);margin-top:6px}
+.bb-book .mu{position:absolute;right:12px;bottom:12px;font-size:11.5px;color:var(--bb-gold);display:flex;align-items:center;gap:5px}
+.bb-book .arch{position:absolute;right:-26px;top:-26px;width:120px;height:120px;border-radius:50%;border:1px solid rgba(230,196,120,.25);box-shadow:inset 0 0 30px rgba(230,196,120,.08)}
+.bb-book.m-creation{background:radial-gradient(120% 100% at 80% 0%,rgba(80,110,190,.28),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01))}
+.bb-book.m-psalm{background:radial-gradient(120% 100% at 80% 0%,rgba(70,150,120,.26),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01))}
+.bb-book.m-gospel{background:radial-gradient(120% 100% at 80% 0%,rgba(220,160,70,.28),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01))}
+.bb-book.m-epistle{background:radial-gradient(120% 100% at 80% 0%,rgba(170,90,120,.26),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01))}
+.bb[data-theme="parchment"] .bb-book[class*="m-"]{background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,250,238,.45))}
+
+.bb-panel{border:1px solid var(--bb-line);border-radius:18px;padding:16px;background:rgba(255,255,255,.035)}
+.bb[data-theme="parchment"] .bb-panel{background:rgba(255,255,255,.55)}
+.bb-themes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.bb-theme{border-radius:14px;border:1px solid var(--bb-line);padding:8px 4px 8px;text-align:center;font-size:12px;color:var(--bb-soft);transition:.25s}
+.bb-theme i{display:block;height:54px;border-radius:10px;margin-bottom:6px;border:1px solid rgba(255,255,255,.08)}
+.bb-theme.on{border-color:var(--bb-gold);color:var(--bb-ink);box-shadow:0 0 0 1px var(--bb-gold) inset}
+.bb-theme i.t-stars{background:radial-gradient(circle at 30% 30%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 70% 60%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 50% 80%,#E6C478 0 1.2px,transparent 1.8px),linear-gradient(#0A1020,#05070D)}
+.bb-theme i.t-light{background:conic-gradient(from 200deg at 50% 0%,transparent,rgba(255,230,160,.8),transparent 30%),linear-gradient(#3A2E16,#0B0A08)}
+.bb-theme i.t-glass{background:radial-gradient(circle at 25% 40%,#B3263A,transparent 55%),radial-gradient(circle at 70% 30%,#1F4FA8,transparent 55%),radial-gradient(circle at 55% 80%,#C89B3C,transparent 55%),#0B0A14}
+.bb-theme i.t-gold{background:radial-gradient(circle at 40% 30%,#F6E3AE 0 1.5px,transparent 2px),radial-gradient(circle at 65% 65%,#E6C478 0 1.5px,transparent 2px),linear-gradient(#2A2114,#080705)}
+.bb-theme i.t-parchment{background:linear-gradient(#FBF6EA,#E8DCC3)}
+
+/* 每日经文卡 */
+.bb-daily{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--bb-line);padding:28px 22px;text-align:center;
+  background:radial-gradient(90% 80% at 50% 0%,rgba(230,196,120,.22),transparent 65%),rgba(255,255,255,.03)}
+.bb-daily .q{font-family:var(--serif);font-size:21px;line-height:1.9;color:var(--bb-ink)}
+.bb-daily .r{margin-top:12px;color:var(--bb-gold);font-size:14px;letter-spacing:.1em}
+.bb-daily-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+/* 阅读 */
+.bb-chap-head{text-align:center;padding:18px 0 8px;position:relative}
+.bb-chap-head .bk{font-size:clamp(48px,14vw,84px);line-height:1.15;display:inline-block;
+  background:linear-gradient(180deg,#FFF8E4,#E6C478 50%,#C89B3C);-webkit-background-clip:text;background-clip:text;color:transparent;
+  clip-path:inset(0 100% 0 0);animation:bbInk 2.4s cubic-bezier(.6,.05,.3,1) .2s forwards}
+.bb[data-theme="parchment"] .bb-chap-head .bk{background:linear-gradient(180deg,#6B4E1C,#9A7424 60%,#4A3525);-webkit-background-clip:text;background-clip:text}
+.bb-chap-head .no{font-family:var(--serif-en);font-size:22px;letter-spacing:.3em;color:var(--bb-gold);margin-top:2px;opacity:0;animation:bbFade 1.6s ease 1.6s forwards}
+.bb-chap-head .ln{font-family:var(--serif);color:var(--bb-soft);margin-top:8px;font-size:15px;opacity:0;animation:bbFade 1.6s ease 2s forwards}
+.bb-chap-head .tr{font-size:12px;color:var(--bb-soft);margin-top:6px;opacity:.85}
+.bb-orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 6px;color:var(--bb-gold)}
+.bb-orn::before,.bb-orn::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--bb-gold))}
+.bb-orn::after{background:linear-gradient(90deg,var(--bb-gold),transparent)}
+
+.bb-verses{margin-top:10px;font-family:var(--serif);transition:opacity .5s}
+.bb-verses.bb-out{opacity:0}
+.bb-v{position:relative;display:block;width:100%;text-align:left;padding:10px 12px 10px 40px;border-radius:14px;color:var(--bb-ink);
+  font-size:19px;line-height:1.95;transition:background .6s,box-shadow .6s,color .6s,opacity .8s;cursor:pointer}
+.bb-v .n{position:absolute;left:12px;top:15px;font-family:var(--serif-en);font-size:12px;color:var(--bb-gold);font-weight:600}
+.bb-v.now{background:linear-gradient(90deg,rgba(230,196,120,.2),rgba(230,196,120,.05));box-shadow:0 0 0 1px rgba(230,196,120,.35) inset,0 0 34px rgba(230,196,120,.14)}
+.bb-v.lit{animation:bbLit 1.6s ease}
+@keyframes bbLit{0%{text-shadow:0 0 0 rgba(255,230,160,0)}30%{text-shadow:0 0 18px rgba(255,226,150,.9)}100%{text-shadow:none}}
+.bb-v .p{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--bb-line);font-size:16.5px;color:var(--bb-soft);font-family:var(--sans);line-height:1.75}
+.bb-v .p.en,.bb-v .p .en2{font-family:Georgia,'Times New Roman',serif}
+.bb-v .pl{display:inline-block;font-size:10.5px;letter-spacing:.12em;color:var(--bb-gold);margin-right:6px;vertical-align:1px;font-family:var(--sans)}
+.bb-live{font-size:12px;color:var(--bb-soft);text-align:center;margin-top:14px}
+.bb-chapnav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.bb-credit{margin-top:28px;font-size:11.5px;line-height:1.8;color:var(--bb-soft);opacity:.85;border-top:1px solid var(--bb-line);padding-top:12px}
+
+/* 底部控制坞 */
+.bb-dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;width:min(680px,calc(100% - 20px));
+  border-radius:22px;border:1px solid rgba(230,196,120,.35);background:rgba(12,12,16,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 18px 50px rgba(0,0,0,.5);color:#F6EEDC;padding:10px 12px}
+.bb-dock .row{display:flex;align-items:center;gap:8px}
+.bb-play{width:50px;height:50px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#F0D492,#C89B3C);color:#2A1F0C;box-shadow:0 6px 22px rgba(200,155,60,.35)}
+.bb-ico{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;border:1px solid rgba(230,196,120,.3);color:#F6EEDC}
+.bb-ico.on{background:rgba(230,196,120,.22);border-color:#E6C478}
+.bb-dinfo{flex:1;min-width:0}
+.bb-dinfo .a{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb-dinfo .b{font-size:11.5px;color:rgba(246,238,220,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb-wave{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-right:6px}
+.bb-wave i{width:2.5px;background:#E6C478;border-radius:2px;height:4px}
+.bb-wave.on i{animation:bbWv 1s ease-in-out infinite}
+.bb-wave i:nth-child(2){animation-delay:.15s}.bb-wave i:nth-child(3){animation-delay:.3s}.bb-wave i:nth-child(4){animation-delay:.45s}
+@keyframes bbWv{0%,100%{height:4px}50%{height:14px}}
+.bb-dock .more{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(230,196,120,.2)}
+.bb-dock.open .more{display:block}
+.bb-ctl{display:grid;grid-template-columns:86px 1fr;gap:8px 10px;align-items:center;font-size:12.5px}
+.bb-ctl label{color:rgba(246,238,220,.75)}
+.bb-ctl input[type=range]{width:100%;accent-color:#C89B3C}
+.bb-ctl select{width:100%;background:rgba(255,255,255,.06);color:#F6EEDC;border:1px solid rgba(230,196,120,.3);border-radius:10px;padding:6px 8px;font-size:12.5px}
+.bb-ctl select option{color:#222}
+.bb-note{font-size:11.5px;color:rgba(246,238,220,.7);margin-top:8px;line-height:1.6}
+.bb-warn{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(200,120,60,.16);border:1px solid rgba(230,170,100,.35);font-size:12px;line-height:1.6;color:#F6E0C0}
+
+/* 章节过场 */
+.bb-curtain{position:fixed;inset:0;z-index:120;display:grid;place-items:center;pointer-events:none;opacity:0;background:radial-gradient(80% 60% at 50% 40%,#1A1A24,#050507 75%)}
+.bb-curtain.go{animation:bbCurtain 2.4s ease forwards}
+.bb-curtain .t{text-align:center;color:#F6EEDC}
+.bb-curtain .t .c{font-size:clamp(64px,20vw,120px);background:linear-gradient(180deg,#FFF8E4,#E6C478 50%,#C89B3C);-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:inset(0 100% 0 0);animation:bbInk 1.6s cubic-bezier(.6,.05,.3,1) .3s forwards}
+.bb-curtain .t .e{font-family:var(--serif-en);font-style:italic;letter-spacing:.3em;color:#E6C478;margin-top:6px;opacity:0;animation:bbFade 1s ease .9s forwards}
+@keyframes bbCurtain{0%{opacity:0}18%{opacity:1}78%{opacity:1}100%{opacity:0}}
+
+/* 默想 */
+.bb-med{min-height:calc(100vh - 62px);display:flex;flex-direction:column}
+.bb-med .bb-in{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px;width:100%}
+.bb-breath{position:relative;width:230px;height:230px;margin:6px auto 22px;display:grid;place-items:center}
+.bb-breath .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(230,196,120,.35)}
+.bb-breath .ring.r2{inset:18px;border-color:rgba(230,196,120,.22)}
+.bb-breath .orb{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF3D2,#E6C478 45%,rgba(200,155,60,.35) 75%,transparent);box-shadow:0 0 60px rgba(230,196,120,.35);transform:scale(.8)}
+.bb-breath.run .orb{animation:bbBreathOrb 10s ease-in-out infinite}
+.bb-breath.run .ring{animation:bbBreathRing 10s ease-in-out infinite}
+@keyframes bbBreathOrb{0%,100%{transform:scale(.78);opacity:.75}40%{transform:scale(1.12);opacity:1}55%{transform:scale(1.12);opacity:1}}
+@keyframes bbBreathRing{0%,100%{transform:scale(.92);opacity:.5}40%{transform:scale(1.06);opacity:1}55%{transform:scale(1.06);opacity:1}}
+.bb-breath .ph{position:absolute;bottom:-6px;font-size:13px;letter-spacing:.3em;color:var(--bb-gold)}
+.bb-mv{text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center;transition:opacity 1.2s,filter 1.2s}
+.bb-mv.hide{opacity:0;filter:blur(6px)}
+.bb-mv .t{font-family:var(--serif);font-size:clamp(22px,6vw,32px);line-height:1.9;color:var(--bb-ink)}
+.bb-mv .t .w{opacity:.18;transition:opacity 1.4s ease,text-shadow 1.4s}
+.bb-mv .t .w.on{opacity:1}
+.bb-mv .t .w.glow{text-shadow:0 0 16px rgba(255,226,150,.7)}
+.bb-mv .p{margin-top:14px;font-size:16px;color:var(--bb-soft);line-height:1.7}
+.bb-mv .r{margin-top:16px;color:var(--bb-gold);font-size:14px;letter-spacing:.12em}
+.bb-med-ctl{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:22px;flex-wrap:wrap}
+.bb-dots{display:flex;gap:6px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.bb-dots i{width:6px;height:6px;border-radius:50%;background:rgba(230,196,120,.3)}
+.bb-dots i.on{background:#E6C478;box-shadow:0 0 8px #E6C478}
+
+/* 分享卡弹层 */
+.bb-modal{position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:18px}
+.bb-modal.open{display:flex}
+.bb-modal .box{background:#14120E;border:1px solid rgba(230,196,120,.35);border-radius:20px;padding:16px;max-width:420px;width:100%;color:#F6EEDC;max-height:92vh;overflow:auto}
+.bb-modal img,.bb-modal canvas{width:100%;border-radius:12px;display:block}
+.bb-modal .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+
+/* ===== AI 牧者 ===== */
+.ai-wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.ai-banner{position:sticky;top:62px;z-index:30;background:linear-gradient(90deg,#4A3525,#6B4A2A);color:#FBEFD3;font-size:12.5px;text-align:center;padding:7px 12px;letter-spacing:.04em;border-bottom:1px solid rgba(230,196,120,.4)}
+.ai-personas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.ai-persona{border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;background:#fff;transition:.25s}
+.ai-persona.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:linear-gradient(160deg,#FFFCF3,#F6ECD2)}
+.ai-ava{width:56px;height:56px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;color:#F6E3AE;position:relative;border:1px solid rgba(200,155,60,.6)}
+.ai-ava.lg{width:46px;height:46px}
+.ai-persona .nm{font-family:var(--serif);color:var(--cedar);font-size:15px}
+.ai-persona .st{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.ai-chat{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#FFFDF8,#F8F2E6);overflow:hidden;display:flex;flex-direction:column;min-height:520px}
+.ai-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.6)}
+.ai-head .t{font-family:var(--serif);color:var(--cedar);font-size:17px}
+.ai-head .s{font-size:11.5px;color:var(--muted)}
+.ai-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#4A3525;color:#F6E3AE;margin-left:4px;vertical-align:2px}
+.ai-priv{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:12px;color:var(--muted)}
+.switch{position:relative;width:40px;height:22px;border-radius:999px;background:#D9CFBE;transition:.25s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch.on{background:var(--olive)}
+.switch.on::after{left:21px}
+.ai-msgs{flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;max-height:58vh;min-height:300px}
+.ai-m{display:flex;gap:8px;max-width:92%}
+.ai-m.me{align-self:flex-end;flex-direction:row-reverse}
+.ai-bub{padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.8;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.ai-m.me .ai-bub{background:var(--olive);color:#F7EFDC;border-color:transparent}
+.ai-m.sys .ai-bub{background:transparent;border-style:dashed;color:var(--muted);font-size:12.5px}
+.ai-bub .vr{margin-top:10px;padding:10px 12px;border-left:3px solid var(--gold);background:linear-gradient(90deg,#FBF4E2,transparent);font-family:var(--serif);color:var(--cedar);border-radius:0 10px 10px 0}
+.ai-bub .vr cite{display:block;font-style:normal;font-size:12px;color:var(--gold);margin-top:4px;font-family:var(--sans)}
+.ai-bub .vr a{color:var(--olive);text-decoration:underline;text-underline-offset:2px;margin-left:6px;font-family:var(--sans)}
+.ai-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ai-acts button,.ai-acts a{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--gold-soft);background:#FFF9EC;color:var(--cedar)}
+.ai-typing{display:inline-flex;gap:4px}
+.ai-typing i{width:6px;height:6px;border-radius:50%;background:#C9B892;animation:aiDot 1.1s infinite}
+.ai-typing i:nth-child(2){animation-delay:.18s}.ai-typing i:nth-child(3){animation-delay:.36s}
+@keyframes aiDot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.ai-quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0}
+.ai-quick button{font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--cedar)}
+.ai-inp{display:flex;gap:8px;padding:10px 14px 14px}
+.ai-inp input{flex:1;border:1px solid var(--line);border-radius:999px;padding:11px 16px;background:#fff;outline:none}
+.ai-inp input:focus{border-color:var(--gold)}
+.ai-inp button{width:46px;height:46px;border-radius:50%;background:var(--olive);color:#F6E3AE;display:grid;place-items:center}
+.ai-pray{margin-top:10px;padding:14px;border-radius:14px;background:radial-gradient(120% 100% at 50% 0%,#2E473B,#1A2A22);color:#F7EFDC;font-family:var(--serif);line-height:1.95;position:relative;overflow:hidden}
+.ai-pray .lbl{font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;color:#E9D9B0}
+.ai-amen{position:relative;overflow:visible}
+.ai-amen.done{background:linear-gradient(135deg,#F0D492,#C89B3C)!important;color:#2A1F0C!important;border-color:transparent!important}
+.ai-amen-fx{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.ai-amen-fx i{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#F6E3AE;box-shadow:0 0 10px #E6C478;animation:aiSpark 1.4s ease-out forwards}
+.ai-amen-fx b{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid rgba(230,196,120,.8);animation:aiRing 1.3s ease-out forwards}
+.ai-amen-fx span{position:absolute;left:50%;top:-6px;transform:translate(-50%,0);font-family:'Ma Shan Zheng','Noto Serif SC',serif;font-size:30px;color:#E6C478;opacity:0;animation:aiAmenUp 2.2s ease-out forwards;white-space:nowrap;text-shadow:0 0 18px rgba(230,196,120,.8)}
+@keyframes aiSpark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@keyframes aiRing{to{transform:scale(7);opacity:0}}
+@keyframes aiAmenUp{0%{opacity:0;transform:translate(-50%,6px)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-60px)}}
+.ai-bound{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.ai-bound .card h4{font-size:16px;margin-bottom:6px}
+.ai-bound ul{padding-left:18px;font-size:13.5px;line-height:1.8;color:var(--ink)}
+
+/* 首页 / 代祷 / 个人中心入口卡 */
+.bx-entry{position:relative;overflow:hidden;border-radius:22px;padding:26px 22px;color:#F6EEDC;border:1px solid rgba(230,196,120,.35);
+  background:radial-gradient(90% 120% at 80% 0%,rgba(230,196,120,.28),transparent 60%),radial-gradient(80% 100% at 10% 100%,rgba(70,90,150,.35),transparent 60%),linear-gradient(160deg,#0C1120,#07090F)}
+.bx-entry .cal{font-family:'Ma Shan Zheng','Noto Serif SC',serif;font-size:54px;line-height:1.1;background:linear-gradient(180deg,#FFF8E4,#E6C478 55%,#C89B3C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bx-entry .en{color:#E6C478}
+.bx-entry p{color:rgba(246,238,220,.78);font-size:14px;margin-top:8px}
+.bx-entry .stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 0 1px,transparent 1.4px),radial-gradient(#E6C478 0 1px,transparent 1.4px);background-size:90px 90px,140px 140px;background-position:0 0,40px 60px;opacity:.35;animation:bxTw 6s ease-in-out infinite alternate}
+@keyframes bxTw{to{opacity:.15}}
+.bx-entry .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative}
+.bx-grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.ax-entry{border-radius:22px;padding:24px 20px;border:1px solid var(--gold-soft);background:linear-gradient(160deg,#FFFCF3,#F3E8CF);display:flex;flex-direction:column;gap:10px}
+.ax-entry .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bb-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--olive);border:1px solid var(--gold-soft);border-radius:999px;padding:6px 12px;background:#FFF9EC;margin-top:10px}
+.immerse-wrap .bb-link{color:#F6E3AE;background:rgba(230,196,120,.1);border-color:rgba(230,196,120,.4)}
+
+@media (max-width:640px){
+  .bb-books{grid-template-columns:1fr 1fr;gap:10px}
+  .bb-book{min-height:150px;padding:14px 12px}
+  .bb-book .zh{font-size:28px}
+  .bb-themes{grid-template-columns:repeat(5,1fr);gap:6px}
+  .bb-theme{font-size:11px}
+  .bx-grid2{grid-template-columns:1fr}
+  .ai-bound{grid-template-columns:1fr}
+  .ai-persona .st{font-size:11px}
+  .bb-v{font-size:18px;padding-left:36px}
+  .bb-in{padding-bottom:220px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bb-rays,.bb-glowtop,.bb-glassfx i,.bx-entry .stars,.bb-breath.run .orb,.bb-breath.run .ring,.bb-wave.on i{animation:none!important}
+  .bb-title,.bb-chap-head .bk,.bb-curtain .t .c{clip-path:none!important;animation:bbFade 1.2s ease forwards!important}
+  .bb-hero .cross,.bb-eyebrow,.bb-sub,.bb-hero-cta,.bb-chap-head .no,.bb-chap-head .ln{animation-duration:.6s!important;animation-delay:0s!important}
+  .bb-curtain.go{animation-duration:1.2s}
+  .bb-mv,.bb-verses,.bb-v{transition:none!important}
+}
+.bb-chaps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 10px}
+.bb-chaps button{border:1px solid var(--bb-line);border-radius:14px;padding:8px 4px;font-family:var(--serif);font-size:15px;color:var(--bb-soft);background:rgba(255,255,255,.035);line-height:1.3}
+.bb-chaps button small{font-family:var(--serif-en);font-size:13px;margin-left:4px;color:var(--bb-gold)}
+.bb-chaps button.on{background:rgba(230,196,120,.2);color:var(--bb-ink);border-color:var(--bb-gold)}
+.bb[data-theme="parchment"] .bb-chaps button{background:rgba(255,255,255,.5)}
+.bb-mv .t{line-break:strict;text-wrap:balance;-webkit-mask-image:linear-gradient(90deg,#000 0 46%,transparent 54% 100%);mask-image:linear-gradient(90deg,#000 0 46%,transparent 54% 100%);-webkit-mask-size:230% 100%;mask-size:230% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;transition:opacity 1.2s,filter 1.2s,-webkit-mask-position 3.2s ease,mask-position 3.2s ease}
+.bb-mv .t.lit{-webkit-mask-position:0 0;mask-position:0 0}
 </style></head>
 <body>
 <script>const DOTS="195.6,0.0;201.7,0.0;238.3,0.0;244.4,0.0;250.6,0.0;256.7,0.0;262.8,0.0;268.9,0.0;275.0,0.0;342.2,0.0;348.3,0.0;354.4,0.0;360.6,0.0;366.7,0.0;372.8,0.0;378.9,0.0;385.0,0.0;391.1,0.0;397.2,0.0;403.3,0.0;409.4,0.0;415.6,0.0;421.7,0.0;427.8,0.0;433.9,0.0;660.0,0.0;666.1,0.0;745.6,0.0;751.7,0.0;757.8,0.0;763.9,0.0;770.0,0.0;776.1,0.0;782.2,0.0;788.3,0.0;794.4,0.0;800.6,0.0;806.7,0.0;812.8,0.0;886.1,0.0;892.2,0.0;898.3,0.0;910.6,0.0;916.7,0.0;155.8,6.1;161.9,6.1;168.1,6.1;174.2,6.1;180.3,6.1;186.4,6.1;204.7,6.1;216.9,6.1;223.1,6.1;229.2,6.1;235.3,6.1;241.4,6.1;253.6,6.1;265.8,6.1;271.9,6.1;351.4,6.1;357.5,6.1;363.6,6.1;369.7,6.1;375.8,6.1;381.9,6.1;388.1,6.1;394.2,6.1;400.3,6.1;406.4,6.1;412.5,6.1;418.6,6.1;424.7,6.1;430.8,6.1;436.9,6.1;650.8,6.1;693.6,6.1;699.7,6.1;730.3,6.1;736.4,6.1;742.5,6.1;748.6,6.1;754.7,6.1;760.8,6.1;766.9,6.1;773.1,6.1;779.2,6.1;785.3,6.1;791.4,6.1;797.5,6.1;803.6,6.1;809.7,6.1;815.8,6.1;821.9,6.1;828.1,6.1;834.2,6.1;840.3,6.1;846.4,6.1;852.5,6.1;858.6,6.1;61.1,12.2;67.2,12.2;73.3,12.2;189.4,12.2;195.6,12.2;201.7,12.2;207.8,12.2;213.9,12.2;238.3,12.2;256.7,12.2;262.8,12.2;268.9,12.2;275.0,12.2;287.2,12.2;293.3,12.2;299.4,12.2;305.6,12.2;354.4,12.2;360.6,12.2;366.7,12.2;372.8,12.2;378.9,12.2;385.0,12.2;391.1,12.2;397.2,12.2;403.3,12.2;409.4,12.2;415.6,12.2;427.8,12.2;433.9,12.2;562.2,12.2;568.3,12.2;580.6,12.2;690.6,12.2;696.7,12.2;708.9,12.2;715.0,12.2;721.1,12.2;727.2,12.2;733.3,12.2;739.4,12.2;745.6,12.2;751.7,12.2;757.8,12.2;763.9,12.2;770.0,12.2;776.1,12.2;782.2,12.2;788.3,12.2;794.4,12.2;800.6,12.2;806.7,12.2;812.8,12.2;818.9,12.2;825.0,12.2;831.1,12.2;837.2,12.2;843.3,12.2;849.4,12.2;855.6,12.2;861.7,12.2;867.8,12.2;873.9,12.2;880.0,12.2;886.1,12.2;892.2,12.2;898.3,12.2;904.4,12.2;910.6,12.2;916.7,12.2;922.8,12.2;928.9,12.2;935.0,12.2;941.1,12.2;3.1,18.3;39.7,18.3;45.8,18.3;51.9,18.3;58.1,18.3;64.2,18.3;70.3,18.3;76.4,18.3;82.5,18.3;88.6,18.3;94.7,18.3;100.8,18.3;106.9,18.3;113.1,18.3;119.2,18.3;125.3,18.3;131.4,18.3;137.5,18.3;143.6,18.3;149.7,18.3;155.8,18.3;161.9,18.3;168.1,18.3;174.2,18.3;180.3,18.3;198.6,18.3;229.2,18.3;241.4,18.3;247.5,18.3;253.6,18.3;265.8,18.3;296.4,18.3;302.5,18.3;308.6,18.3;314.7,18.3;363.6,18.3;369.7,18.3;375.8,18.3;381.9,18.3;388.1,18.3;394.2,18.3;400.3,18.3;406.4,18.3;412.5,18.3;418.6,18.3;553.1,18.3;559.2,18.3;565.3,18.3;571.4,18.3;577.5,18.3;583.6,18.3;589.7,18.3;595.8,18.3;601.9,18.3;626.4,18.3;644.7,18.3;656.9,18.3;663.1,18.3;669.2,18.3;675.3,18.3;681.4,18.3;687.5,18.3;693.6,18.3;699.7,18.3;711.9,18.3;718.1,18.3;724.2,18.3;730.3,18.3;736.4,18.3;742.5,18.3;748.6,18.3;754.7,18.3;760.8,18.3;766.9,18.3;773.1,18.3;779.2,18.3;785.3,18.3;791.4,18.3;797.5,18.3;803.6,18.3;809.7,18.3;815.8,18.3;821.9,18.3;828.1,18.3;834.2,18.3;840.3,18.3;846.4,18.3;852.5,18.3;858.6,18.3;864.7,18.3;870.8,18.3;876.9,18.3;883.1,18.3;889.2,18.3;895.3,18.3;901.4,18.3;907.5,18.3;913.6,18.3;919.7,18.3;925.8,18.3;931.9,18.3;938.1,18.3;944.2,18.3;950.3,18.3;956.4,18.3;962.5,18.3;968.6,18.3;974.7,18.3;980.8,18.3;986.9,18.3;993.1,18.3;999.2,18.3;0.0,24.4;6.1,24.4;12.2,24.4;18.3,24.4;24.4,24.4;42.8,24.4;55.0,24.4;61.1,24.4;67.2,24.4;73.3,24.4;79.4,24.4;85.6,24.4;91.7,24.4;97.8,24.4;103.9,24.4;110.0,24.4;116.1,24.4;122.2,24.4;128.3,24.4;134.4,24.4;140.6,24.4;146.7,24.4;152.8,24.4;158.9,24.4;165.0,24.4;171.1,24.4;177.2,24.4;183.3,24.4;189.4,24.4;195.6,24.4;201.7,24.4;207.8,24.4;213.9,24.4;220.0,24.4;226.1,24.4;232.2,24.4;238.3,24.4;244.4,24.4;250.6,24.4;256.7,24.4;299.4,24.4;305.6,24.4;311.7,24.4;317.8,24.4;323.9,24.4;354.4,24.4;360.6,24.4;366.7,24.4;372.8,24.4;378.9,24.4;385.0,24.4;391.1,24.4;397.2,24.4;458.3,24.4;543.9,24.4;550.0,24.4;556.1,24.4;562.2,24.4;568.3,24.4;574.4,24.4;580.6,24.4;586.7,24.4;592.8,24.4;605.0,24.4;617.2,24.4;623.3,24.4;629.4,24.4;635.6,24.4;641.7,24.4;647.8,24.4;653.9,24.4;660.0,24.4;666.1,24.4;672.2,24.4;678.3,24.4;684.4,24.4;690.6,24.4;696.7,24.4;702.8,24.4;708.9,24.4;715.0,24.4;721.1,24.4;727.2,24.4;733.3,24.4;739.4,24.4;745.6,24.4;751.7,24.4;757.8,24.4;763.9,24.4;770.0,24.4;776.1,24.4;782.2,24.4;788.3,24.4;794.4,24.4;800.6,24.4;806.7,24.4;812.8,24.4;818.9,24.4;825.0,24.4;831.1,24.4;837.2,24.4;843.3,24.4;849.4,24.4;855.6,24.4;861.7,24.4;867.8,24.4;873.9,24.4;880.0,24.4;886.1,24.4;892.2,24.4;898.3,24.4;904.4,24.4;910.6,24.4;916.7,24.4;922.8,24.4;928.9,24.4;935.0,24.4;941.1,24.4;947.2,24.4;953.3,24.4;959.4,24.4;965.6,24.4;971.7,24.4;977.8,24.4;983.9,24.4;990.0,24.4;996.1,24.4;58.1,30.6;64.2,30.6;70.3,30.6;76.4,30.6;82.5,30.6;88.6,30.6;94.7,30.6;100.8,30.6;106.9,30.6;113.1,30.6;119.2,30.6;125.3,30.6;131.4,30.6;137.5,30.6;143.6,30.6;149.7,30.6;155.8,30.6;161.9,30.6;168.1,30.6;174.2,30.6;180.3,30.6;186.4,30.6;192.5,30.6;198.6,30.6;204.7,30.6;210.8,30.6;216.9,30.6;223.1,30.6;229.2,30.6;235.3,30.6;241.4,30.6;247.5,30.6;253.6,30.6;259.7,30.6;265.8,30.6;271.9,30.6;284.2,30.6;302.5,30.6;308.6,30.6;314.7,30.6;357.5,30.6;363.6,30.6;369.7,30.6;375.8,30.6;381.9,30.6;436.9,30.6;443.1,30.6;449.2,30.6;528.6,30.6;534.7,30.6;540.8,30.6;546.9,30.6;553.1,30.6;565.3,30.6;571.4,30.6;577.5,30.6;583.6,30.6;589.7,30.6;595.8,30.6;608.1,30.6;614.2,30.6;620.3,30.6;626.4,30.6;632.5,30.6;638.6,30.6;644.7,30.6;650.8,30.6;656.9,30.6;663.1,30.6;669.2,30.6;675.3,30.6;681.4,30.6;687.5,30.6;693.6,30.6;699.7,30.6;705.8,30.6;711.9,30.6;718.1,30.6;724.2,30.6;730.3,30.6;736.4,30.6;742.5,30.6;748.6,30.6;754.7,30.6;760.8,30.6;766.9,30.6;773.1,30.6;779.2,30.6;785.3,30.6;791.4,30.6;797.5,30.6;803.6,30.6;809.7,30.6;815.8,30.6;821.9,30.6;828.1,30.6;834.2,30.6;840.3,30.6;846.4,30.6;852.5,30.6;858.6,30.6;864.7,30.6;870.8,30.6;876.9,30.6;883.1,30.6;889.2,30.6;895.3,30.6;901.4,30.6;907.5,30.6;913.6,30.6;919.7,30.6;925.8,30.6;931.9,30.6;938.1,30.6;944.2,30.6;950.3,30.6;956.4,30.6;962.5,30.6;968.6,30.6;974.7,30.6;980.8,30.6;986.9,30.6;993.1,30.6;42.8,36.7;48.9,36.7;55.0,36.7;61.1,36.7;67.2,36.7;73.3,36.7;79.4,36.7;85.6,36.7;91.7,36.7;97.8,36.7;103.9,36.7;110.0,36.7;116.1,36.7;122.2,36.7;128.3,36.7;134.4,36.7;140.6,36.7;146.7,36.7;152.8,36.7;158.9,36.7;165.0,36.7;171.1,36.7;177.2,36.7;183.3,36.7;189.4,36.7;195.6,36.7;201.7,36.7;207.8,36.7;213.9,36.7;220.0,36.7;226.1,36.7;232.2,36.7;238.3,36.7;287.2,36.7;293.3,36.7;299.4,36.7;366.7,36.7;372.8,36.7;378.9,36.7;519.4,36.7;525.6,36.7;531.7,36.7;537.8,36.7;543.9,36.7;562.2,36.7;568.3,36.7;574.4,36.7;580.6,36.7;586.7,36.7;592.8,36.7;598.9,36.7;605.0,36.7;611.1,36.7;617.2,36.7;623.3,36.7;629.4,36.7;635.6,36.7;641.7,36.7;647.8,36.7;653.9,36.7;660.0,36.7;666.1,36.7;672.2,36.7;678.3,36.7;684.4,36.7;690.6,36.7;696.7,36.7;702.8,36.7;708.9,36.7;715.0,36.7;721.1,36.7;727.2,36.7;733.3,36.7;739.4,36.7;745.6,36.7;751.7,36.7;757.8,36.7;763.9,36.7;770.0,36.7;776.1,36.7;782.2,36.7;788.3,36.7;794.4,36.7;800.6,36.7;806.7,36.7;812.8,36.7;818.9,36.7;825.0,36.7;831.1,36.7;837.2,36.7;843.3,36.7;849.4,36.7;855.6,36.7;861.7,36.7;867.8,36.7;873.9,36.7;880.0,36.7;886.1,36.7;892.2,36.7;898.3,36.7;904.4,36.7;910.6,36.7;916.7,36.7;922.8,36.7;928.9,36.7;935.0,36.7;947.2,36.7;959.4,36.7;965.6,36.7;971.7,36.7;977.8,36.7;51.9,42.8;58.1,42.8;64.2,42.8;70.3,42.8;82.5,42.8;119.2,42.8;125.3,42.8;131.4,42.8;137.5,42.8;143.6,42.8;149.7,42.8;155.8,42.8;161.9,42.8;168.1,42.8;174.2,42.8;180.3,42.8;186.4,42.8;192.5,42.8;198.6,42.8;204.7,42.8;210.8,42.8;216.9,42.8;223.1,42.8;229.2,42.8;235.3,42.8;284.2,42.8;290.3,42.8;296.4,42.8;302.5,42.8;320.8,42.8;516.4,42.8;522.5,42.8;528.6,42.8;534.7,42.8;540.8,42.8;546.9,42.8;583.6,42.8;589.7,42.8;595.8,42.8;601.9,42.8;608.1,42.8;614.2,42.8;620.3,42.8;626.4,42.8;632.5,42.8;638.6,42.8;644.7,42.8;650.8,42.8;656.9,42.8;663.1,42.8;669.2,42.8;675.3,42.8;681.4,42.8;687.5,42.8;693.6,42.8;699.7,42.8;705.8,42.8;711.9,42.8;718.1,42.8;724.2,42.8;730.3,42.8;736.4,42.8;742.5,42.8;748.6,42.8;754.7,42.8;760.8,42.8;766.9,42.8;773.1,42.8;779.2,42.8;785.3,42.8;791.4,42.8;797.5,42.8;803.6,42.8;809.7,42.8;815.8,42.8;821.9,42.8;828.1,42.8;834.2,42.8;840.3,42.8;846.4,42.8;852.5,42.8;858.6,42.8;864.7,42.8;870.8,42.8;876.9,42.8;883.1,42.8;889.2,42.8;895.3,42.8;901.4,42.8;907.5,42.8;913.6,42.8;919.7,42.8;925.8,42.8;950.3,42.8;61.1,48.9;73.3,48.9;134.4,48.9;140.6,48.9;146.7,48.9;152.8,48.9;158.9,48.9;165.0,48.9;171.1,48.9;177.2,48.9;183.3,48.9;189.4,48.9;195.6,48.9;201.7,48.9;207.8,48.9;213.9,48.9;220.0,48.9;226.1,48.9;232.2,48.9;238.3,48.9;287.2,48.9;293.3,48.9;299.4,48.9;305.6,48.9;311.7,48.9;317.8,48.9;323.9,48.9;488.9,48.9;537.8,48.9;543.9,48.9;562.2,48.9;568.3,48.9;574.4,48.9;580.6,48.9;586.7,48.9;592.8,48.9;598.9,48.9;605.0,48.9;611.1,48.9;617.2,48.9;623.3,48.9;629.4,48.9;635.6,48.9;641.7,48.9;647.8,48.9;653.9,48.9;660.0,48.9;666.1,48.9;672.2,48.9;678.3,48.9;684.4,48.9;690.6,48.9;696.7,48.9;702.8,48.9;708.9,48.9;715.0,48.9;721.1,48.9;727.2,48.9;733.3,48.9;739.4,48.9;745.6,48.9;751.7,48.9;757.8,48.9;763.9,48.9;770.0,48.9;776.1,48.9;782.2,48.9;788.3,48.9;794.4,48.9;800.6,48.9;806.7,48.9;812.8,48.9;818.9,48.9;825.0,48.9;831.1,48.9;837.2,48.9;843.3,48.9;849.4,48.9;855.6,48.9;861.7,48.9;867.8,48.9;873.9,48.9;880.0,48.9;886.1,48.9;941.1,48.9;947.2,48.9;131.4,55.0;137.5,55.0;143.6,55.0;149.7,55.0;155.8,55.0;161.9,55.0;168.1,55.0;174.2,55.0;180.3,55.0;186.4,55.0;192.5,55.0;198.6,55.0;204.7,55.0;210.8,55.0;216.9,55.0;223.1,55.0;229.2,55.0;235.3,55.0;241.4,55.0;247.5,55.0;253.6,55.0;259.7,55.0;265.8,55.0;284.2,55.0;290.3,55.0;296.4,55.0;302.5,55.0;308.6,55.0;314.7,55.0;320.8,55.0;326.9,55.0;333.1,55.0;479.7,55.0;491.9,55.0;528.6,55.0;540.8,55.0;559.2,55.0;565.3,55.0;571.4,55.0;577.5,55.0;583.6,55.0;589.7,55.0;595.8,55.0;601.9,55.0;608.1,55.0;614.2,55.0;620.3,55.0;626.4,55.0;632.5,55.0;638.6,55.0;644.7,55.0;650.8,55.0;656.9,55.0;663.1,55.0;669.2,55.0;675.3,55.0;681.4,55.0;687.5,55.0;693.6,55.0;699.7,55.0;705.8,55.0;711.9,55.0;718.1,55.0;724.2,55.0;730.3,55.0;736.4,55.0;742.5,55.0;748.6,55.0;754.7,55.0;760.8,55.0;766.9,55.0;773.1,55.0;779.2,55.0;785.3,55.0;791.4,55.0;797.5,55.0;803.6,55.0;809.7,55.0;815.8,55.0;821.9,55.0;828.1,55.0;834.2,55.0;840.3,55.0;846.4,55.0;852.5,55.0;858.6,55.0;864.7,55.0;870.8,55.0;876.9,55.0;938.1,55.0;944.2,55.0;140.6,61.1;146.7,61.1;152.8,61.1;158.9,61.1;165.0,61.1;171.1,61.1;177.2,61.1;183.3,61.1;189.4,61.1;195.6,61.1;201.7,61.1;207.8,61.1;213.9,61.1;220.0,61.1;226.1,61.1;232.2,61.1;238.3,61.1;244.4,61.1;250.6,61.1;256.7,61.1;262.8,61.1;268.9,61.1;275.0,61.1;281.1,61.1;287.2,61.1;293.3,61.1;299.4,61.1;305.6,61.1;311.7,61.1;317.8,61.1;323.9,61.1;330.0,61.1;336.1,61.1;342.2,61.1;476.7,61.1;482.8,61.1;488.9,61.1;495.0,61.1;519.4,61.1;525.6,61.1;531.7,61.1;537.8,61.1;543.9,61.1;550.0,61.1;556.1,61.1;562.2,61.1;568.3,61.1;574.4,61.1;580.6,61.1;586.7,61.1;592.8,61.1;598.9,61.1;605.0,61.1;611.1,61.1;617.2,61.1;623.3,61.1;629.4,61.1;635.6,61.1;641.7,61.1;647.8,61.1;653.9,61.1;660.0,61.1;666.1,61.1;672.2,61.1;678.3,61.1;684.4,61.1;690.6,61.1;696.7,61.1;702.8,61.1;708.9,61.1;715.0,61.1;721.1,61.1;727.2,61.1;733.3,61.1;739.4,61.1;745.6,61.1;751.7,61.1;757.8,61.1;763.9,61.1;770.0,61.1;776.1,61.1;782.2,61.1;788.3,61.1;794.4,61.1;800.6,61.1;806.7,61.1;812.8,61.1;818.9,61.1;825.0,61.1;831.1,61.1;837.2,61.1;843.3,61.1;849.4,61.1;855.6,61.1;861.7,61.1;867.8,61.1;873.9,61.1;880.0,61.1;886.1,61.1;935.0,61.1;941.1,61.1;149.7,67.2;155.8,67.2;161.9,67.2;168.1,67.2;174.2,67.2;180.3,67.2;186.4,67.2;192.5,67.2;198.6,67.2;204.7,67.2;210.8,67.2;216.9,67.2;223.1,67.2;229.2,67.2;235.3,67.2;241.4,67.2;247.5,67.2;253.6,67.2;259.7,67.2;265.8,67.2;271.9,67.2;278.1,67.2;284.2,67.2;290.3,67.2;296.4,67.2;302.5,67.2;308.6,67.2;314.7,67.2;320.8,67.2;326.9,67.2;333.1,67.2;491.9,67.2;498.1,67.2;510.3,67.2;516.4,67.2;522.5,67.2;528.6,67.2;534.7,67.2;540.8,67.2;546.9,67.2;553.1,67.2;559.2,67.2;565.3,67.2;571.4,67.2;577.5,67.2;583.6,67.2;589.7,67.2;595.8,67.2;601.9,67.2;608.1,67.2;614.2,67.2;620.3,67.2;626.4,67.2;632.5,67.2;638.6,67.2;644.7,67.2;650.8,67.2;656.9,67.2;663.1,67.2;669.2,67.2;675.3,67.2;681.4,67.2;687.5,67.2;693.6,67.2;699.7,67.2;705.8,67.2;711.9,67.2;718.1,67.2;724.2,67.2;730.3,67.2;736.4,67.2;742.5,67.2;748.6,67.2;754.7,67.2;760.8,67.2;766.9,67.2;773.1,67.2;779.2,67.2;785.3,67.2;791.4,67.2;797.5,67.2;803.6,67.2;809.7,67.2;815.8,67.2;821.9,67.2;828.1,67.2;834.2,67.2;840.3,67.2;846.4,67.2;852.5,67.2;858.6,67.2;864.7,67.2;870.8,67.2;876.9,67.2;883.1,67.2;889.2,67.2;895.3,67.2;165.0,73.3;171.1,73.3;177.2,73.3;183.3,73.3;189.4,73.3;195.6,73.3;201.7,73.3;207.8,73.3;213.9,73.3;220.0,73.3;226.1,73.3;232.2,73.3;238.3,73.3;244.4,73.3;250.6,73.3;256.7,73.3;262.8,73.3;268.9,73.3;275.0,73.3;281.1,73.3;287.2,73.3;293.3,73.3;299.4,73.3;305.6,73.3;311.7,73.3;317.8,73.3;336.1,73.3;342.2,73.3;348.3,73.3;488.9,73.3;495.0,73.3;501.1,73.3;507.2,73.3;513.3,73.3;519.4,73.3;525.6,73.3;531.7,73.3;537.8,73.3;543.9,73.3;550.0,73.3;556.1,73.3;562.2,73.3;568.3,73.3;574.4,73.3;580.6,73.3;586.7,73.3;592.8,73.3;598.9,73.3;605.0,73.3;611.1,73.3;617.2,73.3;623.3,73.3;629.4,73.3;635.6,73.3;641.7,73.3;647.8,73.3;653.9,73.3;660.0,73.3;666.1,73.3;672.2,73.3;678.3,73.3;684.4,73.3;690.6,73.3;696.7,73.3;702.8,73.3;708.9,73.3;715.0,73.3;721.1,73.3;727.2,73.3;733.3,73.3;739.4,73.3;745.6,73.3;751.7,73.3;757.8,73.3;763.9,73.3;770.0,73.3;776.1,73.3;782.2,73.3;788.3,73.3;794.4,73.3;800.6,73.3;806.7,73.3;812.8,73.3;818.9,73.3;825.0,73.3;831.1,73.3;837.2,73.3;843.3,73.3;849.4,73.3;855.6,73.3;861.7,73.3;867.8,73.3;873.9,73.3;880.0,73.3;886.1,73.3;155.8,79.4;161.9,79.4;168.1,79.4;174.2,79.4;180.3,79.4;186.4,79.4;192.5,79.4;198.6,79.4;204.7,79.4;210.8,79.4;216.9,79.4;223.1,79.4;229.2,79.4;235.3,79.4;241.4,79.4;247.5,79.4;253.6,79.4;259.7,79.4;265.8,79.4;271.9,79.4;278.1,79.4;284.2,79.4;290.3,79.4;296.4,79.4;302.5,79.4;308.6,79.4;314.7,79.4;326.9,79.4;498.1,79.4;504.2,79.4;510.3,79.4;516.4,79.4;522.5,79.4;528.6,79.4;534.7,79.4;540.8,79.4;546.9,79.4;553.1,79.4;559.2,79.4;565.3,79.4;571.4,79.4;577.5,79.4;583.6,79.4;589.7,79.4;595.8,79.4;608.1,79.4;614.2,79.4;620.3,79.4;626.4,79.4;632.5,79.4;638.6,79.4;644.7,79.4;650.8,79.4;656.9,79.4;663.1,79.4;669.2,79.4;675.3,79.4;681.4,79.4;687.5,79.4;693.6,79.4;699.7,79.4;705.8,79.4;711.9,79.4;718.1,79.4;724.2,79.4;730.3,79.4;736.4,79.4;742.5,79.4;748.6,79.4;754.7,79.4;760.8,79.4;766.9,79.4;773.1,79.4;779.2,79.4;785.3,79.4;791.4,79.4;797.5,79.4;803.6,79.4;809.7,79.4;815.8,79.4;821.9,79.4;828.1,79.4;834.2,79.4;840.3,79.4;846.4,79.4;852.5,79.4;858.6,79.4;864.7,79.4;870.8,79.4;876.9,79.4;883.1,79.4;895.3,79.4;158.9,85.6;165.0,85.6;171.1,85.6;177.2,85.6;183.3,85.6;189.4,85.6;195.6,85.6;201.7,85.6;207.8,85.6;213.9,85.6;220.0,85.6;226.1,85.6;232.2,85.6;238.3,85.6;244.4,85.6;250.6,85.6;256.7,85.6;262.8,85.6;268.9,85.6;275.0,85.6;281.1,85.6;287.2,85.6;293.3,85.6;299.4,85.6;305.6,85.6;317.8,85.6;501.1,85.6;507.2,85.6;513.3,85.6;519.4,85.6;531.7,85.6;543.9,85.6;550.0,85.6;556.1,85.6;562.2,85.6;568.3,85.6;574.4,85.6;611.1,85.6;617.2,85.6;623.3,85.6;629.4,85.6;635.6,85.6;641.7,85.6;647.8,85.6;653.9,85.6;660.0,85.6;666.1,85.6;672.2,85.6;678.3,85.6;684.4,85.6;690.6,85.6;696.7,85.6;702.8,85.6;708.9,85.6;715.0,85.6;721.1,85.6;727.2,85.6;733.3,85.6;739.4,85.6;745.6,85.6;751.7,85.6;757.8,85.6;763.9,85.6;770.0,85.6;776.1,85.6;782.2,85.6;788.3,85.6;794.4,85.6;800.6,85.6;806.7,85.6;812.8,85.6;818.9,85.6;825.0,85.6;831.1,85.6;837.2,85.6;843.3,85.6;849.4,85.6;855.6,85.6;861.7,85.6;867.8,85.6;873.9,85.6;898.3,85.6;155.8,91.7;161.9,91.7;168.1,91.7;174.2,91.7;180.3,91.7;186.4,91.7;192.5,91.7;198.6,91.7;204.7,91.7;210.8,91.7;216.9,91.7;223.1,91.7;229.2,91.7;235.3,91.7;241.4,91.7;247.5,91.7;253.6,91.7;259.7,91.7;265.8,91.7;271.9,91.7;278.1,91.7;284.2,91.7;290.3,91.7;296.4,91.7;302.5,91.7;479.7,91.7;485.8,91.7;491.9,91.7;498.1,91.7;504.2,91.7;534.7,91.7;540.8,91.7;559.2,91.7;565.3,91.7;571.4,91.7;577.5,91.7;620.3,91.7;626.4,91.7;632.5,91.7;638.6,91.7;644.7,91.7;650.8,91.7;656.9,91.7;663.1,91.7;669.2,91.7;675.3,91.7;681.4,91.7;687.5,91.7;693.6,91.7;699.7,91.7;705.8,91.7;711.9,91.7;718.1,91.7;724.2,91.7;730.3,91.7;736.4,91.7;742.5,91.7;748.6,91.7;754.7,91.7;760.8,91.7;766.9,91.7;773.1,91.7;779.2,91.7;785.3,91.7;791.4,91.7;797.5,91.7;803.6,91.7;809.7,91.7;815.8,91.7;821.9,91.7;828.1,91.7;834.2,91.7;840.3,91.7;846.4,91.7;852.5,91.7;858.6,91.7;158.9,97.8;165.0,97.8;171.1,97.8;177.2,97.8;183.3,97.8;189.4,97.8;195.6,97.8;201.7,97.8;207.8,97.8;213.9,97.8;220.0,97.8;226.1,97.8;232.2,97.8;238.3,97.8;244.4,97.8;250.6,97.8;256.7,97.8;262.8,97.8;268.9,97.8;275.0,97.8;281.1,97.8;287.2,97.8;293.3,97.8;476.7,97.8;482.8,97.8;488.9,97.8;495.0,97.8;525.6,97.8;543.9,97.8;556.1,97.8;562.2,97.8;574.4,97.8;580.6,97.8;586.7,97.8;592.8,97.8;598.9,97.8;605.0,97.8;611.1,97.8;617.2,97.8;623.3,97.8;629.4,97.8;635.6,97.8;641.7,97.8;647.8,97.8;653.9,97.8;660.0,97.8;666.1,97.8;672.2,97.8;678.3,97.8;684.4,97.8;690.6,97.8;696.7,97.8;702.8,97.8;708.9,97.8;715.0,97.8;721.1,97.8;727.2,97.8;733.3,97.8;739.4,97.8;745.6,97.8;751.7,97.8;757.8,97.8;763.9,97.8;770.0,97.8;776.1,97.8;782.2,97.8;788.3,97.8;794.4,97.8;800.6,97.8;806.7,97.8;812.8,97.8;818.9,97.8;825.0,97.8;831.1,97.8;843.3,97.8;849.4,97.8;892.2,97.8;161.9,103.9;168.1,103.9;174.2,103.9;180.3,103.9;186.4,103.9;192.5,103.9;198.6,103.9;204.7,103.9;210.8,103.9;216.9,103.9;223.1,103.9;229.2,103.9;235.3,103.9;241.4,103.9;247.5,103.9;253.6,103.9;259.7,103.9;265.8,103.9;271.9,103.9;278.1,103.9;284.2,103.9;479.7,103.9;485.8,103.9;491.9,103.9;540.8,103.9;577.5,103.9;583.6,103.9;589.7,103.9;595.8,103.9;601.9,103.9;608.1,103.9;614.2,103.9;620.3,103.9;626.4,103.9;632.5,103.9;638.6,103.9;644.7,103.9;650.8,103.9;656.9,103.9;663.1,103.9;669.2,103.9;675.3,103.9;681.4,103.9;687.5,103.9;693.6,103.9;699.7,103.9;705.8,103.9;711.9,103.9;718.1,103.9;724.2,103.9;730.3,103.9;736.4,103.9;742.5,103.9;748.6,103.9;754.7,103.9;760.8,103.9;766.9,103.9;773.1,103.9;779.2,103.9;785.3,103.9;791.4,103.9;797.5,103.9;803.6,103.9;809.7,103.9;815.8,103.9;821.9,103.9;828.1,103.9;852.5,103.9;889.2,103.9;165.0,110.0;171.1,110.0;177.2,110.0;183.3,110.0;189.4,110.0;195.6,110.0;201.7,110.0;207.8,110.0;213.9,110.0;220.0,110.0;226.1,110.0;232.2,110.0;238.3,110.0;244.4,110.0;250.6,110.0;256.7,110.0;262.8,110.0;268.9,110.0;275.0,110.0;281.1,110.0;287.2,110.0;501.1,110.0;507.2,110.0;513.3,110.0;519.4,110.0;525.6,110.0;605.0,110.0;611.1,110.0;617.2,110.0;623.3,110.0;629.4,110.0;635.6,110.0;641.7,110.0;647.8,110.0;653.9,110.0;660.0,110.0;666.1,110.0;672.2,110.0;678.3,110.0;684.4,110.0;690.6,110.0;696.7,110.0;702.8,110.0;708.9,110.0;715.0,110.0;721.1,110.0;727.2,110.0;733.3,110.0;739.4,110.0;745.6,110.0;751.7,110.0;757.8,110.0;763.9,110.0;770.0,110.0;776.1,110.0;782.2,110.0;788.3,110.0;794.4,110.0;800.6,110.0;806.7,110.0;812.8,110.0;818.9,110.0;825.0,110.0;831.1,110.0;855.6,110.0;873.9,110.0;880.0,110.0;886.1,110.0;174.2,116.1;180.3,116.1;186.4,116.1;192.5,116.1;198.6,116.1;204.7,116.1;210.8,116.1;216.9,116.1;223.1,116.1;229.2,116.1;235.3,116.1;241.4,116.1;247.5,116.1;253.6,116.1;259.7,116.1;265.8,116.1;271.9,116.1;278.1,116.1;479.7,116.1;485.8,116.1;491.9,116.1;498.1,116.1;504.2,116.1;510.3,116.1;516.4,116.1;522.5,116.1;528.6,116.1;601.9,116.1;608.1,116.1;614.2,116.1;620.3,116.1;626.4,116.1;632.5,116.1;638.6,116.1;644.7,116.1;650.8,116.1;656.9,116.1;663.1,116.1;669.2,116.1;675.3,116.1;681.4,116.1;687.5,116.1;693.6,116.1;699.7,116.1;705.8,116.1;711.9,116.1;718.1,116.1;724.2,116.1;730.3,116.1;736.4,116.1;742.5,116.1;748.6,116.1;754.7,116.1;760.8,116.1;766.9,116.1;773.1,116.1;779.2,116.1;785.3,116.1;791.4,116.1;797.5,116.1;803.6,116.1;809.7,116.1;815.8,116.1;821.9,116.1;828.1,116.1;834.2,116.1;864.7,116.1;177.2,122.2;189.4,122.2;195.6,122.2;201.7,122.2;207.8,122.2;213.9,122.2;220.0,122.2;226.1,122.2;232.2,122.2;238.3,122.2;244.4,122.2;250.6,122.2;256.7,122.2;262.8,122.2;268.9,122.2;476.7,122.2;482.8,122.2;488.9,122.2;495.0,122.2;501.1,122.2;507.2,122.2;513.3,122.2;519.4,122.2;525.6,122.2;531.7,122.2;537.8,122.2;543.9,122.2;556.1,122.2;562.2,122.2;568.3,122.2;574.4,122.2;586.7,122.2;592.8,122.2;598.9,122.2;605.0,122.2;611.1,122.2;617.2,122.2;623.3,122.2;629.4,122.2;635.6,122.2;641.7,122.2;647.8,122.2;653.9,122.2;660.0,122.2;666.1,122.2;672.2,122.2;678.3,122.2;684.4,122.2;690.6,122.2;696.7,122.2;702.8,122.2;708.9,122.2;715.0,122.2;721.1,122.2;727.2,122.2;733.3,122.2;739.4,122.2;745.6,122.2;751.7,122.2;757.8,122.2;763.9,122.2;770.0,122.2;776.1,122.2;782.2,122.2;788.3,122.2;794.4,122.2;800.6,122.2;806.7,122.2;812.8,122.2;818.9,122.2;825.0,122.2;831.1,122.2;837.2,122.2;192.5,128.3;198.6,128.3;204.7,128.3;210.8,128.3;216.9,128.3;223.1,128.3;229.2,128.3;271.9,128.3;473.6,128.3;479.7,128.3;485.8,128.3;491.9,128.3;498.1,128.3;504.2,128.3;510.3,128.3;516.4,128.3;522.5,128.3;528.6,128.3;534.7,128.3;540.8,128.3;546.9,128.3;553.1,128.3;559.2,128.3;565.3,128.3;571.4,128.3;577.5,128.3;583.6,128.3;589.7,128.3;595.8,128.3;601.9,128.3;608.1,128.3;614.2,128.3;620.3,128.3;626.4,128.3;632.5,128.3;644.7,128.3;650.8,128.3;656.9,128.3;663.1,128.3;669.2,128.3;675.3,128.3;681.4,128.3;687.5,128.3;693.6,128.3;699.7,128.3;705.8,128.3;711.9,128.3;718.1,128.3;724.2,128.3;730.3,128.3;736.4,128.3;742.5,128.3;748.6,128.3;754.7,128.3;760.8,128.3;766.9,128.3;773.1,128.3;779.2,128.3;785.3,128.3;791.4,128.3;797.5,128.3;803.6,128.3;809.7,128.3;815.8,128.3;821.9,128.3;828.1,128.3;834.2,128.3;189.4,134.4;201.7,134.4;207.8,134.4;213.9,134.4;220.0,134.4;226.1,134.4;275.0,134.4;464.4,134.4;470.6,134.4;476.7,134.4;482.8,134.4;488.9,134.4;495.0,134.4;501.1,134.4;507.2,134.4;513.3,134.4;519.4,134.4;525.6,134.4;531.7,134.4;537.8,134.4;543.9,134.4;550.0,134.4;556.1,134.4;562.2,134.4;568.3,134.4;574.4,134.4;580.6,134.4;586.7,134.4;592.8,134.4;605.0,134.4;611.1,134.4;617.2,134.4;623.3,134.4;629.4,134.4;635.6,134.4;653.9,134.4;660.0,134.4;666.1,134.4;672.2,134.4;678.3,134.4;684.4,134.4;690.6,134.4;696.7,134.4;702.8,134.4;708.9,134.4;715.0,134.4;721.1,134.4;727.2,134.4;733.3,134.4;739.4,134.4;745.6,134.4;751.7,134.4;757.8,134.4;763.9,134.4;770.0,134.4;776.1,134.4;782.2,134.4;788.3,134.4;794.4,134.4;800.6,134.4;806.7,134.4;812.8,134.4;818.9,134.4;825.0,134.4;831.1,134.4;855.6,134.4;192.5,140.6;204.7,140.6;210.8,140.6;216.9,140.6;223.1,140.6;284.2,140.6;461.4,140.6;467.5,140.6;473.6,140.6;479.7,140.6;485.8,140.6;491.9,140.6;498.1,140.6;504.2,140.6;510.3,140.6;516.4,140.6;522.5,140.6;528.6,140.6;534.7,140.6;540.8,140.6;546.9,140.6;553.1,140.6;559.2,140.6;565.3,140.6;571.4,140.6;577.5,140.6;583.6,140.6;589.7,140.6;595.8,140.6;608.1,140.6;614.2,140.6;620.3,140.6;626.4,140.6;632.5,140.6;638.6,140.6;656.9,140.6;687.5,140.6;693.6,140.6;699.7,140.6;705.8,140.6;711.9,140.6;718.1,140.6;724.2,140.6;730.3,140.6;736.4,140.6;742.5,140.6;748.6,140.6;754.7,140.6;760.8,140.6;766.9,140.6;773.1,140.6;779.2,140.6;785.3,140.6;791.4,140.6;797.5,140.6;803.6,140.6;809.7,140.6;815.8,140.6;821.9,140.6;207.8,146.7;213.9,146.7;220.0,146.7;226.1,146.7;275.0,146.7;281.1,146.7;458.3,146.7;464.4,146.7;470.6,146.7;476.7,146.7;482.8,146.7;488.9,146.7;495.0,146.7;501.1,146.7;507.2,146.7;513.3,146.7;519.4,146.7;525.6,146.7;531.7,146.7;537.8,146.7;543.9,146.7;550.0,146.7;556.1,146.7;562.2,146.7;568.3,146.7;574.4,146.7;580.6,146.7;586.7,146.7;592.8,146.7;598.9,146.7;611.1,146.7;617.2,146.7;623.3,146.7;629.4,146.7;635.6,146.7;641.7,146.7;647.8,146.7;653.9,146.7;660.0,146.7;696.7,146.7;702.8,146.7;708.9,146.7;715.0,146.7;721.1,146.7;727.2,146.7;733.3,146.7;739.4,146.7;745.6,146.7;757.8,146.7;763.9,146.7;770.0,146.7;776.1,146.7;782.2,146.7;788.3,146.7;794.4,146.7;800.6,146.7;806.7,146.7;812.8,146.7;210.8,152.8;216.9,152.8;223.1,152.8;229.2,152.8;253.6,152.8;290.3,152.8;455.3,152.8;461.4,152.8;467.5,152.8;473.6,152.8;479.7,152.8;485.8,152.8;491.9,152.8;498.1,152.8;504.2,152.8;510.3,152.8;516.4,152.8;522.5,152.8;528.6,152.8;534.7,152.8;540.8,152.8;546.9,152.8;553.1,152.8;559.2,152.8;565.3,152.8;571.4,152.8;577.5,152.8;583.6,152.8;589.7,152.8;595.8,152.8;601.9,152.8;614.2,152.8;620.3,152.8;626.4,152.8;632.5,152.8;638.6,152.8;644.7,152.8;650.8,152.8;656.9,152.8;705.8,152.8;711.9,152.8;718.1,152.8;724.2,152.8;730.3,152.8;736.4,152.8;760.8,152.8;766.9,152.8;773.1,152.8;779.2,152.8;785.3,152.8;791.4,152.8;220.0,158.9;226.1,158.9;232.2,158.9;238.3,158.9;244.4,158.9;250.6,158.9;458.3,158.9;464.4,158.9;470.6,158.9;476.7,158.9;482.8,158.9;488.9,158.9;495.0,158.9;501.1,158.9;507.2,158.9;513.3,158.9;519.4,158.9;525.6,158.9;531.7,158.9;537.8,158.9;543.9,158.9;550.0,158.9;556.1,158.9;562.2,158.9;568.3,158.9;574.4,158.9;580.6,158.9;586.7,158.9;592.8,158.9;598.9,158.9;605.0,158.9;617.2,158.9;623.3,158.9;629.4,158.9;635.6,158.9;641.7,158.9;647.8,158.9;653.9,158.9;708.9,158.9;715.0,158.9;721.1,158.9;727.2,158.9;763.9,158.9;770.0,158.9;776.1,158.9;782.2,158.9;788.3,158.9;794.4,158.9;837.2,158.9;241.4,165.0;247.5,165.0;253.6,165.0;259.7,165.0;265.8,165.0;455.3,165.0;461.4,165.0;467.5,165.0;473.6,165.0;479.7,165.0;485.8,165.0;491.9,165.0;498.1,165.0;504.2,165.0;510.3,165.0;516.4,165.0;522.5,165.0;528.6,165.0;534.7,165.0;540.8,165.0;546.9,165.0;553.1,165.0;559.2,165.0;565.3,165.0;571.4,165.0;577.5,165.0;583.6,165.0;589.7,165.0;595.8,165.0;601.9,165.0;608.1,165.0;620.3,165.0;626.4,165.0;632.5,165.0;638.6,165.0;644.7,165.0;705.8,165.0;711.9,165.0;718.1,165.0;773.1,165.0;779.2,165.0;785.3,165.0;791.4,165.0;797.5,165.0;834.2,165.0;256.7,171.1;262.8,171.1;458.3,171.1;464.4,171.1;470.6,171.1;476.7,171.1;482.8,171.1;488.9,171.1;495.0,171.1;501.1,171.1;507.2,171.1;513.3,171.1;519.4,171.1;525.6,171.1;531.7,171.1;537.8,171.1;543.9,171.1;550.0,171.1;556.1,171.1;562.2,171.1;568.3,171.1;574.4,171.1;580.6,171.1;586.7,171.1;592.8,171.1;598.9,171.1;605.0,171.1;611.1,171.1;617.2,171.1;623.3,171.1;708.9,171.1;715.0,171.1;721.1,171.1;776.1,171.1;782.2,171.1;788.3,171.1;794.4,171.1;800.6,171.1;843.3,171.1;265.8,177.2;296.4,177.2;308.6,177.2;461.4,177.2;467.5,177.2;473.6,177.2;479.7,177.2;485.8,177.2;491.9,177.2;498.1,177.2;504.2,177.2;510.3,177.2;516.4,177.2;522.5,177.2;528.6,177.2;534.7,177.2;540.8,177.2;546.9,177.2;553.1,177.2;559.2,177.2;565.3,177.2;571.4,177.2;577.5,177.2;583.6,177.2;589.7,177.2;595.8,177.2;601.9,177.2;608.1,177.2;614.2,177.2;620.3,177.2;638.6,177.2;711.9,177.2;718.1,177.2;791.4,177.2;797.5,177.2;840.3,177.2;846.4,177.2;268.9,183.3;281.1,183.3;293.3,183.3;299.4,183.3;305.6,183.3;311.7,183.3;317.8,183.3;323.9,183.3;330.0,183.3;464.4,183.3;470.6,183.3;476.7,183.3;482.8,183.3;488.9,183.3;495.0,183.3;501.1,183.3;507.2,183.3;513.3,183.3;519.4,183.3;525.6,183.3;531.7,183.3;537.8,183.3;543.9,183.3;550.0,183.3;556.1,183.3;562.2,183.3;568.3,183.3;574.4,183.3;580.6,183.3;586.7,183.3;592.8,183.3;598.9,183.3;605.0,183.3;611.1,183.3;617.2,183.3;623.3,183.3;629.4,183.3;635.6,183.3;715.0,183.3;776.1,183.3;849.4,183.3;290.3,189.4;296.4,189.4;302.5,189.4;308.6,189.4;314.7,189.4;320.8,189.4;326.9,189.4;333.1,189.4;473.6,189.4;479.7,189.4;485.8,189.4;491.9,189.4;498.1,189.4;504.2,189.4;510.3,189.4;516.4,189.4;522.5,189.4;528.6,189.4;534.7,189.4;540.8,189.4;546.9,189.4;553.1,189.4;559.2,189.4;565.3,189.4;571.4,189.4;577.5,189.4;583.6,189.4;589.7,189.4;595.8,189.4;601.9,189.4;608.1,189.4;614.2,189.4;620.3,189.4;626.4,189.4;632.5,189.4;724.2,189.4;760.8,189.4;779.2,189.4;846.4,189.4;287.2,195.6;293.3,195.6;299.4,195.6;305.6,195.6;311.7,195.6;317.8,195.6;323.9,195.6;330.0,195.6;336.1,195.6;342.2,195.6;348.3,195.6;354.4,195.6;519.4,195.6;525.6,195.6;531.7,195.6;537.8,195.6;543.9,195.6;550.0,195.6;556.1,195.6;562.2,195.6;568.3,195.6;574.4,195.6;580.6,195.6;586.7,195.6;592.8,195.6;598.9,195.6;605.0,195.6;611.1,195.6;617.2,195.6;623.3,195.6;629.4,195.6;770.0,195.6;782.2,195.6;818.9,195.6;825.0,195.6;284.2,201.7;290.3,201.7;296.4,201.7;302.5,201.7;308.6,201.7;314.7,201.7;320.8,201.7;326.9,201.7;333.1,201.7;339.2,201.7;345.3,201.7;351.4,201.7;357.5,201.7;528.6,201.7;534.7,201.7;540.8,201.7;546.9,201.7;553.1,201.7;559.2,201.7;565.3,201.7;571.4,201.7;577.5,201.7;583.6,201.7;589.7,201.7;595.8,201.7;601.9,201.7;608.1,201.7;614.2,201.7;620.3,201.7;626.4,201.7;773.1,201.7;785.3,201.7;809.7,201.7;815.8,201.7;821.9,201.7;281.1,207.8;287.2,207.8;293.3,207.8;299.4,207.8;305.6,207.8;311.7,207.8;317.8,207.8;323.9,207.8;330.0,207.8;336.1,207.8;342.2,207.8;348.3,207.8;354.4,207.8;360.6,207.8;531.7,207.8;537.8,207.8;543.9,207.8;550.0,207.8;556.1,207.8;562.2,207.8;568.3,207.8;574.4,207.8;580.6,207.8;586.7,207.8;592.8,207.8;598.9,207.8;605.0,207.8;611.1,207.8;617.2,207.8;776.1,207.8;782.2,207.8;806.7,207.8;812.8,207.8;818.9,207.8;825.0,207.8;278.1,213.9;284.2,213.9;290.3,213.9;296.4,213.9;302.5,213.9;308.6,213.9;314.7,213.9;320.8,213.9;326.9,213.9;333.1,213.9;339.2,213.9;345.3,213.9;351.4,213.9;357.5,213.9;363.6,213.9;369.7,213.9;375.8,213.9;528.6,213.9;534.7,213.9;540.8,213.9;546.9,213.9;553.1,213.9;559.2,213.9;565.3,213.9;571.4,213.9;577.5,213.9;583.6,213.9;589.7,213.9;595.8,213.9;601.9,213.9;608.1,213.9;785.3,213.9;809.7,213.9;815.8,213.9;821.9,213.9;834.2,213.9;870.8,213.9;883.1,213.9;907.5,213.9;275.0,220.0;281.1,220.0;287.2,220.0;293.3,220.0;299.4,220.0;305.6,220.0;311.7,220.0;317.8,220.0;323.9,220.0;330.0,220.0;336.1,220.0;342.2,220.0;348.3,220.0;354.4,220.0;360.6,220.0;366.7,220.0;372.8,220.0;378.9,220.0;385.0,220.0;391.1,220.0;531.7,220.0;537.8,220.0;543.9,220.0;550.0,220.0;556.1,220.0;562.2,220.0;568.3,220.0;574.4,220.0;580.6,220.0;586.7,220.0;592.8,220.0;598.9,220.0;605.0,220.0;788.3,220.0;880.0,220.0;886.1,220.0;892.2,220.0;898.3,220.0;278.1,226.1;284.2,226.1;290.3,226.1;296.4,226.1;302.5,226.1;308.6,226.1;314.7,226.1;320.8,226.1;326.9,226.1;333.1,226.1;339.2,226.1;345.3,226.1;351.4,226.1;357.5,226.1;363.6,226.1;369.7,226.1;375.8,226.1;381.9,226.1;388.1,226.1;394.2,226.1;400.3,226.1;534.7,226.1;540.8,226.1;546.9,226.1;553.1,226.1;559.2,226.1;565.3,226.1;571.4,226.1;577.5,226.1;583.6,226.1;589.7,226.1;595.8,226.1;601.9,226.1;797.5,226.1;889.2,226.1;895.3,226.1;901.4,226.1;907.5,226.1;931.9,226.1;287.2,232.2;293.3,232.2;299.4,232.2;305.6,232.2;311.7,232.2;317.8,232.2;323.9,232.2;330.0,232.2;336.1,232.2;342.2,232.2;348.3,232.2;354.4,232.2;360.6,232.2;366.7,232.2;372.8,232.2;378.9,232.2;385.0,232.2;391.1,232.2;397.2,232.2;537.8,232.2;543.9,232.2;550.0,232.2;556.1,232.2;562.2,232.2;568.3,232.2;574.4,232.2;580.6,232.2;586.7,232.2;592.8,232.2;598.9,232.2;605.0,232.2;825.0,232.2;849.4,232.2;892.2,232.2;910.6,232.2;284.2,238.3;290.3,238.3;296.4,238.3;302.5,238.3;308.6,238.3;314.7,238.3;320.8,238.3;326.9,238.3;333.1,238.3;339.2,238.3;345.3,238.3;351.4,238.3;357.5,238.3;363.6,238.3;369.7,238.3;375.8,238.3;381.9,238.3;388.1,238.3;394.2,238.3;540.8,238.3;546.9,238.3;553.1,238.3;559.2,238.3;565.3,238.3;571.4,238.3;577.5,238.3;583.6,238.3;589.7,238.3;595.8,238.3;601.9,238.3;608.1,238.3;950.3,238.3;293.3,244.4;299.4,244.4;305.6,244.4;311.7,244.4;317.8,244.4;323.9,244.4;330.0,244.4;336.1,244.4;342.2,244.4;348.3,244.4;354.4,244.4;360.6,244.4;366.7,244.4;372.8,244.4;378.9,244.4;385.0,244.4;391.1,244.4;537.8,244.4;543.9,244.4;550.0,244.4;556.1,244.4;562.2,244.4;568.3,244.4;574.4,244.4;580.6,244.4;586.7,244.4;592.8,244.4;598.9,244.4;605.0,244.4;611.1,244.4;861.7,244.4;867.8,244.4;873.9,244.4;898.3,244.4;296.4,250.6;302.5,250.6;308.6,250.6;314.7,250.6;320.8,250.6;326.9,250.6;333.1,250.6;339.2,250.6;345.3,250.6;351.4,250.6;357.5,250.6;363.6,250.6;369.7,250.6;375.8,250.6;381.9,250.6;388.1,250.6;534.7,250.6;540.8,250.6;546.9,250.6;553.1,250.6;559.2,250.6;565.3,250.6;571.4,250.6;577.5,250.6;583.6,250.6;589.7,250.6;595.8,250.6;601.9,250.6;608.1,250.6;632.5,250.6;638.6,250.6;852.5,250.6;858.6,250.6;864.7,250.6;870.8,250.6;876.9,250.6;895.3,250.6;901.4,250.6;305.6,256.7;311.7,256.7;317.8,256.7;323.9,256.7;330.0,256.7;336.1,256.7;342.2,256.7;348.3,256.7;354.4,256.7;360.6,256.7;366.7,256.7;372.8,256.7;378.9,256.7;385.0,256.7;537.8,256.7;543.9,256.7;550.0,256.7;556.1,256.7;562.2,256.7;568.3,256.7;574.4,256.7;580.6,256.7;586.7,256.7;592.8,256.7;598.9,256.7;605.0,256.7;623.3,256.7;629.4,256.7;635.6,256.7;843.3,256.7;849.4,256.7;855.6,256.7;861.7,256.7;867.8,256.7;873.9,256.7;880.0,256.7;886.1,256.7;892.2,256.7;898.3,256.7;904.4,256.7;308.6,262.8;314.7,262.8;320.8,262.8;326.9,262.8;333.1,262.8;339.2,262.8;345.3,262.8;351.4,262.8;357.5,262.8;363.6,262.8;369.7,262.8;375.8,262.8;381.9,262.8;388.1,262.8;540.8,262.8;546.9,262.8;553.1,262.8;559.2,262.8;565.3,262.8;571.4,262.8;577.5,262.8;583.6,262.8;589.7,262.8;595.8,262.8;626.4,262.8;632.5,262.8;840.3,262.8;846.4,262.8;852.5,262.8;858.6,262.8;864.7,262.8;870.8,262.8;876.9,262.8;883.1,262.8;889.2,262.8;895.3,262.8;901.4,262.8;907.5,262.8;305.6,268.9;311.7,268.9;317.8,268.9;323.9,268.9;330.0,268.9;336.1,268.9;342.2,268.9;348.3,268.9;354.4,268.9;360.6,268.9;366.7,268.9;372.8,268.9;378.9,268.9;385.0,268.9;543.9,268.9;550.0,268.9;556.1,268.9;562.2,268.9;568.3,268.9;574.4,268.9;580.6,268.9;586.7,268.9;592.8,268.9;623.3,268.9;629.4,268.9;818.9,268.9;825.0,268.9;831.1,268.9;837.2,268.9;843.3,268.9;849.4,268.9;855.6,268.9;861.7,268.9;867.8,268.9;873.9,268.9;880.0,268.9;886.1,268.9;892.2,268.9;898.3,268.9;904.4,268.9;910.6,268.9;308.6,275.0;314.7,275.0;320.8,275.0;326.9,275.0;333.1,275.0;339.2,275.0;345.3,275.0;351.4,275.0;357.5,275.0;363.6,275.0;369.7,275.0;540.8,275.0;546.9,275.0;553.1,275.0;559.2,275.0;565.3,275.0;571.4,275.0;577.5,275.0;583.6,275.0;589.7,275.0;595.8,275.0;626.4,275.0;815.8,275.0;821.9,275.0;828.1,275.0;834.2,275.0;840.3,275.0;846.4,275.0;852.5,275.0;858.6,275.0;864.7,275.0;870.8,275.0;876.9,275.0;883.1,275.0;889.2,275.0;895.3,275.0;901.4,275.0;907.5,275.0;913.6,275.0;919.7,275.0;305.6,281.1;311.7,281.1;317.8,281.1;323.9,281.1;330.0,281.1;336.1,281.1;342.2,281.1;348.3,281.1;354.4,281.1;360.6,281.1;543.9,281.1;550.0,281.1;556.1,281.1;562.2,281.1;568.3,281.1;574.4,281.1;580.6,281.1;586.7,281.1;818.9,281.1;825.0,281.1;831.1,281.1;837.2,281.1;843.3,281.1;849.4,281.1;855.6,281.1;861.7,281.1;867.8,281.1;873.9,281.1;880.0,281.1;886.1,281.1;892.2,281.1;898.3,281.1;904.4,281.1;910.6,281.1;916.7,281.1;922.8,281.1;302.5,287.2;308.6,287.2;314.7,287.2;320.8,287.2;326.9,287.2;333.1,287.2;339.2,287.2;345.3,287.2;351.4,287.2;357.5,287.2;363.6,287.2;546.9,287.2;553.1,287.2;559.2,287.2;565.3,287.2;571.4,287.2;577.5,287.2;583.6,287.2;589.7,287.2;821.9,287.2;828.1,287.2;834.2,287.2;840.3,287.2;846.4,287.2;852.5,287.2;858.6,287.2;864.7,287.2;870.8,287.2;876.9,287.2;883.1,287.2;889.2,287.2;895.3,287.2;901.4,287.2;907.5,287.2;913.6,287.2;919.7,287.2;925.8,287.2;305.6,293.3;311.7,293.3;317.8,293.3;323.9,293.3;330.0,293.3;336.1,293.3;342.2,293.3;348.3,293.3;354.4,293.3;550.0,293.3;556.1,293.3;562.2,293.3;568.3,293.3;574.4,293.3;580.6,293.3;825.0,293.3;831.1,293.3;837.2,293.3;843.3,293.3;849.4,293.3;855.6,293.3;861.7,293.3;867.8,293.3;873.9,293.3;880.0,293.3;886.1,293.3;892.2,293.3;898.3,293.3;904.4,293.3;910.6,293.3;916.7,293.3;922.8,293.3;302.5,299.4;308.6,299.4;314.7,299.4;320.8,299.4;326.9,299.4;333.1,299.4;339.2,299.4;345.3,299.4;351.4,299.4;553.1,299.4;559.2,299.4;565.3,299.4;571.4,299.4;577.5,299.4;821.9,299.4;828.1,299.4;834.2,299.4;840.3,299.4;846.4,299.4;876.9,299.4;883.1,299.4;889.2,299.4;895.3,299.4;901.4,299.4;907.5,299.4;913.6,299.4;919.7,299.4;299.4,305.6;305.6,305.6;311.7,305.6;317.8,305.6;323.9,305.6;330.0,305.6;336.1,305.6;825.0,305.6;886.1,305.6;892.2,305.6;898.3,305.6;904.4,305.6;910.6,305.6;916.7,305.6;302.5,311.7;308.6,311.7;314.7,311.7;320.8,311.7;326.9,311.7;333.1,311.7;339.2,311.7;889.2,311.7;895.3,311.7;901.4,311.7;907.5,311.7;913.6,311.7;986.9,311.7;299.4,317.8;305.6,317.8;311.7,317.8;317.8,317.8;323.9,317.8;983.9,317.8;990.0,317.8;296.4,323.9;302.5,323.9;308.6,323.9;314.7,323.9;907.5,323.9;980.8,323.9;986.9,323.9;299.4,330.0;305.6,330.0;311.7,330.0;317.8,330.0;971.7,330.0;977.8,330.0;296.4,336.1;302.5,336.1;308.6,336.1;962.5,336.1;968.6,336.1;293.3,342.2;299.4,342.2;305.6,342.2;311.7,342.2;296.4,348.3;302.5,348.3;293.3,354.4;308.6,360.6;314.7,360.6;320.8,360.6";
@@ -4858,5 +5178,821 @@ function floatAmen(btn){const el=document.createElement('span');el.className='lv
 
 addConfirmQs();
 })();
-</script>
+
+/* ===== 圣经数据（内联精选章节）=====
+   来源：bible-api.com 的 /data/<译本>/<书卷>/<章> 接口（其数据源自 github.com/seven1m/open-bibles），下载于 2026-12-04。
+   译本与许可：中文和合本简体（1919）公有领域；KJV 公有领域（英国境内为皇家版权）；WEB（World English Bible）公有领域；
+   越南文 Cadman 1934（Kinh Thánh bản Cadman）公有领域。逐节内联原文，只把换行合并为空格。 */
+const BIBLE_CHAPTERS = [{"id": "gen1", "book": "GEN", "chapter": 1, "mood": "creation", "names": {"cuv-simp": "创世纪", "kjv": "Genesis", "web": "Genesis", "cadman": "Sáng thế ký"}, "line": {"zh": "起初，神创造天地", "en": "In the beginning", "vi": "Khởi đầu"}, "v": {"cuv-simp": ["起初神创造天地。", "地是空虚混沌，渊面黑暗；神的灵运行在水面上。", "神说：「要有光」，就有了光。", "神看光是好的，就把光暗分开了。", "神称光为「昼」，称暗为「夜」。有晚上，有早晨，这是头一日。", "神说：「诸水之间要有空气，将水分为上下。」", "神就造出空气，将空气以下的水、空气以上的水分开了。事就这样成了。", "神称空气为「天」。有晚上，有早晨，是第二日。", "神说：「天下的水要聚在一处，使旱地露出来。」事就这样成了。", "神称旱地为「地」，称水的聚处为「海」。神看着是好的。", "神说：「地要发生青草和结种子的菜蔬，并结果子的树木，各从其类，果子都包着核。」事就这样成了。", "于是地发生了青草和结种子的菜蔬，各从其类；并结果子的树木，各从其类；果子都包着核。神看着是好的。", "有晚上，有早晨，是第三日。", "神说：「天上要有光体，可以分昼夜，作记号，定节令、日子、年岁，", "并要发光在天空，普照在地上。」事就这样成了。", "于是神造了两个大光，大的管昼，小的管夜，又造众星，", "就把这些光摆列在天空，普照在地上，", "管理昼夜，分别明暗。神看着是好的。", "有晚上，有早晨，是第四日。", "神说：「水要多多滋生有生命的物；要有雀鸟飞在地面以上，天空之中。」", "神就造出大鱼和水中所滋生各样有生命的动物，各从其类；又造出各样飞鸟，各从其类。神看着是好的。", "神就赐福给这一切，说：「滋生繁多，充满海中的水；雀鸟也要多生在地上。」", "有晚上，有早晨，是第五日。", "神说：「地要生出活物来，各从其类；牲畜、昆虫、野兽，各从其类。」事就这样成了。", "于是神造出野兽，各从其类；牲畜，各从其类；地上一切昆虫，各从其类。神看着是好的。", "神说：「我们要照着我们的形像、按着我们的样式造人，使他们管理海里的鱼、空中的鸟、地上的牲畜和全地，并地上所爬的一切昆虫。」", "神就照着自己的形像造人，乃是照着他的形像造男造女。", "神就赐福给他们，又对他们说：「要生养众多，遍满地面，治理这地，也要管理海里的鱼、空中的鸟，和地上各样行动的活物。」", "神说：「看哪，我将遍地上一切结种子的菜蔬和一切树上所结有核的果子，全赐给你们作食物。", "至于地上的走兽和空中的飞鸟，并各样爬在地上有生命的物，我将青草赐给牠们作食物。」事就这样成了。", "神看着一切所造的都甚好。有晚上，有早晨，是第六日。"], "kjv": ["In the beginning God created the heaven and the earth.", "And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.", "And God said, Let there be light: and there was light.", "And God saw the light, that it was good: and God divided the light from the darkness.", "And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day.", "And God said, Let there be a firmament in the midst of the waters, and let it divide the waters from the waters.", "And God made the firmament, and divided the waters which were under the firmament from the waters which were above the firmament: and it was so.", "And God called the firmament Heaven. And the evening and the morning were the second day.", "And God said, Let the waters under the heaven be gathered together unto one place, and let the dry land appear: and it was so.", "And God called the dry land Earth; and the gathering together of the waters called he Seas: and God saw that it was good.", "And God said, Let the earth bring forth grass, the herb yielding seed, and the fruit tree yielding fruit after his kind, whose seed is in itself, upon the earth: and it was so.", "And the earth brought forth grass, and herb yielding seed after his kind, and the tree yielding fruit, whose seed was in itself, after his kind: and God saw that it was good.", "And the evening and the morning were the third day.", "And God said, Let there be lights in the firmament of the heaven to divide the day from the night; and let them be for signs, and for seasons, and for days, and years:", "And let them be for lights in the firmament of the heaven to give light upon the earth: and it was so.", "And God made two great lights; the greater light to rule the day, and the lesser light to rule the night: he made the stars also.", "And God set them in the firmament of the heaven to give light upon the earth,", "And to rule over the day and over the night, and to divide the light from the darkness: and God saw that it was good.", "And the evening and the morning were the fourth day.", "And God said, Let the waters bring forth abundantly the moving creature that hath life, and fowl that may fly above the earth in the open firmament of heaven.", "And God created great whales, and every living creature that moveth, which the waters brought forth abundantly, after their kind, and every winged fowl after his kind: and God saw that it was good.", "And God blessed them, saying, Be fruitful, and multiply, and fill the waters in the seas, and let fowl multiply in the earth.", "And the evening and the morning were the fifth day.", "And God said, Let the earth bring forth the living creature after his kind, cattle, and creeping thing, and beast of the earth after his kind: and it was so.", "And God made the beast of the earth after his kind, and cattle after their kind, and every thing that creepeth upon the earth after his kind: and God saw that it was good.", "And God said, Let us make man in our image, after our likeness: and let them have dominion over the fish of the sea, and over the fowl of the air, and over the cattle, and over all the earth, and over every creeping thing that creepeth upon the earth.", "So God created man in his own image, in the image of God created he him; male and female created he them.", "And God blessed them, and God said unto them, Be fruitful, and multiply, and replenish the earth, and subdue it: and have dominion over the fish of the sea, and over the fowl of the air, and over every living thing that moveth upon the earth.", "And God said, Behold, I have given you every herb bearing seed, which is upon the face of all the earth, and every tree, in the which is the fruit of a tree yielding seed; to you it shall be for meat.", "And to every beast of the earth, and to every fowl of the air, and to every thing that creepeth upon the earth, wherein there is life, I have given every green herb for meat: and it was so.", "And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day."], "web": ["In the beginning, God created the heavens and the earth.", "The earth was formless and empty. Darkness was on the surface of the deep and God’s Spirit was hovering over the surface of the waters.", "God said, “Let there be light,” and there was light.", "God saw the light, and saw that it was good. God divided the light from the darkness.", "God called the light “day”, and the darkness he called “night”. There was evening and there was morning, the first day.", "God said, “Let there be an expanse in the middle of the waters, and let it divide the waters from the waters.”", "God made the expanse, and divided the waters which were under the expanse from the waters which were above the expanse; and it was so.", "God called the expanse “sky”. There was evening and there was morning, a second day.", "God said, “Let the waters under the sky be gathered together to one place, and let the dry land appear”; and it was so.", "God called the dry land “earth”, and the gathering together of the waters he called “seas”. God saw that it was good.", "God said, “Let the earth yield grass, herbs yielding seeds, and fruit trees bearing fruit after their kind, with their seeds in it, on the earth”; and it was so.", "The earth yielded grass, herbs yielding seed after their kind, and trees bearing fruit, with their seeds in it, after their kind; and God saw that it was good.", "There was evening and there was morning, a third day.", "God said, “Let there be lights in the expanse of the sky to divide the day from the night; and let them be for signs to mark seasons, days, and years;", "and let them be for lights in the expanse of the sky to give light on the earth”; and it was so.", "God made the two great lights: the greater light to rule the day, and the lesser light to rule the night. He also made the stars.", "God set them in the expanse of the sky to give light to the earth,", "and to rule over the day and over the night, and to divide the light from the darkness. God saw that it was good.", "There was evening and there was morning, a fourth day.", "God said, “Let the waters abound with living creatures, and let birds fly above the earth in the open expanse of the sky.”", "God created the large sea creatures and every living creature that moves, with which the waters swarmed, after their kind, and every winged bird after its kind. God saw that it was good.", "God blessed them, saying, “Be fruitful, and multiply, and fill the waters in the seas, and let birds multiply on the earth.”", "There was evening and there was morning, a fifth day.", "God said, “Let the earth produce living creatures after their kind, livestock, creeping things, and animals of the earth after their kind”; and it was so.", "God made the animals of the earth after their kind, and the livestock after their kind, and everything that creeps on the ground after its kind. God saw that it was good.", "God said, “Let us make man in our image, after our likeness: and let them have dominion over the fish of the sea, and over the birds of the sky, and over the livestock, and over all the earth, and over every creeping thing that creeps on the earth.”", "God created man in his own image. In God’s image he created him; male and female he created them.", "God blessed them. God said to them, “Be fruitful, multiply, fill the earth, and subdue it. Have dominion over the fish of the sea, over the birds of the sky, and over every living thing that moves on the earth.”", "God said, “Behold, I have given you every herb yielding seed, which is on the surface of all the earth, and every tree, which bears fruit yielding seed. It will be your food.", "To every animal of the earth, and to every bird of the sky, and to everything that creeps on the earth, in which there is life, I have given every green herb for food;” and it was so.", "God saw everything that he had made, and, behold, it was very good. There was evening and there was morning, a sixth day."], "cadman": ["Ban đầu Đức Chúa Trời dựng nên trời đất.", "Vả, đất là vô hình và trống không, sự mờ tối ở trên mặt vực; Thần Đức Chúa Trời vận hành trên mặt nước.", "Đức Chúa Trời phán rằng: Phải có sự sáng; thì có sự sáng.", "Đức Chúa Trời thấy sự sáng là tốt lành, bèn phân sáng ra cùng tối.", "Đức Chúa Trời đặt tên sự sáng là ngày; sự tối là đêm. Vậy, có buổi chiều và buổi mai; ấy là ngày thứ nhứt.", "Đức Chúa Trời lại phán rằng: Phải có một khoảng không ở giữa nước đặng phân rẽ nước cách với nước.", "Ngài làm nên khoảng không, phân rẽ nước ở dưới khoảng không cách với nước ở trên khoảng không; thì có như vậy.", "Đức Chúa Trời đặt tên khoảng không là trời. Vậy, có buổi chiều và buổi mai; ấy là ngày thứ nhì.", "Đức Chúa Trời lại phán rằng: Những nước ở dưới trời phải tụ lại một nơi, và phải có chỗ khô cạn bày ra; thì có như vậy.", "Đức Chúa Trời đặt tên chỗ khô cạn là đất, còn nơi nước tụ lại là biển. Đức Chúa Trời thấy điều đó là tốt lành.", "Đức Chúa Trời lại phán rằng: Đất phải sanh cây cỏ; cỏ kết hột giống, cây trái kết quả, tùy theo loại mà có hột giống trong mình trên đất; thì có như vậy.", "Đất sanh cây cỏ: cỏ kết hột tùy theo loại, cây kết quả có hột trong mình, tùy theo loại. Đức Chúa Trời thấy điều đó là tốt lành.", "Vậy, có buổi chiều và buổi mai; ấy là ngày thứ ba.", "Đức Chúa Trời lại phán rằng: Phải có các vì sáng trong khoảng không trên trời, đặng phân ra ngày với đêm, và dùng làm dấu để định thì tiết, ngày và năm;", "lại dùng làm vì sáng trong khoảng không trên trời để soi xuống đất; thì có như vậy.", "Đức Chúa Trời làm nên hai vì sáng lớn; vì lớn hơn để cai trị ban ngày, vì nhỏ hơn để cai trị ban đêm; Ngài cũng làm các ngôi sao.", "Đức Chúa Trời đặt các vì đó trong khoảng không trên trời, đặng soi sáng đất,", "đặng cai trị ban ngày và ban đêm, đặng phân ra sự sáng với sự tối. Đức Chúa Trời thấy điều đó là tốt lành.", "Vậy, có buổi chiều và buổi mai; ấy là ngày thứ tư.", "Đức Chúa Trời lại phán rằng: Nước phải sanh các vật sống cho nhiều, và các loài chim phải bay trên mặt đất trong khoảng không trên trời.", "Đức Chúa Trời dựng nên các loài cá lớn, các vật sống hay động nhờ nước mà sanh nhiều ra, tùy theo loại, và các loài chim hay bay, tùy theo loại. Đức Chúa Trời thấy điều đó là tốt lành.", "Đức Chúa Trời ban phước cho các loài đó mà phán rằng: Hãy sanh sản, thêm nhiều, làm cho đầy dẫy dưới biển; còn các loài chim hãy sanh sản trên đất cho nhiều.", "Vậy, có buổi chiều và buổi mai; ấy là ngày thứ năm.", "Đức Chúa Trời lại phán rằng: Đất phải sanh các vật sống tùy theo loại, tức súc vật, côn trùng, và thú rừng, đều tùy theo loại; thì có như vậy.", "Đức Chúa Trời làm nên các loài thú rừng tùy theo loại, súc vật tùy theo loại, và các côn trùng trên đất tùy theo loại, Đức Chúa Trời thấy điều đó là tốt lành.", "Đức Chúa Trời phán rằng: Chúng ta hãy làm nên loài người như hình ta và theo tượng ta, đặng quản trị loài cá biển, loài chim trời, loài súc vật, loài côn trùng bò trên mặt đất, và khắp cả đất.", "Đức Chúa Trời dựng nên loài người như hình Ngài; Ngài dựng nên loài người giống như hình Đức Chúa Trời; Ngài dựng nên người nam cùng người nữ.", "Đức Chúa Trời ban phước cho loài người và phán rằng: Hãy sanh sản, thêm nhiều, làm cho đầy dẫy đất; hãy làm cho đất phục tùng, hãy quản trị loài cá dưới biển, loài chim trên trời cùng các vật sống hành động trên mặt đất.", "Đức Chúa Trời lại phán rằng: Nầy, ta sẽ ban cho các ngươi mọi thứ cỏ kết hột mọc khắp mặt đất, và các loài cây sanh quả có hột giống; ấy sẽ là đồ ăn cho các ngươi.", "Còn các loài thú ngoài đồng, các loài chim trên trời, và các động vật khác trên mặt đất, phàm giống nào có sự sống thì ta ban cho mọi thứ cỏ xanh đặng dùng làm đồ ăn; thì có như vậy.", "Đức Chúa Trời thấy các việc Ngài đã làm thật rất tốt lành. Vậy, có buổi chiều và buổi mai; ấy là ngày thứ sáu."]}}, {"id": "psa23", "book": "PSA", "chapter": 23, "mood": "psalm", "names": {"cuv-simp": "诗篇", "kjv": "Psalms", "web": "Psalms", "cadman": "Thi Thiên"}, "line": {"zh": "耶和华是我的牧者", "en": "The Lord is my shepherd", "vi": "Chúa là Đấng chăn giữ tôi"}, "v": {"cuv-simp": ["（大卫的诗）耶和华是我的牧者，我必不至缺乏。", "他使我躺卧在青草地上，领我在可安歇的水边。", "他使我的灵魂苏醒，为自己的名引导我走义路。", "我虽然行过死荫的幽谷，也不怕遭害，因为你与我同在；你的杖，你的竿，都安慰我。", "在我敌人面前，你为我摆设筵席；你用油膏了我的头，使我的福杯满溢。", "我一生一世必有恩惠慈爱随着我；我且要住在耶和华的殿中，直到永远。"], "kjv": ["The LORD is my shepherd; I shall not want.", "He maketh me to lie down in green pastures: he leadeth me beside the still waters.", "He restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake.", "Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.", "Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over.", "Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever."], "web": ["Yahweh is my shepherd: I shall lack nothing.", "He makes me lie down in green pastures. He leads me beside still waters.", "He restores my soul. He guides me in the paths of righteousness for his name’s sake.", "Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me. Your rod and your staff, they comfort me.", "You prepare a table before me in the presence of my enemies. You anoint my head with oil. My cup runs over.", "Surely goodness and loving kindness shall follow me all the days of my life, and I will dwell in Yahweh’s house forever."], "cadman": ["Đức Giê-hô-va là Đấng chăn giữ tôi: tôi sẽ chẳng thiếu thốn gì.", "Ngài khiến tôi an nghỉ nơi đồng cỏ xanh tươi, Dẫn tôi đến mé nước bình tịnh.", "Ngài bổ lại linh hồn tôi, Dẫn tôi vào các lối công bình, vì cớ danh Ngài.", "Dầu khi tôi đi trong trũng bóng chết, Tôi sẽ chẳng sợ tai họa nào; vì Chúa ở cùng tôi; Cây trượng và cây gậy của Chúa an ủi tôi.", "Chúa dọn bàn cho tôi Trước mặt kẻ thù nghịch tôi; Chúa xức dầu cho đầu tôi, Chén tôi đầy tràn.", "Quả thật, trọn đời tôi Phước hạnh và sự thương xót sẽ theo tôi; Tôi sẽ ở trong nhà Đức Giê-hô-va Cho đến lâu dài."]}}, {"id": "psa46", "book": "PSA", "chapter": 46, "mood": "psalm", "names": {"cuv-simp": "诗篇", "kjv": "Psalms", "web": "Psalms", "cadman": "Thi Thiên"}, "line": {"zh": "神是我们的避难所", "en": "God is our refuge", "vi": "Đức Chúa Trời là nơi ẩn náu"}, "v": {"cuv-simp": ["（可拉后裔的诗歌，交与伶长。调用女音）神是我们的避难所，是我们的力量，是我们在患难中随时的帮助。", "所以，地虽改变，山虽摇动到海心，", "其中的水虽匉訇翻腾，山虽因海涨而战抖，我们也不害怕。（细拉）", "有一道河，这河的分汊使神的城欢喜；这城就是至高者居住的圣所。", "神在其中，城必不动摇；到天一亮，神必帮助这城。", "外邦喧嚷，列国动摇；神发声，地便熔化。", "万军之耶和华与我们同在；雅各的神是我们的避难所！（细拉）", "你们来看耶和华的作为，看他使地怎样荒凉。", "他止息刀兵，直到地极；他折弓、断枪，把战车焚烧在火中。", "你们要休息，要知道我是神！我必在外邦中被尊崇，在遍地上也被尊崇。", "万军之耶和华与我们同在；雅各的神是我们的避难所！"], "kjv": ["God is our refuge and strength, a very present help in trouble.", "Therefore will not we fear, though the earth be removed, and though the mountains be carried into the midst of the sea;", "Though the waters thereof roar and be troubled, though the mountains shake with the swelling thereof. Selah.", "There is a river, the streams whereof shall make glad the city of God, the holy place of the tabernacles of the most High.", "God is in the midst of her; she shall not be moved: God shall help her, and that right early.", "The heathen raged, the kingdoms were moved: he uttered his voice, the earth melted.", "The LORD of hosts is with us; the God of Jacob is our refuge. Selah.", "Come, behold the works of the LORD, what desolations he hath made in the earth.", "He maketh wars to cease unto the end of the earth; he breaketh the bow, and cutteth the spear in sunder; he burneth the chariot in the fire.", "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.", "The LORD of hosts is with us; the God of Jacob is our refuge. Selah."], "web": ["God is our refuge and strength, a very present help in trouble.", "Therefore we won’t be afraid, though the earth changes, though the mountains are shaken into the heart of the seas;", "though its waters roar and are troubled, though the mountains tremble with their swelling. Selah.", "There is a river, the streams of which make the city of God glad, the holy place of the tents of the Most High.", "God is within her. She shall not be moved. God will help her at dawn.", "The nations raged. The kingdoms were moved. He lifted his voice, and the earth melted.", "Yahweh of Armies is with us. The God of Jacob is our refuge. Selah.", "Come, see Yahweh’s works, what desolations he has made in the earth.", "He makes wars cease to the end of the earth. He breaks the bow, and shatters the spear. He burns the chariots in the fire.", "“Be still, and know that I am God. I will be exalted among the nations. I will be exalted in the earth.”", "Yahweh of Armies is with us. The God of Jacob is our refuge. Selah."], "cadman": ["Đức Chúa Trời là nơi nương náu và sức lực của chúng tôi, Ngài sẵn giúp đỡ trong cơn gian truân.", "Vì vậy, chúng tôi chẳng sợ dầu đất bị biến cải, Núi lay động và bị quăng vào lòng biển;", "Dầu nước biển ầm ầm sôi bọt, Và các núi rúng động vì cớ sự chuyển dậy của nó.", "Có một ngọn sông, dòng nước nó làm vui thành Đức Chúa Trời, Là nơi thánh về chỗ ở của Đấng Chí cao.", "Đức Chúa Trời ở giữa thành ấy; thành ấy sẽ không bị rúng động. Vừa rạng đông Đức Chúa Trời sẽ giúp đỡ nó.", "Các dân náo loạn, các nước rúng động; Đức Chúa Trời phát tiếng, đất bèn tan chảy.", "Đức Giê-hô-va vạn quân ở cùng chúng tôi; Đức Chúa Trời Gia-cốp là nơi nương náu của chúng tôi.", "Hãy đến nhìn xem các công việc của Đức Giê-hô-va, Sự phá tan Ngài đã làm trên đất là dường nào!", "Ngài dẹp yên giặc cho đến đầu cùng trái đất, Bẻ gảy các cung, chặt các giáo ra từng miếng, Và đốt xe nơi lửa.", "Hãy yên lặng và biết rằng ta là Đức Chúa Trời; Ta sẽ được tôn cao trong các nước, cũng sẽ được tôn cao trên đất.", "Đức Giê-hô-va vạn quân ở cùng chúng tôi; Đức Chúa Trời Gia-cốp, là nơi nương náu của chúng tôi."]}}, {"id": "jhn1", "book": "JHN", "chapter": 1, "mood": "gospel", "names": {"cuv-simp": "约翰福音", "kjv": "John", "web": "John", "cadman": "Giăng"}, "line": {"zh": "太初有道", "en": "In the beginning was the Word", "vi": "Ban đầu có Ngôi Lời"}, "v": {"cuv-simp": ["太初有道，道与神同在，道就是神。", "这道太初与神同在。", "万物是借着他造的；凡被造的，没有一样不是借着他造的。", "生命在他里头，这生命就是人的光。", "光照在黑暗里，黑暗却不接受光。", "有一个人，是从神那里差来的，名叫约翰。", "这人来，为要作见证，就是为光作见证，叫众人因他可以信。", "他不是那光，乃是要为光作见证。", "那光是真光，照亮一切生在世上的人。", "他在世界，世界也是借着他造的，世界却不认识他。", "他到自己的地方来，自己的人倒不接待他。", "凡接待他的，就是信他名的人，他就赐他们权柄，作神的儿女。", "这等人不是从血气生的，不是从情欲生的，也不是从人意生的，乃是从神生的。", "道成了肉身，住在我们中间，充充满满的有恩典有真理。我们也见过他的荣光，正是父独生子的荣光。", "约翰为他作见证，喊着说：「这就是我曾说：『那在我以后来的，反成了在我以前的，因他本来在我以前。』」", "从他丰满的恩典里，我们都领受了，而且恩上加恩。", "律法本是借着摩西传的；恩典和真理都是由耶稣基督来的。", "从来没有人看见神，只有在父怀里的独生子将他表明出来。", "约翰所作的见证记在下面：犹太人从耶路撒冷差祭司和利未人到约翰那里，问他说：「你是谁？」", "他就明说，并不隐瞒，明说：「我不是基督。」", "他们又问他说：「这样，你是谁呢？是以利亚么？」他说：「我不是。」「是那先知么？」他回答说：「不是。」", "于是他们说：「你到底是谁，叫我们好回复差我们来的人。你自己说，你是谁？」", "他说：「我就是那在旷野有人声喊着说：『修直主的道路』，正如先知以赛亚所说的。」", "那些人是法利赛人差来的〔或作：那差来的是法利赛人〕；", "他们就问他说：「你既不是基督，不是以利亚，也不是那先知，为甚么施洗呢？」", "约翰回答说：「我是用水施洗，但有一位站在你们中间，是你们不认识的，", "就是那在我以后来的，我给他解鞋带也不配。」", "这是在约但河外伯大尼〔有古卷作：伯大巴喇〕，约翰施洗的地方作的见证。", "次日，约翰看见耶稣来到他那里，就说：「看哪，神的羔羊，除去〔或作：背负〕世人罪孽的！", "这就是我曾说：『有一位在我以后来、反成了在我以前的，因他本来在我以前。』", "我先前不认识他，如今我来用水施洗，为要叫他显明给以色列人。」", "约翰又作见证说：「我曾看见圣灵，仿佛鸽子从天降下，住在他的身上。", "我先前不认识他，只是那差我来用水施洗的、对我说：『你看见圣灵降下来，住在谁的身上，谁就是用圣灵施洗的。』", "我看见了，就证明这是神的儿子。」", "再次日，约翰同两个门徒站在那里。", "他见耶稣行走，就说：「看哪！这是神的羔羊！」", "两个门徒听见他的话，就跟从了耶稣。", "耶稣转过身来，看见他们跟着，就问他们说：「你们要甚么？」他们说：「拉比，在那里住？」〔拉比繙出来就是夫子。〕", "耶稣说：「你们来看。」他们就去看他在那里住，这一天便与他同住；那时约有申正了。", "听见约翰的话跟从耶稣的那两个人，一个是西门彼得的兄弟安得烈。", "他先找着自己的哥哥西门，对他说：「我们遇见弥赛亚了。」（弥赛亚繙出来就是基督。）", "于是领他去见耶稣。耶稣看着他，说：「你是约翰的儿子西门（约翰在马太十六章十七节称约拿），你要称为矶法。」（矶法繙出来就是彼得。）", "又次日，耶稣想要往加利利去，遇见腓力，就对他说：「来跟从我吧。」", "这腓力是伯赛大人，和安得烈、彼得同城。", "腓力找着拿但业，对他说：「摩西在律法上所写的和众先知所记的那一位，我们遇见了，就是约瑟的儿子拿撒勒人耶稣。」", "拿但业对他说：「拿撒勒还能出甚么好的么？」腓力说：「你来看！」", "耶稣看见拿但业来，就指着他说：「看哪，这是个真以色列人，他心里是没有诡诈的。」", "拿但业对耶稣说：「你从那里知道我呢？」耶稣回答说：「腓力还没有招呼你，你在无花果树底下，我就看见你了。」", "拿但业说：「拉比，你是神的儿子，你是以色列的王！」", "耶稣对他说：「因为我说『在无花果树底下看见你』，你就信么？你将要看见比这更大的事」；", "又说：「我实实在在的告诉你们，你们将要看见天开了，神的使者上去下来在人子身上。」"], "kjv": ["In the beginning was the Word, and the Word was with God, and the Word was God.", "The same was in the beginning with God.", "All things were made by him; and without him was not any thing made that was made.", "In him was life; and the life was the light of men.", "And the light shineth in darkness; and the darkness comprehended it not.", "There was a man sent from God, whose name was John.", "The same came for a witness, to bear witness of the Light, that all men through him might believe.", "He was not that Light, but was sent to bear witness of that Light.", "That was the true Light, which lighteth every man that cometh into the world.", "He was in the world, and the world was made by him, and the world knew him not.", "He came unto his own, and his own received him not.", "But as many as received him, to them gave he power to become the sons of God, even to them that believe on his name:", "Which were born, not of blood, nor of the will of the flesh, nor of the will of man, but of God.", "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth.", "John bare witness of him, and cried, saying, This was he of whom I spake, He that cometh after me is preferred before me: for he was before me.", "And of his fulness have all we received, and grace for grace.", "For the law was given by Moses, but grace and truth came by Jesus Christ.", "No man hath seen God at any time; the only begotten Son, which is in the bosom of the Father, he hath declared him.", "And this is the record of John, when the Jews sent priests and Levites from Jerusalem to ask him, Who art thou?", "And he confessed, and denied not; but confessed, I am not the Christ.", "And they asked him, What then? Art thou Elias? And he saith, I am not. Art thou that prophet? And he answered, No.", "Then said they unto him, Who art thou? that we may give an answer to them that sent us. What sayest thou of thyself?", "He said, I am the voice of one crying in the wilderness, Make straight the way of the Lord, as said the prophet Esaias.", "And they which were sent were of the Pharisees.", "And they asked him, and said unto him, Why baptizest thou then, if thou be not that Christ, nor Elias, neither that prophet?", "John answered them, saying, I baptize with water: but there standeth one among you, whom ye know not;", "He it is, who coming after me is preferred before me, whose shoe’s latchet I am not worthy to unloose.", "These things were done in Bethabara beyond Jordan, where John was baptizing.", "The next day John seeth Jesus coming unto him, and saith, Behold the Lamb of God, which taketh away the sin of the world.", "This is he of whom I said, After me cometh a man which is preferred before me: for he was before me.", "And I knew him not: but that he should be made manifest to Israel, therefore am I come baptizing with water.", "And John bare record, saying, I saw the Spirit descending from heaven like a dove, and it abode upon him.", "And I knew him not: but he that sent me to baptize with water, the same said unto me, Upon whom thou shalt see the Spirit descending, and remaining on him, the same is he which baptizeth with the Holy Ghost.", "And I saw, and bare record that this is the Son of God.", "Again the next day after John stood, and two of his disciples;", "And looking upon Jesus as he walked, he saith, Behold the Lamb of God!", "And the two disciples heard him speak, and they followed Jesus.", "Then Jesus turned, and saw them following, and saith unto them, What seek ye? They said unto him, Rabbi, (which is to say, being interpreted, Master,) where dwellest thou?", "He saith unto them, Come and see. They came and saw where he dwelt, and abode with him that day: for it was about the tenth hour.", "One of the two which heard John speak, and followed him, was Andrew, Simon Peter’s brother.", "He first findeth his own brother Simon, and saith unto him, We have found the Messias, which is, being interpreted, the Christ.", "And he brought him to Jesus. And when Jesus beheld him, he said, Thou art Simon the son of Jona: thou shalt be called Cephas, which is by interpretation, A stone.", "The day following Jesus would go forth into Galilee, and findeth Philip, and saith unto him, Follow me.", "Now Philip was of Bethsaida, the city of Andrew and Peter.", "Philip findeth Nathanael, and saith unto him, We have found him, of whom Moses in the law, and the prophets, did write, Jesus of Nazareth, the son of Joseph.", "And Nathanael said unto him, Can there any good thing come out of Nazareth? Philip saith unto him, Come and see.", "Jesus saw Nathanael coming to him, and saith of him, Behold an Israelite indeed, in whom is no guile!", "Nathanael saith unto him, Whence knowest thou me? Jesus answered and said unto him, Before that Philip called thee, when thou wast under the fig tree, I saw thee.", "Nathanael answered and saith unto him, Rabbi, thou art the Son of God; thou art the King of Israel.", "Jesus answered and said unto him, Because I said unto thee, I saw thee under the fig tree, believest thou? thou shalt see greater things than these.", "And he saith unto him, Verily, verily, I say unto you, Hereafter ye shall see heaven open, and the angels of God ascending and descending upon the Son of man."], "web": ["In the beginning was the Word, and the Word was with God, and the Word was God.", "The same was in the beginning with God.", "All things were made through him. Without him was not anything made that has been made.", "In him was life, and the life was the light of men.", "The light shines in the darkness, and the darkness hasn’t overcome it.", "There came a man, sent from God, whose name was John.", "The same came as a witness, that he might testify about the light, that all might believe through him.", "He was not the light, but was sent that he might testify about the light.", "The true light that enlightens everyone was coming into the world.", "He was in the world, and the world was made through him, and the world didn’t recognize him.", "He came to his own, and those who were his own didn’t receive him.", "But as many as received him, to them he gave the right to become God’s children, to those who believe in his name:", "who were born not of blood, nor of the will of the flesh, nor of the will of man, but of God.", "The Word became flesh, and lived among us. We saw his glory, such glory as of the one and only Son of the Father, full of grace and truth.", "John testified about him. He cried out, saying, “This was he of whom I said, ‘He who comes after me has surpassed me, for he was before me.’”", "From his fullness we all received grace upon grace.", "For the law was given through Moses. Grace and truth were realized through Jesus Christ.", "No one has seen God at any time. The one and only Son, who is in the bosom of the Father, he has declared him.", "This is John’s testimony, when the Jews sent priests and Levites from Jerusalem to ask him, “Who are you?”", "He declared, and didn’t deny, but he declared, “I am not the Christ.”", "They asked him, “What then? Are you Elijah?” He said, “I am not.” “Are you the prophet?” He answered, “No.”", "They said therefore to him, “Who are you? Give us an answer to take back to those who sent us. What do you say about yourself?”", "He said, “I am the voice of one crying in the wilderness, ‘Make straight the way of the Lord,’ as Isaiah the prophet said.”", "The ones who had been sent were from the Pharisees.", "They asked him, “Why then do you baptize, if you are not the Christ, nor Elijah, nor the prophet?”", "John answered them, “I baptize in water, but among you stands one whom you don’t know.", "He is the one who comes after me, who is preferred before me, whose sandal strap I’m not worthy to loosen.”", "These things were done in Bethany beyond the Jordan, where John was baptizing.", "The next day, he saw Jesus coming to him, and said, “Behold, the Lamb of God, who takes away the sin of the world!", "This is he of whom I said, ‘After me comes a man who is preferred before me, for he was before me.’", "I didn’t know him, but for this reason I came baptizing in water: that he would be revealed to Israel.”", "John testified, saying, “I have seen the Spirit descending like a dove out of heaven, and it remained on him.", "I didn’t recognize him, but he who sent me to baptize in water, he said to me, ‘On whomever you will see the Spirit descending, and remaining on him, the same is he who baptizes in the Holy Spirit.’", "I have seen, and have testified that this is the Son of God.”", "Again, the next day, John was standing with two of his disciples,", "and he looked at Jesus as he walked, and said, “Behold, the Lamb of God!”", "The two disciples heard him speak, and they followed Jesus.", "Jesus turned, and saw them following, and said to them, “What are you looking for?” They said to him, “Rabbi” (which is to say, being interpreted, Teacher), “where are you staying?”", "He said to them, “Come, and see.” They came and saw where he was staying, and they stayed with him that day. It was about the tenth hour.", "One of the two who heard John, and followed him, was Andrew, Simon Peter’s brother.", "He first found his own brother, Simon, and said to him, “We have found the Messiah!” (which is, being interpreted, Christ).", "He brought him to Jesus. Jesus looked at him, and said, “You are Simon the son of Jonah. You shall be called Cephas” (which is by interpretation, Peter).", "On the next day, he was determined to go out into Galilee, and he found Philip. Jesus said to him, “Follow me.”", "Now Philip was from Bethsaida, of the city of Andrew and Peter.", "Philip found Nathanael, and said to him, “We have found him, of whom Moses in the law, and the prophets, wrote: Jesus of Nazareth, the son of Joseph.”", "Nathanael said to him, “Can any good thing come out of Nazareth?” Philip said to him, “Come and see.”", "Jesus saw Nathanael coming to him, and said about him, “Behold, an Israelite indeed, in whom is no deceit!”", "Nathanael said to him, “How do you know me?” Jesus answered him, “Before Philip called you, when you were under the fig tree, I saw you.”", "Nathanael answered him, “Rabbi, you are the Son of God! You are King of Israel!”", "Jesus answered him, “Because I told you, ‘I saw you underneath the fig tree,’ do you believe? You will see greater things than these!”", "He said to him, “Most certainly, I tell you all, hereafter you will see heaven opened, and the angels of God ascending and descending on the Son of Man.”"], "cadman": ["Ban đầu có Ngôi Lời, Ngôi Lời ở cùng Đức Chúa Trời, và Ngôi Lời là Đức Chúa Trời.", "Ban đầu Ngài ở cùng Đức Chúa Trời.", "Muôn vật bởi Ngài làm nên, chẳng vật chi đã làm nên mà không bởi Ngài.", "Trong Ngài có sự sống, sự sống là sự sáng của loài người.", "Sự sáng soi trong tối tăm, tối tăm chẳng hề nhận lấy sự sáng.", "Có một người Đức Chúa Trời sai đến, tên là Giăng.", "Người đến để làm chứng về sự sáng, hầu cho bởi người ai nấy đều tin.", "Chính người chẳng phải là sự sáng, song người phải làm chứng về sự sáng.", "Sự sáng nầy là sự sáng thật, khi đến thế gian soi sáng mọi người.", "Ngôi Lời ở thế gian, và thế gian đã làm nên bởi Ngài; nhưng thế gian chẳng từng nhìn biết Ngài.", "Ngài đã đến trong xứ mình, song dân mình chẳng hề nhận lấy.", "Nhưng hễ ai đã nhận Ngài, thì Ngài ban cho quyền phép trở nên con cái Đức Chúa Trời, là ban cho những kẻ tin danh Ngài,", "là kẻ chẳng phải sanh bởi khí huyết, hoặc bởi tình dục, hoặc bởi ý người, nhưng sanh bởi Đức Chúa Trời vậy.", "Ngôi Lời đã trở nên xác thịt, ở giữa chúng ta, đầy ơn và lẽ thật; chúng ta đã ngắm xem sự vinh hiển của Ngài, thật như vinh hiển của Con một đến từ nơi Cha.", "Giăng làm chứng về Ngài khi kêu lên rằng: Ay là về Ngài mà ta đã nói: Đấng đến sau ta trổi hơn ta, vì Ngài vốn trước ta.", "Vả, bởi sự đầy dẫy của Ngài mà chúng ta đều có nhận được, và ơn càng thêm ơn.", "Vì luật pháp đã ban cho bởi Môi-se, còn ơn và lẽ thật bởi Đức Chúa Jêsus Christ mà đến.", "Chẳng hề ai thấy Đức Chúa Trời; chỉ Con một ở trong lòng Cha, là Đấng đã giải bày Cha cho chúng ta biết.", "Nầy là lời chứng của Giăng, khi dân Giu-đa sai mấy thầy tế lễ, mấy người Lê-vi từ thành Giê-ru-sa-lem đến hỏi người rằng: Ong là ai?", "Người xưng ra, chẳng chối chi hết, xưng rằng mình không phải là Đấng Christ.", "Họ lại hỏi: Vậy thì ông là ai? phải là Ê-li chăng? Người trả lời: Không phải. Ong phải là đấng tiên tri chăng: Người trả lời: Không phải.", "Họ bèn nói: Vậy thì ông là ai? hầu cho chúng tôi trả lời cùng những người đã sai chúng tôi đến. Ong tự xưng mình là ai:", "Người trả lời: Ta là tiếng của người kêu trong đồng vắng rằng: Hãy ban đường của Chúa cho bằng, như đấng tiên tri Ê-sai đã nói.", "Những kẻ chịu sai đến cùng Giăng đều là người Pha-ri-si.", "Họ lại hỏi rằng: Nếu ông chẳng phải Đấng Christ, chẳng phải Ê-li, chẳng phải đấng tiên tri, thì cớ sao ông làm phép báp tem?", "Giăng trả lời: Về phần ta, ta làm phép báp tem bằng nước; nhưng có một Đấng ở giữa các ngươi mà các ngươi không biết.", "Ay là Đấng đến sau ta, ta chẳng đáng mở dây giày Ngài.", "Những việc đó đã xảy ra tại thành Bê-tha-ni, bên kia sông Giô-đanh, là nơi Giăng làm phép báp tem.", "Qua ngày sau, Giăng thấy Đức Chúa Jêsus đến cùng mình, thì nói rằng: Kìa, Chiên con của Đức Chúa Trời, là Đấng cất tội lỗi thế gian đi.", "Ay về Đấng đó mà ta đã nói: Có một người đến sau ta, trổi hơn ta, vì người vốn trước ta.", "Về phần ta, ta vốn chẳng biết Ngài; nhưng ta đã đến làm phép báp-tem bằng nước, để Ngài được tỏ ra cho dân Y-sơ-ra-ên.", "Giăng lại còn làm chứng nầy nữa: Ta đã thấy Thánh Linh từ trời giáng xuống như chim bò câu, đậu trên mình Ngài.", "Về phần ta, ta vốn không biết Ngài; nhưng Đấng sai ta làm phép báp-tem bằng nước có phán cùng ta rằng: Đấng mà ngươi sẽ thấy Thánh Linh ngự xuống đậu lên trên, ấy là Đấng làm phép báp-tem bằng Đức Thánh Linh.", "Ta đã thấy nên ta làm chứng rằng: Ay chính Ngài là Con Đức Chúa Trời.", "Ngày mai, Giăng lại ở đó với hai môn đồ mình;", "nhìn Đức Chúa Jêsus đi ngang qua, bèn nói rằng: Kìa, Chiên con của Đức Chúa Trời!", "Hai môn đồ nghe lời đó, bèn đi theo Đức Chúa Jêsus.", "Đức Chúa Jêsus vừa xây lại, thấy hai người đi theo mình, thì phán rằng: Các ngươi tìm chi? Thưa rằng: Ra-bi (nghĩa là Thầy), Thầy ở đâu?", "Ngài phán rằng: Hãy đến xem. Vậy, hai người đi, thấy nơi Ngài ở, và ở lại cùng Ngài trong ngày đó; lúc bấy giờ độ chừng giờ thứ mười.", "Trong hai người đã nghe điều Giăng nói và đi theo Đức Chúa Jêsus đó, một là Anh-rê, em của Si-môn Phi -e-rơ.", "Trước hết người gặp anh mình là Si-môn, thì nói rằng: Chúng ta đã gặp Đấng Mê-si (nghĩa là Đấng Christ).", "Người bèn dẫn Si-môn đến cùng Đức Chúa Jêsus. Ngài vừa ngó thấy Si-môn, liền phán rằng: Ngươi là Si-môn, con của Giô-na; ngươi sẽ được gọi là Sê-pha (nghĩa là Phi -e-rơ).", "Qua ngày sau, Đức Chúa Jêsus muốn qua xứ Ga-li-lê, tìm Phi-líp, mà phán rằng: Hãy theo ta.", "Vả, Phi-líp là người Bết-sai-đa, đồng thành với Anh-rê và Phi -e-rơ.", "Phi-líp gặp Na-tha-na-ên, nói với người rằng: Chúng ta đã gặp Đấng mà Môi-se có chép trong luật pháp, và các đấng tiên tri cũng có nói đến; ấy là Đức Chúa Jêsus ở Na-xa-rét, con của Giô-sép.", "Na-tha-na-ên nói rằng: Há có vật gì tốt ra từ Na-xa-rét được sao? Phi-líp nói: Hãy đến xem.", "Đức Chúa Jêsus thấy Na-tha-na-ên đến cùng mình, bèn phán về người rằng: Nầy, một người Y-sơ-ra-ên thật, trong người không có điều dối trá chi hết.", "Na-tha-na-ên thưa rằng: Bởi đâu thầy biết tôi? Đức Chúa Jêsus đáp rằng: Trước khi Phi-líp gọi ngươi, ta đã thấy ngươi lúc ở dưới cây vả.", "Na-tha-na-ên lại nói: Lạy thầy, thầy là Con Đức Chúa Trời, thầy là Vua dân Y-sơ-ra-ên!", "Đức Chúa Jêsus đáp rằng: Vì ta đã phán cùng ngươi rằng ta thấy ngươi dưới cây vả, thì ngươi tin; ngươi sẽ thấy việc lớn hơn điều đó!", "Ngài lại phán: Quả thật, quả thật, ta nói cùng các ngươi, các ngươi sẽ thấy trời mở ra, và thiên sứ của Đức Chúa Trời lên xuống trên Con người."]}}, {"id": "jhn3", "book": "JHN", "chapter": 3, "mood": "gospel", "names": {"cuv-simp": "约翰福音", "kjv": "John", "web": "John", "cadman": "Giăng"}, "line": {"zh": "神爱世人", "en": "God so loved the world", "vi": "Đức Chúa Trời yêu thương thế gian"}, "v": {"cuv-simp": ["有一个法利赛人，名叫尼哥底母，是犹太人的官。", "这人夜里来见耶稣，说：「拉比，我们知道你是由神那里来作师傅的；因为你所行的神迹，若没有神同在，无人能行。」", "耶稣回答说：「我实实在在的告诉你，人若不重生，就不能见神的国。」", "尼哥底母说：「人已经老了，如何能重生呢？岂能再进母腹生出来么？」", "耶稣说：「我实实在在的告诉你，人若不是从水和圣灵生的，就不能进神的国。", "从肉身生的就是肉身；从灵生的就是灵。", "我说：『你们必须重生』，你不要以为希奇。", "风随着意思吹，你听见风的响声，却不晓得从那里来，往那里去；凡从圣灵生的，也是如此。」", "尼哥底母问他说：「怎能有这事呢？」", "耶稣回答说：「你是以色列人的先生，还不明白这事么？", "我实实在在的告诉你，我们所说的是我们知道的；我们所见证的是我们见过的；你们却不领受我们的见证。", "我对你们说地上的事，你们尚且不信，若说天上的事，如何能信呢？", "除了从天降下、仍旧在天的人子，没有人升过天。", "摩西在旷野怎样举蛇，人子也必照样被举起来，", "叫一切信他的都得永生〔或作：叫一切信的人在他里面得永生〕。」", "神爱世人，甚至将他的独生子赐给他们，叫一切信他的，不至灭亡，反得永生。", "因为神差他的儿子降世，不是要定世人的罪〔或作：审判世人；下同〕，乃是要叫世人因他得救。", "信他的人，不被定罪；不信的人，罪已经定了，因为他不信神独生子的名。", "光来到世间，世人因自己的行为是恶的，不爱光，倒爱黑暗，定他们的罪就是在此。", "凡作恶的便恨光，并不来就光，恐怕他的行为受责备。", "但行真理的必来就光，要显明他所行的是靠神而行。", "这事以后，耶稣和门徒到了犹太地，在那里居住，施洗。", "约翰在靠近撒冷的哀嫩也施洗；因为那里水多，众人都去受洗。", "（那时约翰还没有下在监里。）", "约翰的门徒和一个犹太人辩论洁净的礼，", "就来见约翰，说：「拉比，从前同你在约但河外、你所见证的那位，现在施洗，众人都往他那里去了。」", "约翰说：「若不是从天上赐的，人就不能得甚么。", "我曾说：『我不是基督，是奉差遣在他前面的』，你们自己可以给我作见证。", "娶新妇的就是新郎；新郎的朋友站着，听见新郎的声音就甚喜乐。故此，我这喜乐满足了。", "他必兴旺，我必衰微。」", "「从天上来的是在万有之上；从地上来的是属乎地，他所说的也是属乎地。从天上来的是在万有之上。", "他将所见所闻的见证出来，只是没有人领受他的见证。", "那领受他见证的，就印上印，证明神是真的。", "神所差来的就说神的话，因为神赐圣灵给他是没有限量的。", "父爱子，已将万有交在他手里。", "信子的人有永生；不信子的人得不着永生〔原文作不得见永生〕，神的震怒常在他身上。」"], "kjv": ["There was a man of the Pharisees, named Nicodemus, a ruler of the Jews:", "The same came to Jesus by night, and said unto him, Rabbi, we know that thou art a teacher come from God: for no man can do these miracles that thou doest, except God be with him.", "Jesus answered and said unto him, Verily, verily, I say unto thee, Except a man be born again, he cannot see the kingdom of God.", "Nicodemus saith unto him, How can a man be born when he is old? can he enter the second time into his mother’s womb, and be born?", "Jesus answered, Verily, verily, I say unto thee, Except a man be born of water and of the Spirit, he cannot enter into the kingdom of God.", "That which is born of the flesh is flesh; and that which is born of the Spirit is spirit.", "Marvel not that I said unto thee, Ye must be born again.", "The wind bloweth where it listeth, and thou hearest the sound thereof, but canst not tell whence it cometh, and whither it goeth: so is every one that is born of the Spirit.", "Nicodemus answered and said unto him, How can these things be?", "Jesus answered and said unto him, Art thou a master of Israel, and knowest not these things?", "Verily, verily, I say unto thee, We speak that we do know, and testify that we have seen; and ye receive not our witness.", "If I have told you earthly things, and ye believe not, how shall ye believe, if I tell you of heavenly things?", "And no man hath ascended up to heaven, but he that came down from heaven, even the Son of man which is in heaven.", "And as Moses lifted up the serpent in the wilderness, even so must the Son of man be lifted up:", "That whosoever believeth in him should not perish, but have eternal life.", "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.", "For God sent not his Son into the world to condemn the world; but that the world through him might be saved.", "He that believeth on him is not condemned: but he that believeth not is condemned already, because he hath not believed in the name of the only begotten Son of God.", "And this is the condemnation, that light is come into the world, and men loved darkness rather than light, because their deeds were evil.", "For every one that doeth evil hateth the light, neither cometh to the light, lest his deeds should be reproved.", "But he that doeth truth cometh to the light, that his deeds may be made manifest, that they are wrought in God.", "After these things came Jesus and his disciples into the land of Judaea; and there he tarried with them, and baptized.", "And John also was baptizing in Aenon near to Salim, because there was much water there: and they came, and were baptized.", "For John was not yet cast into prison.", "Then there arose a question between some of John’s disciples and the Jews about purifying.", "And they came unto John, and said unto him, Rabbi, he that was with thee beyond Jordan, to whom thou barest witness, behold, the same baptizeth, and all men come to him.", "John answered and said, A man can receive nothing, except it be given him from heaven.", "Ye yourselves bear me witness, that I said, I am not the Christ, but that I am sent before him.", "He that hath the bride is the bridegroom: but the friend of the bridegroom, which standeth and heareth him, rejoiceth greatly because of the bridegroom’s voice: this my joy therefore is fulfilled.", "He must increase, but I must decrease.", "He that cometh from above is above all: he that is of the earth is earthly, and speaketh of the earth: he that cometh from heaven is above all.", "And what he hath seen and heard, that he testifieth; and no man receiveth his testimony.", "He that hath received his testimony hath set to his seal that God is true.", "For he whom God hath sent speaketh the words of God: for God giveth not the Spirit by measure unto him.", "The Father loveth the Son, and hath given all things into his hand.", "He that believeth on the Son hath everlasting life: and he that believeth not the Son shall not see life; but the wrath of God abideth on him."], "web": ["Now there was a man of the Pharisees named Nicodemus, a ruler of the Jews.", "The same came to him by night, and said to him, “Rabbi, we know that you are a teacher come from God, for no one can do these signs that you do, unless God is with him.”", "Jesus answered him, “Most certainly, I tell you, unless one is born anew, he can’t see God’s Kingdom.”", "Nicodemus said to him, “How can a man be born when he is old? Can he enter a second time into his mother’s womb, and be born?”", "Jesus answered, “Most certainly I tell you, unless one is born of water and spirit, he can’t enter into God’s Kingdom.", "That which is born of the flesh is flesh. That which is born of the Spirit is spirit.", "Don’t marvel that I said to you, ‘You must be born anew.’", "The wind blows where it wants to, and you hear its sound, but don’t know where it comes from and where it is going. So is everyone who is born of the Spirit.”", "Nicodemus answered him, “How can these things be?”", "Jesus answered him, “Are you the teacher of Israel, and don’t understand these things?", "Most certainly I tell you, we speak that which we know, and testify of that which we have seen, and you don’t receive our witness.", "If I told you earthly things and you don’t believe, how will you believe if I tell you heavenly things?", "No one has ascended into heaven, but he who descended out of heaven, the Son of Man, who is in heaven.", "As Moses lifted up the serpent in the wilderness, even so must the Son of Man be lifted up,", "that whoever believes in him should not perish, but have eternal life.", "For God so loved the world, that he gave his one and only Son, that whoever believes in him should not perish, but have eternal life.", "For God didn’t send his Son into the world to judge the world, but that the world should be saved through him.", "He who believes in him is not judged. He who doesn’t believe has been judged already, because he has not believed in the name of the one and only Son of God.", "This is the judgment, that the light has come into the world, and men loved the darkness rather than the light; for their works were evil.", "For everyone who does evil hates the light, and doesn’t come to the light, lest his works would be exposed.", "But he who does the truth comes to the light, that his works may be revealed, that they have been done in God.”", "After these things, Jesus came with his disciples into the land of Judea. He stayed there with them, and baptized.", "John also was baptizing in Enon near Salim, because there was much water there. They came, and were baptized.", "For John was not yet thrown into prison.", "There arose therefore a questioning on the part of John’s disciples with some Jews about purification.", "They came to John, and said to him, “Rabbi, he who was with you beyond the Jordan, to whom you have testified, behold, the same baptizes, and everyone is coming to him.”", "John answered, “A man can receive nothing, unless it has been given him from heaven.", "You yourselves testify that I said, ‘I am not the Christ,’ but, ‘I have been sent before him.’", "He who has the bride is the bridegroom; but the friend of the bridegroom, who stands and hears him, rejoices greatly because of the bridegroom’s voice. This, my joy, therefore is made full.", "He must increase, but I must decrease.", "He who comes from above is above all. He who is from the earth belongs to the earth, and speaks of the earth. He who comes from heaven is above all.", "What he has seen and heard, of that he testifies; and no one receives his witness.", "He who has received his witness has set his seal to this, that God is true.", "For he whom God has sent speaks the words of God; for God gives the Spirit without measure.", "The Father loves the Son, and has given all things into his hand.", "One who believes in the Son has eternal life, but one who disobeys the Son won’t see life, but the wrath of God remains on him.”"], "cadman": ["Trong vòng người Pha-ri-si, có người tên là Ni-cô-đem, là một người trong những kẻ cai trị dân Giu-đa.", "Ban đêm, người nầy đến cùng Đức Chúa Jêsus mà nói rằng: Thưa thầy, chúng tôi biết thầy là giáo sư từ Đức Chúa Trời đến; vì những phép lạ thầy đã làm đó, nếu Đức Chúa Trời chẳng ở cùng, thì không ai làm được.", "Đức Chúa Jêsus cất tiếng đáp rằng: Quả thật, quả thật, ta nói cùng ngươi, nếu một người chẳng sanh lại, thì không thể thấy được nước Đức Chúa Trời.", "Ni-cô-đem thưa rằng: Người đã già thì sanh lại làm sao được? Có thể nào trở vào lòng mẹ và sanh lần thứ hai sao?", "Đức Chúa Jêsus đáp rằng: Quả thật, quả thật, ta nói cùng ngươi, nếu một người chẳng nhờ nước và Thánh Linh mà sanh, thì không được vào nước Đức Chúa Trời.", "Hễ chi sanh bởi xác thịt là xác thịt; hễ chi sanh bởi Thánh Linh là thần.", "Chớ lấy làm lạ về điều ta đã nói với ngươi: Các ngươi phải sanh lại.", "Gió muốn thổi đâu thì thổi, ngươi nghe tiếng động; nhưng chẳng biết gió đến từ đâu và cũng không biết đi đâu. Hễ người nào sanh bởi Thánh Linh thì cũng như vậy.", "Ni-cô-đem lại nói: Điều đó làm thể nào được?", "Đức Chúa Jêsus đáp rằng: Ngươi là giáo sư của dân Y-sơ-ra-ên, mà không hiểu biết những điều đó sao!", "Quả thật, quả thật, ta nói cùng ngươi, chúng ta nói điều mình biết, làm chứng điều mình đã thấy; còn các ngươi chẳng hề nhận lấy lời chứng của chúng ta.", "Ví bằng ta nói với các ngươi những việc thuộc về đất, các ngươi còn chẳng tin thay; huống chi ta nói những việc thuộc về trời, thì các ngươi tin sao được?", "Chưa hề có ai lên trời, trừ ra Đấng từ trời xuống, ấy là Con người vốn ở trên trời.", "Xưa Môi-se treo con rắn lên nơi đồng vắng thể nào, thì Con người cũng phải bị treo lên dường ấy,", "hầu cho hễ ai tin đến Ngài đều được sự sống đời đời.", "Vì Đức Chúa Trời yêu thương thế gian, đến nỗi đã ban Con một của Ngài, hầu cho hễ ai tin Con ấy không bị hư mất mà được sự sống đời đời.", "Vả, Đức Chúa Trời đã sai Con Ngài xuống thế gian, chẳng phải để đoán xét thế gian đâu, nhưng hầu cho thế gian nhờ Con ấy mà được cứu.", "Ai tin Ngài thì chẳng bị đoán xét đâu; ai không tin thì đã bị đoán xét rồi, vì không tin đến danh Con một Đức Chúa Trời.", "Vả, sự đoán xét đó là như vầy: sự sáng đã đến thế gian, mà người ta ưa sự tối tăm hơn sự sáng, vì việc làm của họ là xấu xa.", "Bởi vì phàm ai làm ác thì ghét sự sáng và không đến cùng sự sáng, e rằng công việc của mình phải trách móc chăng.", "Nhưng kẻ nào làm theo lẽ thật thì đến cùng sự sáng, hầu cho các việc của mình được bày tỏ ra, vì đã làm trong Đức Chúa Trời.", "Kế đó, Đức Chúa Jêsus đi với môn đồ đến đất Giu-đê; Ngài ở với môn đồ tại đó, và làm phép báp tem.", "Giăng cũng làm phép báp tem tại Ê-nôn, gần Sa-lim, vì ở đó có nhiều nước, và người ta đến đặng chịu phép báp tem.", "Bấy giờ Giăng chưa bị bỏ vào ngục.", "Vả, môn đồ của Giăng có cãi lẫy với một người Giu-đa về lễ tinh sạch.", "Họ đến cùng Giăng và nói rằng: Thưa thầy, kìa, người ở cùng thầy bên kia sông Giô-đanh, mà thầy đã làm chứng cho, bây giờ đương làm phép báp tem, và ai nấy đều đến cùng người.", "Giăng trả lời rằng: Ví chẳng từ trên trời ban cho, thì không một người nào có thể lãnh chi được.", "Chính các ngươi làm chứng cho ta rằng ta đã nói: Ay không phải ta là Đấng Christ, nhưng ta đã được sai đến trước Ngài.", "Ai mới cưới vợ, nấy là chàng rể, nhưng bạn của chàng rể đứng gần và nghe người, khi nghe tiếng của chàng rể thì rất đỗi vui mừng; ấy là sự vui mừng trọn vẹn của ta đó.", "Ngài phải dấy lên, ta phải hạ xuống.", "Đấng từ trên cao đến là trên hết mọi loài. Kẻ từ đất đến là thuộc về đất, và nói ra cũng như là thuộc về đất; còn Đấng từ trời đến thì trên hết mọi loài.", "Ngài làm chứng về điều Ngài đã thấy và nghe; song không có ai nhận lấy lời chứng của Ngài.", "Ai đã nhận lấy lời chứng của Ngài thì làm chứng chắc rằng Đức Chúa Trời là thật.", "Vì Đấng mà Đức Chúa Trời đã sai đến thì rao truyền lời Đức Chúa Trời, bởi Đức Chúa Trời ban Thánh Linh cho Ngài không chừng mực.", "Cha yêu Con, và đã giao hết mọi vật trong tay Con.", "Ai tin Con, thì được sự sống đời đời; ai không chịu tin Con, thì chẳng thấy sự sống đâu, nhưng cơn thạnh nộ của Đức Chúa Trời vẫn ở trên người đó."]}}, {"id": "1co13", "book": "1CO", "chapter": 13, "mood": "epistle", "names": {"cuv-simp": "哥林多前书", "kjv": "1 Corinthians", "web": "1 Corinthians", "cadman": "I Cô-rinh-tô"}, "line": {"zh": "爱是恒久忍耐", "en": "Love is patient", "vi": "Tình yêu thương hay nhịn nhục"}, "v": {"cuv-simp": ["我若能说万人的方言，并天使的话语，却没有爱，我就成了鸣的锣，响的钹一般。", "我若有先知讲道之能，也明白各样的奥秘，各样的知识，而且有全备的信，叫我能彀移山，却没有爱，我就算不得甚么。", "我若将所有的赒济穷人，又舍己身叫人焚烧，却没有爱，仍然与我无益。", "爱是恒久忍耐，又有恩慈；爱是不嫉妒；爱是不自夸，不张狂，", "不作害羞的事，不求自己的益处，不轻易发怒，不计算人的恶，", "不喜欢不义，只喜欢真理；", "凡事包容，凡事相信，凡事盼望，凡事忍耐。", "爱是永不止息。先知讲道之能终必归于无有；说方言之能终必停止；知识也终必归于无有。", "我们现在所知道的有限，先知所讲的也有限，", "等那完全的来到，这有限的必归于无有了。", "我作孩子的时候，话语像孩子，心思像孩子，意念像孩子，既成了人，就把孩子的事丢弃了。", "我们如今仿佛对着镜子观看，模糊不清〔原文作如同猜谜〕；到那时就要面对面了。我如今所知道的有限，到那时就全知道，如同主知道我一样。", "如今常存的有信，有望，有爱，这三样，其中最大的是爱。"], "kjv": ["Though I speak with the tongues of men and of angels, and have not charity, I am become as sounding brass, or a tinkling cymbal.", "And though I have the gift of prophecy, and understand all mysteries, and all knowledge; and though I have all faith, so that I could remove mountains, and have not charity, I am nothing.", "And though I bestow all my goods to feed the poor, and though I give my body to be burned, and have not charity, it profiteth me nothing.", "Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up,", "Doth not behave itself unseemly, seeketh not her own, is not easily provoked, thinketh no evil;", "Rejoiceth not in iniquity, but rejoiceth in the truth;", "Beareth all things, believeth all things, hopeth all things, endureth all things.", "Charity never faileth: but whether there be prophecies, they shall fail; whether there be tongues, they shall cease; whether there be knowledge, it shall vanish away.", "For we know in part, and we prophesy in part.", "But when that which is perfect is come, then that which is in part shall be done away.", "When I was a child, I spake as a child, I understood as a child, I thought as a child: but when I became a man, I put away childish things.", "For now we see through a glass, darkly; but then face to face: now I know in part; but then shall I know even as also I am known.", "And now abideth faith, hope, charity, these three; but the greatest of these is charity."], "web": ["If I speak with the languages of men and of angels, but don’t have love, I have become sounding brass, or a clanging cymbal.", "If I have the gift of prophecy, and know all mysteries and all knowledge; and if I have all faith, so as to remove mountains, but don’t have love, I am nothing.", "If I give away all my goods to feed the poor, and if I give my body to be burned, but don’t have love, it profits me nothing.", "Love is patient and is kind; love doesn’t envy. Love doesn’t brag, is not proud,", "doesn’t behave itself inappropriately, doesn’t seek its own way, is not provoked, takes no account of evil;", "doesn’t rejoice in unrighteousness, but rejoices with the truth;", "bears all things, believes all things, hopes all things, endures all things.", "Love never fails. But where there are prophecies, they will be done away with. Where there are various languages, they will cease. Where there is knowledge, it will be done away with.", "For we know in part, and we prophesy in part;", "but when that which is complete has come, then that which is partial will be done away with.", "When I was a child, I spoke as a child, I felt as a child, I thought as a child. Now that I have become a man, I have put away childish things.", "For now we see in a mirror, dimly, but then face to face. Now I know in part, but then I will know fully, even as I was also fully known.", "But now faith, hope, and love remain—these three. The greatest of these is love."], "cadman": ["Dầu tôi nói được các thứ tiếng loài người và thiên sứ, nếu không có tình yêu thương, thì tôi chỉ như đồng kêu lên hay là chập chỏa vang tiếng.", "Dầu tôi được ơn nói tiên tri, cùng biết đủ các sự mầu nhiệm, và mọi sự hay biết; dầu tôi có cả đức tin đến nỗi dời núi được, nhưng không có tình yêu thương, thì tôi chẳng ra gì.", "Dầu tôi phân phát gia tài để nuôi kẻ nghèo khó, lại bỏ thân mình để chịu đốt, song không có tình yêu thương, thì điều đó chẳng ích chi cho tôi.", "Tình yêu thương hay nhịn nhục; tình yêu thương hay nhơn từ; tình yêu thương chẳng ghen tị, chẳng khoe mình, chẳng lên mình kiêu ngạo,", "chẳng làm điều trái phép, chẳng kiếm tư lợi, chẳng nóng giận, chẳng nghi ngờ sự dữ,", "chẳng vui về điều không công bình, nhưng vui trong lẽ thật.", "Tình yêu thương hay dung thứ mọi sự, tin mọi sự, trông cậy mọi sự, nín chịu mọi sự.", "Tình yêu thương chẳng hề hư mất bao giờ. Các lời tiên tri sẽ hết, sự ban cho nói tiếng lạ sẽ thôi, sự thông biết hầu bị bỏ.", "Vì chưng chúng ta hiểu biết chưa trọn vẹn, nói tiên tri cũng chưa trọn vẹn;", "song lúc sự trọn lành đã đến, thì sự chưa được trọn lành sẽ bị bỏ.", "Khi tôi còn trẻ, tôi nói như con trẻ, tư tưởng như con trẻ, suy xét như con trẻ; khi tôi đã thành nhơn bèn bỏ những điều thuộc về con trẻ.", "Ngày nay chúng ta xem như trong một cái gương, cách mập mờ: đến bấy giờ chúng ta sẽ thấy hai mặt đối nhau; ngày nay tôi biết chưa hết: đến bấy giờ tôi sẽ biết như Chúa đã biết tôi vậy.", "Nên bây giờ còn có ba điều nầy: đức tin, sự trông cậy, tình yêu thương; nhưng điều trọng hơn trong ba điều đó là tình yêu thương."]}}];
+
+/* ===== 圣经背景音乐：Web Audio 现场合成（无音频文件，不涉及版权） =====
+   四种氛围：创世 creation（宏大管风琴 + 钟声）、诗篇 psalm（安宁和声垫 + 竖琴拨弦）、
+   福音 gospel（温暖和声垫 + 柔和钟声）、书信 epistle（柔和恩典和声 + 轻铃）。
+   默认不自动播放，需用户点击开启。 */
+const BibleMusic=(()=>{
+  let ctx=null,master=null,vol=null,verb=null,verbSend=null,lp=null;
+  let current=null,timers=[],enabled=false,volume=0.55,gen=0;
+  const PROFILES={
+    creation:{name:'创世 · 宏大',desc:'低沉管风琴持续音、开放五度和声与远处钟声',
+      chords:[[65.41,98,130.81,196,261.63],[58.27,87.31,116.54,174.61,233.08],[51.91,77.78,103.83,155.56,207.65],[65.41,98,130.81,164.81,261.63]],
+      chordDur:16,organ:true,bellEvery:[13,19],bellNotes:[523.25,392,783.99,659.25],bellGain:.16,pluckEvery:null,cutoff:1500,padGain:.085},
+    psalm:{name:'诗篇 · 安宁',desc:'柔和的大调和声垫，间或几声竖琴般的拨弦',
+      chords:[[98,146.83,246.94,293.66],[82.41,123.47,196,246.94],[65.41,98,164.81,196,246.94],[73.42,110,146.83,220,293.66]],
+      chordDur:13,organ:false,bellEvery:null,pluckEvery:[3.2,6.5],pluckNotes:[587.33,659.25,783.99,880,987.77,1174.66],padGain:.075,cutoff:1900},
+    gospel:{name:'福音 · 温暖',desc:'温暖的大七和弦与柔和钟声，像黄昏的光',
+      chords:[[87.31,130.81,174.61,220,329.63],[116.54,174.61,233.08,293.66],[77.78,116.54,155.56,196,293.66],[65.41,98,164.81,196,261.63]],
+      chordDur:12,organ:false,bellEvery:[9,15],bellNotes:[698.46,880,1046.5,587.33],bellGain:.09,pluckEvery:null,cutoff:1700,padGain:.08},
+    epistle:{name:'书信 · 恩典',desc:'安静的恩典和声与轻铃，适合默想与回应',
+      chords:[[110,164.81,220,277.18,329.63],[92.5,138.59,185,233.08,277.18],[73.42,110,146.83,185,277.18],[82.41,123.47,164.81,207.65,246.94]],
+      chordDur:14,organ:false,bellEvery:[11,17],bellNotes:[1108.73,1318.51,987.77],bellGain:.06,pluckEvery:[6,10],pluckNotes:[659.25,830.61,987.77],cutoff:1600,padGain:.07}
+  };
+  function impulse(sec=4.2,decay=2.6){
+    const len=Math.floor(ctx.sampleRate*sec),buf=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay)}
+    return buf;
+  }
+  function ensure(){
+    if(ctx)return true;
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
+    ctx=new C();
+    master=ctx.createGain();master.gain.value=0;
+    vol=ctx.createGain();vol.gain.value=volume;
+    lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;lp.Q.value=.4;
+    verb=ctx.createConvolver();verb.buffer=impulse();
+    verbSend=ctx.createGain();verbSend.gain.value=.55;
+    lp.connect(master);master.connect(vol);vol.connect(ctx.destination);
+    lp.connect(verbSend);verbSend.connect(verb);verb.connect(vol);
+    return true;
+  }
+  function chord(freqs,t,dur,p){
+    const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(p.padGain,t+dur*.38);
+    g.gain.setValueAtTime(p.padGain,t+dur*.62);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    g.connect(lp);
+    freqs.forEach((f,i)=>{
+      const det=p.organ?[0]:[-5,5];
+      det.forEach(c=>{
+        const o=ctx.createOscillator();o.type=p.organ?(i<2?'sine':'triangle'):'sine';
+        o.frequency.value=f;o.detune.value=c;
+        o.connect(g);o.start(t);o.stop(t+dur+.1);
+      });
+      if(p.organ&&i>=1){ // 管风琴泛音：八度与十二度
+        [2,3].forEach((m,k)=>{const o=ctx.createOscillator();o.type='sine';o.frequency.value=f*m;const og=ctx.createGain();og.gain.value=k?.05:.14;o.connect(og);og.connect(g);o.start(t);o.stop(t+dur+.1)});
+      }
+    });
+    // 缓慢的呼吸式颤动
+    const lfo=ctx.createOscillator();lfo.frequency.value=.06+Math.random()*.05;const lg=ctx.createGain();lg.gain.value=p.padGain*.35;lfo.connect(lg);lg.connect(g.gain);lfo.start(t);lfo.stop(t+dur+.1);
+  }
+  function bell(f,t,gain=.12,dur=7){
+    [[1,1],[2.0,.42],[2.99,.22],[4.18,.1],[5.43,.05]].forEach(([m,a])=>{
+      const o=ctx.createOscillator();o.type='sine';o.frequency.value=f*m;
+      const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(gain*a,t+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur/(1+m*.35));
+      o.connect(g);g.connect(lp);o.start(t);o.stop(t+dur+1);
+    });
+  }
+  function pluck(f,t){
+    const o=ctx.createOscillator();o.type='triangle';o.frequency.value=f;
+    const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+2.6);
+    const fl=ctx.createBiquadFilter();fl.type='lowpass';fl.frequency.setValueAtTime(3200,t);fl.frequency.exponentialRampToValueAtTime(600,t+2.2);
+    o.connect(fl);fl.connect(g);g.connect(lp);o.start(t);o.stop(t+3);
+  }
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function schedule(){
+    if(!current)return;
+    const p=PROFILES[current];const now=ctx.currentTime;
+    // 和弦循环（带交叠）
+    const g0=++gen;
+    const loop=()=>{if(!current||g0!==gen)return;const t=ctx.currentTime+.05;
+      const seq=PROFILES[current];
+      const f=seq.chords[loop.i%seq.chords.length];loop.i++;
+      chord(f,t,seq.chordDur*1.25,seq);
+      timers.push(setTimeout(loop,seq.chordDur*1000))};
+    loop.i=0;loop();
+    if(p.bellEvery){const b=()=>{if(!current||g0!==gen)return;const pr=PROFILES[current];if(pr.bellEvery)bell(pr.bellNotes[Math.floor(Math.random()*pr.bellNotes.length)],ctx.currentTime+.05,pr.bellGain);
+        timers.push(setTimeout(b,rnd(...(pr.bellEvery||[12,18]))*1000))};timers.push(setTimeout(b,3500))}
+    if(p.pluckEvery){const pl=()=>{if(!current||g0!==gen)return;const pr=PROFILES[current];if(pr.pluckEvery){pluck(pr.pluckNotes[Math.floor(Math.random()*pr.pluckNotes.length)],ctx.currentTime+.05);
+        if(Math.random()<.35)pluck(pr.pluckNotes[Math.floor(Math.random()*pr.pluckNotes.length)],ctx.currentTime+.45)}
+        timers.push(setTimeout(pl,rnd(...(pr.pluckEvery||[4,8]))*1000))};timers.push(setTimeout(pl,2000))}
+  }
+  function clearTimers(){timers.forEach(h=>clearTimeout(h));timers=[]}
+  return {
+    profiles:PROFILES,
+    get enabled(){return enabled},
+    get mood(){return current},
+    get volume(){return volume},
+    supported(){return !!(window.AudioContext||window.webkitAudioContext)},
+    start(mood){
+      if(!ensure())return false;
+      try{ctx.resume()}catch(e){}
+      enabled=true;
+      if(current!==mood){clearTimers();current=mood;schedule()}
+      master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(1,ctx.currentTime,1.6);
+      return true;
+    },
+    setMood(mood){if(!PROFILES[mood]||mood===current)return;if(!enabled){current=mood;return}clearTimers();current=mood;schedule()},
+    stop(){enabled=false;gen++;clearTimers();current=null;if(master){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.8)}},
+    setVolume(v){volume=Math.max(0,Math.min(1,v));if(vol)vol.gain.setTargetAtTime(volume,ctx.currentTime,.15)}
+  };
+})();
+
+/* ===== 圣经：多语言沉浸式阅读、语音朗读、背景音乐、默想、每日经文分享卡 ===== */
+const BB_LANGS={
+  'cuv-simp':{short:'中文和合本',name:'中文和合本（简体，1919）',speech:'zh-CN',kind:'zh',tag:'和合本'},
+  'kjv':{short:'KJV',name:'English · King James Version (1611/1769)',speech:'en-GB',kind:'en',tag:'KJV'},
+  'web':{short:'WEB',name:'English · World English Bible',speech:'en-US',kind:'en',tag:'WEB'},
+  'cadman':{short:'Tiếng Việt',name:'Tiếng Việt · Bản Cadman (1934)',speech:'vi-VN',kind:'vi',tag:'Cadman 1934'}
+};
+const BB_THEMES=[['stars','星空'],['light','圣光'],['glass','彩窗'],['gold','金尘'],['parchment','羊皮卷']];
+const BB_MOOD_LABEL={creation:'创世 · 宏大',psalm:'诗篇 · 安宁',gospel:'福音 · 温暖',epistle:'书信 · 恩典'};
+const BB={lang:'cuv-simp',par:null,theme:'stars',rate:0.85,voice:{},musicVol:0.55};
+try{Object.assign(BB,JSON.parse(localStorage.getItem('agape_bible_v1')||'{}'))}catch(e){}
+const bbSave=()=>{try{localStorage.setItem('agape_bible_v1',JSON.stringify({lang:BB.lang,par:BB.par,theme:BB.theme,rate:BB.rate,voice:BB.voice,musicVol:BB.musicVol}))}catch(e){}};
+const bbReduced=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bbChap=id=>BIBLE_CHAPTERS.find(c=>c.id===id)||BIBLE_CHAPTERS[0];
+const bbIdx=id=>BIBLE_CHAPTERS.findIndex(c=>c.id===id);
+const bbVerses=(c,l)=>c.v[l]||c.v['cuv-simp'];
+const bbBookName=(c,l)=>c.names[l]||c.names['cuv-simp'];
+const bbLine=(c,l)=>{const k=BB_LANGS[l].kind;return c.line[k]||c.line.zh};
+const bbRef=(c,l,v)=>{const b=bbBookName(c,l),k=BB_LANGS[l].kind;return k==='zh'?`《${b}》${c.chapter}${v?':'+v:''}`:`${b} ${c.chapter}${v?':'+v:''}`};
+const bbEsc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])).replace(/([，。、；：？！”’）.,;:?!」』])/g,'\u2060$1');
+
+/* ---------- 背景特效（canvas 粒子） ---------- */
+const BbFx={cv:null,ctx:null,raf:0,parts:[],theme:'stars',w:0,h:0,shoot:null,last:0,
+  mount(cv,theme){this.stop();if(!cv)return;this.cv=cv;this.ctx=cv.getContext('2d');this.theme=theme;this.resize();this.init();
+    if(bbReduced()){this.draw(0);return}
+    this.last=performance.now();const loop=t=>{this.draw(Math.min(50,t-this.last));this.last=t;this.raf=requestAnimationFrame(loop)};this.raf=requestAnimationFrame(loop)},
+  stop(){if(this.raf)cancelAnimationFrame(this.raf);this.raf=0},
+  resize(){const cv=this.cv;const dpr=Math.min(window.devicePixelRatio||1,1.5);const r=cv.getBoundingClientRect();this.w=r.width;this.h=r.height;cv.width=Math.floor(r.width*dpr);cv.height=Math.floor(r.height*dpr);this.ctx.setTransform(dpr,0,0,dpr,0,0)},
+  init(){const mob=this.w<600;const n={stars:mob?70:140,light:mob?26:50,glass:mob?22:40,gold:mob?40:80,parchment:0}[this.theme]||0;
+    this.parts=[];for(let i=0;i<n;i++)this.parts.push(this.mk(true));this.shoot=null},
+  mk(any){const W=this.w,H=this.h,t=this.theme;
+    if(t==='stars')return{x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,p:Math.random()*6.28,s:.4+Math.random()*1.2,vy:0};
+    if(t==='gold')return{x:Math.random()*W,y:any?Math.random()*H:H+10,r:Math.random()*1.8+.6,vy:-(.08+Math.random()*.22),vx:(Math.random()-.5)*.12,p:Math.random()*6.28};
+    return{x:Math.random()*W,y:any?Math.random()*H:H+10,r:Math.random()*2+.8,vy:-(.03+Math.random()*.08),vx:(Math.random()-.5)*.06,p:Math.random()*6.28}},
+  draw(dt){const c=this.ctx,W=this.w,H=this.h,t=this.theme;if(!c)return;c.clearRect(0,0,W,H);
+    if(t==='parchment')return;
+    const k=dt/16.7;
+    for(const p of this.parts){
+      p.p+=.02*k*(p.s||1);
+      if(t==='stars'){const a=.35+.55*(.5+.5*Math.sin(p.p));c.fillStyle=`rgba(255,248,230,${a})`;c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill();
+        if(p.r>1.3){c.fillStyle=`rgba(230,196,120,${a*.25})`;c.beginPath();c.arc(p.x,p.y,p.r*3.2,0,6.283);c.fill()}}
+      else{p.y+=p.vy*k*2;p.x+=(p.vx+Math.sin(p.p)*.08)*k*2;if(p.y<-10)Object.assign(p,this.mk(false));
+        const a=(t==='gold'?.75:.4)*(.5+.5*Math.sin(p.p));
+        const g=c.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3.5);g.addColorStop(0,`rgba(255,232,170,${a})`);g.addColorStop(1,'rgba(230,196,120,0)');
+        c.fillStyle=g;c.beginPath();c.arc(p.x,p.y,p.r*3.5,0,6.283);c.fill()}
+    }
+    if(t==='stars'){ // 偶尔一颗流星
+      if(!this.shoot&&Math.random()<.0025*k)this.shoot={x:Math.random()*W*.7,y:Math.random()*H*.3,l:0};
+      if(this.shoot){const s=this.shoot;s.l+=9*k;const x=s.x+s.l,y=s.y+s.l*.45;const g=c.createLinearGradient(x,y,x-70,y-31);g.addColorStop(0,'rgba(255,240,210,.9)');g.addColorStop(1,'rgba(255,240,210,0)');
+        c.strokeStyle=g;c.lineWidth=1.2;c.beginPath();c.moveTo(x,y);c.lineTo(x-70,y-31);c.stroke();if(s.l>W)this.shoot=null}
+    }
+  }
+};
+window.addEventListener('resize',()=>{if(BbFx.cv&&document.body.contains(BbFx.cv)){BbFx.resize();BbFx.init();if(bbReduced())BbFx.draw(0)}});
+
+/* ---------- 语音朗读 ---------- */
+const BbTTS={voices:[],loaded:false,state:'idle',queue:[],qi:0,cur:-1,token:0,onVerse:null,onState:null,watch:null,
+  init(){if(!('speechSynthesis' in window))return;const load=()=>{this.voices=speechSynthesis.getVoices()||[];this.loaded=true;this.refreshVoiceUI()};
+    load();try{speechSynthesis.addEventListener('voiceschanged',load)}catch(e){speechSynthesis.onvoiceschanged=load}setTimeout(load,1200)},
+  supported(){return 'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window},
+  forLang(l){const pre=BB_LANGS[l].speech.slice(0,2).toLowerCase();return this.voices.filter(v=>(v.lang||'').replace('_','-').toLowerCase().startsWith(pre))},
+  pick(l){const list=this.forLang(l);if(!list.length)return null;const want=BB.voice[l];if(want){const v=list.find(v=>v.name===want);if(v)return v}
+    const exact=BB_LANGS[l].speech.toLowerCase();return list.find(v=>(v.lang||'').replace('_','-').toLowerCase()===exact&&v.localService)||list.find(v=>(v.lang||'').replace('_','-').toLowerCase()===exact)||list[0]},
+  setState(s){this.state=s;this.onState&&this.onState(s)},
+  speak(verses,startIdx=0){ // verses: [{i,text}]
+    if(!this.supported()){toast('此浏览器不支持语音朗读（Web Speech API）');return}
+    this.cancel(true);this.queue=verses;this.qi=Math.max(0,verses.findIndex(v=>v.i>=startIdx));if(this.qi<0)this.qi=0;
+    const tk=++this.token;this.next(tk)},
+  next(tk){if(tk!==this.token)return;
+    if(this.qi>=this.queue.length){this.cur=-1;this.setState('idle');this.onVerse&&this.onVerse(-1,true);return}
+    const item=this.queue[this.qi];const u=new SpeechSynthesisUtterance(item.text.replace(/（[^）]*）/g,''));
+    u.lang=BB_LANGS[BB.lang].speech;u.rate=BB.rate;u.pitch=1;const v=this.pick(BB.lang);if(v)u.voice=v;
+    let started=false;
+    u.onstart=()=>{started=true;if(tk!==this.token)return;this.cur=item.i;this.setState('playing');this.onVerse&&this.onVerse(item.i)};
+    u.onend=()=>{if(tk!==this.token)return;clearTimeout(this.watch);this.qi++;setTimeout(()=>this.next(tk),420)};
+    u.onerror=e=>{if(tk!==this.token)return;clearTimeout(this.watch);if(e&&/canceled|interrupted/.test(e.error||''))return;this.setState('idle');toast('朗读出错：'+(e&&e.error||'未知')+'。可换一个音色或稍后再试')};
+    this.setState('playing');
+    speechSynthesis.speak(u);
+    clearTimeout(this.watch);this.watch=setTimeout(()=>{if(tk===this.token&&!started&&!speechSynthesis.speaking){this.setState('idle');this.voiceWarn(true)}},3500);
+  },
+  pause(){if(this.state==='playing'){speechSynthesis.pause();this.setState('paused')}},
+  resume(){if(this.state==='paused'){speechSynthesis.resume();this.setState('playing');
+      // 安卓 Chrome 偶发 resume 无效：检测
+      const tk=this.token;setTimeout(()=>{if(tk===this.token&&this.state==='playing'&&speechSynthesis.paused){speechSynthesis.cancel();this.next(tk)}},600)}},
+  cancel(silent){this.token++;clearTimeout(this.watch);if(this.supported())try{speechSynthesis.cancel()}catch(e){}if(!silent){this.setState('idle')}},
+  voiceWarn(){const el=$('#bbVoiceWarn');if(el)el.hidden=false},
+  refreshVoiceUI(){const sel=$('#bbVoiceSel');if(!sel)return;const list=this.forLang(BB.lang);
+    sel.innerHTML=`<option value="">自动选择</option>`+list.map(v=>`<option value="${bbEsc(v.name)}" ${BB.voice[BB.lang]===v.name?'selected':''}>${bbEsc(v.name)}（${v.lang}）</option>`).join('');
+    const warn=$('#bbVoiceWarn');if(warn){const none=!this.supported()||(this.loaded&&this.voices.length>0&&!list.length)||(this.loaded&&this.voices.length===0);
+      warn.hidden=!none;
+      const langName={zh:'中文',en:'英文',vi:'越南文'}[BB_LANGS[BB.lang].kind];
+      warn.innerHTML=!this.supported()?'此浏览器不支持语音朗读（Web Speech API）。建议使用 Chrome、Edge 或 Safari 的较新版本。'
+        :`没有检测到可用的<b>${langName}</b>朗读音色。手机（如小米 / 安卓 Chrome）请到「设置 → 更多设置 → 语言与输入法 → 文字转语音输出」，启用系统或 Google 文字转语音引擎并下载${langName}语音包，然后刷新本页。朗读使用浏览器与系统自带音色，效果因设备而异。`}
+  }
+};
+
+/* ---------- 章节过场 ---------- */
+function bbCurtain(c,then){
+  let el=$('#bbCurtain');if(!el){el=document.createElement('div');el.id='bbCurtain';el.className='bb-curtain';document.body.appendChild(el)}
+  el.innerHTML=`<div class="t"><div class="c bb-cal">${bbBookName(c,'cuv-simp')} ${c.chapter}</div><div class="e">${bbEsc(bbBookName(c,'kjv'))} ${c.chapter}</div></div>`;
+  el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
+  const d=bbReduced()?500:1150;setTimeout(then,d);setTimeout(()=>el.classList.remove('go'),bbReduced()?1300:2500);
+}
+
+/* ---------- 公共框架 ---------- */
+function bbShell(inner,theme,cls=''){
+  return `<div class="bb ${cls}" id="bbRoot" data-theme="${theme}">
+    <canvas class="bb-fx" id="bbFx" aria-hidden="true"></canvas>
+    <div class="bb-rays" aria-hidden="true"></div>
+    <div class="bb-glassfx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bb-glowtop" aria-hidden="true"></div>
+    <div class="bb-vig" aria-hidden="true"></div>
+    <div class="bb-in">${inner}</div>
+  </div>`;
+}
+function bbTopbar(back){
+  return `<div class="bb-top">${back?`<a class="bb-back" href="${back[0]}">← ${back[1]}</a>`:''}<span class="sp"></span>
+    <div class="bb-seg" title="译本">${Object.entries(BB_LANGS).map(([k,l])=>`<button data-bblang="${k}" class="${BB.lang===k?'on':''}">${l.short}</button>`).join('')}</div>
+  </div>`;
+}
+function bbCredit(){
+  return `<div class="bb-credit">经文来源与许可：中文和合本（简体，1919）、King James Version、World English Bible、越南文 Cadman 译本（1934）均为公有领域（KJV 在英国境内为皇家版权）。文本取自 bible-api.com（数据源自 seven1m/open-bibles 公有领域圣经库），demo 已把这 6 章内联，断网也能阅读；「在线校验」按钮会实时从 bible-api.com 读取并比对。背景音乐由浏览器 Web Audio 现场合成，没有使用任何音频文件。朗读使用浏览器 / 系统自带语音。${asked('q33')}</div>`;
+}
+
+/* ---------- 圣经大厅 ---------- */
+function pgBibleHome(){
+  const c0=bbChap('gen1');
+  const books=BIBLE_CHAPTERS.map(c=>`<a class="bb-book m-${c.mood}" href="#/bible/read/${c.id}" data-bbgo="${c.id}">
+      <span class="arch"></span><div class="m">${BB_MOOD_LABEL[c.mood]}</div>
+      <div class="zh bb-cal">${bbBookName(c,'cuv-simp')} ${c.chapter}</div>
+      <div class="ln">${bbEsc(bbLine(c,BB.lang))}</div>
+      <div class="mu">♪ ${BibleMusic.profiles[c.mood].name.split(' · ')[1]}氛围</div></a>`).join('');
+  const dv=bbDaily();
+  return bbShell(`
+    ${bbTopbar(['#/','圣爱殿堂'])}
+    <div class="bb-hero">
+      <span class="cross">${ic('cross',34,1.2)}</span>
+      <div class="bb-eyebrow">Holy Scripture · Kinh Thánh</div>
+      <div><span class="bb-title bb-cal">圣经</span><span class="bb-brush"></span></div>
+      <div class="bb-sub">Thy word is a lamp unto my feet, and a light unto my path. — Psalm 119:105</div>
+      <div class="bb-hero-cta">
+        <a class="bb-btn gold" href="#/bible/read/gen1" data-bbgo="gen1">${ic('book',18)} 开始阅读 · 创世记 1</a>
+        <a class="bb-btn" href="#/bible/meditate/psa23">默想 · 诗篇 23</a>
+        <a class="bb-btn" href="#/bible/daily">每日经文卡</a>
+      </div>
+    </div>
+    <div class="bb-sec">
+      <div class="bb-h"><h2>精选章节</h2><span class="en">Six chapters · demo</span></div>
+      <div class="bb-books">${books}</div>
+      <p class="bb-live">demo 收录 6 章：创世记 1、诗篇 23、诗篇 46、约翰福音 1、约翰福音 3、哥林多前书 13，每章 4 个译本。正式版接入完整圣经。</p>
+    </div>
+    <div class="bb-sec">
+      <div class="bb-h"><h2>今日经文</h2><span class="en">Verse of the Day</span></div>
+      ${bbDailyCard(dv)}
+    </div>
+    <div class="bb-sec">
+      <div class="bb-h"><h2>沉浸主题</h2><span class="en">Atmosphere</span></div>
+      <div class="bb-panel"><div class="bb-themes">${BB_THEMES.map(([k,n])=>`<button class="bb-theme ${BB.theme===k?'on':''}" data-bbtheme="${k}"><i class="t-${k}"></i>${n}</button>`).join('')}</div>
+      <p class="bb-live" style="text-align:left">星空、圣光、教堂彩窗光影、金色粒子，另有适合白天阅读的羊皮卷。系统开启「减少动态效果」时，粒子与动画会自动静止。</p></div>
+    </div>
+    <div class="bb-sec">
+      <div class="bb-h"><h2>音乐与朗读</h2><span class="en">Music · Voice</span></div>
+      <div class="bb-panel" style="font-size:13.5px;line-height:1.9;color:var(--bb-soft)">
+        <div>♪ 四种氛围音乐按书卷自动切换：<b style="color:var(--bb-ink)">创世 · 宏大</b>（管风琴与钟声）、<b style="color:var(--bb-ink)">诗篇 · 安宁</b>（和声垫与竖琴拨弦）、<b style="color:var(--bb-ink)">福音 · 温暖</b>、<b style="color:var(--bb-ink)">书信 · 恩典</b>。全部由浏览器现场合成，默认关闭，点开才播放。${asked('q35')}</div>
+        <div>🔊 语音朗读按所选译本自动挑选对应语言的音色，可暂停、调速、换音色。${asked('q34')}</div>
+      </div>
+    </div>
+    ${bbCredit()}
+  `,BB.theme);
+}
+
+/* ---------- 每日经文 ---------- */
+const BB_DAILY=[['gen1',3],['psa23',1],['jhn3',16],['1co13',13],['psa46',10],['jhn1',5],['psa23',4],['1co13',4],['jhn1',14],['gen1',27],['psa46',1],['jhn3',17],['psa23',6],['1co13',7]];
+function bbDaily(){const d=new Date();const i=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%BB_DAILY.length;const [id,v]=BB_DAILY[i];return{c:bbChap(id),v}}
+function bbVerseText(c,l,v){let t=bbVerses(c,l)[v-1]||'';if(l==='cuv-simp')t=t.replace(/^（[^）]*）/,'');return t}
+function bbDailyCard(dv){
+  const c=dv.c,l=BB.lang;
+  return `<div class="bb-daily">
+    <div class="q">「${bbEsc(bbVerseText(c,l,dv.v))}」</div>
+    <div class="r">${bbEsc(bbRef(c,l,dv.v))} · ${BB_LANGS[l].tag}</div>
+    <div class="bb-daily-actions">
+      <button class="bb-btn gold sm" data-bbshare="${c.id}|${dv.v}">生成分享图</button>
+      <a class="bb-btn sm" href="#/bible/read/${c.id}?v=${dv.v}">在圣经中阅读</a>
+      <a class="bb-btn sm" href="#/bible/meditate/${c.id}?v=${dv.v}">默想这节</a>
+    </div></div>`;
+}
+function pgBibleDaily(){
+  const dv=bbDaily();
+  return bbShell(`${bbTopbar(['#/bible','圣经'])}
+    <div class="bb-chap-head"><div class="bk bb-cal">每日经文</div><div class="ln">${new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'})} · 示例轮换</div></div>
+    <div class="bb-sec">${bbDailyCard(dv)}</div>
+    <p class="bb-live">分享图在本机浏览器里生成，不会上传。正式版可按教会节期编排每日经文。</p>${bbCredit()}`,BB.theme);
+}
+
+/* ---------- 阅读页 ---------- */
+let bbReadCur=null;
+function pgBibleRead(id,q){
+  const c=bbChap(id);bbReadCur=c.id;
+  const l=BB.lang,par=BB.par&&BB.par!==l?BB.par:null;
+  const vs=bbVerses(c,l);
+  const rows=vs.map((t,i)=>{
+    const n=i+1;let p='';
+    if(par){const pt=bbVerses(c,par)[i];p=pt?`<span class="p ${BB_LANGS[par].kind==='en'?'en':''}"><span class="pl">${BB_LANGS[par].tag}</span>${bbEsc(pt)}</span>`:''}
+    return `<button class="bb-v" data-bv="${n}"><span class="n">${n}</span>${bbEsc(t)}${p}</button>`}).join('');
+  const i=bbIdx(c.id),prev=BIBLE_CHAPTERS[i-1],next=BIBLE_CHAPTERS[i+1];
+  return bbShell(`
+    ${bbTopbar(['#/bible','圣经'])}
+    <div class="bb-chaps" title="选择章节">${BIBLE_CHAPTERS.map(x=>`<button data-bbgo="${x.id}" class="${x.id===c.id?'on':''}">${bbBookName(x,'cuv-simp')}<small>${x.chapter}</small></button>`).join('')}</div>
+    <div class="bb-top">
+      <span class="small" style="color:var(--bb-soft);font-size:12px">对照</span>
+      <div class="bb-seg"><button data-bbpar="" class="${!par?'on':''}">单语</button>${Object.entries(BB_LANGS).filter(([k])=>k!==l).map(([k,x])=>`<button data-bbpar="${k}" class="${par===k?'on':''}">+ ${x.short}</button>`).join('')}</div>
+      <span class="sp"></span>
+      <a class="bb-chip" href="#/bible/meditate/${c.id}">🕯 默想模式</a>
+    </div>
+    <div class="bb-chap-head" id="bbChapHead">
+      <div class="bk bb-cal">${bbBookName(c,'cuv-simp')}</div>
+      <div class="no">第 ${c.chapter} 章 · CHAPTER ${c.chapter}</div>
+      <div class="ln">${bbEsc(bbLine(c,l))}</div>
+      <div class="tr">${BB_LANGS[l].name}${par?' ｜ 对照：'+BB_LANGS[par].name:''}</div>
+    </div>
+    <div class="bb-orn">${ic('cross',16,1.4)}</div>
+    <div class="bb-verses" id="bbVerses">${rows}</div>
+    <div class="bb-live" id="bbLiveNote"></div>
+    <div style="text-align:center;margin-top:8px"><button class="bb-chip" id="bbLiveBtn">↻ 在线校验：从 bible-api.com 实时读取本章</button></div>
+    <div class="bb-chapnav">
+      ${prev?`<a class="bb-btn sm" href="#/bible/read/${prev.id}" data-bbgo="${prev.id}">← ${bbBookName(prev,'cuv-simp')} ${prev.chapter}</a>`:'<span></span>'}
+      ${next?`<a class="bb-btn sm" href="#/bible/read/${next.id}" data-bbgo="${next.id}">${bbBookName(next,'cuv-simp')} ${next.chapter} →</a>`:'<span></span>'}
+    </div>
+    ${bbCredit()}
+  `,BB.theme)+bbDock(c);
+}
+function bbDock(c){
+  const mood=BibleMusic.profiles[c?c.mood:'psalm'];
+  return `<div class="bb-dock" id="bbDock">
+    <div class="row">
+      <button class="bb-play" id="bbPlay" aria-label="朗读">${bbIcon('play')}</button>
+      <button class="bb-ico" id="bbStop" aria-label="停止">${bbIcon('stop')}</button>
+      <div class="bb-dinfo"><div class="a" id="bbDTitle"><span class="bb-wave" id="bbWave"><i></i><i></i><i></i><i></i></span>${c?bbRef(c,'cuv-simp'):'圣经'}</div><div class="b" id="bbDSub">点 ▶ 开始朗读 · ${BB_LANGS[BB.lang].short}</div></div>
+      <button class="bb-ico ${BibleMusic.enabled?'on':''}" id="bbMusic" aria-label="背景音乐" title="背景音乐">${bbIcon('music')}</button>
+      <button class="bb-ico" id="bbMore" aria-label="更多设置">${bbIcon('sliders')}</button>
+    </div>
+    <div class="more">
+      <div class="bb-ctl">
+        <label>朗读语速 <span id="bbRateV">${BB.rate.toFixed(2)}×</span></label><input type="range" id="bbRate" min="0.5" max="1.5" step="0.05" value="${BB.rate}">
+        <label>朗读音色</label><select id="bbVoiceSel"><option value="">自动选择</option></select>
+        <label>背景音乐</label><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button class="bb-chip ${BibleMusic.enabled?'on':''}" id="bbMusic2">${BibleMusic.enabled?'♪ 音乐开':'♪ 开启音乐'}</button><span style="font-size:11.5px;color:rgba(246,238,220,.7)">本卷氛围：${mood.name}</span></div>
+        <label>音乐音量 <span id="bbVolV">${Math.round(BB.musicVol*100)}%</span></label><input type="range" id="bbVol" min="0" max="1" step="0.02" value="${BB.musicVol}">
+        <label>沉浸主题</label><div style="display:flex;gap:6px;flex-wrap:wrap">${BB_THEMES.map(([k,n])=>`<button class="bb-chip ${BB.theme===k?'on':''}" data-bbtheme="${k}">${n}</button>`).join('')}</div>
+      </div>
+      <div class="bb-warn" id="bbVoiceWarn" hidden></div>
+      <div class="bb-note">背景音乐：Web Audio 现场合成（${mood.desc}），无音频文件、不涉及版权。朗读：浏览器 Web Speech API，使用设备自带音色。</div>
+    </div>
+  </div>`;
+}
+function bbIcon(k){
+  const s={play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',pause:'<path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',
+    music:'<path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/>',
+    sliders:'<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="7" r="2" fill="#0c0c10" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="12" r="2" fill="#0c0c10" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="17" r="2" fill="#0c0c10" stroke="currentColor" stroke-width="1.6"/>'};
+  return `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">${s[k]}</svg>`;
+}
+
+/* ---------- 默想模式 ---------- */
+const BBMed={c:null,i:0,timer:null,phase:null,auto:true,hold:9};
+function pgBibleMeditate(id,q){
+  const c=bbChap(id);BBMed.c=c;BBMed.i=Math.max(0,Math.min(bbVerses(c,BB.lang).length-1,(+(q&&q.v)||1)-1));
+  return bbShell(`
+    ${bbTopbar(['#/bible/read/'+c.id,bbBookName(c,'cuv-simp')+' '+c.chapter])}
+    <div class="bb-chap-head" style="padding-top:4px"><div class="no" style="animation-delay:.3s">默想 · MEDITATIO</div><div class="ln">${bbEsc(bbRef(c,BB.lang))} · ${BB_LANGS[BB.lang].tag}</div></div>
+    <div class="bb-breath run" id="bbBreath"><span class="ring"></span><span class="ring r2"></span><span class="orb"></span><span class="ph" id="bbBreathPh">吸气</span></div>
+    <div class="bb-mv" id="bbMv"></div>
+    <div class="bb-dots" id="bbDots">${bbVerses(c,BB.lang).map((_,i)=>`<i class="${i===BBMed.i?'on':''}"></i>`).join('')}</div>
+    <div class="bb-med-ctl">
+      <button class="bb-btn sm" id="bbMPrev">上一节</button>
+      <button class="bb-btn gold sm" id="bbMAuto">暂停自动</button>
+      <button class="bb-btn sm" id="bbMNext">下一节</button>
+    </div>
+    <div class="bb-med-ctl">
+      <button class="bb-chip ${BibleMusic.enabled?'on':''}" id="bbMusic">♪ 背景音乐：${BibleMusic.profiles[c.mood].name}</button>
+      <button class="bb-chip" id="bbMRead">🔊 朗读本节</button>
+      <label class="bb-chip">停留 <select id="bbMHold" style="background:transparent;border:0;color:inherit"><option value="6">6 秒</option><option value="9" selected>9 秒</option><option value="15">15 秒</option></select></label>
+    </div>
+    <p class="bb-live">每一节经文缓缓亮起，随后留一段安静的空白，配合呼吸：吸气 4 秒、停留 1 秒、呼气 5 秒。</p>
+  `,BB.theme,'bb-med');
+}
+function bbMedRender(first){
+  const c=BBMed.c,l=BB.lang,mv=$('#bbMv');if(!mv||!c)return;
+  const show=()=>{
+    const t=bbVerseText(c,l,BBMed.i+1);
+    let units=BB_LANGS[l].kind==='zh'?[...t]:t.split(/(\s+)/);
+    units=units.reduce((acc,u)=>{if(acc.length&&/^[，。、；：？！”’）.,;:?!」』]$/.test(u))acc[acc.length-1]+=u;else acc.push(u);return acc},[]);
+    let k=units.filter(u=>!/^\s+$/.test(u)).length;const html=bbEsc(t);
+    const par=BB.par&&BB.par!==l?bbVerses(c,BB.par)[BBMed.i]:null;
+    mv.innerHTML=`<div class="t">${html}</div>${par?`<div class="p">${bbEsc(par)}</div>`:''}<div class="r">${bbEsc(bbRef(c,l,BBMed.i+1))}</div>`;
+    mv.classList.remove('hide');
+    const tt=$('.t',mv);tt.classList.remove('lit');requestAnimationFrame(()=>requestAnimationFrame(()=>tt.classList.add('lit')));
+    $$('#bbDots i').forEach((d,i)=>d.classList.toggle('on',i===BBMed.i));
+    bbMedSchedule(k*90);
+  };
+  if(first||bbReduced()){show()}else{mv.classList.add('hide');setTimeout(show,1200)}
+}
+function bbMedSchedule(revealMs){
+  clearTimeout(BBMed.timer);if(!BBMed.auto)return;
+  const total=revealMs+(bbReduced()?3000:BBMed.hold*1000);
+  BBMed.timer=setTimeout(()=>{
+    const n=bbVerses(BBMed.c,BB.lang).length;
+    if(BBMed.i<n-1){BBMed.i++;bbMedRender()}else{const mv=$('#bbMv');if(mv){mv.classList.add('hide');setTimeout(()=>{mv.innerHTML=`<div class="t bb-cal" style="font-size:44px">阿们</div><div class="r">愿你把这段话存在心里</div>`;mv.classList.remove('hide')},1200)}}
+  },total);
+}
+function bbBreathLoop(){
+  clearInterval(BBMed.phase);const ph=$('#bbBreathPh');if(!ph)return;const seq=[['吸气',4000],['停留',1000],['呼气',5000]];let i=0;
+  const step=()=>{ph.textContent=seq[i][0];i=(i+1)%seq.length;BBMed.phase=setTimeout(step,seq[i===0?2:i-1][1])};step();
+}
+
+/* ---------- 分享图 ---------- */
+function bbShare(id,v){
+  const c=bbChap(id),l=BB.lang;
+  let m=$('#bbModal');if(!m){m=document.createElement('div');m.id='bbModal';m.className='bb-modal';document.body.appendChild(m)}
+  const W=1080,H=1620;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0A1020');g.addColorStop(.55,'#0B0E18');g.addColorStop(1,'#05060A');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const glow=x.createRadialGradient(W/2,260,20,W/2,260,700);glow.addColorStop(0,'rgba(255,226,150,.35)');glow.addColorStop(1,'rgba(255,226,150,0)');x.fillStyle=glow;x.fillRect(0,0,W,H);
+  let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  for(let i=0;i<160;i++){x.fillStyle=`rgba(255,246,225,${.2+rnd()*.7})`;x.beginPath();x.arc(rnd()*W,rnd()*H,rnd()*2.2+.4,0,6.283);x.fill()}
+  // 拱门线
+  x.strokeStyle='rgba(230,196,120,.45)';x.lineWidth=3;x.beginPath();x.moveTo(150,1320);x.lineTo(150,560);x.arc(W/2,560,390,Math.PI,0);x.lineTo(930,1320);x.stroke();
+  x.strokeStyle='rgba(230,196,120,.18)';x.lineWidth=2;x.beginPath();x.moveTo(180,1320);x.lineTo(180,570);x.arc(W/2,570,360,Math.PI,0);x.lineTo(900,1320);x.stroke();
+  // 十字
+  x.fillStyle='#E6C478';x.fillRect(W/2-6,150,12,120);x.fillRect(W/2-42,186,84,12);
+  x.textAlign='center';
+  x.fillStyle='#E6C478';x.font='500 34px "Cormorant Garamond", serif';x.fillText('VERSE OF THE DAY · 每日经文',W/2,340);
+  const t=bbVerseText(c,l,v);const kind=BB_LANGS[l].kind;
+  x.fillStyle='#FBF3DF';x.font=kind==='zh'?'56px "Noto Serif SC", serif':'52px "Cormorant Garamond", Georgia, serif';
+  const lines=bbWrap(x,(kind==='zh'?'「':'“')+t+(kind==='zh'?'」':'”'),700);
+  const lh=kind==='zh'?96:80;let y=620+Math.max(0,(6-lines.length))*30;
+  lines.forEach(s=>{x.fillText(s,W/2,y);y+=lh});
+  x.fillStyle='#E6C478';x.font='40px "Noto Serif SC", serif';x.fillText(bbRef(c,l,v)+' · '+BB_LANGS[l].tag,W/2,Math.max(y+40,1180));
+  x.strokeStyle='rgba(230,196,120,.5)';x.beginPath();x.moveTo(W/2-160,1380);x.lineTo(W/2+160,1380);x.stroke();
+  x.fillStyle='#F6EEDC';x.font='54px "Ma Shan Zheng", "Noto Serif SC", serif';x.fillText('圣爱工坊',W/2,1470);
+  x.fillStyle='rgba(246,238,220,.6)';x.font='26px "Cormorant Garamond", serif';x.fillText('AGAPE WORKSHOP · 示例分享卡',W/2,1520);
+  const url=cv.toDataURL('image/png');
+  m.innerHTML=`<div class="box"><img src="${url}" alt="每日经文分享图">
+    <div class="acts"><a class="bb-btn gold sm" download="圣爱工坊-每日经文-${c.id}-${v}.png" href="${url}">保存图片</a>
+    <button class="bb-btn sm" id="bbShareClose">关闭</button></div>
+    <p class="bb-note" style="text-align:center">手机上也可以长按图片保存。分享图只在本机生成。</p></div>`;
+  m.classList.add('open');$('#bbShareClose').onclick=()=>m.classList.remove('open');m.onclick=e=>{if(e.target===m)m.classList.remove('open')};
+}
+function bbWrap(x,text,maxW){
+  const zh=/[\u4e00-\u9fff]/.test(text);let units=zh?[...text]:text.split(' ');const out=[];let line='';
+  units=units.reduce((acc,u)=>{if(acc.length&&/^[，。、；：？！”’）.,;:?!」』]$/.test(u))acc[acc.length-1]+=u;else acc.push(u);return acc},[]);
+  for(const u of units){const test=line?(zh?line+u:line+' '+u):u;if(x.measureText(test).width>maxW&&line){out.push(line);line=u}else line=test}
+  if(line)out.push(line);return out;
+}
+
+/* ---------- 在线校验 ---------- */
+async function bbLiveCheck(c){
+  const note=$('#bbLiveNote');if(!note)return;note.textContent='正在从 bible-api.com 读取…';
+  try{
+    const r=await fetch(`https://bible-api.com/data/${BB.lang}/${c.book}/${c.chapter}`,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();    const lv=(d.verses||[]).map(v=>String(v.text).split(/\s+/).join(' ').trim());const loc=bbVerses(c,BB.lang).map(s=>s.trim());
+    const same=lv.length===loc.length&&lv.every((s,i)=>s===loc[i]);
+    note.innerHTML=`✓ 已从 bible-api.com 实时读取 ${bbEsc(BB_LANGS[BB.lang].name)} ${bbEsc(bbBookName(c,BB.lang))} ${c.chapter}，共 ${lv.length} 节；与 demo 内联文本${same?'<b>完全一致</b>':'有差异（以在线版本为准，见下）'}。`;
+    if(!same){const box=$('#bbVerses');lv.forEach((s,i)=>{const el=box.querySelector(`[data-bv="${i+1}"]`);if(el&&loc[i]!==s){el.insertAdjacentHTML('beforeend',`<span class="p"><span class="pl">在线</span>${bbEsc(s)}</span>`)}})}
+  }catch(e){note.textContent='在线读取失败（'+e.message+'）。demo 使用内联经文，不受影响。'}
+}
+
+/* ---------- 交互绑定 ---------- */
+let bbLastPath=null;
+function bbHighlight(i,done){
+  $$('.bb-v').forEach(el=>{const n=+el.dataset.bv;const on=n===i;if(on&&!el.classList.contains('now')){el.classList.remove('lit');void el.offsetWidth;el.classList.add('lit')}el.classList.toggle('now',on)});
+  const sub=$('#bbDSub'),play=$('#bbPlay'),wave=$('#bbWave');
+  if(done){if(sub)sub.textContent='本章朗读完毕';}
+  else if(i>0&&sub){const c=bbChap(bbReadCur);sub.textContent=`正在朗读 第 ${i} 节 · ${BB_LANGS[BB.lang].short}`}
+  const el=$(`.bb-v[data-bv="${i}"]`);if(el&&i>0){const r=el.getBoundingClientRect();if(r.top<90||r.bottom>window.innerHeight-150)el.scrollIntoView({block:'center',behavior:bbReduced()?'auto':'smooth'})}
+}
+function bbSyncDock(){
+  const play=$('#bbPlay'),wave=$('#bbWave');if(play)play.innerHTML=bbIcon(BbTTS.state==='playing'?'pause':'play');
+  if(wave)wave.classList.toggle('on',BbTTS.state==='playing');
+  const m=$('#bbMusic'),m2=$('#bbMusic2');[m,m2].forEach(b=>{if(b)b.classList.toggle('on',BibleMusic.enabled)});if(m2)m2.textContent=BibleMusic.enabled?'♪ 音乐开':'♪ 开启音乐';
+  const sub=$('#bbDSub');if(sub&&BbTTS.state==='paused')sub.textContent='已暂停';
+}
+function bbToggleMusic(mood){
+  if(BibleMusic.enabled){BibleMusic.stop();toast('背景音乐已关闭')}
+  else{if(!BibleMusic.start(mood)){toast('此浏览器不支持 Web Audio');return}BibleMusic.setVolume(BB.musicVol);toast('♪ 背景音乐：'+BibleMusic.profiles[mood].name+'（现场合成）')}
+  bbSyncDock();
+}
+function bbStartRead(from){
+  const c=bbChap(bbReadCur);const vs=bbVerses(c,BB.lang).map((t,i)=>({i:i+1,text:t}));
+  BbTTS.onVerse=bbHighlight;BbTTS.onState=bbSyncDock;
+  BbTTS.speak(vs,from||1);
+  bbSyncDock();
+}
+function bindBible(a,b,id,q){
+  if(a!=='bible'){return}
+  BbFx.mount($('#bbFx'),BB.theme);
+  // 语言 / 对照 / 主题
+  $$('[data-bblang]').forEach(btn=>btn.onclick=()=>{if(BB.lang===btn.dataset.bblang)return;BbTTS.cancel();BB.lang=btn.dataset.bblang;if(BB.par===BB.lang)BB.par=null;bbSave();bbRerender()});
+  $$('[data-bbpar]').forEach(btn=>btn.onclick=()=>{BB.par=btn.dataset.bbpar||null;bbSave();bbRerender()});
+  $$('[data-bbtheme]').forEach(btn=>btn.onclick=()=>{BB.theme=btn.dataset.bbtheme;bbSave();const r=$('#bbRoot');if(r)r.dataset.theme=BB.theme;BbFx.mount($('#bbFx'),BB.theme);
+    $$('[data-bbtheme]').forEach(x=>x.classList.toggle('on',x.dataset.bbtheme===BB.theme))});
+  // 章节切换过场
+  $$('[data-bbgo]').forEach(el=>el.addEventListener('click',e=>{
+    const to=el.dataset.bbgo;const {parts}=parse();
+    if(parts[1]==='read'&&parts[2]&&parts[2]!==to){e.preventDefault();BbTTS.cancel();bbCurtain(bbChap(to),()=>{location.hash='#/bible/read/'+to})}
+  }));
+  // 分享
+  $$('[data-bbshare]').forEach(btn=>btn.onclick=()=>{const [id,v]=btn.dataset.bbshare.split('|');document.fonts&&document.fonts.ready?document.fonts.ready.then(()=>bbShare(id,+v)):bbShare(id,+v)});
+  if(b==='read'){
+    const c=bbChap(id);bbReadCur=c.id;
+    BibleMusic.setMood(c.mood);
+    BbTTS.onVerse=bbHighlight;BbTTS.onState=bbSyncDock;
+    $$('.bb-v').forEach(el=>el.onclick=()=>{bbStartRead(+el.dataset.bv)});
+    const play=$('#bbPlay');if(play)play.onclick=()=>{
+      if(BbTTS.state==='playing')BbTTS.pause();else if(BbTTS.state==='paused')BbTTS.resume();else bbStartRead(BbTTS.cur>0?BbTTS.cur:1);bbSyncDock()};
+    const st=$('#bbStop');if(st)st.onclick=()=>{BbTTS.cancel();bbHighlight(-1);const sub=$('#bbDSub');if(sub)sub.textContent='点 ▶ 开始朗读 · '+BB_LANGS[BB.lang].short;bbSyncDock()};
+    const more=$('#bbMore');if(more)more.onclick=()=>$('#bbDock').classList.toggle('open');
+    const live=$('#bbLiveBtn');if(live)live.onclick=()=>bbLiveCheck(c);
+    if(q&&q.v){setTimeout(()=>{const el=$(`.bb-v[data-bv="${+q.v}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('now')}},700)}
+  }
+  // 音乐与设置（阅读 / 默想共用）
+  $$('#bbMusic,#bbMusic2').forEach(btn=>btn.onclick=()=>{const c=b==='meditate'?BBMed.c:bbChap(bbReadCur);bbToggleMusic(c?c.mood:'psalm')});
+  const rate=$('#bbRate');if(rate)rate.oninput=()=>{BB.rate=+rate.value;$('#bbRateV').textContent=BB.rate.toFixed(2)+'×';bbSave()};
+  const vol=$('#bbVol');if(vol)vol.oninput=()=>{BB.musicVol=+vol.value;BibleMusic.setVolume(BB.musicVol);$('#bbVolV').textContent=Math.round(BB.musicVol*100)+'%';bbSave()};
+  const vs=$('#bbVoiceSel');if(vs)vs.onchange=()=>{BB.voice[BB.lang]=vs.value;bbSave();if(BbTTS.state!=='idle')bbStartRead(BbTTS.cur>0?BbTTS.cur:1)};
+  BbTTS.refreshVoiceUI();
+  if(b==='meditate'){
+    bbMedRender(true);bbBreathLoop();
+    $('#bbMPrev').onclick=()=>{if(BBMed.i>0){BBMed.i--;bbMedRender()}};
+    $('#bbMNext').onclick=()=>{if(BBMed.i<bbVerses(BBMed.c,BB.lang).length-1){BBMed.i++;bbMedRender()}};
+    $('#bbMAuto').onclick=e=>{BBMed.auto=!BBMed.auto;e.target.textContent=BBMed.auto?'暂停自动':'继续自动';if(BBMed.auto)bbMedSchedule(0);else clearTimeout(BBMed.timer)};
+    $('#bbMHold').onchange=e=>{BBMed.hold=+e.target.value};
+    $('#bbMRead').onclick=()=>{const c=BBMed.c;BbTTS.onVerse=null;BbTTS.speak([{i:BBMed.i+1,text:bbVerseText(c,BB.lang,BBMed.i+1)}],BBMed.i+1)};
+  }
+}
+function bbRerender(){const {q}=parse();q.keep=1;const h=location.hash.split('?')[0];history.replaceState(null,'',h+'?'+new URLSearchParams(q));route()}
+
+/* ===== AI 牧者（AI 灵修陪伴）：脚本化虚拟聊天 ===== */
+const AI_PERSONAS=[
+  {id:'yl',name:'以利亚牧者',style:'沉稳 · 重经文',tone:'#2E473B',desc:'说话稳重，喜欢带你回到圣经原文的处境里。',ico:'book'},
+  {id:'yd',name:'友弟德姊妹',style:'温柔 · 善于倾听',tone:'#6B4A2A',desc:'先听你说完，再轻轻回应，适合倾诉心事。',ico:'dove'},
+  {id:'tm',name:'提摩太弟兄',style:'年轻 · 鼓励陪伴',tone:'#3F5E4E',desc:'语气亲切，像同行的弟兄，陪你一起祷告。',ico:'olive'}
+];
+const AI_1J19={ref:'《约翰一书》1:9',text:'我们若认自己的罪，神是信实的，是公义的，必要赦免我们的罪，洗净我们一切的不义。',link:'#/bible'};
+const AI_SCENES={
+  confess:{name:'认罪',keys:/认罪|悔改|犯罪|犯了|罪|亏欠|对不起神|堕落|撒谎|说谎|骂人|恨|嫉妒|淫|色情|偷窃|贪|懊悔|后悔|沉迷|瘾/,
+    reply:{yl:'谢谢你愿意把这件事带到神面前。圣经没有叫我们躲藏，而是邀请我们来到施恩座前。<br>请留意：我是 AI，不能施行告解圣事，也不能宣告你的罪得赦免。赦免是神自己的应许，圣经这样说：',
+      yd:'谢谢你愿意说出来。承认，本身就是回转向神的一步。我只是 AI 陪伴，不能替神赦免你，但我想陪你一起，按着神的应许来祷告：',
+      tm:'弟兄姊妹，愿意承认不容易。我们不用自己背着它。我是 AI，不能宣告赦罪，但神的话给了我们确据：'},
+    verse:AI_1J19,after:'如果你愿意，我们可以一起做一段认罪祷告。若这件事也伤到了别人，也可以考虑之后找一位真人牧师谈谈修复的路。',pray:1},
+  anxiety:{name:'焦虑',keys:/焦虑|担心|害怕|恐惧|压力|睡不着|失眠|紧张|不安|忧虑|烦|迷茫|慌/,
+    reply:{yl:'我听见你心里的重担了。圣经里很多人也曾忧虑，他们被邀请把所要的告诉神：',yd:'辛苦了。你可以慢慢说，不用整理好才开口。有一句话我想陪你一起读：',tm:'先深呼吸一下。你不是一个人在扛。我们一起看看这句话：'},
+    verse:{ref:'《腓立比书》4:6-7',text:'应当一无挂虑，只要凡事借着祷告、祈求，和感谢，将你们所要的告诉神。神所赐出人意外的平安必在基督耶稣里保守你们的心怀意念。',link:'#/bible'},
+    after:'要不要一起把这件让你不安的事交托给神？',pray:1},
+  thanks:{name:'感恩',keys:/感恩|感谢|谢谢神|蒙福|喜乐|开心|好消息|顺利|赞美/,
+    reply:{yl:'感恩是记念神作为的方式。让我们一起数算：',yd:'真为你高兴！愿意把这份喜乐说出来，也是一种敬拜。',tm:'太好了！我们一起把感谢献给神吧：'},
+    verse:{ref:'《帖撒罗尼迦前书》5:16-18',text:'要常常喜乐，不住地祷告，凡事谢恩；因为这是神在基督耶稣里向你们所定的旨意。',link:'#/bible'},
+    after:'要不要一起献上一段感恩祷告？',pray:1},
+  family:{name:'为家人祷告',keys:/家人|父亲|母亲|爸爸|妈妈|孩子|儿子|女儿|丈夫|妻子|老公|老婆|父母|家里|家庭|弟兄|姊妹的病/,
+    reply:{yl:'把家人带到神面前，是很宝贵的代祷。圣经劝我们：',yd:'家人的事常常最牵动心。你愿意多说说他们现在的情况吗？我们可以一起为他们祷告。',tm:'我们一起为你的家人守望。'},
+    verse:{ref:'《以弗所书》4:32',text:'并要以恩慈相待，存怜悯的心，彼此饶恕，正如神在基督里饶恕了你们一样。',link:'#/bible'},
+    after:'如果你也想请更多肢体一起代祷，可以到代祷广场发起一则代祷请求。',pray:1,plaza:1},
+  explain:{name:'解经',keys:/解经|什么意思|解释|含义|约翰福音|诗篇|创世记|哥林多|这段经文|经文|3:16|重生|尼哥底母/,
+    reply:{yl:'我们试着把经文放回它的背景里来读。以《约翰福音》3:16 为例：耶稣在夜间对尼哥底母讲「重生」，接着说出神爱世人、赐下独生子：',
+      yd:'好，我们一起慢慢读。比如《约翰福音》3:16，重点不只是「相信」，更是「神先爱了」：',
+      tm:'来，我们一起看《约翰福音》3 章，尼哥底母夜里来找耶稣的那一段：'},
+    verse:{ref:'《约翰福音》3:16',text:'神爱世人，甚至将他的独生子赐给他们，叫一切信他的，不至灭亡，反得永生。',link:'#/bible/read/jhn3?v=16'},
+    after:'以上是 demo 预设的讲解示例。正式版可由大模型生成，并建议经牧者审核。你可以点「在圣经中阅读」看上下文，或进入默想模式。',bible:1}
+};
+const AI_DEFAULT={yl:'平安。我在这里。你可以把心里的事告诉我：认罪、焦虑、感恩、为家人祷告，或者一起读一段经文都可以。',
+  yd:'平安。不用急，你想从哪里说起都可以，我在这里听。',tm:'平安！今天过得怎么样？有什么想一起祷告或一起读的吗？'};
+const AI_PRAYERS={
+  confess:{yl:'圣洁的天父，我来到祢面前，承认我的罪和亏欠。求祢按祢的应许赦免我，洗净我，赐我回转的力量，也帮助我与人和好。奉主耶稣基督的名祷告，阿们。',
+    yd:'亲爱的天父，我把心里隐藏的事带到祢面前。谢谢祢不丢弃愿意回转的人。求祢赦免我，医治我，让我重新行走在祢的光中。奉主耶稣的名，阿们。',
+    tm:'天父，我承认我做错了。求祢赦免我，更新我的心，赐我勇气去改正、去弥补。谢谢祢的怜悯。奉主耶稣的名，阿们。'},
+  anxiety:'慈爱的天父，我把心中的忧虑和不安交在祢手中。求祢赐下出人意外的平安，保守我的心怀意念，让我知道祢与我同在。奉主耶稣基督的名祷告，阿们。',
+  thanks:'恩惠的天父，我感谢祢的看顾和供应。求祢让我不忘祢的恩典，也让我成为别人的祝福。荣耀都归给祢。奉主耶稣基督的名祷告，阿们。',
+  family:'天父，我把我的家人交托给祢。求祢看顾他们的身体和心灵，赐下合一、饶恕与平安，也帮助我以恩慈待他们。奉主耶稣基督的名祷告，阿们。',
+  explain:'主啊，求祢开我的眼睛，使我看出祢话语中的奇妙。愿祢的话成为我脚前的灯、路上的光。奉主耶稣基督的名祷告，阿们。',
+  default:'天父，谢谢祢愿意听我的祷告。求祢引导我前面的路，赐我平安。奉主耶稣基督的名祷告，阿们。'
+};
+const AI_ABUSE_RE=/虐待|家暴|被打|挨打|性侵|性暴力|猥亵|molest|abuse|打我|伤害我/;
+const AI=(()=>{let s={};try{s=JSON.parse(sessionStorage.getItem('agape_ai_v1')||'{}')}catch(e){}
+  return {persona:s.persona||'yl',burn:!!s.burn,msgs:Array.isArray(s.msgs)?s.msgs:[],lastScene:s.lastScene||'default',busy:false,
+    save(){try{if(this.burn)sessionStorage.removeItem('agape_ai_v1');else sessionStorage.setItem('agape_ai_v1',JSON.stringify({persona:this.persona,burn:this.burn,msgs:this.msgs,lastScene:this.lastScene}))}catch(e){}}}})();
+const aiPersona=()=>AI_PERSONAS.find(p=>p.id===AI.persona)||AI_PERSONAS[0];
+function aiAvatar(p,lg){return `<div class="ai-ava ${lg?'lg':''}" style="background:radial-gradient(circle at 35% 30%,${p.tone},#1A2A22)">${ic(p.ico,lg?24:28,1.3)}</div>`}
+
+function aiRenderMsg(m){
+  if(m.who==='sys')return `<div class="ai-m sys"><div class="ai-bub">${m.html}</div></div>`;
+  const p=aiPersona();
+  if(m.who==='me')return `<div class="ai-m me"><div class="ai-bub">${bbEsc(m.text)}</div></div>`;
+  return `<div class="ai-m">${aiAvatar(p,true)}<div class="ai-bub">${m.html}</div></div>`;
+}
+function aiCrisisCard(){
+  return `<b>我很关心你现在的安全。</b><br>我是 AI，不能处理紧急情况。如果你或身边的人有立即的危险，请马上拨打<b>当地紧急电话</b>，或联系身边可以信任的人。<br>
+    <div class="ai-acts"><a href="#/prayer/crisis">打开关爱与危机转介页</a><a href="https://www.iasp.info/suicidalthoughts/" target="_blank" rel="noopener">IASP 国际转介目录</a><a href="#/prayer/pastors">预约真人牧师</a></div>`;
+}
+function aiSceneHtml(key){
+  const s=AI_SCENES[key],p=AI.persona;
+  let h=(s.reply[p]||s.reply.yl);
+  if(s.verse)h+=`<div class="vr">「${s.verse.text}」<cite>${s.verse.ref} · 和合本${s.verse.link&&s.verse.link.startsWith('#/bible/read')?` <a href="${s.verse.link}">在圣经中阅读 →</a>`:` <a href="#/bible">打开圣经 →</a>`}</cite></div>`;
+  if(s.after)h+=`<div style="margin-top:8px">${s.after}</div>`;
+  const acts=[];
+  if(s.pray)acts.push(`<button data-aipray="${key}">🙏 一起祷告</button>`);
+  if(s.plaza)acts.push(`<a href="#/prayer/new">去代祷广场发起代祷</a>`);
+  if(key==='confess')acts.push(`<a href="#/prayer/pastors">预约真人牧师</a>`);
+  if(s.bible)acts.push(`<a href="#/bible/read/jhn3">在圣经中阅读</a><a href="#/bible/meditate/jhn3?v=16">默想这节</a>`);
+  if(acts.length)h+=`<div class="ai-acts">${acts.join('')}</div>`;
+  return h;
+}
+function aiPrayerHtml(key){
+  const pr=AI_PRAYERS[key]||AI_PRAYERS.default;const txt=typeof pr==='string'?pr:(pr[AI.persona]||pr.yl);
+  return `<div class="ai-pray"><div class="lbl">一起祷告 · 示例祷告词</div><div style="margin-top:6px">${txt}</div>
+    <div class="ai-acts"><button class="ai-amen" data-aiamen>阿们</button></div></div>`;
+}
+function aiDetect(t){
+  if((typeof CRISIS_RE!=='undefined'&&CRISIS_RE.test(t))||AI_ABUSE_RE.test(t))return 'crisis';
+  for(const k of ['confess','family','thanks','explain','anxiety'])if(AI_SCENES[k].keys.test(t))return k;
+  return 'default';
+}
+
+function pgAiPastor(){
+  const p=aiPersona();
+  if(!AI.msgs.length){
+    AI.msgs.push({who:'sys',html:'这里是 <b>AI 陪伴，非真人牧师</b>。回复为 demo 预设剧本（按关键词匹配），正式版将接入大模型。'});
+    AI.msgs.push({who:'ai',html:AI_DEFAULT[p.id]});
+  }
+  return `<div class="ai-banner">⚠ AI 陪伴，非真人牧师 · 不能施行告解，不宣告赦罪</div>
+  ${pageHead('<a href="#/">圣爱殿堂</a> / AI 牧者','AI Spiritual Companion','AI 牧者 · 灵修陪伴','A companion for prayer, confession and Scripture',
+    '以牧者形象出现的 AI，陪你倾诉、认罪祷告、一起祷告和讲解经文。它不是真人牧师，不能施行圣礼，也不能代替专业辅导。')}
+  <section class="sec tight" style="padding-top:20px"><div class="ai-wrap">
+    <div class="ai-personas">${AI_PERSONAS.map(x=>`<button class="ai-persona ${AI.persona===x.id?'on':''}" data-aipersona="${x.id}">${aiAvatar(x)}<div class="nm">示例 · ${x.name}</div><div class="st">${x.style}</div></button>`).join('')}</div>
+    <p class="small muted" style="text-align:center;margin:-4px 0 12px">${aiPersona().desc}（人设与名字均为虚构示例）</p>
+    <div class="ai-chat">
+      <div class="ai-head">${aiAvatar(p,true)}<div><div class="t">示例 · ${p.name}<span class="ai-tag">AI</span></div><div class="s">AI 陪伴，非真人牧师 · 脚本演示</div></div>
+        <div class="ai-priv" title="开启后，离开本页即清除本次对话；对话从不写入长期存储"><span>阅后即焚</span><button class="switch ${AI.burn?'on':''}" id="aiBurn" role="switch" aria-checked="${AI.burn}"></button></div></div>
+      <div class="ai-msgs" id="aiMsgs">${AI.msgs.map(aiRenderMsg).join('')}</div>
+      <div class="ai-quick">${[['confess','我想认罪悔改'],['anxiety','我最近很焦虑'],['thanks','我想感恩'],['family','请为我家人祷告'],['explain','约翰福音 3:16 是什么意思？'],['crisis','（演示）危机内容']].map(([k,t])=>`<button data-aiquick="${k}">${t}</button>`).join('')}</div>
+      <form class="ai-inp" id="aiForm"><input id="aiIn" placeholder="写下你想说的…" autocomplete="off"><button aria-label="发送">${ic('send',18)}</button></form>
+    </div>
+    <div style="display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap;margin-top:10px" class="small muted">
+      <span style="flex:1 1 240px">🔒 认罪等内容默认不保存：只暂存在当前浏览器标签页（sessionStorage），关闭标签页即消失；开启「阅后即焚」后离开本页即清除。${asked('q37')}</span>
+      <button class="text-link" id="aiClear" style="text-decoration:underline">清除本次对话</button></div>
+    <h3 class="pray-h" style="margin-top:26px">AI 牧者的边界</h3>
+    <div class="ai-bound">
+      <div class="card pad"><h4>AI 可以做</h4><ul><li>倾听、陪伴，陪你一起祷告</li><li>陪你做认罪祷告，引用经文（如《约翰一书》1:9）讲神的应许</li><li>讲解经文背景（示例），并跳转到圣经阅读与默想</li><li>在需要时，引导你联系真人牧师</li></ul></div>
+      <div class="card pad"><h4>AI 不可以做</h4><ul><li>施行告解 / 忏悔圣事（圣事由神父亲自施行）</li><li>宣告「你的罪赦免了」或代表神赦罪</li><li>提供心理治疗、医疗或危机干预</li><li>冒充真人牧师：界面始终标明「AI 陪伴，非真人牧师」</li></ul></div>
+    </div>
+    <div class="card pad" style="margin-top:12px"><h4 style="font-size:16px">需要真人牧者时</h4><p class="small muted" style="margin:6px 0 10px">demo 中的牧师均为虚构示例。</p>
+      <div class="pray-hero-actions"><a class="btn gold sm" href="#/prayer/pastors">预约真人牧师</a><a class="btn ghost sm" href="#/prayer/crisis">危机转介与求助热线</a><a class="btn ghost sm" href="#/bible">打开圣经</a></div></div>
+    <p class="small muted" style="margin-top:14px">正式版使用哪个大模型、AI 生成内容是否需要牧者审核，见需求确认清单。${asked('q36')}</p>
+  </div></section>`;
+}
+function aiScroll(){const m=$('#aiMsgs');if(m)m.scrollTop=1e6}
+function aiPush(m){AI.msgs.push(m);AI.save();const box=$('#aiMsgs');if(box){box.insertAdjacentHTML('beforeend',aiRenderMsg(m));aiScroll()}bindAiDynamic()}
+function aiReply(text,preset){
+  if(AI.busy)return;
+  const key=preset||aiDetect(text);
+  aiPush({who:'me',text});
+  AI.busy=true;
+  const box=$('#aiMsgs');
+  const typing=document.createElement('div');typing.className='ai-m';typing.innerHTML=`${aiAvatar(aiPersona(),true)}<div class="ai-bub"><span class="ai-typing"><i></i><i></i><i></i></span></div>`;
+  box.appendChild(typing);aiScroll();
+  setTimeout(()=>{
+    typing.remove();AI.busy=false;
+    if(key==='crisis'){aiPush({who:'ai',html:aiCrisisCard()});return}
+    if(key==='default'){aiPush({who:'ai',html:AI_DEFAULT[AI.persona]+`<div class="ai-acts"><button data-aipray="default">🙏 一起祷告</button></div>`});return}
+    AI.lastScene=key;aiPush({who:'ai',html:aiSceneHtml(key)});
+  },900);
+}
+function aiAmenFx(btn){
+  btn.classList.add('done');btn.textContent='阿们 ✓';
+  const fx=document.createElement('span');fx.className='ai-amen-fx';
+  let h='<b></b><span class="bb-cal">阿们</span>';
+  if(!bbReduced())for(let i=0;i<14;i++){const a=Math.random()*6.283,d=40+Math.random()*60;h+=`<i style="--dx:${(Math.cos(a)*d).toFixed(1)}px;--dy:${(Math.sin(a)*d-20).toFixed(1)}px;animation-delay:${(Math.random()*.2).toFixed(2)}s"></i>`}
+  fx.innerHTML=h;btn.appendChild(fx);setTimeout(()=>fx.remove(),2400);
+}
+function bindAiDynamic(){
+  $$('[data-aipray]').forEach(b=>b.onclick=()=>{aiPush({who:'ai',html:aiPrayerHtml(b.dataset.aipray)});b.disabled=true});
+  $$('[data-aiamen]').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;aiAmenFx(b);aiPush({who:'sys',html:'你以「阿们」回应了这段祷告。愿主亲自坚固你。'})});
+}
+function bindAiPastor(){
+  if(!$('#aiMsgs'))return;
+  aiScroll();bindAiDynamic();
+  const f=$('#aiForm');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#aiIn').value.trim();if(!v)return;$('#aiIn').value='';aiReply(v)};
+  $$('[data-aiquick]').forEach(b=>b.onclick=()=>{const k=b.dataset.aiquick;
+    const t={confess:'我最近做了一件对不起神的事，想认罪悔改。',anxiety:'我最近很焦虑，晚上睡不着。',thanks:'我想感谢神，今天祷告蒙了应允。',family:'请为我的家人祷告，我和父亲关系有些僵。',explain:'约翰福音 3:16 是什么意思？',crisis:'（演示）我有轻生的念头'}[k];
+    aiReply(t,k)});
+  $$('[data-aipersona]').forEach(b=>b.onclick=()=>{if(AI.persona===b.dataset.aipersona)return;AI.persona=b.dataset.aipersona;AI.save();
+    AI.msgs.push({who:'sys',html:`已切换为 <b>示例 · ${aiPersona().name}</b>（${aiPersona().style}）`});AI.save();route()});
+  const burn=$('#aiBurn');if(burn)burn.onclick=()=>{AI.burn=!AI.burn;AI.save();toast(AI.burn?'已开启阅后即焚：离开本页后清除本次对话':'已关闭阅后即焚：本次对话只暂存在当前标签页');route()};
+  const clr=$('#aiClear');if(clr)clr.onclick=()=>{AI.msgs=[];AI.save();route()};
+}
+
+/* ===== 圣经 / AI 牧者：路由、入口与需求确认项（独立文件，尽量不改共享文件） ===== */
+const BIBLE_CONFIRM_QS=[
+  {id:'q33',tag:'圣经译本与版权',q:'多语言圣经使用哪些译本？demo 内联了公有领域的中文和合本（简体，1919）、KJV、World English Bible 和越南文 Cadman（1934）。是否需要加入越南文 1925 本（Bản Truyền Thống，越南教会常用）或其他译本？',
+    opts:['就用这四个公有领域译本','加入越南文 1925 本（需确认版权与授权）','加入新译本 / 现代中文译本（需取得授权）','还不确定']},
+  {id:'q34',tag:'朗读音色',q:'圣经朗读用浏览器 / 系统自带的语音（Web Speech API，免费，但音色和可用性因手机而异，如小米需安装语音引擎），还是用付费的云端 TTS（音色统一、更自然，但有成本）？',
+    opts:['v1 用浏览器自带语音','用付费云端 TTS','自带语音为主，付费 TTS 作为可选','请真人录制重点章节','还不确定']},
+  {id:'q35',tag:'背景音乐来源',q:'背景音乐目前由浏览器现场合成（管风琴、和声垫、钟声、竖琴拨弦），没有音频文件，不涉及版权。正式版是否改用录制的音乐？',
+    opts:['继续用现场合成','改用 CC0 / 公有领域录音','委托创作原创音乐','合成 + 录音混合，按场景切换','还不确定']},
+  {id:'q36',tag:'AI 牧者模型与审核',q:'AI 牧者（AI 灵修陪伴）正式版接入哪个大模型？AI 生成的回复、祷告词和经文讲解，是否需要牧者审核或限定在审定内容库内？',
+    opts:['限定在牧者审定的内容库内回答','大模型生成，但敏感话题（认罪、危机）走审定脚本','大模型自由生成，事后抽查','v1 先只做预设剧本','还不确定']},
+  {id:'q37',tag:'认罪内容存储',q:'与 AI 牧者对话中的认罪、倾诉内容如何存储？demo 默认不保存（只暂存在当前标签页），并提供「阅后即焚」。',
+    opts:['默认不保存，用户可选保存','一律不保存','用户同意后加密保存，仅本人可见','还不确定']}
+];
+(function(){
+  // 追加需求确认项（按 id 去重）
+  try{if(typeof CONFIRM_QS!=='undefined')BIBLE_CONFIRM_QS.forEach(x=>{if(!CONFIRM_QS.some(y=>y.id===x.id))CONFIRM_QS.push(x)})}catch(e){}
+
+  // 路由
+  const _route=route;
+  route=function(){
+    const {parts,q}=parse();const a=parts[0];
+    if(a!=='bible'){BbTTS.cancel(true);BbFx.stop();if(a!=='bible'){clearTimeout(BBMed.timer);clearInterval(BBMed.phase)}
+      if(BibleMusic.enabled&&a!=='aipastor'){BibleMusic.stop()}
+      if(AI.burn&&bbLastPath==='aipastor'&&a!=='aipastor'){AI.msgs=[];try{sessionStorage.removeItem('agape_ai_v1')}catch(e){}}}
+    bbLastPath=a;
+    if(a==='bible'||a==='aipastor'){
+      if(typeof clearPrayTimer==='function')clearPrayTimer();
+      let html;
+      if(a==='aipastor')html=pgAiPastor();
+      else if(parts[1]==='read')html=pgBibleRead(parts[2],q);
+      else if(parts[1]==='meditate')html=pgBibleMeditate(parts[2],q);
+      else if(parts[1]==='daily')html=pgBibleDaily();
+      else html=pgBibleHome();
+      document.body.classList.toggle('immerse',a==='bible');
+      document.body.classList.toggle('bb-on',a==='bible');
+      document.body.classList.toggle('ai-on',a==='aipastor');
+      $('#app').innerHTML=T(`<div class="fade-in">${html}</div>`);
+      $$('#nav a, #drawer a').forEach(el=>el.classList.toggle('on',el.getAttribute('href')==='#/'+a));
+      $('#drawer').classList.remove('open');
+      if(!q.keep)window.scrollTo(0,0);
+      bindPage();
+      if(a==='bible')bindBible(a,parts[1],parts[2],q);else bindAiPastor();
+      bbInjectEntries();
+      return;
+    }
+    document.body.classList.remove('bb-on');document.body.classList.remove('ai-on');
+    const r=_route.apply(this,arguments);
+    bbInjectEntries();
+    return r;
+  };
+
+  // 导航与抽屉加入「圣经」
+  function addNav(){
+    const nav=$('#nav');
+    if(nav&&!nav.querySelector('a[href="#/bible"]')){const pr=nav.querySelector('a[href="#/prayer"]');const a=document.createElement('a');a.href='#/bible';a.textContent='圣经';if(pr&&pr.nextSibling)nav.insertBefore(a,pr.nextSibling);else nav.appendChild(a)}
+    const panel=$('#drawer .panel');
+    if(panel&&!panel.querySelector('a[href="#/bible"]')){const pr=[...panel.querySelectorAll('a')].find(x=>x.getAttribute('href')==='#/prayer');const a=document.createElement('a');a.href='#/bible';a.innerHTML='圣经<span>Holy Scripture</span>';if(pr)pr.after(a);else panel.appendChild(a)}
+    if(panel&&!panel.querySelector('a[href="#/aipastor"]')){const pr=[...panel.querySelectorAll('a')].find(x=>x.getAttribute('href')==='#/bible');const a=document.createElement('a');a.href='#/aipastor';a.innerHTML='AI 牧者<span>AI Spiritual Companion</span>';if(pr)pr.after(a);else panel.appendChild(a)}
+    const ftr=[...document.querySelectorAll('.ftr .cols > div')].find(d=>{const h=d.querySelector('h5');return h&&h.textContent.includes('第一阶段')});
+    if(ftr&&!ftr.querySelector('a[href="#/bible"]')){ftr.insertAdjacentHTML('beforeend','<a href="#/bible">圣经 · 多语言朗读</a><a href="#/aipastor">AI 牧者（AI 陪伴）</a>')}
+  }
+
+  const bibleEntryCard=()=>`<div class="bx-entry" data-bx="bible"><div class="stars"></div><div style="position:relative">
+      <div class="en" style="font-family:var(--serif-en);letter-spacing:.3em;font-size:12px;text-transform:uppercase">Holy Scripture · 多语言 · 语音朗读</div>
+      <div class="cal">圣经</div>
+      <p>沉浸式阅读：星空、圣光、教堂彩窗与金色粒子。中文和合本、KJV、WEB、越南文并排对照；逐句朗读，配上按书卷变换的氛围音乐。</p>
+      <div class="row"><a class="bb-btn gold sm" href="#/bible">进入圣经</a><a class="bb-btn sm" href="#/bible/read/psa23" style="color:#F6EEDC">诗篇 23</a><a class="bb-btn sm" href="#/bible/meditate/jhn3" style="color:#F6EEDC">默想</a></div></div></div>`;
+  const aiEntryCard=()=>`<div class="ax-entry" data-bx="ai"><div class="eyebrow">AI Spiritual Companion</div>
+      <div style="display:flex;gap:12px;align-items:center">${aiAvatar(AI_PERSONAS[0])}<div><h3 style="font-size:22px">AI 牧者 · 灵修陪伴</h3><div class="small" style="color:#8A5A2B">AI 陪伴，非真人牧师</div></div></div>
+      <p class="small muted">陪你倾诉、认罪祷告、一起祷告、讲解经文。AI 不能施行告解圣事，也不能宣告赦罪；遇到危机情况会转介真人帮助。</p>
+      <div class="row"><a class="btn gold sm" href="#/aipastor">开始对话</a><a class="btn ghost sm" href="#/prayer/pastors">预约真人牧师</a></div></div>`;
+
+  function bbInjectEntries(){
+    const {parts,q}=parse();const a=parts[0],b=parts[1];
+    const app=$('#app');if(!app)return;
+    addNav();
+    if(a===undefined){
+      const hero=app.querySelector('.hero');
+      if(hero&&!app.querySelector('[data-bx="home"]')){
+        const sec=document.createElement('section');sec.className='sec tight';sec.dataset.bx='home';
+        sec.innerHTML=`<div class="wrap"><div class="bx-grid2">${bibleEntryCard()}${aiEntryCard()}</div></div>`;
+        const tick=app.querySelector('.ticker');(tick||hero).after(sec);
+      }
+    }
+    if(a==='prayer'&&!b){
+      const acts=app.querySelector('.pray-hero-actions');
+      if(acts&&!acts.querySelector('[data-bx]')){acts.insertAdjacentHTML('beforeend','<a class="btn ghost" data-bx="ai" href="#/aipastor">AI 牧者 · 灵修陪伴</a><a class="btn ghost" data-bx="bible" href="#/bible">圣经</a>')}
+    }
+    if(a==='prayer'&&b==='pray'){
+      const pane=app.querySelector('.ps-pane[data-step="2"] .verse-block');
+      if(pane&&!pane.parentNode.querySelector('[data-bx]'))pane.insertAdjacentHTML('afterend','<div data-bx="bible"><a class="bb-link" href="#/bible">📖 到圣经中阅读、聆听与默想 →</a></div>');
+    }
+    if(a==='prayer'&&b==='personal'){
+      const vb=app.querySelector('.verse-block');
+      if(vb&&!app.querySelector('[data-bx]'))vb.insertAdjacentHTML('afterend','<div data-bx="bible" style="display:flex;gap:8px;flex-wrap:wrap"><a class="bb-link" href="#/bible">📖 打开圣经</a><a class="bb-link" href="#/aipastor">🕊 和 AI 牧者聊聊</a></div>');
+    }
+    if(a==='me'&&!b){
+      const grid=app.querySelector('.me-grid');
+      if(grid&&!grid.querySelector('[data-bx]'))grid.insertAdjacentHTML('beforeend',
+        '<a class="card pad" data-bx="bible" href="#/bible"><div class="small gold">圣经</div><h3 style="font-size:20px;margin:4px 0">多语言阅读 · 朗读 · 默想</h3><p class="small muted">和合本 / KJV / WEB / 越南文，沉浸主题与氛围音乐。</p></a>'+
+        '<a class="card pad" data-bx="ai" href="#/aipastor"><div class="small gold">AI 牧者</div><h3 style="font-size:20px;margin:4px 0">AI 灵修陪伴</h3><p class="small muted">AI 陪伴，非真人牧师。倾诉、认罪祷告、一起祷告。</p></a>');
+    }
+  }
+  // 朗读结束时离开页面停止；页面隐藏时暂停粒子
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)BbFx.stop();else if(parse().parts[0]==='bible')BbFx.mount($('#bbFx'),BB.theme)});
+  BbTTS.init();
+})();</script>
 </body></html>

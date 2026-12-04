@@ -6512,16 +6512,8 @@ function answeredDanmaku(cls=''){
     ${row(a,1)}${row(b,2)}
   </section>`;
 }
-/* 团契首页：放在今日祷告卡下方 */
+/* 代祷墙顶部：祷告蒙应允弹幕（团契「消息」首页不再放置，t21u） */
 (()=>{
-  const _pgFellow=pgFellow;
-  pgFellow=function(m,q){
-    let html=_pgFellow(m,q);
-    const anchor='<div class="list conv-list"';
-    if(html.includes(anchor)) html=html.replace(anchor,answeredDanmaku('in-fellow')+anchor);
-    else html+=answeredDanmaku('in-fellow');
-    return html;
-  };
   const _pgWall=pgWall;
   pgWall=function(m,q){
     let html=_pgWall(m,q);

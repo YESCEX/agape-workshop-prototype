@@ -1470,6 +1470,10 @@ body.m-app .lv-back,body.m-app .bb-back{display:inline-flex;align-items:center;m
 body.m-app .bb-chip{min-height:40px}
 body.m-app .text-link{display:inline-flex;align-items:center;min-height:36px;padding:4px 6px}
 body.m-app .guide .gh button{min-width:44px;min-height:44px;display:inline-grid;place-items:center}
+/* 页眉标题：中文不在括号内断开 */
+body.m-app .phead h1{word-break:keep-all;line-break:strict}
+/* 牧师会话模式切换：文字不换行 */
+body.m-app .sess-tabs a{white-space:nowrap;padding-left:8px;padding-right:8px;font-size:13.5px;letter-spacing:0}
 
 /* ===== 手机版圣经翻页书 ===== */
 body.m-book{padding:0;overflow:hidden;background:#07090F}

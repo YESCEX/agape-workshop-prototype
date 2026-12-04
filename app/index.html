@@ -2028,6 +2028,52 @@ body.sec-me{--paper:#F8F3E8;--paper2:#F1E9D8}
 @keyframes vh{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1.4)}}
 @media (prefers-reduced-motion:reduce){.vh-wave i{animation:none}}
 .ci-btn.rec{background:#9B1B30;color:#FBEEDA}
+
+/* ===== t28u ===== */
+/* 认证角标：移到头像右上外角，不再压住面部 */
+.av.has-pic>i.av-badge,.av>i.av-badge{position:absolute!important;top:-5px;right:-6px;bottom:auto;left:auto;width:17px;height:17px;font-size:9px;z-index:3;
+  background:linear-gradient(135deg,#F1D79A,#C2A04E);border:1.5px solid #FFFBF4;box-shadow:0 1px 3px rgba(60,30,10,.28)}
+
+/* 横幅细条 */
+.parish-hero.slim{height:46px;margin:8px 16px 2px;border-radius:14px}
+.parish-hero.slim .phero-b{left:14px;top:0;bottom:0;flex-direction:row;align-items:center;gap:10px}
+.parish-hero.slim .phero-b small{display:none}
+.parish-hero.slim .phero-b b{font-size:16px}
+.parish-hero.slim .phero-b span{font-size:11px;opacity:.9}
+
+/* 竖屏大地图 */
+.t28-map{position:relative;margin:8px 12px 0;height:66dvh;min-height:480px;border-radius:22px;overflow:hidden;touch-action:none;
+  background:#E9D6AC;box-shadow:0 10px 28px rgba(80,50,20,.18),inset 0 0 0 1px rgba(160,120,50,.35);cursor:grab}
+.t28-stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.t28-stage>.pic-bg{position:absolute!important;inset:0;width:100%;height:100%;object-fit:fill;z-index:0}
+.t28-stage svg.map-lines{position:absolute!important;inset:0;width:100%;height:100%;opacity:1!important;pointer-events:none;z-index:1;display:block}
+.t28-stage .map-pin{position:absolute!important;z-index:2}
+.t28-pin{transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:3px;min-width:56px;text-decoration:none}
+.t28-pin i{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  background:linear-gradient(135deg,#F1D79A,#B8862F);box-shadow:0 0 0 4px rgba(230,196,120,.32),0 3px 8px rgba(40,20,5,.45);position:relative}
+.t28-pin i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#7A1526}
+.t28-pin.joined i{background:linear-gradient(135deg,#E9C98A,#9B1B30)}
+.tp-card{display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:4px 9px 5px;border-radius:11px;
+  background:rgba(58,38,22,.82);color:#FBEEDA;border:1px solid rgba(230,196,120,.45);white-space:nowrap;box-shadow:0 2px 8px rgba(30,15,5,.35);backdrop-filter:blur(3px)}
+.tp-card b{font-size:12.5px;font-weight:600;letter-spacing:.04em}
+.tp-card small{font-size:10px;color:#E8CF9A;margin-top:1px}
+.t28-tools{position:absolute;right:10px;top:10px;z-index:5;display:flex;flex-direction:column;gap:6px}
+.t28-tools button{width:38px;height:38px;border-radius:12px;border:1px solid rgba(194,160,78,.5);background:rgba(255,250,240,.92);color:#6A4A1E;
+  display:grid;place-items:center;font-size:20px;box-shadow:0 2px 8px rgba(60,30,10,.18)}
+.t28-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:4px;white-space:nowrap;
+  font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(58,38,22,.72);color:#F6E6C4}
+/* 地图视图：列表/地图切换浮在地图左上角，省出高度 */
+.t28-map>.view-toggle.t28-vt{position:absolute;left:10px;top:10px;z-index:5;padding:0;gap:8px}
+.t28-vt>span{display:none}
+.t28-vt .vt{display:flex;background:rgba(255,250,240,.92);border-radius:12px;padding:3px;border:1px solid rgba(194,160,78,.5);box-shadow:0 2px 8px rgba(60,30,10,.18)}
+.t28-map{height:calc(100dvh - 300px);min-height:440px}
+.t28-pin i{width:28px;height:28px;box-shadow:0 0 0 5px rgba(230,196,120,.35),0 4px 10px rgba(40,20,5,.5)}
+.t28-pin i::after{width:10px;height:10px;margin:-5px 0 0 -5px;background:#FFF6E0}
+.t28-pin{padding:8px 6px 0}
+.t28-pin.lbl-below{transform:translate(-50%,-22px);flex-direction:column-reverse;padding:0 6px 8px}
+.tp-card{padding:5px 11px 6px;border-radius:12px}
+.tp-card b{font-size:14px}
+.tp-card small{font-size:11px}
 </style></head>
 <body class="a-app">
 <div id="stage"></div>
@@ -4200,7 +4246,7 @@ navbar=function(o={}){
 
 /* ===== App v3（t18u）：示例图片。所有示例图由 AI 生成，统一暖色、自然光、摄影 / 绘画风格；人物均为通用示意形象，不代表真实员工。
    文件随构建复制到 output/img/*.webp，按需懒加载。 ===== */
-const IMG_KEYS=new Set(['pers-shepherd','bible-book','stained-dove','cross-sage','parish-church','jesus-blessing','dove-gold','jesus-come','cross-glow','chapel-quiet','artisan-cl','artisan-kho','artisan-mai','artisan-ro','artisan-ttx','av-ai','av-chen','av-he','av-lin','av-lin2','av-liu','av-me','av-nguyen','av-support','av-wang','av-xu','av-zhao','av-zhou','bible-creation','bible-epistle','bible-gospel','bible-psalm','course-c1','course-c2','course-c3','course-c4','fixed-hero','food-hero','grp-g1','grp-g2','lib-l1','lib-l2','lib-l3','lib-l4','lib-l5','live-hero','map-world','org-cl','org-kho','org-mai','org-ro','org-ttx','parish-p1','parish-p2','parish-p3','parish-p4','parish-p5','parish-p6','pers-hero','prod-kho','prod-kho4','prod-kho5','prod-mai1','prod-mai2','prod-mai3','prod-mai4','prod-p1','prod-p10','prod-p11','prod-p12','prod-p2','prod-p3','prod-p4','prod-p5','prod-p6','prod-p7','prod-p8','prod-p9','prod-ro1','prod-ro2','prod-ro3','prod-ro4','prod-ro5','prod-ttx1','prod-ttx2','prod-ttx3','prod-ttx4','prod-ttx5','prod-ttx6','prod-ttx7','prod-ttx8','prod-ttx9','rp-rp1','rp-rp2','rp-rp3','rp-rp4','sp-m1','sp-m2','sp-m3','sp-m4','sp-m5','sp-m6','vault-1','vault-2','vault-3','vault-4','vault-5']);
+const IMG_KEYS=new Set(['pers-shepherd','bible-book','stained-dove','cross-sage','parish-church','jesus-blessing','dove-gold','jesus-come','cross-glow','chapel-quiet','artisan-cl','artisan-kho','artisan-mai','artisan-ro','artisan-ttx','av-ai','av-chen','av-he','av-lin','av-lin2','av-liu','av-me','av-nguyen','av-support','av-wang','av-xu','av-zhao','av-zhou','bible-creation','bible-epistle','bible-gospel','bible-psalm','course-c1','course-c2','course-c3','course-c4','fixed-hero','food-hero','grp-g1','grp-g2','lib-l1','lib-l2','lib-l3','lib-l4','lib-l5','live-hero','map-world','org-cl','org-kho','org-mai','org-ro','org-ttx','parish-p1','parish-p2','parish-p3','parish-p4','parish-p5','parish-p6','pers-hero','prod-kho','prod-kho4','prod-kho5','prod-mai1','prod-mai2','prod-mai3','prod-mai4','prod-p1','prod-p10','prod-p11','prod-p12','prod-p2','prod-p3','prod-p4','prod-p5','prod-p6','prod-p7','prod-p8','prod-p9','prod-ro1','prod-ro2','prod-ro3','prod-ro4','prod-ro5','prod-ttx1','prod-ttx2','prod-ttx3','prod-ttx4','prod-ttx5','prod-ttx6','prod-ttx7','prod-ttx8','prod-ttx9','rp-rp1','rp-rp2','rp-rp3','rp-rp4','sp-m1','sp-m2','sp-m3','sp-m4','sp-m5','sp-m6','vault-1','vault-2','vault-3','vault-4','vault-5','tour-israel','tour-israel-2','tour-turkey','tour-turkey-2','tour-vietnam','life-wedding','life-baby','life-memorial','readplan-group','testimony-1','testimony-2','counsel-1to1','cashier-offer','plan-fast40','books-hymnal','dating-fellowship']);
 const IMG_ALIAS={'gal-p1a':'parish-p1','gal-p1b':'parish-church','gal-p1c':'chapel-quiet','gal-p1d':'cross-sage','gal-p1e':'pers-shepherd','gal-p2a':'parish-p2','gal-p2b':'chapel-quiet','gal-p2c':'cross-glow','gal-p3a':'parish-p3','gal-p3b':'stained-dove','gal-p3c':'bible-book','gal-p4a':'parish-p4','gal-p4b':'artisan-kho','gal-p4c':'prod-kho','gal-p5a':'parish-p5','gal-p5b':'cross-sage','gal-p6a':'parish-p6','gal-p6b':'dove-gold','vid-p1a':'live-hero','vid-p1b':'food-hero','vid-p2a':'pers-shepherd','vid-p3a':'bible-gospel','vid-p4a':'artisan-kho','prod-kho1':'prod-kho','prod-kho2':'prod-kho','prod-kho3':'prod-kho','grp-p1':'parish-p1','grp-p2':'parish-p2','grp-p3':'parish-p3','grp-p4':'parish-p4','grp-p5':'parish-p5','grp-p6':'parish-p6'};
 function imgKey(k){k=IMG_ALIAS[k]||k;return IMG_KEYS.has(k)?k:null}
 function imgUrl(k){k=imgKey(k);return k?`img/${k}.webp`:''}
@@ -8082,6 +8128,187 @@ APP.gracePrayed=APP.gracePrayed||{};
 APP.pastorCerts=APP.pastorCerts||[];
 APP.leaderApps=APP.leaderApps||[];
 APP.lang=normLang(APP.lang||'zh');
+
+/* ===== t28u：牧区 › 发现牧区 地图放大为竖屏大图（可拖动 / 双指缩放）· 横幅改细条 · 认证角标移出面部 ===== */
+const FOCUS_X=845; // 亚太牧区聚集处（新加坡、越南、墨尔本、悉尼）
+let pmapState={scale:1,tx:0,ty:0,init:false,key:''};
+
+function t28ParishMap(list){
+  const pts=list.map(p=>{
+    const c=(p.lon!=null&&p.lat!=null)?{lon:p.lon,lat:p.lat}:(geoCity(p.country,p.city)||geoCountry(p.country));
+    const [x,y]=P(c.lon,c.lat);
+    return {p,x,y,left:x/10,top:y/3.64};
+  });
+  let paths='';
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j];
+      const mx=(a.x+b.x)/2, my=Math.min(a.y,b.y)-Math.abs(a.x-b.x)*0.18;
+      paths+=`<path class="map-arc" d="M${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}"/>`;
+    }
+  }
+  // 相近的标记：标签放到钉子下方，避免互相遮挡
+  const below=new Set();
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    if(Math.abs(pts[i].x-pts[j].x)<70&&Math.abs(pts[i].y-pts[j].y)<70){below.add(pts[i].y>pts[j].y?pts[i].p.id:pts[j].p.id)}
+  }
+  const pins=pts.map(({p,left,top})=>{
+    const st=parishStatus(p);
+    const pastor=person(p.pastor);
+    const pn=pastor?pastor.name.replace('示例牧者 ','').replace('示例 · ',''):'';
+    return `<a href="#/parish/${p.id}" class="map-pin t28-pin ${st}${below.has(p.id)?' lbl-below':''}" style="left:${left}%;top:${top}%" data-px="${p.lon}" aria-label="${esc(p.name)}">
+      <span class="tp-card"><b>${esc(p.cityName)}</b><small>${esc(pn)}</small></span><i></i></a>`;
+  }).join('');
+  const xs=pts.map(q=>q.x), ys=pts.map(q=>q.y);
+  const bb=pts.length?`${Math.min(...xs).toFixed(1)},${Math.min(...ys).toFixed(1)},${Math.max(...xs).toFixed(1)},${Math.max(...ys).toFixed(1)}`:'';
+  return `<div class="t28-map" data-t28-map data-bb="${bb}">
+    <div class="t28-stage" data-t28-stage>${imgLayer('map-world')}
+      <svg class="map-lines" viewBox="0 0 1000 364" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="mapGlow28" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#E6C478"/><stop offset=".5" stop-color="#922437"/><stop offset="1" stop-color="#C2A04E"/>
+          </linearGradient>
+          <filter id="mapBlur28" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2.2" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <g fill="none" stroke="url(#mapGlow28)" stroke-width="1.8" vector-effect="non-scaling-stroke" filter="url(#mapBlur28)">${paths}</g>
+      </svg>
+      ${pins}
+    </div>
+    <div class="t28-tools">
+      <button type="button" data-t28-zoom="in" aria-label="放大">${ai('plus',18,2)}</button>
+      <button type="button" data-t28-zoom="out" aria-label="缩小">－</button>
+      <button type="button" data-t28-zoom="reset" aria-label="回到全部牧区">${ai('globe',17)}</button>
+    </div>
+    <div class="t28-hint">${ai('pin',12)} 拖动查看其他地区 · 双指缩放 · 点标记进入牧区</div>
+  </div>`;
+}
+if(typeof parishMap==='function'){parishMap=function(list){return t28ParishMap(list)}}
+
+/* 横幅：地图视图下改成细条 */
+(()=>{
+  const _=pgParishHome;
+  pgParishHome=function(m,q){
+    let h=_.call(this,m,q);
+    if(parishView==='map'&&parishScope==='discover'){
+      h=h.replace('<div class="parish-hero has-pic">','<div class="parish-hero slim has-pic">');
+      h=h.replace(/<a class="apply-banner[\s\S]*?<\/a>/,'');
+      h=h.replace(/<p class="small muted center" style="padding:6px 16px">[\s\S]*?<\/p>/,'');
+    }
+    if(parishView==='map'&&parishScope==='discover'){
+      const m=h.match(/<div class="view-toggle">[\s\S]*?<\/div><\/div>/);
+      if(m){
+        h=h.replace(m[0],'');
+        h=h.replace('<div class="t28-tools">', m[0].replace('class="view-toggle"','class="view-toggle t28-vt"')+'<div class="t28-tools">');
+      }
+    }
+    return h;
+  };
+})();
+
+function t28BindMap(sc){
+  const port=sc.querySelector('[data-t28-map]');if(!port)return;
+  const stage=port.querySelector('[data-t28-stage]');
+  const bb=(port.dataset.bb||'').split(',').map(Number);
+  const key=port.dataset.bb;
+  if(pmapState.key!==key){pmapState={scale:1,tx:0,ty:0,init:false,key}}
+  const geo=()=>{
+    const pw=port.clientWidth, ph=port.clientHeight;
+    const sw=ph*1000/364;            // 舞台按地图高度铺满，宽度按比例
+    return {pw,ph,sw,sh:ph};
+  };
+  const clamp=()=>{
+    const {pw,ph,sw,sh}=geo();
+    const W=sw*pmapState.scale, H=sh*pmapState.scale;
+    pmapState.tx=W<=pw?(pw-W)/2:Math.min(0,Math.max(pw-W,pmapState.tx));
+    pmapState.ty=H<=ph?(ph-H)/2:Math.min(0,Math.max(ph-H,pmapState.ty));
+  };
+  const apply=()=>{
+    const {sw,sh}=geo();
+    stage.style.width=sw+'px';stage.style.height=sh+'px';
+    clamp();
+    stage.style.transform=`translate(${pmapState.tx}px,${pmapState.ty}px) scale(${pmapState.scale})`;
+  };
+  const fitAll=()=>{
+    // t28u：默认铺满竖屏高度（scale 1），只做左右平移，居中于牧区所在区域
+    const {pw,ph,sw}=geo();
+    if(bb.length===4&&bb.every(n=>!isNaN(n))){
+      const u=sw/1000;
+      pmapState.scale=1;
+      pmapState.tx=pw/2-FOCUS_X*u;
+      pmapState.ty=ph/2-(bb[1]+bb[3])/2*u;
+    }else{pmapState.scale=1;pmapState.tx=0;pmapState.ty=0}
+    pmapState.init=true;apply();
+  };
+  const fitAllOld=()=>{
+    const {pw,ph,sw}=geo();
+    if(bb.length===4&&bb.every(n=>!isNaN(n))){
+      const [x0,y0,x1,y1]=bb;
+      const padX=70,padY=40;
+      const bw=(x1-x0)+padX*2, bh=(y1-y0)+padY*2;
+      // 舞台坐标：1 单位 = sw/1000 px
+      const u=sw/1000;
+      const sFit=Math.min(pw/(bw*u), ph/(bh*u));
+      pmapState.scale=Math.max(0.35,Math.min(1,sFit));
+      const cx=(x0+x1)/2*u*pmapState.scale, cy=(y0+y1)/2*u*pmapState.scale;
+      pmapState.tx=pw/2-cx; pmapState.ty=ph/2-cy;
+    }else{pmapState.scale=pw/sw;pmapState.tx=0;pmapState.ty=0}
+    pmapState.init=true;apply();
+  };
+  if(!pmapState.init)fitAll(); else apply();
+
+  const ptrs=new Map();let last=null,pinch=null,moved=false;
+  port.addEventListener('pointerdown',e=>{
+    port.setPointerCapture&&port.setPointerCapture(e.pointerId);
+    ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
+    if(ptrs.size===1)last={x:e.clientX,y:e.clientY};
+    if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:pmapState.scale}}
+  });
+  port.addEventListener('pointermove',e=>{
+    if(!ptrs.has(e.pointerId))return;
+    ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptrs.size===1&&last){
+      const dx=e.clientX-last.x,dy=e.clientY-last.y;
+      if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
+      pmapState.tx+=dx;pmapState.ty+=dy;last={x:e.clientX,y:e.clientY};apply();
+    }else if(ptrs.size===2&&pinch){
+      moved=true;
+      const [a,b]=[...ptrs.values()];
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      const r=port.getBoundingClientRect();
+      const mx=(a.x+b.x)/2-r.left,my=(a.y+b.y)/2-r.top;
+      zoomAt(pinch.s*d/pinch.d,mx,my);
+    }
+  });
+  const up=e=>{
+    ptrs.delete(e.pointerId);
+    if(ptrs.size<2)pinch=null;
+    if(ptrs.size===1){const [a]=[...ptrs.values()];last=a}else last=null;
+  };
+  port.addEventListener('pointerup',up);port.addEventListener('pointercancel',up);
+  port.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);
+  function zoomAt(ns,mx,my){
+    const {pw,sw}=geo();
+    const minS=Math.min(1,pw/sw)*0.98;
+    ns=Math.max(minS,Math.min(3,ns));
+    const k=ns/pmapState.scale;
+    pmapState.tx=mx-(mx-pmapState.tx)*k;
+    pmapState.ty=my-(my-pmapState.ty)*k;
+    pmapState.scale=ns;apply();
+  }
+  port.querySelectorAll('[data-t28-zoom]').forEach(btn=>btn.onclick=e=>{
+    e.preventDefault();e.stopPropagation();
+    const z=btn.dataset.t28Zoom;
+    if(z==='reset'){fitAll();return}
+    zoomAt(pmapState.scale*(z==='in'?1.35:1/1.35),port.clientWidth/2,port.clientHeight/2);
+  });
+}
+(()=>{
+  const _=bindParishHome;
+  bindParishHome=function(sc){_(sc);t28BindMap(sc)};
+})();
 
 /* 首次进入列表页短暂显示骨架屏（演示） */
 const SKL_SEEN=new Set();

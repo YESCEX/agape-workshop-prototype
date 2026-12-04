@@ -1,0 +1,5589 @@
+{
+ "version": 1,
+ "note": "圣爱工坊 · 恩典市集 订单 / 物流 / 客服 共享演示数据。同工机构管理端（/partner/）与手机 App（/app/）构建时都内嵌本文件；运行时两边读写同一个 localStorage 键 sag_commerce_v1（同一站点同源，所以 App 下的单会出现在机构端）。所有金额、单号、物流均为演示。",
+ "sagPerUsd": 10,
+ "vndPerUsd": 25500,
+ "platformFeePct": 8,
+ "regions": [
+  {
+   "id": "vn",
+   "name": "越南全境",
+   "short": "越南",
+   "countries": [
+    "vn"
+   ]
+  },
+  {
+   "id": "sea",
+   "name": "东南亚（越南以外）",
+   "short": "东南亚",
+   "countries": [
+    "th",
+    "sg",
+    "my",
+    "ph",
+    "kh",
+    "la",
+    "id"
+   ]
+  },
+  {
+   "id": "cn",
+   "name": "中国大陆",
+   "short": "中国大陆",
+   "countries": [
+    "cn"
+   ]
+  },
+  {
+   "id": "hmt",
+   "name": "港澳台",
+   "short": "港澳台",
+   "countries": [
+    "hk",
+    "mo",
+    "tw"
+   ]
+  },
+  {
+   "id": "na",
+   "name": "北美",
+   "short": "北美",
+   "countries": [
+    "us",
+    "ca"
+   ]
+  },
+  {
+   "id": "eu",
+   "name": "欧盟",
+   "short": "欧盟",
+   "countries": [
+    "de",
+    "fr",
+    "nl",
+    "it",
+    "es"
+   ]
+  },
+  {
+   "id": "anz",
+   "name": "澳新",
+   "short": "澳新",
+   "countries": [
+    "au",
+    "nz"
+   ]
+  }
+ ],
+ "countries": [
+  {
+   "id": "vn",
+   "name": "越南",
+   "region": "vn"
+  },
+  {
+   "id": "th",
+   "name": "泰国",
+   "region": "sea"
+  },
+  {
+   "id": "sg",
+   "name": "新加坡",
+   "region": "sea"
+  },
+  {
+   "id": "my",
+   "name": "马来西亚",
+   "region": "sea"
+  },
+  {
+   "id": "ph",
+   "name": "菲律宾",
+   "region": "sea"
+  },
+  {
+   "id": "kh",
+   "name": "柬埔寨",
+   "region": "sea"
+  },
+  {
+   "id": "la",
+   "name": "老挝",
+   "region": "sea"
+  },
+  {
+   "id": "id",
+   "name": "印度尼西亚",
+   "region": "sea"
+  },
+  {
+   "id": "cn",
+   "name": "中国大陆",
+   "region": "cn"
+  },
+  {
+   "id": "hk",
+   "name": "中国香港",
+   "region": "hmt"
+  },
+  {
+   "id": "mo",
+   "name": "中国澳门",
+   "region": "hmt"
+  },
+  {
+   "id": "tw",
+   "name": "中国台湾",
+   "region": "hmt"
+  },
+  {
+   "id": "us",
+   "name": "美国",
+   "region": "na"
+  },
+  {
+   "id": "ca",
+   "name": "加拿大",
+   "region": "na"
+  },
+  {
+   "id": "de",
+   "name": "德国",
+   "region": "eu"
+  },
+  {
+   "id": "fr",
+   "name": "法国",
+   "region": "eu"
+  },
+  {
+   "id": "nl",
+   "name": "荷兰",
+   "region": "eu"
+  },
+  {
+   "id": "it",
+   "name": "意大利",
+   "region": "eu"
+  },
+  {
+   "id": "es",
+   "name": "西班牙",
+   "region": "eu"
+  },
+  {
+   "id": "au",
+   "name": "澳大利亚",
+   "region": "anz"
+  },
+  {
+   "id": "nz",
+   "name": "新西兰",
+   "region": "anz"
+  }
+ ],
+ "carriers": [
+  {
+   "id": "ghn",
+   "name": "GHN",
+   "full": "Giao Hàng Nhanh",
+   "group": "越南境内",
+   "regions": [
+    "vn"
+   ],
+   "kind": "express",
+   "flag": "接口演示，尚未对接"
+  },
+  {
+   "id": "ghtk",
+   "name": "GHTK",
+   "full": "Giao Hàng Tiết Kiệm",
+   "group": "越南境内",
+   "regions": [
+    "vn"
+   ],
+   "kind": "express",
+   "flag": "接口演示，尚未对接"
+  },
+  {
+   "id": "viettel",
+   "name": "Viettel Post",
+   "full": "Viettel Post",
+   "group": "越南境内",
+   "regions": [
+    "vn"
+   ],
+   "kind": "express",
+   "flag": "接口演示，尚未对接"
+  },
+  {
+   "id": "vnpost",
+   "name": "VNPost",
+   "full": "Vietnam Post",
+   "group": "越南境内",
+   "regions": [
+    "vn"
+   ],
+   "kind": "post",
+   "flag": "接口演示，尚未对接"
+  },
+  {
+   "id": "jnt",
+   "name": "J&T Express VN",
+   "full": "J&T Express Vietnam",
+   "group": "越南境内",
+   "regions": [
+    "vn"
+   ],
+   "kind": "express",
+   "flag": "接口演示，尚未对接"
+  },
+  {
+   "id": "dhl",
+   "name": "DHL Express",
+   "full": "DHL Express",
+   "group": "国际快递",
+   "regions": [
+    "sea",
+    "cn",
+    "hmt",
+    "na",
+    "eu",
+    "anz"
+   ],
+   "kind": "express",
+   "flag": "接口演示，尚未对接"
+  },
+  {
+   "id": "fedex",
+   "name": "FedEx",
+   "full": "FedEx International",
+   "group": "国际快递",
+   "regions": [
+    "sea",
+    "cn",
+    "hmt",
+    "na",
+    "eu",
+    "anz"
+   ],
+   "kind": "express",
+   "flag": "接口演示，尚未对接"
+  },
+  {
+   "id": "ups",
+   "name": "UPS",
+   "full": "UPS Worldwide",
+   "group": "国际快递",
+   "regions": [
+    "sea",
+    "cn",
+    "hmt",
+    "na",
+    "eu",
+    "anz"
+   ],
+   "kind": "express",
+   "flag": "接口演示，尚未对接"
+  },
+  {
+   "id": "ems",
+   "name": "EMS",
+   "full": "EMS 国际特快专递",
+   "group": "国际邮政",
+   "regions": [
+    "sea",
+    "cn",
+    "hmt",
+    "na",
+    "eu",
+    "anz"
+   ],
+   "kind": "post",
+   "flag": "接口演示，尚未对接"
+  },
+  {
+   "id": "sf",
+   "name": "顺丰国际",
+   "full": "SF Express International",
+   "group": "国际快递",
+   "regions": [
+    "sea",
+    "cn",
+    "hmt",
+    "na",
+    "eu",
+    "anz"
+   ],
+   "kind": "express",
+   "flag": "接口演示，尚未对接"
+  },
+  {
+   "id": "cainiao",
+   "name": "菜鸟国际",
+   "full": "Cainiao International",
+   "group": "国际专线",
+   "regions": [
+    "sea",
+    "cn",
+    "hmt",
+    "na",
+    "eu",
+    "anz"
+   ],
+   "kind": "line",
+   "flag": "接口演示，尚未对接"
+  },
+  {
+   "id": "pickup",
+   "name": "到牧区自提",
+   "full": "到就近牧区 / 机构门店自提",
+   "group": "自提",
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "na",
+    "eu",
+    "anz"
+   ],
+   "kind": "pickup",
+   "flag": "演示"
+  }
+ ],
+ "pickupPoints": [
+  {
+   "id": "pk-p1",
+   "region": "anz",
+   "name": "示例 · 悉尼恩典堂牧区 接待处",
+   "addr": "12 Mary St, Sydney NSW（示例）"
+  },
+  {
+   "id": "pk-vn1",
+   "region": "vn",
+   "name": "示例 · 西贡恩典牧区 接待处",
+   "addr": "Quận 3, TP. Hồ Chí Minh（示例）"
+  },
+  {
+   "id": "pk-vn2",
+   "region": "vn",
+   "name": "示例 · 大叻晨光牧区 接待处",
+   "addr": "Đà Lạt, Lâm Đồng（示例）"
+  },
+  {
+   "id": "pk-sea",
+   "region": "sea",
+   "name": "示例 · 新加坡恩典团契牧区",
+   "addr": "Singapore（示例）"
+  },
+  {
+   "id": "pk-cn",
+   "region": "cn",
+   "name": "示例 · 上海恩典团契牧区",
+   "addr": "上海市（示例）"
+  },
+  {
+   "id": "pk-hmt",
+   "region": "hmt",
+   "name": "示例 · 香港恩典团契牧区",
+   "addr": "九龙（示例）"
+  },
+  {
+   "id": "pk-na",
+   "region": "na",
+   "name": "示例 · 多伦多恩典华人团契牧区",
+   "addr": "Toronto（示例）"
+  },
+  {
+   "id": "pk-eu",
+   "region": "eu",
+   "name": "示例 · 伦敦恩典团契牧区（演示设为欧盟自提点）",
+   "addr": "London（示例）"
+  }
+ ],
+ "shops": [
+  {
+   "id": "mai",
+   "name": "Mai Vietnamese Handicrafts",
+   "local": "Mai 越南手工艺",
+   "country": "越南",
+   "city": "胡志明市",
+   "addr": "TP. Hồ Chí Minh, Việt Nam（示例）",
+   "kind": "非营利手工艺机构",
+   "cover": "org-mai",
+   "banner": "partner-packing",
+   "artisan": "artisan-mai",
+   "founded": "约 1990 年",
+   "story": "约 1990 年由社会工作者创办的非营利机构，服务贫困家庭和妇女；以回收纸、纸艺与丝绸制作手工艺品与礼品。",
+   "impact": "为贫困家庭和妇女提供稳定的手工收入，产品出口到世界多地。",
+   "certs": [
+    {
+     "name": "公平贸易认证",
+     "status": "未查到认证信息，不作认证声明"
+    }
+   ],
+   "cats": [
+    "手工艺",
+    "礼品",
+    "家居",
+    "纺织"
+   ]
+  },
+  {
+   "id": "ro",
+   "name": "Reaching Out / Hòa Nhập",
+   "local": "Reaching Out（会安）",
+   "country": "越南",
+   "city": "会安",
+   "addr": "103 Nguyễn Thái Học, Hội An",
+   "kind": "残障人士创办的社会企业",
+   "cover": "org-ro",
+   "banner": "artisan-ro",
+   "artisan": "artisan-ro",
+   "founded": "2000 年",
+   "story": "2000 年由残障人士创办，口号 “Gifts that give twice”。员工 70 多人，经营由听障员工服务的静音茶室。",
+   "impact": "为残障工匠提供培训与就业，制作顺化风格茶具、丝绸制品与银饰。",
+   "certs": [
+    {
+     "name": "WFTO 会员",
+     "status": "申请中，不作 WFTO 认证声明"
+    }
+   ],
+   "cats": [
+    "家居",
+    "纺织",
+    "礼品",
+    "咖啡与茶"
+   ]
+  },
+  {
+   "id": "kho",
+   "name": "K'Ho Coffee",
+   "local": "K'Ho 咖啡（郎边 · 大叻）",
+   "country": "越南",
+   "city": "大叻",
+   "addr": "Langbiang, Đà Lạt, Lâm Đồng",
+   "kind": "家族合作社",
+   "cover": "org-kho",
+   "banner": "artisan-kho",
+   "artisan": "artisan-kho",
+   "founded": "2012 年",
+   "story": "2012 年创办的家族合作社，位于大叻郎边（Langbiang），种植传承品种阿拉比卡：Typica、Bourbon、Yellow Bourbon，杯测 84–89 分。",
+   "impact": "直接向 K'Ho 族咖啡农家庭收购，帮助农户获得更稳定的收入。",
+   "certs": [
+    {
+     "name": "直接贸易（Direct Trade）",
+     "status": "非 Fairtrade 认证"
+    }
+   ],
+   "cats": [
+    "咖啡",
+    "家居"
+   ]
+  },
+  {
+   "id": "ttx",
+   "name": "Nhà của Thời Thanh Xuân",
+   "local": "青春之家（大叻）",
+   "country": "越南",
+   "city": "大叻",
+   "addr": "9 Triệu Việt Vương, Đà Lạt",
+   "kind": "社会企业",
+   "cover": "org-ttx",
+   "banner": "artisan-ttx",
+   "artisan": "artisan-ttx",
+   "founded": "—",
+   "story": "为弱势青年和听障青年提供可持续工作的社会企业，生产精油、手工皂、乌龙茶与手工艺品。",
+   "impact": "帮助听障青年学习手艺、获得稳定工作。",
+   "certs": [
+    {
+     "name": "公平贸易认证",
+     "status": "未查到认证信息，不作认证声明"
+    }
+   ],
+   "cats": [
+    "精油与手工皂",
+    "咖啡与茶",
+    "家居",
+    "礼品"
+   ]
+  },
+  {
+   "id": "cl",
+   "name": "Craft Link",
+   "local": "Craft Link（河内）",
+   "country": "越南",
+   "city": "河内",
+   "addr": "Hà Nội, Việt Nam（示例）",
+   "kind": "非营利公平贸易机构",
+   "cover": "org-cl",
+   "banner": "artisan-cl",
+   "artisan": "artisan-cl",
+   "founded": "—",
+   "story": "河内的非营利公平贸易机构，与 63 个工匠团体合作，其中 45% 为少数民族。",
+   "impact": "帮助越南各民族工匠把传统手工艺带给更多人。",
+   "certs": [
+    {
+     "name": "WFTO 保证会员",
+     "status": "续期办理中"
+    }
+   ],
+   "cats": [
+    "纺织",
+    "家居",
+    "礼品"
+   ]
+  },
+  {
+   "id": "sample",
+   "name": "示例产地商品",
+   "local": "示例产地（旧版 demo 示例）",
+   "country": "多国",
+   "city": "—",
+   "addr": "—",
+   "kind": "旧版 demo 示例产地",
+   "cover": "prod-p4",
+   "banner": "prod-p3",
+   "artisan": "prod-p5",
+   "founded": "—",
+   "story": "旧版 demo 中的示例产地商品（合作社为示例），不属于已列出的五家同工机构。",
+   "impact": "仅用于演示。",
+   "certs": [],
+   "cats": [
+    "咖啡",
+    "手工艺",
+    "家居",
+    "礼品"
+   ],
+   "isSample": true
+  }
+ ],
+ "products": [
+  {
+   "id": "mai1",
+   "shopId": "mai",
+   "name": "回收纸盒",
+   "cat": "手工艺",
+   "img": "prod-mai1",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "mai1-s",
+     "name": "小号",
+     "usd": 10.99,
+     "vnd": null,
+     "stock": 46,
+     "weightG": 250,
+     "dims": [
+      18,
+      12,
+      6
+     ]
+    },
+    {
+     "id": "mai1-m",
+     "name": "中号",
+     "usd": 24.99,
+     "vnd": null,
+     "stock": 28,
+     "weightG": 480,
+     "dims": [
+      26,
+      18,
+      8
+     ]
+    },
+    {
+     "id": "mai1-l",
+     "name": "大号",
+     "usd": 49.99,
+     "vnd": null,
+     "stock": 12,
+     "weightG": 900,
+     "dims": [
+      36,
+      26,
+      10
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "hmt",
+    "anz",
+    "na"
+   ],
+   "shipOverrides": {},
+   "note": "价格为演示参考"
+  },
+  {
+   "id": "mai2",
+   "shopId": "mai",
+   "name": "纸艺卷纸圣诞挂饰",
+   "cat": "礼品",
+   "img": "prod-mai2",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "mai2-a",
+     "name": "单枚",
+     "usd": 6.5,
+     "vnd": null,
+     "stock": 120,
+     "weightG": 60,
+     "dims": [
+      12,
+      8,
+      3
+     ]
+    },
+    {
+     "id": "mai2-b",
+     "name": "六枚礼盒",
+     "usd": 32,
+     "vnd": null,
+     "stock": 30,
+     "weightG": 380,
+     "dims": [
+      24,
+      18,
+      6
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "价格为演示参考"
+  },
+  {
+   "id": "mai3",
+   "shopId": "mai",
+   "name": "香薰眼罩",
+   "cat": "家居",
+   "img": "prod-mai3",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "mai3-a",
+     "name": "薰衣草",
+     "usd": 12,
+     "vnd": null,
+     "stock": 54,
+     "weightG": 120,
+     "dims": [
+      22,
+      10,
+      3
+     ]
+    },
+    {
+     "id": "mai3-b",
+     "name": "柠檬草",
+     "usd": 12,
+     "vnd": null,
+     "stock": 37,
+     "weightG": 120,
+     "dims": [
+      22,
+      10,
+      3
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "anz"
+   ],
+   "shipOverrides": {},
+   "note": "价格为演示参考"
+  },
+  {
+   "id": "mai4",
+   "shopId": "mai",
+   "name": "丝绸瑜伽垫",
+   "cat": "纺织",
+   "img": "prod-mai4",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "mai4-a",
+     "name": "标准 183×61cm",
+     "usd": 68,
+     "vnd": null,
+     "stock": 15,
+     "weightG": 1400,
+     "dims": [
+      65,
+      14,
+      14
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "anz",
+    "na"
+   ],
+   "shipOverrides": {},
+   "note": "价格为演示参考"
+  },
+  {
+   "id": "ro1",
+   "shopId": "ro",
+   "name": "顺化风格茶具",
+   "cat": "家居",
+   "img": "prod-ro1",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "ro1-a",
+     "name": "一壶四杯",
+     "usd": 38,
+     "vnd": null,
+     "stock": 22,
+     "weightG": 1600,
+     "dims": [
+      32,
+      26,
+      16
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "hmt",
+    "anz"
+   ],
+   "shipOverrides": {},
+   "note": "价格以机构公布为准（此处为演示参考）"
+  },
+  {
+   "id": "ro2",
+   "shopId": "ro",
+   "name": "丝绸寝具与餐具",
+   "cat": "纺织",
+   "img": "prod-ro2",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "ro2-a",
+     "name": "丝绸餐垫（4 件）",
+     "usd": 26,
+     "vnd": null,
+     "stock": 40,
+     "weightG": 350,
+     "dims": [
+      40,
+      30,
+      3
+     ]
+    },
+    {
+     "id": "ro2-b",
+     "name": "丝绸枕套（2 件）",
+     "usd": 34,
+     "vnd": null,
+     "stock": 26,
+     "weightG": 300,
+     "dims": [
+      35,
+      28,
+      4
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "价格以机构公布为准（此处为演示参考）"
+  },
+  {
+   "id": "ro3",
+   "shopId": "ro",
+   "name": "自家银饰",
+   "cat": "礼品",
+   "img": "prod-ro3",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "ro3-a",
+     "name": "十字架吊坠",
+     "usd": 42,
+     "vnd": null,
+     "stock": 18,
+     "weightG": 80,
+     "dims": [
+      10,
+      8,
+      3
+     ]
+    },
+    {
+     "id": "ro3-b",
+     "name": "手链",
+     "usd": 36,
+     "vnd": null,
+     "stock": 21,
+     "weightG": 70,
+     "dims": [
+      10,
+      8,
+      3
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "hmt",
+    "anz",
+    "na"
+   ],
+   "shipOverrides": {},
+   "note": "价格以机构公布为准（此处为演示参考）"
+  },
+  {
+   "id": "ro4",
+   "shopId": "ro",
+   "name": "静音茶室 · 茶与咖啡",
+   "cat": "咖啡与茶",
+   "img": "prod-ro4",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "ro4-a",
+     "name": "茶",
+     "usd": 2.08,
+     "vnd": 53000,
+     "stock": 200,
+     "weightG": 120,
+     "dims": [
+      15,
+      10,
+      6
+     ]
+    },
+    {
+     "id": "ro4-b",
+     "name": "咖啡",
+     "usd": 3.06,
+     "vnd": 78000,
+     "stock": 160,
+     "weightG": 260,
+     "dims": [
+      18,
+      12,
+      8
+     ]
+    }
+   ],
+   "regions": [
+    "vn"
+   ],
+   "shipOverrides": {},
+   "note": "堂食饮品：仅越南境内（演示设定）"
+  },
+  {
+   "id": "ro5",
+   "shopId": "ro",
+   "name": "静音茶室 · 品鉴套组",
+   "cat": "咖啡与茶",
+   "img": "prod-ro5",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "ro5-a",
+     "name": "套组",
+     "usd": 6.08,
+     "vnd": 155000,
+     "stock": 60,
+     "weightG": 520,
+     "dims": [
+      26,
+      18,
+      10
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "hmt"
+   ],
+   "shipOverrides": {},
+   "note": ""
+  },
+  {
+   "id": "kho1",
+   "shopId": "kho",
+   "name": "K'Ho 精品阿拉比卡咖啡豆 250g",
+   "cat": "咖啡",
+   "img": "prod-kho",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "kho1-a",
+     "name": "整豆",
+     "usd": 7.84,
+     "vnd": 200000,
+     "stock": 120,
+     "weightG": 320,
+     "dims": [
+      20,
+      12,
+      7
+     ]
+    },
+    {
+     "id": "kho1-b",
+     "name": "中研磨",
+     "usd": 7.84,
+     "vnd": 200000,
+     "stock": 64,
+     "weightG": 320,
+     "dims": [
+      20,
+      12,
+      7
+     ]
+    },
+    {
+     "id": "kho1-c",
+     "name": "细研磨（越式滴滤）",
+     "usd": 7.84,
+     "vnd": 200000,
+     "stock": 40,
+     "weightG": 320,
+     "dims": [
+      20,
+      12,
+      7
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": ""
+  },
+  {
+   "id": "kho2",
+   "shopId": "kho",
+   "name": "K'Ho 精品阿拉比卡咖啡豆 500g",
+   "cat": "咖啡",
+   "img": "prod-kho",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "kho2-a",
+     "name": "整豆",
+     "usd": 15.69,
+     "vnd": 400000,
+     "stock": 80,
+     "weightG": 600,
+     "dims": [
+      24,
+      15,
+      8
+     ]
+    },
+    {
+     "id": "kho2-b",
+     "name": "中研磨",
+     "usd": 15.69,
+     "vnd": 400000,
+     "stock": 35,
+     "weightG": 600,
+     "dims": [
+      24,
+      15,
+      8
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": ""
+  },
+  {
+   "id": "kho3",
+   "shopId": "kho",
+   "name": "K'Ho 精品阿拉比卡咖啡豆 1kg",
+   "cat": "咖啡",
+   "img": "prod-kho",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "kho3-a",
+     "name": "整豆",
+     "usd": 31.37,
+     "vnd": 800000,
+     "stock": 35,
+     "weightG": 1150,
+     "dims": [
+      30,
+      20,
+      10
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na"
+   ],
+   "shipOverrides": {},
+   "note": ""
+  },
+  {
+   "id": "kho4",
+   "shopId": "kho",
+   "name": "V60 手冲套组",
+   "cat": "咖啡",
+   "img": "prod-kho4",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "kho4-a",
+     "name": "陶瓷",
+     "usd": 15.69,
+     "vnd": 400000,
+     "stock": 24,
+     "weightG": 1250,
+     "dims": [
+      26,
+      22,
+      18
+     ]
+    },
+    {
+     "id": "kho4-b",
+     "name": "玻璃",
+     "usd": 17.5,
+     "vnd": null,
+     "stock": 10,
+     "weightG": 1500,
+     "dims": [
+      28,
+      22,
+      18
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "hmt",
+    "anz"
+   ],
+   "shipOverrides": {
+    "anz": [
+     "dhl",
+     "pickup"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "kho5",
+   "shopId": "kho",
+   "name": "马克杯",
+   "cat": "家居",
+   "img": "prod-kho5",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "kho5-a",
+     "name": "米白",
+     "usd": 11.76,
+     "vnd": 300000,
+     "stock": 40,
+     "weightG": 520,
+     "dims": [
+      14,
+      12,
+      12
+     ]
+    },
+    {
+     "id": "kho5-b",
+     "name": "陶土色",
+     "usd": 11.76,
+     "vnd": 300000,
+     "stock": 26,
+     "weightG": 520,
+     "dims": [
+      14,
+      12,
+      12
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": ""
+  },
+  {
+   "id": "ttx1",
+   "shopId": "ttx",
+   "name": "精油 1ml",
+   "cat": "精油与手工皂",
+   "img": "prod-ttx1",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "ttx1-a",
+     "name": "1ml",
+     "usd": 1.37,
+     "vnd": 35000,
+     "stock": 300,
+     "weightG": 40,
+     "dims": [
+      8,
+      4,
+      4
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "hmt",
+    "anz"
+   ],
+   "shipOverrides": {},
+   "note": ""
+  },
+  {
+   "id": "ttx2",
+   "shopId": "ttx",
+   "name": "挂式精油 5ml",
+   "cat": "精油与手工皂",
+   "img": "prod-ttx2",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "ttx2-a",
+     "name": "5ml",
+     "usd": 4.71,
+     "vnd": 120000,
+     "stock": 150,
+     "weightG": 90,
+     "dims": [
+      12,
+      6,
+      4
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "hmt",
+    "anz"
+   ],
+   "shipOverrides": {},
+   "note": ""
+  },
+  {
+   "id": "ttx3",
+   "shopId": "ttx",
+   "name": "薄荷精油 10ml",
+   "cat": "精油与手工皂",
+   "img": "prod-ttx3",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "ttx3-a",
+     "name": "10ml",
+     "usd": 7.06,
+     "vnd": 180000,
+     "stock": 90,
+     "weightG": 140,
+     "dims": [
+      10,
+      5,
+      5
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "hmt",
+    "anz"
+   ],
+   "shipOverrides": {},
+   "note": ""
+  },
+  {
+   "id": "ttx4",
+   "shopId": "ttx",
+   "name": "天竺葵精油 10ml",
+   "cat": "精油与手工皂",
+   "img": "prod-ttx4",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "ttx4-a",
+     "name": "10ml",
+     "usd": 10.59,
+     "vnd": 270000,
+     "stock": 70,
+     "weightG": 140,
+     "dims": [
+      10,
+      5,
+      5
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "hmt"
+   ],
+   "shipOverrides": {},
+   "note": ""
+  },
+  {
+   "id": "ttx5",
+   "shopId": "ttx",
+   "name": "香茅精油 500ml",
+   "cat": "精油与手工皂",
+   "img": "prod-ttx5",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "ttx5-a",
+     "name": "500ml",
+     "usd": 33.33,
+     "vnd": 850000,
+     "stock": 25,
+     "weightG": 720,
+     "dims": [
+      22,
+      8,
+      8
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea"
+   ],
+   "shipOverrides": {},
+   "note": "大瓶液体：演示设定仅越南与东南亚"
+  },
+  {
+   "id": "ttx6",
+   "shopId": "ttx",
+   "name": "乌龙茶 100g",
+   "cat": "咖啡与茶",
+   "img": "prod-ttx6",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "ttx6-a",
+     "name": "100g",
+     "usd": 6.86,
+     "vnd": 175000,
+     "stock": 110,
+     "weightG": 180,
+     "dims": [
+      16,
+      10,
+      8
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": ""
+  },
+  {
+   "id": "ttx7",
+   "shopId": "ttx",
+   "name": "松针扫帚",
+   "cat": "家居",
+   "img": "prod-ttx7",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "ttx7-a",
+     "name": "标准",
+     "usd": 3.53,
+     "vnd": 90000,
+     "stock": 48,
+     "weightG": 420,
+     "dims": [
+      80,
+      18,
+      8
+     ]
+    }
+   ],
+   "regions": [
+    "vn"
+   ],
+   "shipOverrides": {},
+   "note": "体积大：演示设定仅越南境内"
+  },
+  {
+   "id": "ttx8",
+   "shopId": "ttx",
+   "name": "礼盒 “Đông của Thời Thanh Xuân”",
+   "cat": "礼品",
+   "img": "prod-ttx8",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "ttx8-a",
+     "name": "礼盒",
+     "usd": 29.41,
+     "vnd": 750000,
+     "stock": 32,
+     "weightG": 980,
+     "dims": [
+      32,
+      24,
+      10
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": ""
+  },
+  {
+   "id": "ttx9",
+   "shopId": "ttx",
+   "name": "手工皂",
+   "cat": "精油与手工皂",
+   "img": "prod-ttx9",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "ttx9-a",
+     "name": "柠檬草",
+     "usd": 4.2,
+     "vnd": null,
+     "stock": 85,
+     "weightG": 130,
+     "dims": [
+      9,
+      6,
+      3
+     ]
+    },
+    {
+     "id": "ttx9-b",
+     "name": "咖啡渣",
+     "usd": 4.2,
+     "vnd": null,
+     "stock": 60,
+     "weightG": 130,
+     "dims": [
+      9,
+      6,
+      3
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "anz"
+   ],
+   "shipOverrides": {},
+   "note": "价格以机构公布为准（此处为演示参考）"
+  },
+  {
+   "id": "cl1",
+   "shopId": "cl",
+   "name": "手织围巾与桌旗",
+   "cat": "纺织",
+   "img": "org-cl",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "cl1-a",
+     "name": "围巾",
+     "usd": 28,
+     "vnd": null,
+     "stock": 30,
+     "weightG": 260,
+     "dims": [
+      30,
+      22,
+      4
+     ]
+    },
+    {
+     "id": "cl1-b",
+     "name": "桌旗",
+     "usd": 35,
+     "vnd": null,
+     "stock": 18,
+     "weightG": 380,
+     "dims": [
+      32,
+      24,
+      4
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "价格以机构公布为准（此处为演示参考）"
+  },
+  {
+   "id": "cl2",
+   "shopId": "cl",
+   "name": "手编竹篮",
+   "cat": "家居",
+   "img": "artisan-cl",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "cl2-a",
+     "name": "中号",
+     "usd": 22,
+     "vnd": null,
+     "stock": 24,
+     "weightG": 650,
+     "dims": [
+      34,
+      34,
+      20
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "价格以机构公布为准（此处为演示参考）"
+  },
+  {
+   "id": "cl3",
+   "shopId": "cl",
+   "name": "公平贸易手工艺礼盒",
+   "cat": "礼品",
+   "img": "artisan-cl",
+   "status": "下架",
+   "skus": [
+    {
+     "id": "cl3-a",
+     "name": "礼盒",
+     "usd": 45,
+     "vnd": null,
+     "stock": 0,
+     "weightG": 1200,
+     "dims": [
+      36,
+      28,
+      12
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "价格以机构公布为准（此处为演示参考）"
+  },
+  {
+   "id": "p1",
+   "shopId": "sample",
+   "name": "西原晨祷 · 阿拉比卡咖啡豆 250g",
+   "cat": "咖啡",
+   "img": "prod-p1",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "p1-a",
+     "name": "250g",
+     "usd": 18,
+     "vnd": null,
+     "stock": 50,
+     "weightG": 320,
+     "dims": [
+      20,
+      12,
+      7
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "示例"
+  },
+  {
+   "id": "p2",
+   "shopId": "sample",
+   "name": "罗布斯塔 · 守夜浓醇 250g",
+   "cat": "咖啡",
+   "img": "prod-p2",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "p2-a",
+     "name": "250g",
+     "usd": 15,
+     "vnd": null,
+     "stock": 50,
+     "weightG": 320,
+     "dims": [
+      20,
+      12,
+      7
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "示例"
+  },
+  {
+   "id": "p3",
+   "shopId": "sample",
+   "name": "手工橄榄木十字架 12cm",
+   "cat": "手工艺",
+   "img": "prod-p3",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "p3-a",
+     "name": "12cm",
+     "usd": 24,
+     "vnd": null,
+     "stock": 40,
+     "weightG": 180,
+     "dims": [
+      14,
+      8,
+      3
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "示例"
+  },
+  {
+   "id": "p4",
+   "shopId": "sample",
+   "name": "复活节晨祷礼盒",
+   "cat": "礼品",
+   "img": "prod-p4",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "p4-a",
+     "name": "礼盒",
+     "usd": 46,
+     "vnd": null,
+     "stock": 20,
+     "weightG": 1100,
+     "dims": [
+      32,
+      24,
+      10
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "示例"
+  },
+  {
+   "id": "p5",
+   "shopId": "sample",
+   "name": "苗绣圣经书签（三枚）",
+   "cat": "手工艺",
+   "img": "prod-p5",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "p5-a",
+     "name": "三枚",
+     "usd": 16,
+     "vnd": null,
+     "stock": 60,
+     "weightG": 60,
+     "dims": [
+      20,
+      8,
+      1
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "示例"
+  },
+  {
+   "id": "p6",
+   "shopId": "sample",
+   "name": "蜡染祷告巾 60×60cm",
+   "cat": "家居",
+   "img": "prod-p6",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "p6-a",
+     "name": "60×60cm",
+     "usd": 32,
+     "vnd": null,
+     "stock": 30,
+     "weightG": 220,
+     "dims": [
+      26,
+      20,
+      3
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "示例"
+  },
+  {
+   "id": "p7",
+   "shopId": "sample",
+   "name": "香茅乳香 · 灵修香薰 100ml",
+   "cat": "家居",
+   "img": "prod-p7",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "p7-a",
+     "name": "100ml",
+     "usd": 22,
+     "vnd": null,
+     "stock": 30,
+     "weightG": 260,
+     "dims": [
+      12,
+      6,
+      6
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "hmt",
+    "anz"
+   ],
+   "shipOverrides": {},
+   "note": "示例"
+  },
+  {
+   "id": "p8",
+   "shopId": "sample",
+   "name": "果木念珠收纳盒",
+   "cat": "家居",
+   "img": "prod-p8",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "p8-a",
+     "name": "1 件",
+     "usd": 28,
+     "vnd": null,
+     "stock": 25,
+     "weightG": 480,
+     "dims": [
+      18,
+      14,
+      8
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "示例"
+  },
+  {
+   "id": "p9",
+   "shopId": "sample",
+   "name": "康提高地锡兰红茶 100g",
+   "cat": "咖啡与茶",
+   "img": "prod-p9",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "p9-a",
+     "name": "100g",
+     "usd": 14,
+     "vnd": null,
+     "stock": 40,
+     "weightG": 180,
+     "dims": [
+      16,
+      10,
+      8
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "示例"
+  },
+  {
+   "id": "p10",
+   "shopId": "sample",
+   "name": "冷压乳木果膏 120g",
+   "cat": "家居",
+   "img": "prod-p10",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "p10-a",
+     "name": "120g",
+     "usd": 19,
+     "vnd": null,
+     "stock": 40,
+     "weightG": 220,
+     "dims": [
+      10,
+      10,
+      6
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "示例"
+  },
+  {
+   "id": "p11",
+   "shopId": "sample",
+   "name": "韦韦特南戈 · 高地咖啡 250g",
+   "cat": "咖啡",
+   "img": "prod-p11",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "p11-a",
+     "name": "250g",
+     "usd": 20,
+     "vnd": null,
+     "stock": 40,
+     "weightG": 320,
+     "dims": [
+      20,
+      12,
+      7
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "cn",
+    "hmt",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "示例"
+  },
+  {
+   "id": "p12",
+   "shopId": "sample",
+   "name": "马达巴乳香香薰蜡烛 180g",
+   "cat": "家居",
+   "img": "prod-p12",
+   "status": "在售",
+   "skus": [
+    {
+     "id": "p12-a",
+     "name": "180g",
+     "usd": 26,
+     "vnd": null,
+     "stock": 30,
+     "weightG": 360,
+     "dims": [
+      10,
+      10,
+      10
+     ]
+    }
+   ],
+   "regions": [
+    "vn",
+    "sea",
+    "anz",
+    "na",
+    "eu"
+   ],
+   "shipOverrides": {},
+   "note": "示例"
+  }
+ ],
+ "templates": [
+  {
+   "shopId": "mai",
+   "regionId": "vn",
+   "options": [
+    {
+     "carrierId": "ghn",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–2 个工作日",
+     "flatUsd": 1.2,
+     "freeThresholdUsd": 18
+    },
+    {
+     "carrierId": "ghtk",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "2–3 个工作日",
+     "flatUsd": 1.0,
+     "freeThresholdUsd": 25
+    },
+    {
+     "carrierId": "viettel",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–3 个工作日",
+     "flatUsd": 1.4,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "vnpost",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "2–4 个工作日",
+     "flatUsd": 1.1,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "jnt",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–3 个工作日",
+     "flatUsd": 1.3,
+     "freeThresholdUsd": 20
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1 个工作日内可取",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "mai",
+   "regionId": "sea",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–7 个工作日",
+     "firstKgUsd": 9.0,
+     "addKgUsd": 4.0,
+     "freeThresholdUsd": 60
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–12 个工作日",
+     "firstKgUsd": 7.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 80
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 18.0,
+     "addKgUsd": 7.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "mai",
+   "regionId": "cn",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–6 个工作日",
+     "firstKgUsd": 8.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 60
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–12 个工作日",
+     "firstKgUsd": 7.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 80
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 20.0,
+     "addKgUsd": 8.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "mai",
+   "regionId": "hmt",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 7.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–9 个工作日",
+     "firstKgUsd": 6.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 70
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–3 个工作日",
+     "firstKgUsd": 18.0,
+     "addKgUsd": 7.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "mai",
+   "regionId": "na",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 26.0,
+     "addKgUsd": 9.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "fedex",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–6 个工作日",
+     "firstKgUsd": 25.0,
+     "addKgUsd": 9.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ups",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–6 个工作日",
+     "firstKgUsd": 24.0,
+     "addKgUsd": 8.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "10–18 个工作日",
+     "firstKgUsd": 14.0,
+     "addKgUsd": 6.0,
+     "freeThresholdUsd": 120
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "mai",
+   "regionId": "eu",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 27.0,
+     "addKgUsd": 9.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ups",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–7 个工作日",
+     "firstKgUsd": 25.0,
+     "addKgUsd": 9.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "10–18 个工作日",
+     "firstKgUsd": 15.0,
+     "addKgUsd": 6.0,
+     "freeThresholdUsd": 120
+    },
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–8 个工作日",
+     "firstKgUsd": 22.0,
+     "addKgUsd": 8.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "mai",
+   "regionId": "anz",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 22.0,
+     "addKgUsd": 8.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "fedex",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–6 个工作日",
+     "firstKgUsd": 21.0,
+     "addKgUsd": 8.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "9–16 个工作日",
+     "firstKgUsd": 12.0,
+     "addKgUsd": 5.0,
+     "freeThresholdUsd": 100
+    },
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–8 个工作日",
+     "firstKgUsd": 18.0,
+     "addKgUsd": 7.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "ro",
+   "regionId": "vn",
+   "options": [
+    {
+     "carrierId": "ghn",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–2 个工作日",
+     "flatUsd": 1.26,
+     "freeThresholdUsd": 18
+    },
+    {
+     "carrierId": "ghtk",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "2–3 个工作日",
+     "flatUsd": 1.05,
+     "freeThresholdUsd": 25
+    },
+    {
+     "carrierId": "viettel",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–3 个工作日",
+     "flatUsd": 1.47,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "vnpost",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "2–4 个工作日",
+     "flatUsd": 1.16,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "jnt",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–3 个工作日",
+     "flatUsd": 1.37,
+     "freeThresholdUsd": 20
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1 个工作日内可取",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "ro",
+   "regionId": "sea",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–7 个工作日",
+     "firstKgUsd": 9.45,
+     "addKgUsd": 4.2,
+     "freeThresholdUsd": 60
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–12 个工作日",
+     "firstKgUsd": 7.35,
+     "addKgUsd": 3.15,
+     "freeThresholdUsd": 80
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 18.9,
+     "addKgUsd": 7.35,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "cainiao",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "8–15 个工作日",
+     "firstKgUsd": 6.3,
+     "addKgUsd": 3.15,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "ro",
+   "regionId": "cn",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–6 个工作日",
+     "firstKgUsd": 8.4,
+     "addKgUsd": 3.15,
+     "freeThresholdUsd": 60
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–12 个工作日",
+     "firstKgUsd": 7.35,
+     "addKgUsd": 3.15,
+     "freeThresholdUsd": 80
+    },
+    {
+     "carrierId": "cainiao",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–14 个工作日",
+     "firstKgUsd": 5.25,
+     "addKgUsd": 2.62,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 21.0,
+     "addKgUsd": 8.4,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "ro",
+   "regionId": "hmt",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 7.35,
+     "addKgUsd": 3.15,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–9 个工作日",
+     "firstKgUsd": 6.3,
+     "addKgUsd": 3.15,
+     "freeThresholdUsd": 70
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–3 个工作日",
+     "firstKgUsd": 18.9,
+     "addKgUsd": 7.35,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "ro",
+   "regionId": "na",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 27.3,
+     "addKgUsd": 9.45,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "fedex",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–6 个工作日",
+     "firstKgUsd": 26.25,
+     "addKgUsd": 9.45,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "10–18 个工作日",
+     "firstKgUsd": 14.7,
+     "addKgUsd": 6.3,
+     "freeThresholdUsd": 120
+    },
+    {
+     "carrierId": "cainiao",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "12–20 个工作日",
+     "firstKgUsd": 11.55,
+     "addKgUsd": 5.25,
+     "freeThresholdUsd": 100
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "ro",
+   "regionId": "eu",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 28.35,
+     "addKgUsd": 9.45,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "10–18 个工作日",
+     "firstKgUsd": 15.75,
+     "addKgUsd": 6.3,
+     "freeThresholdUsd": 120
+    },
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–8 个工作日",
+     "firstKgUsd": 23.1,
+     "addKgUsd": 8.4,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "ro",
+   "regionId": "anz",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 23.1,
+     "addKgUsd": 8.4,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "fedex",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–6 个工作日",
+     "firstKgUsd": 22.05,
+     "addKgUsd": 8.4,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "9–16 个工作日",
+     "firstKgUsd": 12.6,
+     "addKgUsd": 5.25,
+     "freeThresholdUsd": 100
+    },
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–8 个工作日",
+     "firstKgUsd": 18.9,
+     "addKgUsd": 7.35,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "kho",
+   "regionId": "vn",
+   "options": [
+    {
+     "carrierId": "ghn",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–2 个工作日",
+     "flatUsd": 1.14,
+     "freeThresholdUsd": 18
+    },
+    {
+     "carrierId": "ghtk",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "2–3 个工作日",
+     "flatUsd": 0.95,
+     "freeThresholdUsd": 25
+    },
+    {
+     "carrierId": "viettel",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–3 个工作日",
+     "flatUsd": 1.33,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "vnpost",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "2–4 个工作日",
+     "flatUsd": 1.04,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "jnt",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–3 个工作日",
+     "flatUsd": 1.23,
+     "freeThresholdUsd": 20
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1 个工作日内可取",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "kho",
+   "regionId": "sea",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–7 个工作日",
+     "firstKgUsd": 8.55,
+     "addKgUsd": 3.8,
+     "freeThresholdUsd": 60
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–12 个工作日",
+     "firstKgUsd": 6.65,
+     "addKgUsd": 2.85,
+     "freeThresholdUsd": 80
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 17.1,
+     "addKgUsd": 6.65,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "cainiao",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "8–15 个工作日",
+     "firstKgUsd": 5.7,
+     "addKgUsd": 2.85,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "kho",
+   "regionId": "cn",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–6 个工作日",
+     "firstKgUsd": 7.6,
+     "addKgUsd": 2.85,
+     "freeThresholdUsd": 60
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–12 个工作日",
+     "firstKgUsd": 6.65,
+     "addKgUsd": 2.85,
+     "freeThresholdUsd": 80
+    },
+    {
+     "carrierId": "cainiao",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–14 个工作日",
+     "firstKgUsd": 4.75,
+     "addKgUsd": 2.38,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 19.0,
+     "addKgUsd": 7.6,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "kho",
+   "regionId": "hmt",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 6.65,
+     "addKgUsd": 2.85,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–9 个工作日",
+     "firstKgUsd": 5.7,
+     "addKgUsd": 2.85,
+     "freeThresholdUsd": 70
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–3 个工作日",
+     "firstKgUsd": 17.1,
+     "addKgUsd": 6.65,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "kho",
+   "regionId": "na",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 24.7,
+     "addKgUsd": 8.55,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "fedex",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–6 个工作日",
+     "firstKgUsd": 23.75,
+     "addKgUsd": 8.55,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ups",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–6 个工作日",
+     "firstKgUsd": 22.8,
+     "addKgUsd": 7.6,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "10–18 个工作日",
+     "firstKgUsd": 13.3,
+     "addKgUsd": 5.7,
+     "freeThresholdUsd": 120
+    },
+    {
+     "carrierId": "cainiao",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "12–20 个工作日",
+     "firstKgUsd": 10.45,
+     "addKgUsd": 4.75,
+     "freeThresholdUsd": 100
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "kho",
+   "regionId": "eu",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 25.65,
+     "addKgUsd": 8.55,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ups",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–7 个工作日",
+     "firstKgUsd": 23.75,
+     "addKgUsd": 8.55,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "10–18 个工作日",
+     "firstKgUsd": 14.25,
+     "addKgUsd": 5.7,
+     "freeThresholdUsd": 120
+    },
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–8 个工作日",
+     "firstKgUsd": 20.9,
+     "addKgUsd": 7.6,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "kho",
+   "regionId": "anz",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 20.9,
+     "addKgUsd": 7.6,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "fedex",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–6 个工作日",
+     "firstKgUsd": 19.95,
+     "addKgUsd": 7.6,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "9–16 个工作日",
+     "firstKgUsd": 11.4,
+     "addKgUsd": 4.75,
+     "freeThresholdUsd": 100
+    },
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–8 个工作日",
+     "firstKgUsd": 17.1,
+     "addKgUsd": 6.65,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "ttx",
+   "regionId": "vn",
+   "options": [
+    {
+     "carrierId": "ghn",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–2 个工作日",
+     "flatUsd": 1.2,
+     "freeThresholdUsd": 18
+    },
+    {
+     "carrierId": "ghtk",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "2–3 个工作日",
+     "flatUsd": 1.0,
+     "freeThresholdUsd": 25
+    },
+    {
+     "carrierId": "viettel",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–3 个工作日",
+     "flatUsd": 1.4,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "jnt",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–3 个工作日",
+     "flatUsd": 1.3,
+     "freeThresholdUsd": 20
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1 个工作日内可取",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "ttx",
+   "regionId": "sea",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–7 个工作日",
+     "firstKgUsd": 9.0,
+     "addKgUsd": 4.0,
+     "freeThresholdUsd": 60
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–12 个工作日",
+     "firstKgUsd": 7.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 80
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 18.0,
+     "addKgUsd": 7.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "cainiao",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "8–15 个工作日",
+     "firstKgUsd": 6.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "ttx",
+   "regionId": "cn",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–6 个工作日",
+     "firstKgUsd": 8.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 60
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–12 个工作日",
+     "firstKgUsd": 7.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 80
+    },
+    {
+     "carrierId": "cainiao",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–14 个工作日",
+     "firstKgUsd": 5.0,
+     "addKgUsd": 2.5,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 20.0,
+     "addKgUsd": 8.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "ttx",
+   "regionId": "hmt",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 7.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–9 个工作日",
+     "firstKgUsd": 6.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 70
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–3 个工作日",
+     "firstKgUsd": 18.0,
+     "addKgUsd": 7.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "ttx",
+   "regionId": "na",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 26.0,
+     "addKgUsd": 9.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "fedex",
+     "enabled": false,
+     "feeType": "weight",
+     "eta": "3–6 个工作日",
+     "firstKgUsd": 25.0,
+     "addKgUsd": 9.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ups",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–6 个工作日",
+     "firstKgUsd": 24.0,
+     "addKgUsd": 8.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "10–18 个工作日",
+     "firstKgUsd": 14.0,
+     "addKgUsd": 6.0,
+     "freeThresholdUsd": 120
+    },
+    {
+     "carrierId": "cainiao",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "12–20 个工作日",
+     "firstKgUsd": 11.0,
+     "addKgUsd": 5.0,
+     "freeThresholdUsd": 100
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "ttx",
+   "regionId": "eu",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 27.0,
+     "addKgUsd": 9.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ups",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–7 个工作日",
+     "firstKgUsd": 25.0,
+     "addKgUsd": 9.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "10–18 个工作日",
+     "firstKgUsd": 15.0,
+     "addKgUsd": 6.0,
+     "freeThresholdUsd": 120
+    },
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–8 个工作日",
+     "firstKgUsd": 22.0,
+     "addKgUsd": 8.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "ttx",
+   "regionId": "anz",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 22.0,
+     "addKgUsd": 8.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "fedex",
+     "enabled": false,
+     "feeType": "weight",
+     "eta": "4–6 个工作日",
+     "firstKgUsd": 21.0,
+     "addKgUsd": 8.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "9–16 个工作日",
+     "firstKgUsd": 12.0,
+     "addKgUsd": 5.0,
+     "freeThresholdUsd": 100
+    },
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–8 个工作日",
+     "firstKgUsd": 18.0,
+     "addKgUsd": 7.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "cl",
+   "regionId": "vn",
+   "options": [
+    {
+     "carrierId": "ghn",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–2 个工作日",
+     "flatUsd": 1.32,
+     "freeThresholdUsd": 18
+    },
+    {
+     "carrierId": "ghtk",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "2–3 个工作日",
+     "flatUsd": 1.1,
+     "freeThresholdUsd": 25
+    },
+    {
+     "carrierId": "viettel",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–3 个工作日",
+     "flatUsd": 1.54,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "vnpost",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "2–4 个工作日",
+     "flatUsd": 1.21,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1 个工作日内可取",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "cl",
+   "regionId": "sea",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–7 个工作日",
+     "firstKgUsd": 9.9,
+     "addKgUsd": 4.4,
+     "freeThresholdUsd": 60
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–12 个工作日",
+     "firstKgUsd": 7.7,
+     "addKgUsd": 3.3,
+     "freeThresholdUsd": 80
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 19.8,
+     "addKgUsd": 7.7,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "cainiao",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "8–15 个工作日",
+     "firstKgUsd": 6.6,
+     "addKgUsd": 3.3,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "cl",
+   "regionId": "cn",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–6 个工作日",
+     "firstKgUsd": 8.8,
+     "addKgUsd": 3.3,
+     "freeThresholdUsd": 60
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–12 个工作日",
+     "firstKgUsd": 7.7,
+     "addKgUsd": 3.3,
+     "freeThresholdUsd": 80
+    },
+    {
+     "carrierId": "cainiao",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–14 个工作日",
+     "firstKgUsd": 5.5,
+     "addKgUsd": 2.75,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 22.0,
+     "addKgUsd": 8.8,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "cl",
+   "regionId": "hmt",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 7.7,
+     "addKgUsd": 3.3,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–9 个工作日",
+     "firstKgUsd": 6.6,
+     "addKgUsd": 3.3,
+     "freeThresholdUsd": 70
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–3 个工作日",
+     "firstKgUsd": 19.8,
+     "addKgUsd": 7.7,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "cl",
+   "regionId": "na",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 28.6,
+     "addKgUsd": 9.9,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "fedex",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–6 个工作日",
+     "firstKgUsd": 27.5,
+     "addKgUsd": 9.9,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ups",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–6 个工作日",
+     "firstKgUsd": 26.4,
+     "addKgUsd": 8.8,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "10–18 个工作日",
+     "firstKgUsd": 15.4,
+     "addKgUsd": 6.6,
+     "freeThresholdUsd": 120
+    },
+    {
+     "carrierId": "cainiao",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "12–20 个工作日",
+     "firstKgUsd": 12.1,
+     "addKgUsd": 5.5,
+     "freeThresholdUsd": 100
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "cl",
+   "regionId": "eu",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 29.7,
+     "addKgUsd": 9.9,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ups",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–7 个工作日",
+     "firstKgUsd": 27.5,
+     "addKgUsd": 9.9,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "10–18 个工作日",
+     "firstKgUsd": 16.5,
+     "addKgUsd": 6.6,
+     "freeThresholdUsd": 120
+    },
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–8 个工作日",
+     "firstKgUsd": 24.2,
+     "addKgUsd": 8.8,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "cl",
+   "regionId": "anz",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 24.2,
+     "addKgUsd": 8.8,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "fedex",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–6 个工作日",
+     "firstKgUsd": 23.1,
+     "addKgUsd": 8.8,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "9–16 个工作日",
+     "firstKgUsd": 13.2,
+     "addKgUsd": 5.5,
+     "freeThresholdUsd": 100
+    },
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–8 个工作日",
+     "firstKgUsd": 19.8,
+     "addKgUsd": 7.7,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "sample",
+   "regionId": "vn",
+   "options": [
+    {
+     "carrierId": "ghn",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–2 个工作日",
+     "flatUsd": 1.2,
+     "freeThresholdUsd": 18
+    },
+    {
+     "carrierId": "ghtk",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "2–3 个工作日",
+     "flatUsd": 1.0,
+     "freeThresholdUsd": 25
+    },
+    {
+     "carrierId": "viettel",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–3 个工作日",
+     "flatUsd": 1.4,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "vnpost",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "2–4 个工作日",
+     "flatUsd": 1.1,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "jnt",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1–3 个工作日",
+     "flatUsd": 1.3,
+     "freeThresholdUsd": 20
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "1 个工作日内可取",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "sample",
+   "regionId": "sea",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–7 个工作日",
+     "firstKgUsd": 9.0,
+     "addKgUsd": 4.0,
+     "freeThresholdUsd": 60
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–12 个工作日",
+     "firstKgUsd": 7.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 80
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 18.0,
+     "addKgUsd": 7.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "cainiao",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "8–15 个工作日",
+     "firstKgUsd": 6.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "sample",
+   "regionId": "cn",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–6 个工作日",
+     "firstKgUsd": 8.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 60
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–12 个工作日",
+     "firstKgUsd": 7.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 80
+    },
+    {
+     "carrierId": "cainiao",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "7–14 个工作日",
+     "firstKgUsd": 5.0,
+     "addKgUsd": 2.5,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 20.0,
+     "addKgUsd": 8.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "sample",
+   "regionId": "hmt",
+   "options": [
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–4 个工作日",
+     "firstKgUsd": 7.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 50
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–9 个工作日",
+     "firstKgUsd": 6.0,
+     "addKgUsd": 3.0,
+     "freeThresholdUsd": 70
+    },
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "2–3 个工作日",
+     "firstKgUsd": 18.0,
+     "addKgUsd": 7.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "sample",
+   "regionId": "na",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 26.0,
+     "addKgUsd": 9.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "fedex",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–6 个工作日",
+     "firstKgUsd": 25.0,
+     "addKgUsd": 9.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ups",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–6 个工作日",
+     "firstKgUsd": 24.0,
+     "addKgUsd": 8.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "10–18 个工作日",
+     "firstKgUsd": 14.0,
+     "addKgUsd": 6.0,
+     "freeThresholdUsd": 120
+    },
+    {
+     "carrierId": "cainiao",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "12–20 个工作日",
+     "firstKgUsd": 11.0,
+     "addKgUsd": 5.0,
+     "freeThresholdUsd": 100
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "sample",
+   "regionId": "eu",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 27.0,
+     "addKgUsd": 9.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ups",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–7 个工作日",
+     "firstKgUsd": 25.0,
+     "addKgUsd": 9.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "10–18 个工作日",
+     "firstKgUsd": 15.0,
+     "addKgUsd": 6.0,
+     "freeThresholdUsd": 120
+    },
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–8 个工作日",
+     "firstKgUsd": 22.0,
+     "addKgUsd": 8.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  },
+  {
+   "shopId": "sample",
+   "regionId": "anz",
+   "options": [
+    {
+     "carrierId": "dhl",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "3–5 个工作日",
+     "firstKgUsd": 22.0,
+     "addKgUsd": 8.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "fedex",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "4–6 个工作日",
+     "firstKgUsd": 21.0,
+     "addKgUsd": 8.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "ems",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "9–16 个工作日",
+     "firstKgUsd": 12.0,
+     "addKgUsd": 5.0,
+     "freeThresholdUsd": 100
+    },
+    {
+     "carrierId": "sf",
+     "enabled": true,
+     "feeType": "weight",
+     "eta": "5–8 个工作日",
+     "firstKgUsd": 18.0,
+     "addKgUsd": 7.0,
+     "freeThresholdUsd": null
+    },
+    {
+     "carrierId": "pickup",
+     "enabled": true,
+     "feeType": "flat",
+     "eta": "到港后通知自提",
+     "flatUsd": 0.0,
+     "freeThresholdUsd": null
+    }
+   ]
+  }
+ ],
+ "orders": [
+  {
+   "id": "SAG-261204-0101",
+   "shopId": "kho",
+   "createdAt": "2026-12-04 09:12",
+   "mine": true,
+   "buyer": {
+    "name": "示例 · 陈恩慈",
+    "phone": "+61 4xx xxx 218（示例）",
+    "countryId": "au",
+    "city": "悉尼",
+    "address": "示例地址 12 Mary St, Sydney NSW"
+   },
+   "regionId": "anz",
+   "courierId": "dhl",
+   "pickupPointId": null,
+   "items": [
+    {
+     "productId": "kho1",
+     "skuId": "kho1-b",
+     "name": "K'Ho 精品阿拉比卡咖啡豆 250g",
+     "skuName": "中研磨",
+     "img": "prod-kho",
+     "qty": 2,
+     "usd": 7.84,
+     "weightG": 320
+    },
+    {
+     "productId": "kho5",
+     "skuId": "kho5-a",
+     "name": "马克杯",
+     "skuName": "米白",
+     "img": "prod-kho5",
+     "qty": 1,
+     "usd": 11.76,
+     "weightG": 520
+    }
+   ],
+   "shippingUsd": 30.0,
+   "status": "review",
+   "trackingNo": "",
+   "payMethod": "演示支付（不产生真实扣款）",
+   "timeline": [
+    {
+     "time": "2026-12-04 09:12",
+     "step": "placed",
+     "actor": "user",
+     "note": "用户在 App 提交订单，选择 DHL Express"
+    },
+    {
+     "time": "2026-12-04 09:12",
+     "step": "review",
+     "actor": "platform",
+     "note": "进入圣爱工坊平台审核队列，平台客服先接待用户"
+    }
+   ],
+   "goodsUsd": 27.44,
+   "totalUsd": 57.44,
+   "weightG": 1160,
+   "grace": "比例待定"
+  },
+  {
+   "id": "SAG-261204-0102",
+   "shopId": "ttx",
+   "createdAt": "2026-12-04 10:40",
+   "mine": false,
+   "buyer": {
+    "name": "示例 · 林姊妹",
+    "phone": "+65 8xxx xx42（示例）",
+    "countryId": "sg",
+    "city": "新加坡",
+    "address": "示例地址 Orchard Rd"
+   },
+   "regionId": "sea",
+   "courierId": "sf",
+   "pickupPointId": null,
+   "items": [
+    {
+     "productId": "ttx8",
+     "skuId": "ttx8-a",
+     "name": "礼盒 “Đông của Thời Thanh Xuân”",
+     "skuName": "礼盒",
+     "img": "prod-ttx8",
+     "qty": 1,
+     "usd": 29.41,
+     "weightG": 980
+    },
+    {
+     "productId": "ttx3",
+     "skuId": "ttx3-a",
+     "name": "薄荷精油 10ml",
+     "skuName": "10ml",
+     "img": "prod-ttx3",
+     "qty": 2,
+     "usd": 7.06,
+     "weightG": 140
+    }
+   ],
+   "shippingUsd": 13.0,
+   "status": "review",
+   "trackingNo": "",
+   "timeline": [
+    {
+     "time": "2026-12-04 10:40",
+     "step": "placed",
+     "actor": "user",
+     "note": "用户提交订单，选择 顺丰国际"
+    }
+   ],
+   "goodsUsd": 43.53,
+   "totalUsd": 56.53,
+   "weightG": 1260,
+   "payMethod": "演示支付（不产生真实扣款）",
+   "grace": "比例待定"
+  },
+  {
+   "id": "SAG-261204-0103",
+   "shopId": "ro",
+   "createdAt": "2026-12-04 11:05",
+   "mine": false,
+   "buyer": {
+    "name": "示例 · 黄弟兄",
+    "phone": "+84 9xx xxx 310（示例）",
+    "countryId": "vn",
+    "city": "胡志明市",
+    "address": "示例地址 Quận 1"
+   },
+   "regionId": "vn",
+   "courierId": "ghn",
+   "pickupPointId": null,
+   "items": [
+    {
+     "productId": "ro5",
+     "skuId": "ro5-a",
+     "name": "静音茶室 · 品鉴套组",
+     "skuName": "套组",
+     "img": "prod-ro5",
+     "qty": 1,
+     "usd": 6.08,
+     "weightG": 520
+    }
+   ],
+   "shippingUsd": 1.26,
+   "status": "review",
+   "trackingNo": "",
+   "timeline": [
+    {
+     "time": "2026-12-04 11:05",
+     "step": "placed",
+     "actor": "user",
+     "note": "用户提交订单，选择 GHN"
+    }
+   ],
+   "goodsUsd": 6.08,
+   "totalUsd": 7.34,
+   "weightG": 520,
+   "payMethod": "演示支付（不产生真实扣款）",
+   "grace": "比例待定"
+  },
+  {
+   "id": "SAG-261203-0091",
+   "shopId": "mai",
+   "createdAt": "2026-12-03 15:20",
+   "mine": false,
+   "buyer": {
+    "name": "示例 · Grace L.",
+    "phone": "+1 4xx xxx 7721（示例）",
+    "countryId": "us",
+    "city": "洛杉矶",
+    "address": "示例地址 Los Angeles, CA"
+   },
+   "regionId": "na",
+   "courierId": "fedex",
+   "pickupPointId": null,
+   "items": [
+    {
+     "productId": "mai2",
+     "skuId": "mai2-b",
+     "name": "纸艺卷纸圣诞挂饰",
+     "skuName": "六枚礼盒",
+     "img": "prod-mai2",
+     "qty": 1,
+     "usd": 32,
+     "weightG": 380
+    },
+    {
+     "productId": "mai1",
+     "skuId": "mai1-m",
+     "name": "回收纸盒",
+     "skuName": "中号",
+     "img": "prod-mai1",
+     "qty": 1,
+     "usd": 24.99,
+     "weightG": 480
+    }
+   ],
+   "shippingUsd": 25.0,
+   "status": "accept",
+   "trackingNo": "",
+   "platformNote": "已核对库存与可售地区，收货地址完整。",
+   "timeline": [
+    {
+     "time": "2026-12-03 15:20",
+     "step": "placed",
+     "actor": "user",
+     "note": "用户提交订单，选择 FedEx"
+    },
+    {
+     "time": "2026-12-03 16:02",
+     "step": "review",
+     "actor": "platform",
+     "note": "平台客服审核通过：库存充足、北美可售"
+    },
+    {
+     "time": "2026-12-03 16:05",
+     "step": "dispatch",
+     "actor": "platform",
+     "note": "已转单给同工机构 Mai 越南手工艺，等待机构接单"
+    }
+   ],
+   "goodsUsd": 56.99,
+   "totalUsd": 81.99,
+   "weightG": 860,
+   "payMethod": "演示支付（不产生真实扣款）",
+   "grace": "比例待定"
+  },
+  {
+   "id": "SAG-261203-0092",
+   "shopId": "kho",
+   "createdAt": "2026-12-03 19:48",
+   "mine": true,
+   "buyer": {
+    "name": "示例 · 陈恩慈",
+    "phone": "+61 4xx xxx 218（示例）",
+    "countryId": "au",
+    "city": "悉尼",
+    "address": "到牧区自提：示例 · 悉尼恩典堂牧区 接待处"
+   },
+   "regionId": "anz",
+   "courierId": "pickup",
+   "pickupPointId": "pk-p1",
+   "items": [
+    {
+     "productId": "kho2",
+     "skuId": "kho2-a",
+     "name": "K'Ho 精品阿拉比卡咖啡豆 500g",
+     "skuName": "整豆",
+     "img": "prod-kho",
+     "qty": 1,
+     "usd": 15.69,
+     "weightG": 600
+    }
+   ],
+   "shippingUsd": 0,
+   "status": "accept",
+   "trackingNo": "",
+   "timeline": [
+    {
+     "time": "2026-12-03 19:48",
+     "step": "placed",
+     "actor": "user",
+     "note": "用户提交订单，选择 到牧区自提"
+    },
+    {
+     "time": "2026-12-03 20:30",
+     "step": "review",
+     "actor": "platform",
+     "note": "平台审核通过"
+    },
+    {
+     "time": "2026-12-03 20:31",
+     "step": "dispatch",
+     "actor": "platform",
+     "note": "已转单给 K'Ho 咖啡"
+    }
+   ],
+   "goodsUsd": 15.69,
+   "totalUsd": 15.69,
+   "weightG": 600,
+   "payMethod": "演示支付（不产生真实扣款）",
+   "grace": "比例待定"
+  },
+  {
+   "id": "SAG-261202-0081",
+   "shopId": "ro",
+   "createdAt": "2026-12-02 08:33",
+   "mine": false,
+   "buyer": {
+    "name": "示例 · 周姊妹",
+    "phone": "+86 13x xxxx 5520（示例）",
+    "countryId": "cn",
+    "city": "上海",
+    "address": "示例地址 上海市徐汇区"
+   },
+   "regionId": "cn",
+   "courierId": "sf",
+   "pickupPointId": null,
+   "items": [
+    {
+     "productId": "ro2",
+     "skuId": "ro2-a",
+     "name": "丝绸寝具与餐具",
+     "skuName": "丝绸餐垫（4 件）",
+     "img": "prod-ro2",
+     "qty": 2,
+     "usd": 26,
+     "weightG": 350
+    }
+   ],
+   "shippingUsd": 8.4,
+   "status": "toship",
+   "trackingNo": "",
+   "timeline": [
+    {
+     "time": "2026-12-02 08:33",
+     "step": "placed",
+     "actor": "user",
+     "note": "用户提交订单，选择 顺丰国际"
+    },
+    {
+     "time": "2026-12-02 09:10",
+     "step": "review",
+     "actor": "platform",
+     "note": "平台审核通过"
+    },
+    {
+     "time": "2026-12-02 09:12",
+     "step": "dispatch",
+     "actor": "platform",
+     "note": "已转单给 Reaching Out"
+    },
+    {
+     "time": "2026-12-02 10:05",
+     "step": "accept",
+     "actor": "partner",
+     "note": "机构已接单，准备包装"
+    }
+   ],
+   "goodsUsd": 52,
+   "totalUsd": 60.4,
+   "weightG": 700,
+   "payMethod": "演示支付（不产生真实扣款）",
+   "grace": "比例待定"
+  },
+  {
+   "id": "SAG-261202-0082",
+   "shopId": "kho",
+   "createdAt": "2026-12-02 14:12",
+   "mine": false,
+   "buyer": {
+    "name": "示例 · 何弟兄",
+    "phone": "+852 9xxx 4410（示例）",
+    "countryId": "hk",
+    "city": "九龙",
+    "address": "示例地址 九龙塘"
+   },
+   "regionId": "hmt",
+   "courierId": "sf",
+   "pickupPointId": null,
+   "items": [
+    {
+     "productId": "kho3",
+     "skuId": "kho3-a",
+     "name": "K'Ho 精品阿拉比卡咖啡豆 1kg",
+     "skuName": "整豆",
+     "img": "prod-kho",
+     "qty": 1,
+     "usd": 31.37,
+     "weightG": 1150
+    },
+    {
+     "productId": "kho4",
+     "skuId": "kho4-a",
+     "name": "V60 手冲套组",
+     "skuName": "陶瓷",
+     "img": "prod-kho4",
+     "qty": 1,
+     "usd": 15.69,
+     "weightG": 1250
+    }
+   ],
+   "shippingUsd": 13.3,
+   "status": "toship",
+   "trackingNo": "",
+   "timeline": [
+    {
+     "time": "2026-12-02 14:12",
+     "step": "placed",
+     "actor": "user",
+     "note": "用户提交订单，选择 顺丰国际"
+    },
+    {
+     "time": "2026-12-02 15:00",
+     "step": "review",
+     "actor": "platform",
+     "note": "平台审核通过"
+    },
+    {
+     "time": "2026-12-02 15:02",
+     "step": "dispatch",
+     "actor": "platform",
+     "note": "已转单给 K'Ho 咖啡"
+    },
+    {
+     "time": "2026-12-02 16:40",
+     "step": "accept",
+     "actor": "partner",
+     "note": "机构已接单"
+    }
+   ],
+   "goodsUsd": 47.06,
+   "totalUsd": 60.36,
+   "weightG": 2400,
+   "payMethod": "演示支付（不产生真实扣款）",
+   "grace": "比例待定"
+  },
+  {
+   "id": "SAG-261201-0071",
+   "shopId": "ttx",
+   "createdAt": "2026-12-01 10:22",
+   "mine": true,
+   "buyer": {
+    "name": "示例 · 陈恩慈",
+    "phone": "+61 4xx xxx 218（示例）",
+    "countryId": "au",
+    "city": "悉尼",
+    "address": "示例地址 12 Mary St, Sydney NSW"
+   },
+   "regionId": "anz",
+   "courierId": "ems",
+   "pickupPointId": null,
+   "items": [
+    {
+     "productId": "ttx6",
+     "skuId": "ttx6-a",
+     "name": "乌龙茶 100g",
+     "skuName": "100g",
+     "img": "prod-ttx6",
+     "qty": 2,
+     "usd": 6.86,
+     "weightG": 180
+    }
+   ],
+   "shippingUsd": 12.0,
+   "status": "shipped",
+   "trackingNo": "EV284417395VN",
+   "carrierBooked": "manual",
+   "timeline": [
+    {
+     "time": "2026-12-01 10:22",
+     "step": "placed",
+     "actor": "user",
+     "note": "用户提交订单，选择 EMS"
+    },
+    {
+     "time": "2026-12-01 11:00",
+     "step": "review",
+     "actor": "platform",
+     "note": "平台审核通过"
+    },
+    {
+     "time": "2026-12-01 11:03",
+     "step": "dispatch",
+     "actor": "platform",
+     "note": "已转单给 青春之家"
+    },
+    {
+     "time": "2026-12-01 13:15",
+     "step": "accept",
+     "actor": "partner",
+     "note": "机构已接单"
+    },
+    {
+     "time": "2026-12-02 09:30",
+     "step": "shipped",
+     "actor": "partner",
+     "note": "机构已交寄 EMS，运单号 EV284417395VN"
+    }
+   ],
+   "tracking": [
+    {
+     "time": "2026-12-04 06:10",
+     "place": "悉尼 国际邮件处理中心",
+     "text": "到达目的地，等待清关"
+    },
+    {
+     "time": "2026-12-03 21:40",
+     "place": "新加坡 转运中心",
+     "text": "离开转运中心，发往澳大利亚"
+    },
+    {
+     "time": "2026-12-02 18:05",
+     "place": "胡志明市 国际邮件互换局",
+     "text": "出口处理完成"
+    },
+    {
+     "time": "2026-12-02 09:30",
+     "place": "大叻 邮局",
+     "text": "已揽收"
+    }
+   ],
+   "goodsUsd": 13.72,
+   "totalUsd": 25.72,
+   "weightG": 360,
+   "payMethod": "演示支付（不产生真实扣款）",
+   "grace": "比例待定"
+  },
+  {
+   "id": "SAG-261130-0061",
+   "shopId": "mai",
+   "createdAt": "2026-11-30 12:08",
+   "mine": false,
+   "buyer": {
+    "name": "示例 · Anna K.",
+    "phone": "+49 1xx xxxx 230（示例）",
+    "countryId": "de",
+    "city": "柏林",
+    "address": "示例地址 Berlin"
+   },
+   "regionId": "eu",
+   "courierId": "dhl",
+   "pickupPointId": null,
+   "items": [
+    {
+     "productId": "mai2",
+     "skuId": "mai2-a",
+     "name": "纸艺卷纸圣诞挂饰",
+     "skuName": "单枚",
+     "img": "prod-mai2",
+     "qty": 6,
+     "usd": 6.5,
+     "weightG": 60
+    }
+   ],
+   "shippingUsd": 18.0,
+   "status": "shipped",
+   "trackingNo": "DHL7730192845",
+   "carrierBooked": "api",
+   "timeline": [
+    {
+     "time": "2026-11-30 12:08",
+     "step": "placed",
+     "actor": "user",
+     "note": "用户提交订单，选择 DHL Express"
+    },
+    {
+     "time": "2026-11-30 13:20",
+     "step": "review",
+     "actor": "platform",
+     "note": "平台审核通过"
+    },
+    {
+     "time": "2026-11-30 13:22",
+     "step": "dispatch",
+     "actor": "platform",
+     "note": "已转单给 Mai 越南手工艺"
+    },
+    {
+     "time": "2026-11-30 15:00",
+     "step": "accept",
+     "actor": "partner",
+     "note": "机构已接单"
+    },
+    {
+     "time": "2026-12-01 10:10",
+     "step": "shipped",
+     "actor": "partner",
+     "note": "一键下单 DHL Express（接口演示），运单号 DHL7730192845"
+    }
+   ],
+   "tracking": [
+    {
+     "time": "2026-12-04 08:22",
+     "place": "莱比锡 DHL 枢纽",
+     "text": "已完成清关，转运至柏林"
+    },
+    {
+     "time": "2026-12-02 23:15",
+     "place": "香港 DHL 枢纽",
+     "text": "离开转运中心"
+    },
+    {
+     "time": "2026-12-01 10:10",
+     "place": "胡志明市",
+     "text": "DHL 已揽收"
+    }
+   ],
+   "goodsUsd": 39.0,
+   "totalUsd": 57.0,
+   "weightG": 360,
+   "payMethod": "演示支付（不产生真实扣款）",
+   "grace": "比例待定"
+  },
+  {
+   "id": "SAG-261128-0051",
+   "shopId": "kho",
+   "createdAt": "2026-11-28 09:00",
+   "mine": true,
+   "buyer": {
+    "name": "示例 · 陈恩慈",
+    "phone": "+84 9xx xxx 218（示例）",
+    "countryId": "vn",
+    "city": "大叻",
+    "address": "示例地址 Đà Lạt"
+   },
+   "regionId": "vn",
+   "courierId": "ghtk",
+   "pickupPointId": null,
+   "items": [
+    {
+     "productId": "kho1",
+     "skuId": "kho1-a",
+     "name": "K'Ho 精品阿拉比卡咖啡豆 250g",
+     "skuName": "整豆",
+     "img": "prod-kho",
+     "qty": 1,
+     "usd": 7.84,
+     "weightG": 320
+    }
+   ],
+   "shippingUsd": 0.95,
+   "status": "delivered",
+   "trackingNo": "GHTK884120377",
+   "timeline": [
+    {
+     "time": "2026-11-28 09:00",
+     "step": "placed",
+     "actor": "user",
+     "note": "用户提交订单，选择 GHTK"
+    },
+    {
+     "time": "2026-11-28 09:40",
+     "step": "review",
+     "actor": "platform",
+     "note": "平台审核通过"
+    },
+    {
+     "time": "2026-11-28 09:42",
+     "step": "dispatch",
+     "actor": "platform",
+     "note": "已转单给 K'Ho 咖啡"
+    },
+    {
+     "time": "2026-11-28 10:30",
+     "step": "accept",
+     "actor": "partner",
+     "note": "机构已接单"
+    },
+    {
+     "time": "2026-11-28 16:20",
+     "step": "shipped",
+     "actor": "partner",
+     "note": "GHTK 已揽收，运单号 GHTK884120377"
+    },
+    {
+     "time": "2026-11-29 11:05",
+     "step": "delivered",
+     "actor": "courier",
+     "note": "已签收（本人签收）"
+    }
+   ],
+   "tracking": [
+    {
+     "time": "2026-11-29 11:05",
+     "place": "大叻",
+     "text": "已签收"
+    },
+    {
+     "time": "2026-11-29 08:10",
+     "place": "大叻 派送站",
+     "text": "派送中"
+    },
+    {
+     "time": "2026-11-28 16:20",
+     "place": "大叻",
+     "text": "已揽收"
+    }
+   ],
+   "goodsUsd": 7.84,
+   "totalUsd": 8.79,
+   "weightG": 320,
+   "payMethod": "演示支付（不产生真实扣款）",
+   "grace": "比例待定"
+  },
+  {
+   "id": "SAG-261126-0041",
+   "shopId": "ro",
+   "createdAt": "2026-11-26 17:45",
+   "mine": false,
+   "buyer": {
+    "name": "示例 · 许姊妹",
+    "phone": "+60 1x xxx 8820（示例）",
+    "countryId": "my",
+    "city": "吉隆坡",
+    "address": "示例地址 Kuala Lumpur"
+   },
+   "regionId": "sea",
+   "courierId": "ems",
+   "pickupPointId": null,
+   "items": [
+    {
+     "productId": "ro3",
+     "skuId": "ro3-a",
+     "name": "自家银饰",
+     "skuName": "十字架吊坠",
+     "img": "prod-ro3",
+     "qty": 1,
+     "usd": 42,
+     "weightG": 80
+    }
+   ],
+   "shippingUsd": 7.35,
+   "status": "delivered",
+   "trackingNo": "EV119283746VN",
+   "timeline": [
+    {
+     "time": "2026-11-26 17:45",
+     "step": "placed",
+     "actor": "user",
+     "note": "用户提交订单，选择 EMS"
+    },
+    {
+     "time": "2026-11-26 18:30",
+     "step": "review",
+     "actor": "platform",
+     "note": "平台审核通过"
+    },
+    {
+     "time": "2026-11-26 18:31",
+     "step": "dispatch",
+     "actor": "platform",
+     "note": "已转单给 Reaching Out"
+    },
+    {
+     "time": "2026-11-27 09:00",
+     "step": "accept",
+     "actor": "partner",
+     "note": "机构已接单"
+    },
+    {
+     "time": "2026-11-27 15:10",
+     "step": "shipped",
+     "actor": "partner",
+     "note": "EMS 已揽收"
+    },
+    {
+     "time": "2026-12-02 14:22",
+     "step": "delivered",
+     "actor": "courier",
+     "note": "已签收"
+    }
+   ],
+   "tracking": [
+    {
+     "time": "2026-12-02 14:22",
+     "place": "吉隆坡",
+     "text": "已签收"
+    },
+    {
+     "time": "2026-12-01 10:00",
+     "place": "吉隆坡 国际邮件处理中心",
+     "text": "清关完成"
+    },
+    {
+     "time": "2026-11-27 15:10",
+     "place": "会安 邮局",
+     "text": "已揽收"
+    }
+   ],
+   "goodsUsd": 42,
+   "totalUsd": 49.35,
+   "weightG": 80,
+   "payMethod": "演示支付（不产生真实扣款）",
+   "grace": "比例待定"
+  },
+  {
+   "id": "SAG-261125-0031",
+   "shopId": "ttx",
+   "createdAt": "2026-11-25 11:30",
+   "mine": true,
+   "buyer": {
+    "name": "示例 · 陈恩慈",
+    "phone": "+61 4xx xxx 218（示例）",
+    "countryId": "au",
+    "city": "悉尼",
+    "address": "示例地址 12 Mary St, Sydney NSW"
+   },
+   "regionId": "anz",
+   "courierId": "dhl",
+   "pickupPointId": null,
+   "items": [
+    {
+     "productId": "ttx2",
+     "skuId": "ttx2-a",
+     "name": "挂式精油 5ml",
+     "skuName": "5ml",
+     "img": "prod-ttx2",
+     "qty": 3,
+     "usd": 4.71,
+     "weightG": 90
+    }
+   ],
+   "shippingUsd": 22.0,
+   "status": "after",
+   "trackingNo": "DHL5510283746",
+   "timeline": [
+    {
+     "time": "2026-11-25 11:30",
+     "step": "placed",
+     "actor": "user",
+     "note": "用户提交订单，选择 DHL Express"
+    },
+    {
+     "time": "2026-11-25 12:10",
+     "step": "review",
+     "actor": "platform",
+     "note": "平台审核通过"
+    },
+    {
+     "time": "2026-11-25 12:12",
+     "step": "dispatch",
+     "actor": "platform",
+     "note": "已转单给 青春之家"
+    },
+    {
+     "time": "2026-11-25 14:00",
+     "step": "accept",
+     "actor": "partner",
+     "note": "机构已接单"
+    },
+    {
+     "time": "2026-11-26 10:00",
+     "step": "shipped",
+     "actor": "partner",
+     "note": "DHL 已揽收"
+    },
+    {
+     "time": "2026-11-30 16:40",
+     "step": "delivered",
+     "actor": "courier",
+     "note": "已签收"
+    },
+    {
+     "time": "2026-12-02 09:15",
+     "step": "after",
+     "actor": "user",
+     "note": "用户反馈：1 瓶挂式精油瓶盖渗漏，申请售后"
+    }
+   ],
+   "tracking": [
+    {
+     "time": "2026-11-30 16:40",
+     "place": "悉尼",
+     "text": "已签收"
+    },
+    {
+     "time": "2026-11-26 10:00",
+     "place": "大叻",
+     "text": "DHL 已揽收"
+    }
+   ],
+   "goodsUsd": 14.13,
+   "totalUsd": 36.13,
+   "weightG": 270,
+   "payMethod": "演示支付（不产生真实扣款）",
+   "grace": "比例待定"
+  },
+  {
+   "id": "SAG-261124-0021",
+   "shopId": "kho",
+   "createdAt": "2026-11-24 20:05",
+   "mine": false,
+   "buyer": {
+    "name": "示例 · David M.",
+    "phone": "+1 6xx xxx 9012（示例）",
+    "countryId": "ca",
+    "city": "多伦多",
+    "address": "示例地址 Toronto, ON"
+   },
+   "regionId": "na",
+   "courierId": "ups",
+   "pickupPointId": null,
+   "items": [
+    {
+     "productId": "kho2",
+     "skuId": "kho2-b",
+     "name": "K'Ho 精品阿拉比卡咖啡豆 500g",
+     "skuName": "中研磨",
+     "img": "prod-kho",
+     "qty": 2,
+     "usd": 15.69,
+     "weightG": 600
+    }
+   ],
+   "shippingUsd": 32.3,
+   "status": "after",
+   "trackingNo": "1Z999DEMO0021",
+   "timeline": [
+    {
+     "time": "2026-11-24 20:05",
+     "step": "placed",
+     "actor": "user",
+     "note": "用户提交订单，选择 UPS"
+    },
+    {
+     "time": "2026-11-24 21:00",
+     "step": "review",
+     "actor": "platform",
+     "note": "平台审核通过"
+    },
+    {
+     "time": "2026-11-24 21:01",
+     "step": "dispatch",
+     "actor": "platform",
+     "note": "已转单给 K'Ho 咖啡"
+    },
+    {
+     "time": "2026-11-25 09:20",
+     "step": "accept",
+     "actor": "partner",
+     "note": "机构已接单"
+    },
+    {
+     "time": "2026-11-25 17:00",
+     "step": "shipped",
+     "actor": "partner",
+     "note": "UPS 已揽收"
+    },
+    {
+     "time": "2026-12-03 10:30",
+     "step": "after",
+     "actor": "platform",
+     "note": "包裹在目的国派送异常，用户申请退款，平台介入"
+    }
+   ],
+   "goodsUsd": 31.38,
+   "totalUsd": 63.68,
+   "weightG": 1200,
+   "payMethod": "演示支付（不产生真实扣款）",
+   "grace": "比例待定"
+  },
+  {
+   "id": "SAG-261204-0104",
+   "shopId": "cl",
+   "createdAt": "2026-12-04 08:02",
+   "mine": false,
+   "buyer": {
+    "name": "示例 · 苏姊妹",
+    "phone": "+64 2x xxx 7731（示例）",
+    "countryId": "nz",
+    "city": "奥克兰",
+    "address": "示例地址 Auckland"
+   },
+   "regionId": "anz",
+   "courierId": "fedex",
+   "pickupPointId": null,
+   "items": [
+    {
+     "productId": "cl1",
+     "skuId": "cl1-a",
+     "name": "手织围巾与桌旗",
+     "skuName": "围巾",
+     "img": "org-cl",
+     "qty": 1,
+     "usd": 28,
+     "weightG": 260
+    }
+   ],
+   "shippingUsd": 23.1,
+   "status": "review",
+   "trackingNo": "",
+   "timeline": [
+    {
+     "time": "2026-12-04 08:02",
+     "step": "placed",
+     "actor": "user",
+     "note": "用户提交订单，选择 FedEx"
+    }
+   ],
+   "goodsUsd": 28,
+   "totalUsd": 51.1,
+   "weightG": 260,
+   "payMethod": "演示支付（不产生真实扣款）",
+   "grace": "比例待定"
+  },
+  {
+   "id": "SAG-261201-0072",
+   "shopId": "mai",
+   "createdAt": "2026-12-01 16:50",
+   "mine": false,
+   "buyer": {
+    "name": "示例 · 阮氏兰",
+    "phone": "+84 9xx xxx 6612（示例）",
+    "countryId": "vn",
+    "city": "岘港",
+    "address": "示例地址 Đà Nẵng"
+   },
+   "regionId": "vn",
+   "courierId": "viettel",
+   "pickupPointId": null,
+   "items": [
+    {
+     "productId": "mai3",
+     "skuId": "mai3-a",
+     "name": "香薰眼罩",
+     "skuName": "薰衣草",
+     "img": "prod-mai3",
+     "qty": 2,
+     "usd": 12,
+     "weightG": 120
+    }
+   ],
+   "shippingUsd": 1.4,
+   "status": "delivered",
+   "trackingNo": "VTP550192834",
+   "timeline": [
+    {
+     "time": "2026-12-01 16:50",
+     "step": "placed",
+     "actor": "user",
+     "note": "用户提交订单，选择 Viettel Post"
+    },
+    {
+     "time": "2026-12-01 17:30",
+     "step": "review",
+     "actor": "platform",
+     "note": "平台审核通过"
+    },
+    {
+     "time": "2026-12-01 17:31",
+     "step": "dispatch",
+     "actor": "platform",
+     "note": "已转单给 Mai 越南手工艺"
+    },
+    {
+     "time": "2026-12-01 18:10",
+     "step": "accept",
+     "actor": "partner",
+     "note": "机构已接单"
+    },
+    {
+     "time": "2026-12-02 08:40",
+     "step": "shipped",
+     "actor": "partner",
+     "note": "Viettel Post 已揽收"
+    },
+    {
+     "time": "2026-12-03 15:30",
+     "step": "delivered",
+     "actor": "courier",
+     "note": "已签收"
+    }
+   ],
+   "goodsUsd": 24,
+   "totalUsd": 25.4,
+   "weightG": 240,
+   "payMethod": "演示支付（不产生真实扣款）",
+   "grace": "比例待定"
+  }
+ ],
+ "sla": {
+  "review": 4,
+  "accept": 12,
+  "ship": 48
+ },
+ "tickets": [
+  {
+   "id": "CS-1204-01",
+   "orderId": "SAG-261204-0101",
+   "shopId": "kho",
+   "buyer": "示例 · 陈恩慈",
+   "buyerLang": "zh",
+   "subject": "想确认咖啡豆烘焙日期与能否改为自提",
+   "status": "处理中",
+   "priority": "普通",
+   "assignee": "平台客服 小恩（示例）",
+   "createdAt": "2026-12-04 09:30",
+   "mine": true,
+   "msgs": [
+    {
+     "time": "2026-12-04 09:30",
+     "from": "user",
+     "to": "platform",
+     "text": "平安！请问这批咖啡豆是什么时候烘焙的？如果改成到悉尼恩典堂自提，可以吗？"
+    },
+    {
+     "time": "2026-12-04 09:42",
+     "from": "platform",
+     "to": "user",
+     "text": "平安，感谢您的询问。我先帮您向 K'Ho 咖啡确认烘焙日期和自提安排，稍后回复您。"
+    },
+    {
+     "time": "2026-12-04 09:45",
+     "from": "platform",
+     "to": "partner",
+     "text": "转同工机构：订单 SAG-261204-0101，用户询问烘焙日期，并希望改为「到牧区自提」。请确认。"
+    },
+    {
+     "time": "2026-12-04 10:20",
+     "from": "partner",
+     "to": "platform",
+     "text": "这批豆子是 11 月 28 日烘焙的。可以改自提，包裹会送到悉尼恩典堂牧区接待处。"
+    }
+   ]
+  },
+  {
+   "id": "CS-1203-02",
+   "orderId": "SAG-261203-0091",
+   "shopId": "mai",
+   "buyer": "示例 · Grace L.",
+   "buyerLang": "en",
+   "subject": "Can I add a gift note?",
+   "status": "待平台回复",
+   "priority": "普通",
+   "assignee": "平台客服 小恩（示例）",
+   "createdAt": "2026-12-03 21:10",
+   "mine": false,
+   "msgs": [
+    {
+     "time": "2026-12-03 21:10",
+     "from": "user",
+     "to": "platform",
+     "text": "Hi, could you include a handwritten gift note: 'Merry Christmas, may God bless you'?",
+     "tr": "你好，可以附一张手写礼品卡吗？写「圣诞快乐，愿上帝祝福你」。"
+    },
+    {
+     "time": "2026-12-03 21:30",
+     "from": "platform",
+     "to": "partner",
+     "text": "转同工机构：用户希望附手写礼品卡，内容见上。请确认是否可以。"
+    }
+   ]
+  },
+  {
+   "id": "CS-1202-03",
+   "orderId": "SAG-261201-0071",
+   "shopId": "ttx",
+   "buyer": "示例 · 陈恩慈",
+   "buyerLang": "zh",
+   "subject": "物流一直停在新加坡转运中心",
+   "status": "处理中",
+   "priority": "紧急",
+   "assignee": "平台客服 小信（示例）",
+   "createdAt": "2026-12-03 22:00",
+   "mine": true,
+   "msgs": [
+    {
+     "time": "2026-12-03 22:00",
+     "from": "user",
+     "to": "platform",
+     "text": "我的乌龙茶物流显示在新加坡停了一天，是不是出问题了？"
+    },
+    {
+     "time": "2026-12-03 22:15",
+     "from": "platform",
+     "to": "user",
+     "text": "我们已查询：包裹目前在新加坡转运中心等待航班，属于正常中转。我们会持续跟进，有更新第一时间告诉您。"
+    }
+   ]
+  },
+  {
+   "id": "CS-1202-04",
+   "orderId": "SAG-261125-0031",
+   "shopId": "ttx",
+   "buyer": "示例 · 陈恩慈",
+   "buyerLang": "zh",
+   "subject": "挂式精油瓶盖渗漏",
+   "status": "已转售后",
+   "priority": "紧急",
+   "assignee": "平台客服 小信（示例）",
+   "createdAt": "2026-12-02 09:10",
+   "mine": true,
+   "msgs": [
+    {
+     "time": "2026-12-02 09:10",
+     "from": "user",
+     "to": "platform",
+     "text": "收到的 3 瓶挂式精油里有 1 瓶瓶盖渗漏，盒子也湿了。"
+    },
+    {
+     "time": "2026-12-02 09:20",
+     "from": "platform",
+     "to": "user",
+     "text": "非常抱歉给您带来不便。请拍一张照片给我们，我们会为您申请补发或退款。"
+    },
+    {
+     "time": "2026-12-02 09:40",
+     "from": "platform",
+     "to": "partner",
+     "text": "转同工机构：订单 SAG-261125-0031 有 1 瓶渗漏，请查看包装方式并给出处理意见。"
+    },
+    {
+     "time": "2026-12-02 11:00",
+     "from": "partner",
+     "to": "platform",
+     "text": "很抱歉。建议补发 1 瓶并加强瓶口密封，运费由我们承担。"
+    }
+   ]
+  },
+  {
+   "id": "CS-1128-05",
+   "orderId": "SAG-261128-0051",
+   "shopId": "kho",
+   "buyer": "示例 · 陈恩慈",
+   "buyerLang": "zh",
+   "subject": "收到的咖啡很好喝，想了解产地",
+   "status": "已解决",
+   "priority": "普通",
+   "assignee": "平台客服 小恩（示例）",
+   "createdAt": "2026-11-29 19:00",
+   "mine": true,
+   "msgs": [
+    {
+     "time": "2026-11-29 19:00",
+     "from": "user",
+     "to": "platform",
+     "text": "咖啡很香，请问是哪里种的？"
+    },
+    {
+     "time": "2026-11-29 19:30",
+     "from": "platform",
+     "to": "user",
+     "text": "感谢您的支持！这批阿拉比卡来自大叻郎边（Langbiang）的 K'Ho 族家庭合作社。愿您每次喝咖啡时都被记念。"
+    }
+   ]
+  }
+ ],
+ "quickReplies": [
+  "平安，感谢您的询问，我马上为您核实。",
+  "我们已将您的问题转给同工机构，会尽快回复您。",
+  "您的包裹已发出，运单号如下，可在「我的订单」查看物流。",
+  "非常抱歉给您带来不便，我们会为您申请补发或退款。",
+  "感谢您的支持，愿主赐福于您和家人。"
+ ],
+ "aftersales": [
+  {
+   "id": "AS-1202-01",
+   "orderId": "SAG-261125-0031",
+   "shopId": "ttx",
+   "type": "补发",
+   "reason": "商品破损（瓶盖渗漏）",
+   "amountUsd": 4.71,
+   "status": "平台仲裁中",
+   "createdAt": "2026-12-02 09:15",
+   "buyer": "示例 · 陈恩慈",
+   "desc": "3 瓶挂式精油中 1 瓶瓶盖渗漏，外盒浸湿。",
+   "partnerReply": "同意补发 1 瓶，运费由机构承担。",
+   "platformNote": "建议：补发并记录包装改进；无需退货。",
+   "log": [
+    {
+     "time": "2026-12-02 09:15",
+     "who": "用户",
+     "text": "提交售后申请（补发）"
+    },
+    {
+     "time": "2026-12-02 11:00",
+     "who": "同工机构",
+     "text": "同意补发 1 瓶"
+    },
+    {
+     "time": "2026-12-02 14:00",
+     "who": "平台",
+     "text": "进入平台仲裁：确认责任与费用承担"
+    }
+   ]
+  },
+  {
+   "id": "AS-1203-02",
+   "orderId": "SAG-261124-0021",
+   "shopId": "kho",
+   "type": "退款",
+   "reason": "物流异常（目的国派送失败）",
+   "amountUsd": 63.64,
+   "status": "待机构处理",
+   "createdAt": "2026-12-03 10:30",
+   "buyer": "示例 · David M.",
+   "desc": "包裹多次派送失败，用户申请全额退款。",
+   "partnerReply": "",
+   "platformNote": "",
+   "log": [
+    {
+     "time": "2026-12-03 10:30",
+     "who": "用户",
+     "text": "提交售后申请（退款）"
+    },
+    {
+     "time": "2026-12-03 10:35",
+     "who": "平台",
+     "text": "平台客服受理，转同工机构处理"
+    }
+   ]
+  },
+  {
+   "id": "AS-1129-03",
+   "orderId": "SAG-261126-0041",
+   "shopId": "ro",
+   "type": "退货退款",
+   "reason": "与描述不符",
+   "amountUsd": 42,
+   "status": "已完成",
+   "createdAt": "2026-11-29 15:00",
+   "buyer": "示例 · 许姊妹",
+   "desc": "吊坠颜色与页面图片有差异。",
+   "partnerReply": "同意退货退款。",
+   "platformNote": "平台裁定：机构承担退货运费，已退款（演示）。",
+   "log": [
+    {
+     "time": "2026-11-29 15:00",
+     "who": "用户",
+     "text": "提交售后申请（退货退款）"
+    },
+    {
+     "time": "2026-11-30 09:00",
+     "who": "同工机构",
+     "text": "同意退货退款"
+    },
+    {
+     "time": "2026-12-01 10:00",
+     "who": "平台",
+     "text": "平台裁定完成，退款（演示）"
+    }
+   ]
+  }
+ ],
+ "settlements": [
+  {
+   "id": "ST-2026-11-kho",
+   "shopId": "kho",
+   "period": "2026 年 11 月",
+   "orders": 38,
+   "grossUsd": 812.4,
+   "shippingUsd": 96.2,
+   "feePct": 8,
+   "refundUsd": 12.0,
+   "status": "已结算",
+   "paidAt": "2026-12-03",
+   "feeUsd": 64.99,
+   "payoutUsd": 831.61
+  },
+  {
+   "id": "ST-2026-11-mai",
+   "shopId": "mai",
+   "period": "2026 年 11 月",
+   "orders": 21,
+   "grossUsd": 530.1,
+   "shippingUsd": 74.5,
+   "feePct": 8,
+   "refundUsd": 0,
+   "status": "已结算",
+   "paidAt": "2026-12-03",
+   "feeUsd": 42.41,
+   "payoutUsd": 562.19
+  },
+  {
+   "id": "ST-2026-11-ro",
+   "shopId": "ro",
+   "period": "2026 年 11 月",
+   "orders": 17,
+   "grossUsd": 402.8,
+   "shippingUsd": 51.3,
+   "feePct": 8,
+   "refundUsd": 42.0,
+   "status": "已结算",
+   "paidAt": "2026-12-03",
+   "feeUsd": 32.22,
+   "payoutUsd": 379.88
+  },
+  {
+   "id": "ST-2026-11-ttx",
+   "shopId": "ttx",
+   "period": "2026 年 11 月",
+   "orders": 26,
+   "grossUsd": 366.9,
+   "shippingUsd": 60.1,
+   "feePct": 8,
+   "refundUsd": 4.71,
+   "status": "已结算",
+   "paidAt": "2026-12-03",
+   "feeUsd": 29.35,
+   "payoutUsd": 392.94
+  },
+  {
+   "id": "ST-2026-11-cl",
+   "shopId": "cl",
+   "period": "2026 年 11 月",
+   "orders": 6,
+   "grossUsd": 168.0,
+   "shippingUsd": 40.0,
+   "feePct": 8,
+   "refundUsd": 0,
+   "status": "已结算",
+   "paidAt": "2026-12-03",
+   "feeUsd": 13.44,
+   "payoutUsd": 194.56
+  },
+  {
+   "id": "ST-2026-12-kho",
+   "shopId": "kho",
+   "period": "2026 年 12 月（截至 12/4）",
+   "orders": 9,
+   "grossUsd": 214.6,
+   "shippingUsd": 48.3,
+   "feePct": 8,
+   "refundUsd": 0,
+   "status": "待结算",
+   "paidAt": "",
+   "feeUsd": 17.17,
+   "payoutUsd": 245.73
+  },
+  {
+   "id": "ST-2026-12-mai",
+   "shopId": "mai",
+   "period": "2026 年 12 月（截至 12/4）",
+   "orders": 5,
+   "grossUsd": 142.2,
+   "shippingUsd": 30.1,
+   "feePct": 8,
+   "refundUsd": 0,
+   "status": "待结算",
+   "paidAt": "",
+   "feeUsd": 11.38,
+   "payoutUsd": 160.92
+  },
+  {
+   "id": "ST-2026-12-ro",
+   "shopId": "ro",
+   "period": "2026 年 12 月（截至 12/4）",
+   "orders": 4,
+   "grossUsd": 96.4,
+   "shippingUsd": 14.2,
+   "feePct": 8,
+   "refundUsd": 0,
+   "status": "待结算",
+   "paidAt": "",
+   "feeUsd": 7.71,
+   "payoutUsd": 102.89
+  },
+  {
+   "id": "ST-2026-12-ttx",
+   "shopId": "ttx",
+   "period": "2026 年 12 月（截至 12/4）",
+   "orders": 6,
+   "grossUsd": 88.3,
+   "shippingUsd": 36.0,
+   "feePct": 8,
+   "refundUsd": 0,
+   "status": "待结算",
+   "paidAt": "",
+   "feeUsd": 7.06,
+   "payoutUsd": 117.24
+  },
+  {
+   "id": "ST-2026-12-cl",
+   "shopId": "cl",
+   "period": "2026 年 12 月（截至 12/4）",
+   "orders": 1,
+   "grossUsd": 28.0,
+   "shippingUsd": 23.1,
+   "feePct": 8,
+   "refundUsd": 0,
+   "status": "待结算",
+   "paidAt": "",
+   "feeUsd": 2.24,
+   "payoutUsd": 48.86
+  }
+ ],
+ "integrations": [
+  {
+   "carrierId": "ghn",
+   "status": "演示",
+   "features": [
+    "电子面单",
+    "运费试算",
+    "轨迹查询"
+   ],
+   "calls30d": 412
+  },
+  {
+   "carrierId": "ghtk",
+   "status": "演示",
+   "features": [
+    "电子面单",
+    "轨迹查询"
+   ],
+   "calls30d": 268
+  },
+  {
+   "carrierId": "viettel",
+   "status": "演示",
+   "features": [
+    "电子面单",
+    "轨迹查询"
+   ],
+   "calls30d": 131
+  },
+  {
+   "carrierId": "vnpost",
+   "status": "演示",
+   "features": [
+    "轨迹查询"
+   ],
+   "calls30d": 64
+  },
+  {
+   "carrierId": "jnt",
+   "status": "演示",
+   "features": [
+    "电子面单",
+    "轨迹查询"
+   ],
+   "calls30d": 97
+  },
+  {
+   "carrierId": "dhl",
+   "status": "演示",
+   "features": [
+    "电子面单",
+    "运费试算",
+    "轨迹查询",
+    "清关信息"
+   ],
+   "calls30d": 356
+  },
+  {
+   "carrierId": "fedex",
+   "status": "演示",
+   "features": [
+    "电子面单",
+    "轨迹查询"
+   ],
+   "calls30d": 188
+  },
+  {
+   "carrierId": "ups",
+   "status": "演示",
+   "features": [
+    "电子面单",
+    "轨迹查询"
+   ],
+   "calls30d": 75
+  },
+  {
+   "carrierId": "ems",
+   "status": "演示",
+   "features": [
+    "轨迹查询"
+   ],
+   "calls30d": 203
+  },
+  {
+   "carrierId": "sf",
+   "status": "演示",
+   "features": [
+    "电子面单",
+    "运费试算",
+    "轨迹查询"
+   ],
+   "calls30d": 241
+  },
+  {
+   "carrierId": "cainiao",
+   "status": "演示",
+   "features": [
+    "轨迹查询"
+   ],
+   "calls30d": 58
+  },
+  {
+   "carrierId": "pickup",
+   "status": "平台内部",
+   "features": [
+    "自提点管理",
+    "取货码"
+   ],
+   "calls30d": 22
+  }
+ ],
+ "staff": [
+  {
+   "id": "s1",
+   "shopId": "kho",
+   "name": "示例 · 机构管理员",
+   "role": "owner",
+   "email": "owner@example.org（示例）",
+   "status": "启用",
+   "last": "2026-12-04 09:00"
+  },
+  {
+   "id": "s2",
+   "shopId": "kho",
+   "name": "示例 · 发货同事",
+   "role": "staff",
+   "email": "ship@example.org（示例）",
+   "status": "启用",
+   "last": "2026-12-04 08:10"
+  },
+  {
+   "id": "s3",
+   "shopId": "kho",
+   "name": "示例 · 客服同事",
+   "role": "cs",
+   "email": "cs@example.org（示例）",
+   "status": "启用",
+   "last": "2026-12-03 17:40"
+  },
+  {
+   "id": "s4",
+   "shopId": "mai",
+   "name": "示例 · Mai 管理员",
+   "role": "owner",
+   "email": "mai@example.org（示例）",
+   "status": "启用",
+   "last": "2026-12-03 15:00"
+  },
+  {
+   "id": "s5",
+   "shopId": "ttx",
+   "name": "示例 · 青春之家 管理员",
+   "role": "owner",
+   "email": "ttx@example.org（示例）",
+   "status": "启用",
+   "last": "2026-12-02 11:00"
+  },
+  {
+   "id": "s6",
+   "shopId": "ro",
+   "name": "示例 · Reaching Out 管理员",
+   "role": "owner",
+   "email": "ro@example.org（示例）",
+   "status": "启用",
+   "last": "2026-12-02 10:00"
+  },
+  {
+   "id": "s7",
+   "shopId": "cl",
+   "name": "示例 · Craft Link 管理员",
+   "role": "owner",
+   "email": "cl@example.org（示例）",
+   "status": "邀请中",
+   "last": "—"
+  }
+ ],
+ "log": []
+}

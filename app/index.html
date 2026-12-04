@@ -2074,6 +2074,320 @@ body.sec-me{--paper:#F8F3E8;--paper2:#F1E9D8}
 .tp-card{padding:5px 11px 6px;border-radius:12px}
 .tp-card b{font-size:14px}
 .tp-card small{font-size:11px}
+
+/* ===== App v6（t26u）===== */
+.v6-hero{position:relative;min-height:300px;display:flex;align-items:flex-end;color:#FBF1DC;margin-top:calc(-1 * (var(--nav) + var(--sat)));padding-top:calc(var(--nav) + var(--sat))}
+.v6-hero::after,.tour-hero::after,.rpt-head::after,.ts-banner::after,.pc-banner::after,.date-banner::after,.v6-entry::after,.v6-duo-i::after,.vps::after,.life-card::after,.tour-card::after,.plan-card::after,.date-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,18,8,.18) 0%,rgba(28,18,8,.12) 40%,rgba(28,18,8,.82) 100%);z-index:0;pointer-events:none}
+.v6-hero-b{position:relative;z-index:1;padding:18px 18px 20px;width:100%}
+.v6-hero-b h1{font-size:26px;margin:4px 0 6px;color:#FBF1DC;text-shadow:0 2px 12px rgba(20,12,4,.5)}
+.v6-hero-b h1 small{font-size:16px;font-weight:400;opacity:.9}
+.v6-hero-b p{margin:0;font-size:13.5px;color:#F3E4C4}
+.v6-eyebrow{display:inline-block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#E6C478}
+.v6-demo-pill{display:inline-block;margin-top:8px;font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(251,241,220,.16);border:1px solid rgba(230,196,120,.5);color:#F6E3AE}
+.v6-lead{font-size:13.5px;color:#6A5A42;line-height:1.6;margin:6px 2px 14px}
+.v6-note{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:#7A6A52;margin:14px 2px 6px;line-height:1.5}
+.v6-note svg{flex:none;margin-top:2px;color:#8A6422}
+.sag-amt{display:inline-flex;align-items:center;gap:4px;color:#6A4E1F;font-weight:600;font-size:13.5px}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag-pill{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(194,160,78,.16);color:#6A4E1F;border:1px solid rgba(194,160,78,.3)}
+
+/* entries */
+.v6-entry{position:relative;display:flex;align-items:flex-end;gap:10px;min-height:118px;border-radius:18px;overflow:hidden;margin:10px 0;padding:14px;color:#FBF1DC;text-decoration:none}
+.v6-entry>*:not(.pic-bg):not(.illus){position:relative;z-index:1}
+.v6e-b{flex:1}
+.v6e-b b{display:block;font-size:17px;font-family:var(--serif),serif}
+.v6e-b small{display:block;margin-top:3px;font-size:12px;color:#F0DFBC}
+.v6-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 16px 6px}
+.v6-duo-i{position:relative;min-height:112px;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;color:#FBF1DC;text-decoration:none}
+.v6-duo-i>*:not(.pic-bg){position:relative;z-index:1}
+.v6-duo-i b{font-size:15.5px;font-family:var(--serif),serif}
+.v6-duo-i small{font-size:11px;color:#F0DFBC}
+.v6-parish-svc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 16px 14px}
+.vps{position:relative;min-height:124px;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:10px;color:#FBF1DC;text-decoration:none}
+.vps>*:not(.pic-bg){position:relative;z-index:1}
+.vps>span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(251,241,220,.18);color:#F6E3AE;margin-bottom:4px}
+.vps b{font-size:13.5px;line-height:1.3}
+.vps small{font-size:10px;color:#F0DFBC;line-height:1.3}
+.to-ts{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#FFFBF4;border:1px solid rgba(194,160,78,.3);color:#4A3A28;text-decoration:none}
+.to-ts>span{flex:1}
+.to-ts b{display:block;font-size:14px}
+.to-ts small{font-size:11.5px;color:#7A6A52}
+.to-ts>svg:first-child{color:#9B1B30}
+
+/* plans */
+.plan-list{display:flex;flex-direction:column;gap:12px}
+.plan-shelf .plan-card{flex:0 0 270px;scroll-snap-align:start}
+.plan-card{position:relative;display:flex;align-items:flex-end;min-height:170px;border-radius:18px;overflow:hidden;color:#FBF1DC;text-decoration:none}
+.plan-shelf .plan-card{min-height:160px}
+.plan-card-b{position:relative;z-index:1;padding:14px;width:100%}
+.plan-card-b>b{display:block;font-size:20px;margin:2px 0 8px}
+.plan-card-b small{display:block;font-size:11.5px;color:#F0DFBC;margin-top:6px}
+.plan-prog{height:5px;border-radius:3px;background:rgba(251,241,220,.25);overflow:hidden}
+.plan-prog i{display:block;height:100%;background:linear-gradient(90deg,#E6C478,#C2A04E)}
+.plan-cta{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#E6C478,#C2A04E);color:#2A1F0C;font-size:12px;font-weight:600}
+.plan-cta.done{background:rgba(251,241,220,.2);color:#F6E3AE;border:1px solid rgba(230,196,120,.5)}
+.plan-soon{margin-top:14px}
+.plan-soon p{margin:4px 0 0}
+.plan-hero-stats{display:flex;align-items:center;gap:14px;margin-top:12px}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#E6C478 calc(var(--p)*1%),rgba(251,241,220,.22) 0);position:relative}
+.ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:rgba(28,18,8,.72)}
+.ring b{position:relative;font-size:14px;color:#FBF1DC}
+.phs-b{display:flex;flex-direction:column;gap:3px;font-size:13px}
+.phs-b span{display:flex;align-items:center;gap:5px}
+.today-read .tr-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;color:#7A6A52}
+.theme-pill{font-size:11.5px;padding:2px 8px;border-radius:999px;background:rgba(155,27,48,.1);color:#9B1B30}
+.read-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(194,160,78,.18);color:inherit;text-decoration:none}
+.read-row:last-of-type{border-bottom:0}
+.rr-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(194,160,78,.18);color:#6A4E1F;font-size:12px}
+.read-row b{flex:1;font-weight:600}
+.fast-opt{margin-top:12px}
+.fast-opt .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fast-opt .chip.on{background:#8E4A45;color:#FBF1DC;border-color:#8E4A45}
+#planNote{width:100%;margin:8px 0;border-radius:12px;border:1px solid rgba(194,160,78,.3);background:#FFFDF8;padding:10px;font:inherit;resize:vertical}
+.plan-cal{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:5px}
+.plan-cal i{aspect-ratio:1;border-radius:5px;background:#EFE4CF;border:1px solid rgba(194,160,78,.2)}
+.plan-cal i.done{background:linear-gradient(135deg,#E6C478,#C2A04E);border-color:transparent}
+.plan-cal i.cur{background:#FFFBF4;border:2px solid #9B1B30}
+.plan-cal i.today{background:linear-gradient(135deg,#E6C478,#C2A04E);border:2px solid #9B1B30}
+.plan-cal-legend{display:flex;gap:14px;margin-top:10px;font-size:11.5px;color:#7A6A52}
+.plan-cal-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#EFE4CF;margin-right:4px;vertical-align:-1px}
+.plan-cal-legend i.done{background:#C2A04E}
+.plan-cal-legend i.cur{background:#FFFBF4;border:2px solid #9B1B30}
+.group-sum{display:flex;gap:10px;margin-bottom:10px}
+.group-sum span{flex:1;text-align:center;padding:10px;border-radius:14px;background:#FFFBF4;border:1px solid rgba(194,160,78,.22);font-size:12px;color:#7A6A52}
+.group-sum b{display:block;font-size:20px;color:#6A4E1F;font-family:var(--serif),serif}
+.ck-ok{display:inline-flex;align-items:center;gap:2px;margin-left:6px;font-size:11px;color:#4F6237}
+.rank-row .rk-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#EFE4CF;color:#6A4E1F;font-weight:700;font-size:12px}
+.rank-row.top .rk-n{background:linear-gradient(135deg,#E6C478,#C2A04E);color:#2A1F0C}
+.rank-bar{height:6px;border-radius:3px;background:#EFE4CF;margin-top:6px;overflow:hidden}
+.rank-bar i{display:block;height:100%;background:linear-gradient(90deg,#C2A04E,#8E4A45)}
+.rk-pct{color:#6A4E1F}
+
+/* testimony */
+.ts-banner,.pc-banner,.date-banner{position:relative;margin:8px 16px 10px;min-height:140px;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;color:#FBF1DC}
+.ts-banner>div,.pc-banner>div,.date-banner>div{position:relative;z-index:1;padding:14px 16px}
+.ts-banner b,.pc-banner b,.date-banner b{display:block;font-size:21px;margin:3px 0}
+.ts-banner small,.pc-banner small,.date-banner small{font-size:12px;color:#F0DFBC}
+.ts-chips{display:flex;gap:8px;padding:4px 16px 10px;overflow-x:auto}
+.ts-list{display:flex;flex-direction:column;gap:14px;padding:0 16px}
+.ts-card{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.ts-media{position:relative;display:block;aspect-ratio:16/9}
+.ts-badge{position:absolute;left:10px;top:10px;z-index:2;display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(155,27,48,.82);color:#FBEEDA}
+.ts-badge.inline{position:static;background:rgba(155,27,48,.1);color:#9B1B30;padding:1px 6px}
+.ts-dur{position:absolute;right:10px;bottom:8px;z-index:2;font-size:11px;padding:1px 6px;border-radius:6px;background:rgba(28,18,8,.6);color:#F6EEDC}
+.play-badge.lg{width:58px;height:58px}
+.ts-b{padding:12px 14px 14px}
+.ts-who{display:flex;align-items:center;gap:8px;font-size:13px}
+.ts-who small{color:#8A7A62;margin-left:auto}
+.ts-who.big{margin:14px 0 6px}
+.ts-who.big b{display:block}
+.ts-who.big small{margin-left:0;display:block}
+.ts-b h3{font-size:18px;margin:8px 0 4px}
+.ts-b p{margin:0;font-size:13.5px;color:#5A4A36;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ts-foot{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:12.5px;color:#7A6A52}
+.ts-like{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:#7A6A52;font:inherit;padding:4px 0}
+.ts-like.on{color:#9B1B30}
+.ts-src{margin-left:auto;color:#8A6422;text-decoration:none;display:inline-flex;align-items:center}
+.ts-detail-media{position:relative;aspect-ratio:4/3;margin-top:calc(-1 * (var(--nav) + var(--sat)))}
+.ts-local{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ts-title{font-size:22px;margin:6px 0 10px}
+.ts-prayer{padding:12px 14px;border-radius:14px;background:rgba(194,160,78,.12);border-left:3px solid #C2A04E;margin-bottom:12px}
+.ts-prayer span{font-size:11px;color:#8A6422;letter-spacing:.08em}
+.ts-prayer p{margin:4px 0;font-size:14px}
+.ts-prayer a{font-size:12px;color:#8A6422;text-decoration:none}
+.ts-text{font-size:15px;line-height:1.75;color:#3E3022}
+.ts-verse{margin:14px 0;padding:12px 14px;border-radius:14px;background:#FFFBF4;border:1px solid rgba(194,160,78,.25);font-size:16px;line-height:1.6}
+.ts-verse cite{display:block;margin-top:6px;font-size:12px;color:#8A6422;font-style:normal;text-align:right}
+.ts-reply{display:flex;gap:8px;margin:12px 0}
+.ts-reply input{flex:1;border-radius:999px;border:1px solid rgba(194,160,78,.3);padding:0 14px;font:inherit;background:#FFFDF8;min-height:40px}
+.ts-attach{display:flex;gap:8px;margin:6px 0 10px}
+.ts-prev img,.ts-prev video{width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-bottom:10px}
+
+/* cashier */
+.cash-kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 12px}
+.cash-kind{min-height:44px;border-radius:12px;border:1px solid rgba(142,74,69,.22);background:#FFFBF4;color:#6A4A42;font-size:12.5px;padding:4px}
+.cash-kind.on{background:#8E4A45;color:#FBF1DC;border-color:#8E4A45}
+.cash-anon{display:flex;align-items:center;gap:8px;font-size:13px;color:#6A5A42;margin:6px 0 4px}
+.cash-event{display:flex;gap:12px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+.ce-img{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;flex:none}
+.ce-b{flex:1;min-width:0}
+.ce-b b{display:block;font-size:15px;margin-bottom:4px}
+.ce-b small{display:flex;align-items:center;gap:4px;font-size:11.5px;color:#7A6A52}
+.ce-b .prog{margin:6px 0 3px}
+.ce-r{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:6px}
+.ce-r b{color:#6A4E1F}
+.book-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.book-card{padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.bk-img{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden}
+.book-card b{font-size:14px}
+.admin-link{display:flex;align-items:center;gap:10px;margin:6px 16px 16px;padding:12px 14px;border-radius:14px;background:#F8EFEA;border:1px solid rgba(142,74,69,.2);color:#6A3A36;text-decoration:none}
+.admin-link span{flex:1}
+.admin-link b{display:block}
+.admin-link small{font-size:11.5px;color:#8A5A52}
+
+/* tours */
+.tour-list{display:flex;flex-direction:column;gap:14px;padding:0 16px}
+.tour-card{position:relative;display:flex;align-items:flex-end;min-height:210px;border-radius:20px;overflow:hidden;color:#FBF1DC;text-decoration:none}
+.tour-shelf .tour-card.sm{flex:0 0 260px;min-height:180px;scroll-snap-align:start}
+.tour-b{position:relative;z-index:1;padding:14px 16px;width:100%}
+.tour-b b{display:block;font-size:20px;margin:2px 0 4px}
+.tour-shelf .tour-b b{font-size:17px}
+.tour-b small{display:flex;align-items:center;gap:4px;font-size:12px;color:#F0DFBC}
+.tour-meta{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:12px}
+.tour-meta .sag-amt{color:#F6E3AE;margin-left:auto}
+.woah-tag{position:absolute;left:12px;top:12px;z-index:2;font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(79,98,55,.85);color:#F6F0E4;letter-spacing:.02em}
+.tour-hero{position:relative;min-height:340px;display:flex;align-items:flex-end;color:#FBF1DC;margin-top:calc(-1 * (var(--nav) + var(--sat)));padding-top:calc(var(--nav) + var(--sat))}
+.tour-thumbs{position:absolute;right:12px;top:calc(var(--nav) + var(--sat) + 8px);z-index:2;display:flex;gap:6px}
+.tour-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.tour-facts div{text-align:center;padding:10px 4px;border-radius:14px;background:#FFFBF4;border:1px solid rgba(194,160,78,.22)}
+.tour-facts small{display:block;font-size:11px;color:#8A7A62}
+.tour-facts b{font-size:14px;color:#4A3A28}
+.tour-intro{font-size:14.5px;line-height:1.7;color:#3E3022}
+.leader-card{display:flex;align-items:center;gap:12px;margin:12px 0}
+.leader-card>div{flex:1;display:flex;flex-direction:column}
+.leader-card small{font-size:11.5px;color:#8A7A62}
+.itin{list-style:none;margin:0;padding:0 0 0 6px;position:relative}
+.itin::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:rgba(194,160,78,.45)}
+.itin li{position:relative;padding:0 0 14px 26px}
+.itin li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:#FFFBF4;border:2px solid #C2A04E}
+.itin li:first-child::before{background:#9B1B30;border-color:#9B1B30}
+.it-d{font-size:12px;color:#8A6422;font-weight:600}
+.itin p{margin:2px 0 0;font-size:14px}
+.price-card .sag-amt{font-size:20px;display:flex}
+.price-card small{display:block;font-size:11.5px;color:#8A7A62}
+.woah-box{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(79,98,55,.08);border:1px solid rgba(79,98,55,.22);color:#3F4F2C}
+.woah-box b{display:block}
+.woah-box small{font-size:12px}
+
+/* life */
+.life-list{display:flex;flex-direction:column;gap:14px;padding:0 16px}
+.life-card{position:relative;display:flex;align-items:flex-end;min-height:200px;border-radius:20px;overflow:hidden;color:#FBF1DC;text-decoration:none}
+.life-b{position:relative;z-index:1;padding:14px 16px}
+.life-b b{display:block;font-size:21px;margin:2px 0 4px}
+.life-b small{font-size:12.5px;color:#F0DFBC;line-height:1.5}
+.life-steps{list-style:none;margin:0;padding:0}
+.life-steps li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(194,160,78,.18)}
+.ls-num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#9B1B30,#7A1526);color:#FBEEDA;font-size:13px;font-weight:700}
+.life-steps b{font-size:15px}
+.life-steps p{margin:3px 0 0;font-size:13px;color:#6A5A42;line-height:1.5}
+.sup-list{display:flex;flex-direction:column;gap:8px}
+.sup-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none}
+.sup-row>div:nth-child(2){flex:1;display:flex;flex-direction:column}
+.sup-row small{font-size:12px;color:#7A6A52}
+.sup-img{position:relative;width:44px;height:44px;border-radius:12px;overflow:hidden;flex:none}
+
+/* pastor courses */
+.pc-list,.cn-list{display:flex;flex-direction:column;gap:10px}
+.pc-card{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none}
+.pc-img{position:relative;width:92px;height:76px;border-radius:12px;overflow:hidden;flex:none}
+.pc-b{flex:1;min-width:0}
+.pc-b b{display:block;font-size:15px}
+.pc-b small{display:block;font-size:11.5px;color:#7A6A52;margin:3px 0}
+.cn-card{padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.cn-h{display:flex;align-items:center;gap:12px}
+.cn-h>div{flex:1}
+.cn-h small{display:block;font-size:11.5px;color:#8A7A62}
+.cert-pill{font-size:10.5px;padding:1px 6px;border-radius:999px;background:rgba(194,160,78,.18);color:#6A4E1F;font-weight:500}
+.cn-slots{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.cn-f{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#6A5A42}
+
+/* dating */
+.date-steps{display:flex;gap:6px;margin:0 16px 8px}
+.date-steps span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:11px;color:#6A5A42;padding:8px 4px;border-radius:12px;background:#FFFBF4;border:1px solid rgba(194,160,78,.2)}
+.date-steps i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(194,160,78,.2);color:#6A4E1F;font-style:normal;font-size:11px}
+.date-list{display:flex;flex-direction:column;gap:12px}
+.date-card{display:flex;gap:12px;padding:10px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;box-shadow:var(--shadow)}
+.date-photo{position:relative;width:104px;height:124px;border-radius:14px;overflow:hidden;flex:none}
+.date-b{flex:1;min-width:0}
+.date-b b{font-size:16px}
+.date-b b small{font-size:13px;color:#8A7A62;font-weight:400}
+.date-b>small{display:flex;align-items:center;gap:3px;font-size:11.5px;color:#7A6A52;margin-top:3px}
+.date-badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.vf,.pe{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;padding:2px 7px;border-radius:999px}
+.vf{background:rgba(79,98,55,.14);color:#4F6237}
+.vf.wait{background:rgba(194,160,78,.16);color:#6A4E1F}
+.pe{background:rgba(155,27,48,.1);color:#9B1B30}
+.date-hero{position:relative;min-height:420px;display:flex;align-items:flex-end;color:#FBF1DC;margin-top:calc(-1 * (var(--nav) + var(--sat)));padding-top:calc(var(--nav) + var(--sat))}
+.endorse p{margin:10px 0 0;font-family:var(--serif),serif;font-size:15px;line-height:1.6;color:#4A3A28}
+
+/* report */
+.rpt-head{position:relative;min-height:190px;display:flex;align-items:flex-end;color:#FBF1DC;margin:8px 16px 12px;border-radius:18px;overflow:hidden}
+.rpt-head>div{position:relative;z-index:1;padding:14px 16px}
+.rpt-head h1{font-size:22px;margin:3px 0 0;color:#FBF1DC}
+.rpt-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.rpt-kpis div{text-align:center;padding:12px 4px;border-radius:14px;background:#FFFBF4;border:1px solid rgba(194,160,78,.22)}
+.rpt-kpis b{display:block;font-size:19px;color:#6A4E1F;font-family:var(--serif),serif}
+.rpt-kpis span{font-size:11px;color:#8A7A62}
+.rpt-sec{margin-bottom:12px}
+.rpt-sec h3{font-size:16px;margin:0 0 10px}
+.donut-row{display:flex;align-items:center;gap:12px}
+.donut{width:140px;height:140px;flex:none}
+.donut-t{font-size:17px;fill:#4A3A28;font-family:var(--serif),serif}
+.rpt-legend{list-style:none;margin:0;padding:0;flex:1;min-width:0}
+.rpt-legend li{display:grid;grid-template-columns:10px 1fr auto auto;gap:6px;align-items:center;font-size:12px;padding:4px 0}
+.rpt-legend i{width:10px;height:10px;border-radius:3px}
+.rpt-legend small{color:#8A7A62;min-width:30px;text-align:right}
+.use-row{margin-bottom:10px}
+.ur-h{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.use-bar{height:8px;border-radius:4px;background:#EFE4CF;overflow:hidden}
+.use-bar i{display:block;height:100%;border-radius:4px}
+.rpt-bars{display:flex;align-items:flex-end;gap:18px;height:150px;padding:0 10px}
+.rb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.rb i{display:block;width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#E6C478,#C2A04E)}
+.rb-v{font-size:11.5px;color:#6A4E1F;font-weight:600}
+.rb-m{font-size:11.5px;color:#7A6A52}
+
+/* 覆盖 v3 的 .has-pic>* 规则：这些角标必须绝对定位 */
+.has-pic>.woah-tag,.has-pic>.tour-thumbs,.has-pic>.ts-badge:not(.inline),.has-pic>.ts-dur,.has-pic>.play-badge,.has-pic>.illus{position:absolute}
+.has-pic>.ts-badge.inline{position:static}
+.tour-hero .v6-hero-b,.v6-hero .v6-hero-b,.date-hero .v6-hero-b{flex:1 1 100%;min-width:0}
+
+.leader-card>.av,.cn-h>.av,.ts-who>.av,.sup-row>.av{flex:none}
+/* 灵粮深色：v6 文字与底部栏 */
+body.sec-food .v6-lead,body.sec-food .tour-intro{color:#E2D2B4}
+body.sec-food .v6-note{color:#C9B796}
+body.sec-food .bottom-bar{background:rgba(28,20,13,.92);box-shadow:0 -1px 0 rgba(230,196,120,.25)}
+body.sec-food textarea,body.sec-food #planNote{background:#33251A;color:#F4E8D0;border-color:rgba(230,196,120,.3)}
+body.sec-food textarea::placeholder{color:#9C8A6C}
+body.sec-food .tr-h,body.sec-food .plan-cal-legend,body.sec-food .group-sum span{color:#C9B796}
+body.sec-food .group-sum span,body.sec-food .read-row{color:#F4E8D0}
+body.sec-food .plan-cal i{background:#3A2A1B}
+body.sec-food .seg button{color:#C9B796}
+body.sec-food .pc-b small,body.sec-food .leader-card small{color:#C9B796}
+body.sec-food .sag-amt{color:#F1D79A}
+.plan-shelf .plan-card .v6-eyebrow,.plan-card .v6-eyebrow{padding-left:0}
+/* 角标位置修正 */
+.tour-card .woah-tag{left:12px;top:12px;bottom:auto}
+.bottom-bar .btn{white-space:nowrap}
+.tour-b .tour-meta{padding-left:0}
+
+/* ===== t28u：认证角标不再压住人物面部——移到头像右上外角 ===== */
+.av.has-pic>i.av-badge,.av>i.av-badge{position:absolute!important;top:-5px;right:-6px;bottom:auto;left:auto;width:17px;height:17px;font-size:9px;z-index:3;
+  background:linear-gradient(135deg,#F1D79A,#C2A04E);border:1.5px solid #FFFBF4;box-shadow:0 1px 3px rgba(60,30,10,.28)}
+
+/* v6 修正：v3 的 .has-pic>* 特异性很高，这里用 !important 强制角标绝对定位 */
+.tour-hero.has-pic>.woah-tag,.tour-card.has-pic>.woah-tag,.has-pic>.tour-thumbs,.has-pic>.ts-dur,.has-pic>.play-badge,.has-pic>.illus,.ts-detail-media.has-pic>.ts-badge{position:absolute!important}
+.tour-hero.has-pic>.v6-hero-b{position:relative;z-index:1;width:100%;flex:1 1 100%;padding:18px 18px 16px;text-align:left}
+.tour-hero .v6-hero-b h1{text-align:left}
+.tour-hero .tour-thumbs{right:12px;top:calc(var(--nav) + var(--sat) + 8px);left:auto}
+.tour-card .woah-tag{left:12px;top:12px;right:auto;bottom:auto}
+.tour-hero .woah-tag{left:14px;top:calc(var(--nav) + var(--sat) + 8px);bottom:auto}
+/* 见证视频时长：移到左下角，避免被右下角「示意图」盖住 */
+.ts-detail-media.has-pic>.ts-dur,.ts-card .ts-dur,.has-pic>.ts-dur{left:12px!important;right:auto!important;bottom:10px!important}
+.v6-eyebrow{text-shadow:0 1px 6px rgba(20,10,4,.85),0 0 2px rgba(20,10,4,.7)}
+.navbar.light-nav .nb-t{color:#FBF1DC;text-shadow:0 1px 6px rgba(20,10,4,.8)}
+.date-badges-row{margin:12px 0 10px}
+.date-badges-row .vf,.date-badges-row .pe{font-size:12px;padding:4px 10px}
+.date-badges-row .vf{background:rgba(79,98,55,.14)}
+body.sec-food .plan-cal i{background:#4A3724;border-color:rgba(230,196,120,.28)}
+body.sec-food .plan-cal i.done{background:linear-gradient(135deg,#E6C478,#B8903E)}
+body.sec-food .plan-cal i.cur{background:#2A1E13;border:2px solid #C9566A}
+body.sec-food .group-sum span{background:#33251A;border-color:rgba(230,196,120,.3);color:#E2D2B4}
+body.sec-food .group-sum b{color:#F1D79A}
+body.sec-food .cert-pill{background:rgba(230,196,120,.16);color:#F1D79A;border:1px solid rgba(230,196,120,.3)}
+body.sec-food .cn-slots .chip,body.sec-food .cn-f{color:#E2D2B4}
+body.sec-food .cn-card .tag-pill{background:rgba(230,196,120,.12);color:#E6C478;border-color:rgba(230,196,120,.3)}
+body.sec-food .chip{background:#33251A;color:#E2D2B4;border-color:rgba(230,196,120,.3)}
 </style></head>
 <body class="a-app">
 <div id="stage"></div>
@@ -8309,6 +8623,776 @@ function t28BindMap(sc){
   const _=bindParishHome;
   bindParishHome=function(sc){_(sc);t28BindMap(sc)};
 })();
+
+/* ===== App v6（t26u）：数据 —— 读经计划、见证墙、牧区收银台、朝圣旅行、人生大事、牧者课程/辅导、交友婚恋、透明报告 ===== */
+const ADMIN_URL='https://yescex.github.io/agape-workshop-prototype/admin/';
+const V6_DEMO='<span class="demo-flag">演示</span>';
+
+/* ---------- 读经计划 ---------- */
+const READ_PLANS=[
+  {id:'year',name:'一年读完圣经',en:'Bible in a Year',img:'readplan-group',days:365,cur:128,group:'示例 · 晨更小组',members:36,
+   desc:'每天三段：旧约一段、新约一段、诗篇或箴言一段。约 15–20 分钟，和小组一起读、一起打卡。',
+   readings:['创世记 1–3 章','马太福音 1–2 章','诗篇 1 篇'],
+   groups:[['晨更小组',92],['青年小组',81],['姊妹祷告会',74],['关怀探访小组',66],['职场祷告群',58]],
+   checkins:[['lin','06:12','读完三段，写下：起初神创造天地。'],['zhou','06:35',''],['chen','07:02','和家人一起读的。'],['he','07:20',''],['xu','08:10','今天的诗篇很安慰我。']]},
+  {id:'fast40',name:'40 天禁食祈祷',en:'40 Days of Fasting & Prayer',img:'plan-fast40',days:40,cur:12,group:'示例 · 姊妹祷告会',members:18,
+   desc:'每天一段经文、一个祷告题目和一项禁食操练（可选择禁某餐、禁甜食或禁手机）。量力而行，身体不适请先咨询医生。',
+   readings:['以赛亚书 58:6–9','马太福音 6:16–18'],
+   groups:[['姊妹祷告会',88],['晨更小组',79],['青年小组',70]],
+   checkins:[['zhou','05:50','今天禁早餐，把时间用来祷告。'],['liu','06:30',''],['lin','06:48','']]}
+];
+const FAST40_THEMES=['回转归向神','认罪与赦免','渴慕神的话','为家人祷告','饶恕他人','谦卑服事','为教会祷告','为宣教祷告','信靠与交托','感恩','等候神','顺服','圣洁','爱邻舍','祷告的能力','圣灵的引导','盼望','喜乐','平安','坚忍','智慧','温柔','节制','怜悯','公义','诚实','殷勤','慷慨','合一','彼此相爱','为主作见证','传福音','门徒训练','家庭祭坛','安息','警醒','信心的行动','神的信实','更新','献上自己'];
+const planOf=id=>READ_PLANS.find(p=>p.id===id)||READ_PLANS[0];
+function planState(id){APP.readPlans=APP.readPlans||{};return APP.readPlans[id]||(APP.readPlans[id]={checks:{},notes:{}})}
+function planDoneToday(id){return !!planState(id).checks[dayKey()]}
+function planStreak(id){
+  const pl=planOf(id),st=planState(id);
+  let n=0;const d=new Date(appNow());
+  if(!st.checks[dayKey(d.getTime())])d.setDate(d.getDate()-1);
+  while(st.checks[dayKey(d.getTime())]&&n<60){n++;d.setDate(d.getDate()-1)}
+  return (pl.id==='year'?11:6)+n;
+}
+function planProgress(id){const pl=planOf(id);const extra=Object.keys(planState(id).checks).length;return Math.min(pl.days,pl.cur+extra)}
+
+/* ---------- 见证墙 ---------- */
+const TESTIMONIES=[
+  {id:'ts1',pid:'zhou',wall:'w6',title:'感谢主：母亲复查结果平安',img:'testimony-2',video:0,time:'2 天前',
+   prayer:'求主医治祖母，让她在病中仍有平安。',
+   text:'从住院到复查，小组每天轮流为我们家祷告。复查结果出来那天，医生说情况比预期好很多。我们全家一起感谢主，也谢谢每一位为我们代祷的肢体。',
+   verse:'耶和华靠近伤心的人，拯救灵性痛悔的人。',ref:'诗篇 34:18',likes:48,comments:[['lin','感谢主！'],['he','一起感恩。']]},
+  {id:'ts2',pid:'lin',wall:null,title:'失业三个月后，主为我开了一扇门',img:'testimony-1',video:1,dur:'1:42',time:'5 天前',
+   prayer:'求主为我预备一份合适的工作，并赐下信心。',
+   text:'那段时间很焦虑，每天早晨小组和我一起祷告。后来一位弟兄介绍了一份工作，时间、地点都刚刚好。我知道这是主的预备。',
+   verse:'你们要先求他的国和他的义，这些东西都要加给你们了。',ref:'马太福音 6:33',likes:63,comments:[['chen','阿们，神是信实的。']]},
+  {id:'ts3',pid:'chen',wall:null,title:'和好：和父亲多年的隔阂解开了',img:'chapel-quiet',video:0,time:'1 周前',
+   prayer:'求主医治亲子关系中的怒气。',
+   text:'牧师陪我们谈了两次，我也在祷告中学习先道歉。上周父亲主动打电话来，我们聊了很久。感谢主让爱重新流动。',
+   verse:'倘若人彼此相爱，神就住在我们里面。',ref:'约翰一书 4:12',likes:39,comments:[]}
+];
+function testimonyOf(id){return [...(APP.myTestimonies||[]),...TESTIMONIES].find(x=>x.id===id)}
+
+/* ---------- 牧区收银台 ---------- */
+const CASHIER={
+  giving:[['主日奉献',0],['十一奉献',0],['宣教奉献',0],['关怀奉献',0]],
+  events:[
+    {id:'ce1',title:'圣诞赞美晚会',when:'12/24（周四）19:00',place:'示例 · 悉尼恩典堂',fee:0,seats:120,signed:86,img:'live-hero'},
+    {id:'ce2',title:'门徒训练营 · 周末退修',when:'01/16–01/18',place:'蓝山退修中心（示例）',fee:80,seats:40,signed:27,img:'readplan-group'},
+    {id:'ce3',title:'亲子家庭日',when:'12/20（周日）14:00',place:'教会草坪（示例）',fee:15,seats:60,signed:31,img:'testimony-2'}
+  ],
+  books:[
+    {id:'cb1',name:'圣诗本（精装）',price:12,img:'books-hymnal',org:null},
+    {id:'cb2',name:'灵修手册 · 每日亲近神',price:8,img:'bible-book',org:null},
+    {id:'cb3',name:'门徒训练手册（小组用）',price:10,img:'lib-l2',org:null}
+  ]
+};
+
+/* ---------- 朝圣 · 宣教旅行 ---------- */
+const TOURS=[
+  {id:'il',name:'以色列圣地朝圣 12 日',en:'Holy Land Pilgrimage',img:'tour-israel',imgs:['tour-israel','tour-israel-2','tour-israel'],
+   place:'以色列 · 耶路撒冷、加利利、伯利恒',days:12,date:'2027/03/15 出发（示例）',seats:28,left:9,usd:3280,pastor:'lin2',
+   tags:['牧师带队','每日灵修','圣地讲解'],
+   intro:'跟随耶稣的脚踪，在加利利湖畔、橄榄山和空坟墓前读经、祷告。每天清晨有灵修，晚上有分享。',
+   plan:[
+     ['第 1–2 天','抵达特拉维夫 · 雅法古城 · 该撒利亚'],
+     ['第 3–5 天','加利利：迦百农、八福山、乘船游湖、约旦河'],
+     ['第 6–7 天','拿撒勒、迦拿 · 前往耶路撒冷'],
+     ['第 8–10 天','橄榄山、客西马尼园、苦路、空坟墓、哭墙'],
+     ['第 11 天','伯利恒：主耶稣降生之地'],
+     ['第 12 天','返回']]},
+  {id:'tr',name:'土耳其七教会之旅 10 日',en:'Seven Churches of Asia',img:'tour-turkey',imgs:['tour-turkey','tour-turkey-2'],
+   place:'土耳其 · 以弗所、士每拿、别迦摩等',days:10,date:'2027/04/20 出发（示例）',seats:24,left:14,usd:2680,pastor:'wang',
+   tags:['启示录七教会','考古讲解','小组查经'],
+   intro:'按启示录第 2–3 章的顺序走访亚西亚的七个教会，在遗址中读信、默想主对教会的劝勉。',
+   plan:[
+     ['第 1–2 天','抵达伊斯坦布尔 · 圣索菲亚外观 · 博斯普鲁斯'],
+     ['第 3–4 天','以弗所：图书馆遗址、大剧场 · 读启示录 2:1–7'],
+     ['第 5 天','士每拿 · 读启示录 2:8–11'],
+     ['第 6 天','别迦摩 · 读启示录 2:12–17'],
+     ['第 7 天','推雅推喇、撒狄 · 读启示录 2:18–3:6'],
+     ['第 8 天','非拉铁非 · 读启示录 3:7–13'],
+     ['第 9 天','老底嘉、希拉波利斯 · 读启示录 3:14–22'],
+     ['第 10 天','返回']]},
+  {id:'vn',name:'越南宣教短宣 8 日',en:'Vietnam Mission Trip',img:'tour-vietnam',imgs:['tour-vietnam','artisan-kho'],
+   place:'越南 · 大叻、邦美蜀、胡志明市',days:8,date:'2027/02/08 出发（示例）',seats:16,left:6,usd:1480,pastor:'nguyen',
+   tags:['探访山地教会','同工机构参访','儿童主日学'],
+   intro:'与当地教会同工一起服事：探访山地教会、协助儿童主日学，并参访公平贸易工坊，了解工匠的生活与信仰。',
+   plan:[
+     ['第 1 天','抵达胡志明市 · 团队建立'],
+     ['第 2–3 天','大叻：参访咖啡合作社 · 晚间聚会'],
+     ['第 4–6 天','邦美蜀：山地教会探访 · 儿童主日学 · 关怀家庭'],
+     ['第 7 天','返回胡志明市 · 分享见证'],
+     ['第 8 天','返回']]}
+];
+const tourOf=id=>TOURS.find(x=>x.id===id)||TOURS[0];
+
+/* ---------- 婚礼 · 人生大事 ---------- */
+const LIFE_EVENTS=[
+  {id:'wedding',name:'基督徒婚礼',en:'Christian Wedding',img:'life-wedding',
+   lead:'从婚前辅导、婚礼礼拜到场地、摄影与喜饼礼品，一站式预备。',
+   steps:[['婚前辅导','由认证牧师带领 6 次课程，认识婚姻中的盟约与沟通。'],['婚礼礼拜','牧师主礼，诗歌敬拜、证道、宣誓与祝福。'],['场地与布置','教会礼堂或合作场地，鲜花与烛光布置。'],['摄影与影像','合作摄影师记录礼拜与宴席。'],['喜饼与礼品','同工机构手工礼品，购物即奉献。']],
+   suppliers:[['lin2','主礼牧师','认证牧师'],['mai','喜饼礼盒 · 手工纸艺','同工机构'],['ro','伴手礼 · 手工皂与茶','同工机构']]},
+  {id:'baby',name:'婴儿奉献礼',en:'Baby Dedication',img:'life-baby',
+   lead:'父母在众人面前把孩子奉献给神，牧师为孩子和家庭祝福祷告。',
+   steps:[['与牧师约谈','了解奉献礼的意义，预备父母的心。'],['奉献礼拜','在主日或特别聚会中举行，牧师按手祝福。'],['纪念证书','印有经文的奉献纪念证书（示例）。'],['纪念礼品','同工机构手工纪念礼品。']],
+   suppliers:[['wang','主礼牧师','认证牧师'],['ttx','纪念香薰礼盒','同工机构'],['mai','手工纪念卡','同工机构']]},
+  {id:'memorial',name:'追思礼拜',en:'Memorial Service',img:'life-memorial',
+   lead:'在盼望中送别亲友：牧师主礼、诗歌、生平回顾与家人分享，并提供后续关怀。',
+   steps:[['与牧师联络','了解家人需要，安排时间与形式。'],['追思礼拜','诗歌、经文、生平回顾、家人分享。'],['哀伤关怀','牧师与关怀小组后续探访、陪伴。'],['纪念册与花圈','同工机构手工纪念册。']],
+   suppliers:[['zhao','主礼牧师','认证牧师'],['cl','手工纪念册','同工机构'],['ro','慰问茶礼','同工机构']]}
+];
+const lifeOf=id=>LIFE_EVENTS.find(x=>x.id===id)||LIFE_EVENTS[0];
+
+/* ---------- 牧者课程 · 一对一辅导 ---------- */
+const PASTOR_COURSES=[
+  {id:'pc1',title:'门徒训练基础 · 8 周',pastor:'lin2',lessons:8,sag:30,img:'readplan-group',students:126,
+   desc:'从救恩的确据、读经祷告到彼此服事，每周一次线上课程加小组讨论。',
+   outline:['救恩的确据','如何读经','祷告的生活','圣灵与成圣','教会与团契','彼此服事','传福音','活出門徒的样式']},
+  {id:'pc2',title:'婚前辅导 · 6 次',pastor:'wang',lessons:6,sag:48,img:'life-wedding',students:42,
+   desc:'为准新人预备的婚前课程：沟通、财务、原生家庭、信仰与家庭祭坛。',
+   outline:['婚姻是盟约','沟通与倾听','金钱观','原生家庭','冲突与和好','家庭祭坛']},
+  {id:'pc3',title:'小组长装备 · 4 周',pastor:'zhao',lessons:4,sag:20,img:'course-c2',students:58,
+   desc:'如何带领小组查经、关怀组员、处理冲突，适合准备担任组长的肢体。',
+   outline:['组长的呼召','带领查经','关怀与探访','冲突处理']}
+];
+const COUNSELORS=[
+  {id:'cn1',pastor:'lin2',fields:['婚姻家庭','信仰疑问'],sag:12,slots:['周六 10:00','周六 14:00','周日 15:00'],img:'counsel-1to1'},
+  {id:'cn2',pastor:'wang',fields:['职场与呼召','情绪陪伴'],sag:12,slots:['周五 20:00','周六 09:30'],img:'counsel-1to1'},
+  {id:'cn3',pastor:'zhao',fields:['哀伤辅导','亲子关系'],sag:15,slots:['周三 19:30','周六 16:00'],img:'counsel-1to1'}
+];
+
+/* ---------- 基督徒交友 · 婚恋 ---------- */
+const DATING=[
+  {id:'d1',pid:'he',age:31,city:'多伦多',church:'示例 · 多伦多恩典华人团契',pastor:'zhao',verified:1,img:'av-he',
+   bio:'喜欢晨更和烘焙，在教会服事儿童主日学。盼望找到一起读经、一起服事的伴侣。',
+   tags:['晨更','儿童主日学','烘焙'],faith:'信主 12 年',endorse:'何姊妹在团契中忠心服事，待人真诚。（示例推荐）'},
+  {id:'d2',pid:'liu',age:34,city:'温哥华',church:'示例 · 温哥华某华人教会',pastor:'zhao',verified:1,img:'av-liu',
+   bio:'工程师，喜爱户外和诗歌敬拜。希望建立以基督为中心的家庭。',
+   tags:['诗班','户外','查经'],faith:'信主 9 年',endorse:'刘弟兄为人正直，乐于助人。（示例推荐）'},
+  {id:'d3',pid:'xu',age:29,city:'墨尔本',church:'示例 · 墨尔本某团契',pastor:'wang',verified:1,img:'av-xu',
+   bio:'护士，喜欢宣教短宣和手作。盼望彼此扶持、一起成长。',
+   tags:['短宣','手作','祷告'],faith:'信主 7 年',endorse:'许姊妹热心宣教，关心软弱的肢体。（示例推荐）'},
+  {id:'d4',pid:'chen',age:33,city:'上海',church:'示例 · 上海某团契',pastor:'lin2',verified:0,img:'av-chen',
+   bio:'教师，喜欢读书和音乐。正在等候神预备的时机。',
+   tags:['读书','音乐'],faith:'信主 6 年',endorse:''}
+];
+const datingOf=id=>DATING.find(x=>x.id===id)||DATING[0];
+
+/* ---------- 奉献透明报告 ---------- */
+const REPORTS={
+  p1:{period:'2026 年第三季度（示例）',total:18600,people:212,
+    income:[['主日奉献',9200],['十一奉献',5400],['专项奉献',2600],['恩典市集回馈',1400]],
+    use:[['关怀与济助',6200],['宣教与短宣',4100],['聚会场地与设备',3800],['儿童与青少年事工',2700],['行政与运营',1800]],
+    months:[['7 月',5600],['8 月',6100],['9 月',6900]]},
+  p2:{period:'2026 年第三季度（示例）',total:22400,people:188,
+    income:[['主日奉献',11200],['十一奉献',6800],['专项奉献',3100],['恩典市集回馈',1300]],
+    use:[['关怀探访',7400],['宣教',5200],['场地',4600],['青少年',3100],['行政',2100]],
+    months:[['7 月',7000],['8 月',7400],['9 月',8000]]},
+  p3:{period:'2026 年第三季度（示例）',total:15200,people:160,
+    income:[['主日奉献',7800],['十一奉献',4200],['专项奉献',2200],['恩典市集回馈',1000]],
+    use:[['关怀',4800],['宣教',3600],['场地',3200],['青年',2200],['行政',1400]],
+    months:[['7 月',4800],['8 月',5100],['9 月',5300]]},
+  mai:{period:'2026 年第三季度（示例）',total:486,people:486,unit:'orders',
+    income:[['纸艺礼品',210],['布艺服饰',128],['家居装饰',96],['其他手作',52]],
+    use:[['工匠工资与福利',292],['原料与制作',97],['技能培训',49],['社区关怀',29],['平台服务（演示）',19]],
+    months:[['7 月',140],['8 月',165],['9 月',181]]},
+  ro:{period:'2026 年第三季度（示例）',total:612,people:612,unit:'orders',
+    income:[['茶与咖啡',260],['手工皂',180],['布艺',112],['其他',60]],
+    use:[['残障工匠工资',380],['原料',110],['培训',62],['静音茶室运营',60]],
+    months:[['7 月',190],['8 月',205],['9 月',217]]},
+  kho:{period:'2026 年第三季度（示例）',total:734,people:734,unit:'orders',
+    income:[['咖啡豆 250g',320],['咖啡豆 500g / 1kg',240],['手冲套组',104],['马克杯',70]],
+    use:[['农户收购',420],['烘焙与包装',140],['合作社发展',104],['社区教育',70]],
+    months:[['7 月',220],['8 月',246],['9 月',268]]},
+  ttx:{period:'2026 年第三季度（示例）',total:358,people:358,unit:'orders',
+    income:[['精油',160],['手工皂',98],['茶',70],['其他',30]],
+    use:[['听障青年工资',210],['原料',72],['手语培训',46],['运营',30]],
+    months:[['7 月',108],['8 月',120],['9 月',130]]}
+};
+
+/* ===== App v6（t26u / t27u）：读经计划、见证墙、牧区收银台、朝圣旅行、人生大事、牧者课程/辅导、交友婚恋、透明报告 ===== */
+const v6Name=p=>p?esc((p.name||'').replace('示例牧者 ','').replace('示例 · ','')):'';
+const sagAmt=(n,s=14)=>`<span class="sag-amt">${sagIco(s)}${fmtNum(n)} 圣爱果</span>`;
+function v6Hero(img,eyebrow,title,sub,extra=''){
+  return `<div class="v6-hero has-pic">${imgLayer(img,{shade:'deep'})}<span class="illus">示意图</span>
+    <div class="v6-hero-b">${eyebrow?`<span class="v6-eyebrow">${eyebrow}</span>`:''}<h1 class="serif">${title}</h1>${sub?`<p>${sub}</p>`:''}${extra}</div></div>`;
+}
+function v6Note(txt){return `<p class="v6-note">${ai('shield',14)}<span>${txt}</span></p>`}
+
+/* ======================= 1. 读经计划 ======================= */
+let planTab='today';
+function planCardHtml(pl){
+  const prog=planProgress(pl.id),pct=Math.round(prog/pl.days*100),done=planDoneToday(pl.id);
+  return `<a class="plan-card has-pic" href="#/food/plans/${pl.id}">${imgLayer(pl.img,{shade:'deep'})}<span class="illus">示意图</span>
+    <div class="plan-card-b">
+      <span class="v6-eyebrow">${esc(pl.en)}</span>
+      <b class="serif">${esc(pl.name)}</b>
+      <div class="plan-prog"><i style="width:${pct}%"></i></div>
+      <small>第 ${prog} / ${pl.days} 天 · ${esc(pl.group)} ${pl.members} 人同行</small>
+      <span class="plan-cta ${done?'done':''}">${done?'今日已打卡 ✓':'今日打卡'}</span>
+    </div></a>`;
+}
+function pgPlans(){
+  return `${navbar({title:'读经计划',back:1})}
+  <div class="pad">
+    <p class="v6-lead">和小组一起读、一起打卡。连续打卡记录你的坚持，小组排行榜彼此激励。</p>
+    <div class="plan-list">${READ_PLANS.map(planCardHtml).join('')}</div>
+    <div class="card pad16 plan-soon"><b>更多计划</b><p class="small muted">诗篇一月读、新约 90 天、家庭亲子读经……即将开放（演示）。</p></div>
+  </div>`;
+}
+function planCalendarHtml(pl){
+  const st=planState(pl.id);const prog=planProgress(pl.id);
+  const total=pl.days;const cols=pl.days===40?8:15;
+  let cells='';
+  for(let d=1;d<=total;d++){
+    const cls=d<prog?'done':d===prog?'cur':'';
+    const today=d===prog&&planDoneToday(pl.id);
+    cells+=`<i class="${cls} ${today?'today':''}" title="第 ${d} 天"></i>`;
+  }
+  return `<div class="plan-cal" style="--cols:${cols}">${cells}</div>
+    <div class="plan-cal-legend"><span><i class="done"></i>已完成</span><span><i class="cur"></i>今天</span><span><i></i>未开始</span></div>`;
+}
+function pgPlanDetail(m){
+  const pl=planOf(m[1]);const prog=planProgress(pl.id);const done=planDoneToday(pl.id);const streak=planStreak(pl.id);
+  const pct=Math.round(prog/pl.days*100);
+  const tabs=[['today','今日读经'],['cal','打卡日历'],['group','小组打卡'],['rank','小组排行']];
+  let body='';
+  if(planTab==='today'){
+    const theme=pl.id==='fast40'?FAST40_THEMES[(prog-1)%FAST40_THEMES.length]:'';
+    body=`<div class="card pad16 today-read">
+        <div class="tr-h"><span>第 ${prog} 天</span>${theme?`<span class="theme-pill">今日主题 · ${theme}</span>`:''}</div>
+        ${pl.readings.map((r,i)=>`<a class="read-row" href="#/bible"><span class="rr-n">${i+1}</span><b>${esc(r)}</b>${ai('chev',14)}</a>`).join('')}
+        ${pl.id==='fast40'?`<div class="fast-opt"><b>今日操练（可选）</b><div class="chips">${['禁一餐','禁甜食','禁手机 2 小时','只喝水到午间'].map((x,i)=>`<button class="chip ${i===0?'on':''}">${x}</button>`).join('')}</div></div>`:''}
+      </div>
+      <div class="card pad16"><b>今日默想笔记</b>
+        <textarea id="planNote" rows="3" placeholder="写下今天神对你说的话…">${esc(planState(pl.id).notes[dayKey()]||'')}</textarea>
+        <button class="btn sm outline" data-note-save>保存笔记</button>
+      </div>`;
+  }else if(planTab==='cal'){
+    body=`<div class="card pad16">${planCalendarHtml(pl)}</div>`;
+  }else if(planTab==='group'){
+    const mine=done?[['me','刚刚','我今天完成了打卡']]:[];
+    const rows=[...mine,...pl.checkins];
+    body=`<div class="group-sum"><span><b>${rows.length+18}</b> 人今日已打卡</span><span><b>${pl.members}</b> 位小组成员</span></div>
+      <div class="list checkin-list">${rows.map(([pid,time,note])=>`<div class="li">${avatar(person(pid),{size:40})}<div class="li-b"><div class="li-t"><b>${v6Name(person(pid))}</b><span class="ck-ok">${ai('check',12)} 已打卡</span></div><div class="li-s">${esc(time)}${note?' · '+esc(note):''}</div></div></div>`).join('')}</div>`;
+  }else{
+    body=`<div class="list rank-list">${pl.groups.map(([g,pct2],i)=>`<div class="li rank-row ${i===0?'top':''}"><span class="rk-n">${i+1}</span><div class="li-b"><div class="li-t"><b>${esc(g)}</b></div><div class="rank-bar"><i style="width:${pct2}%"></i></div></div><b class="rk-pct">${pct2}%</b></div>`).join('')}</div>
+      <p class="small muted center">按本周小组打卡率排名（示例数据）。</p>`;
+  }
+  return `${navbar({title:pl.name,back:1,transparent:true,cls:'light-nav'})}
+  ${v6Hero(pl.img,esc(pl.en),esc(pl.name),'',`<div class="plan-hero-stats">
+      <div class="ring" style="--p:${pct}"><b>${pct}%</b></div>
+      <div class="phs-b"><span>第 <b>${prog}</b> / ${pl.days} 天</span><span>${ai('flame',14)} 连续 ${streak} 天</span><span>${ai('users',14)} ${pl.members} 人同行</span></div>
+    </div>`)}
+  <div class="pad"><p class="v6-lead">${esc(pl.desc)}</p></div>
+  <div class="seg-sticky">${seg(tabs,planTab,'data-plantab')}</div>
+  <div class="pad">${body}</div>
+  <div class="bottom-bar"><button class="btn ${done?'outline':'gold'}" data-plan-check="${pl.id}">${done?'今日已打卡 ✓ · 分享给小组':'完成今日读经 · 打卡'}</button></div>`;
+}
+function bindPlanDetail(sc){
+  $$('[data-plantab]',sc).forEach(b=>b.onclick=()=>{planTab=b.dataset.plantab;route2()});
+  const c=$('[data-plan-check]',sc);if(c)c.onclick=()=>{
+    const id=c.dataset.planCheck;const st=planState(id);
+    if(st.checks[dayKey()]){toast('今天已经打卡了，分享给小组（演示）');return}
+    st.checks[dayKey()]=1;appSave();route2();toast('打卡成功 · 小组已收到你的打卡（演示）');
+  };
+  const n=$('[data-note-save]',sc);if(n)n.onclick=()=>{
+    const id=(location.hash.match(/plans\/(\w+)/)||[])[1]||'year';
+    planState(id).notes[dayKey()]=$('#planNote',sc).value.trim();appSave();toast('笔记已保存（演示）');
+  };
+}
+
+/* ======================= 2. 见证墙 ======================= */
+let tsFilter='all';
+function tsCardHtml(x){
+  const a=person(x.pid);
+  const liked=!!(APP.tsLikes&&APP.tsLikes[x.id]);
+  return `<article class="ts-card">
+    <a class="ts-media has-pic" href="#/fellow/testimony/${x.id}">${imgLayer(x.img,{shade:'mid'})}<span class="illus">示意图</span>
+      ${x.video?`<span class="play-badge">${ai('play',22)}</span><span class="ts-dur">${x.dur||''}</span>`:''}
+      <span class="ts-badge">${ai('dove',12)} 祷告蒙应允</span></a>
+    <div class="ts-b">
+      <div class="ts-who">${avatar(a,{size:30})}<span>${v6Name(a)}</span><small>${esc(x.time)}</small></div>
+      <a href="#/fellow/testimony/${x.id}"><h3 class="serif">${esc(x.title)}</h3></a>
+      <p>${esc(x.text)}</p>
+      <div class="ts-foot">
+        <button class="ts-like ${liked?'on':''}" data-tslike="${x.id}">${ai('heart',16)} <span>${x.likes+(liked?1:0)}</span> 感恩</button>
+        <span class="ts-cmt">${(x.comments||[]).length} 条回应</span>
+        ${x.wall?`<a class="ts-src" href="#/fellow/wall/${x.wall}">原代祷 ${ai('chev',12)}</a>`:''}
+      </div>
+    </div></article>`;
+}
+function pgTestimonies(){
+  const list=[...(APP.myTestimonies||[]),...TESTIMONIES].filter(x=>tsFilter==='all'||(tsFilter==='video'?x.video:!x.video));
+  return `${navbar({title:'见证墙',back:1,right:`<button class="icon-btn" data-ts-new aria-label="写见证">${ai('edit',22)}</button>`})}
+  <div class="ts-banner has-pic">${imgLayer('dove-gold',{shade:'deep'})}<div><span class="v6-eyebrow">TESTIMONIES</span><b class="serif">数算主的恩典</b><small>代祷蒙应允之后，写成见证，彼此坚固信心。</small></div></div>
+  <div class="chips ts-chips">${[['all','全部'],['photo','图文见证'],['video','视频见证']].map(([k,n])=>`<button class="chip ${tsFilter===k?'on':''}" data-tsf="${k}">${n}</button>`).join('')}</div>
+  <div class="ts-list">${list.map(tsCardHtml).join('')||'<p class="muted center" style="padding:30px">还没有见证</p>'}</div>
+  <div class="pad">${v6Note('见证内容为示例。发布前可由牧区牧师审阅。')}</div>`;
+}
+function bindTestimonies(sc){
+  $$('[data-tsf]',sc).forEach(b=>b.onclick=()=>{tsFilter=b.dataset.tsf;route2()});
+  $$('[data-tslike]',sc).forEach(b=>b.onclick=()=>{APP.tsLikes=APP.tsLikes||{};APP.tsLikes[b.dataset.tslike]=!APP.tsLikes[b.dataset.tslike];appSave();route2()});
+  const n=$('[data-ts-new]',sc);if(n)n.onclick=()=>openTestimonyComposer();
+}
+function openTestimonyComposer(prefill=''){
+  const el=openSheet(`<label class="fld"><span>见证标题</span><input id="tsTitle" placeholder="例如：感谢主，祷告蒙了应允" value="${esc(prefill)}"></label>
+    <label class="fld"><span>见证内容</span><textarea id="tsText" rows="4" placeholder="神如何垂听了祷告…"></textarea></label>
+    <div class="ts-attach"><label class="btn sm outline">${ai('image',16)} 添加照片<input type="file" accept="image/*" id="tsImg" hidden></label><label class="btn sm outline">${ai('play',16)} 添加视频<input type="file" accept="video/*" id="tsVid" hidden></label></div>
+    <div class="ts-prev" id="tsPrev"></div>
+    <button class="btn gold block" data-ts-post>发布见证（演示）</button>
+    <p class="small muted center" style="margin-top:8px">照片、视频仅在本次会话中预览，不会上传。</p>`,{title:'写见证'});
+  let media=null;
+  const prev=$('#tsPrev',el);
+  const onPick=(inp,kind)=>{if(!inp)return;inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;media={kind,src:URL.createObjectURL(f)};prev.innerHTML=kind==='video'?`<video src="${media.src}" controls playsinline></video>`:`<img src="${media.src}" alt="">`}};
+  onPick($('#tsImg',el),'image');onPick($('#tsVid',el),'video');
+  el.addEventListener('click',e=>{
+    if(!e.target.closest('[data-ts-post]'))return;
+    const title=$('#tsTitle',el).value.trim();if(!title){toast('请填写见证标题');return}
+    APP.myTestimonies=APP.myTestimonies||[];
+    APP.myTestimonies.unshift({id:'mtu'+Date.now(),pid:'me',title,text:$('#tsText',el).value.trim()||'（未填写）',img:'stained-dove',localSrc:media&&media.src,video:media&&media.kind==='video'?1:0,time:'刚刚',likes:0,comments:[]});
+    appSave();closeSheet(el);toast('见证已发布（演示）');go('#/fellow/testimonies');route2();
+  });
+}
+function pgTestimonyDetail(m){
+  const x=testimonyOf(m[1]);if(!x)return navbar({title:'见证',back:1});
+  const a=person(x.pid);const liked=!!(APP.tsLikes&&APP.tsLikes[x.id]);
+  const media=x.localSrc?(x.video?`<video src="${x.localSrc}" controls playsinline class="ts-local"></video>`:`<img src="${x.localSrc}" class="ts-local" alt="">`):imgLayer(x.img,{shade:'mid'});
+  return `${navbar({title:'见证',back:1,transparent:true,cls:'light-nav'})}
+  <div class="ts-detail-media has-pic">${media}${x.localSrc?'':`<span class="illus">示意图</span>`}${x.video&&!x.localSrc?`<span class="play-badge lg">${ai('play',28)}</span><span class="ts-dur">${x.dur||''}</span>`:''}</div>
+  <div class="pad">
+    <div class="ts-who big">${avatar(a,{size:40})}<div><b>${v6Name(a)}</b><small>${esc(x.time)} · <span class="ts-badge inline">${ai('dove',12)} 祷告蒙应允</span></small></div></div>
+    <h2 class="serif ts-title">${esc(x.title)}</h2>
+    ${x.prayer?`<div class="ts-prayer"><span>当初的代祷</span><p>「${esc(x.prayer)}」</p>${x.wall?`<a href="#/fellow/wall/${x.wall}">查看原代祷 ${ai('chev',12)}</a>`:''}</div>`:''}
+    <p class="ts-text">${esc(x.text)}</p>
+    ${x.verse?`<blockquote class="ts-verse serif">「${esc(x.verse)}」<cite>${esc(x.ref)}</cite></blockquote>`:''}
+    <div class="ts-foot big">
+      <button class="ts-like ${liked?'on':''}" data-tslike="${x.id}">${ai('heart',18)} <span>${x.likes+(liked?1:0)}</span> 感恩</button>
+      <button class="ts-like" data-ts-share>${ai('send',16)} 分享</button>
+    </div>
+    <div class="group-h" style="padding-left:2px">回应</div>
+    <div class="list" style="margin:0">${(x.comments||[]).map(([pid,c])=>`<div class="li">${avatar(person(pid),{size:34})}<div class="li-b"><div class="li-t"><b>${v6Name(person(pid))}</b></div><div class="li-s">${esc(c)}</div></div></div>`).join('')||'<p class="muted small center" style="padding:12px">还没有回应，写一句感恩吧。</p>'}</div>
+    <div class="ts-reply"><input id="tsReply" placeholder="写一句回应…"><button class="btn sm gold" data-ts-reply>送出</button></div>
+  </div>`;
+}
+function bindTestimonyDetail(sc,m){
+  const x=testimonyOf(m[1]);
+  $$('[data-tslike]',sc).forEach(b=>b.onclick=()=>{APP.tsLikes=APP.tsLikes||{};APP.tsLikes[b.dataset.tslike]=!APP.tsLikes[b.dataset.tslike];appSave();route2()});
+  const s=$('[data-ts-share]',sc);if(s)s.onclick=()=>toast('分享见证（演示）');
+  const r=$('[data-ts-reply]',sc);if(r)r.onclick=()=>{const v=$('#tsReply',sc).value.trim();if(!v||!x)return;(x.comments||(x.comments=[])).push(['me',v]);route2()};
+  const pb=sc.querySelector('.ts-detail-media .play-badge');if(pb)pb.onclick=()=>toast('视频见证为演示占位，示意为封面图');
+}
+
+/* ======================= 3. 牧区收银台 ======================= */
+let cashTab='giving';let cashAmt=100;let cashKind=0;
+function pgCashier(m){
+  const p=parishOf(m[1]);
+  const tabs=[['giving','奉献'],['events','活动报名'],['books','书籍诗歌本']];
+  let body='';
+  if(cashTab==='giving'){
+    body=`<div class="cash-kinds">${CASHIER.giving.map(([n],i)=>`<button class="cash-kind ${cashKind===i?'on':''}" data-ck="${i}">${n}</button>`).join('')}</div>
+      <div class="card pad16">
+        <div class="amt-grid">${[20,50,100,200,500].map(a=>`<button class="amt ${cashAmt===a?'on':''}" data-ca="${a}">$${a}</button>`).join('')}</div>
+        <label class="fld"><span>其他金额（美元）</span><input id="cashCustom" type="number" min="1" value="${cashAmt}"></label>
+        <label class="fld"><span>备注（选填）</span><input id="cashMemo" placeholder="例如：为宣教基金"></label>
+        <label class="cash-anon"><input type="checkbox" id="cashAnon"> 匿名奉献（报告中不显示姓名）</label>
+        <div class="grace-calc"><span>奉献得恩典</span><b class="serif" style="font-size:16px">比例待定</b></div>
+        <button class="btn gold block" data-cash-give>确认${CASHIER.giving[cashKind][0]}（演示）</button>
+      </div>
+      ${v6Note('演示：不产生真实扣款。正式收款需要公司主体与支付资质。')}`;
+  }else if(cashTab==='events'){
+    body=CASHIER.events.map(e=>{const signed=!!(APP.cashEvents&&APP.cashEvents[e.id]);const pct=Math.round(e.signed/e.seats*100);
+      return `<div class="cash-event">
+        <div class="ce-img has-pic">${imgLayer(e.img,{shade:'mid'})}<span class="illus">示意图</span></div>
+        <div class="ce-b"><b>${esc(e.title)}</b><small>${ai('calendar',13)} ${esc(e.when)}</small><small>${ai('pin',13)} ${esc(e.place)}</small>
+          <div class="prog"><i style="width:${pct}%"></i></div><small>已报名 ${e.signed} / ${e.seats} 位</small></div>
+        <div class="ce-r"><b>${e.fee?`$${e.fee}`:'免费'}</b><button class="btn sm ${signed?'outline':'gold'}" data-csign="${e.id}" ${signed?'disabled':''}>${signed?'已报名 ✓':'报名'}</button></div>
+      </div>`}).join('')+v6Note('活动费用为示例，报名与收款均为演示。');
+  }else{
+    body=`<div class="book-grid">${CASHIER.books.map(b=>{const q=(APP.cashBooks&&APP.cashBooks[b.id])||0;
+      return `<div class="book-card"><div class="bk-img has-pic">${imgLayer(b.img)}<span class="illus">示意图</span></div>
+        <b>${esc(b.name)}</b>${sagAmt(b.price*10)}
+        <button class="btn sm ${q?'outline':'gold'}" data-cbuy="${b.id}">${q?`已选 ${q} · 再加一本`:'加入'}</button></div>`}).join('')}</div>
+      ${(APP.cashBooks&&Object.values(APP.cashBooks).some(Boolean))?`<button class="btn gold block" data-cbooks-pay style="margin-top:12px">结算书籍（演示）</button>`:''}
+      ${v6Note('书籍价格为示例；圣爱果为演示折算，比例待定。')}`;
+  }
+  return `${navbar({title:'牧区收银台',back:1,transparent:true,cls:'light-nav'})}
+  ${v6Hero('cashier-offer',esc(p.name.replace('示例 · ','')),'牧区收银台','奉献 · 活动报名 · 书籍诗歌本',`<span class="v6-demo-pill">演示 · 不产生真实扣款</span>`)}
+  <div class="seg-sticky">${seg(tabs,cashTab,'data-cashtab')}</div>
+  <div class="pad">${body}</div>
+  <a class="admin-link" href="${ADMIN_URL}" target="_blank" rel="noopener">${ai('settings',18)}<span><b>牧师后台</b><small>牧师在后台管理奉献记录、报名名单与书籍订单</small></span>${ai('chev',16)}</a>`;
+}
+function bindCashier(sc,m){
+  const p=parishOf(m[1]);
+  $$('[data-cashtab]',sc).forEach(b=>b.onclick=()=>{cashTab=b.dataset.cashtab;route2()});
+  $$('[data-ck]',sc).forEach(b=>b.onclick=()=>{cashKind=+b.dataset.ck;route2()});
+  $$('[data-ca]',sc).forEach(b=>b.onclick=()=>{cashAmt=+b.dataset.ca;route2()});
+  const cc=$('#cashCustom',sc);if(cc)cc.onchange=()=>{cashAmt=Math.max(1,+cc.value||1)};
+  const g=$('[data-cash-give]',sc);if(g)g.onclick=()=>{
+    const amt=cc?Math.max(1,+cc.value||cashAmt):cashAmt;
+    openSheet(`<div class="done-box"><div class="done-orb">${ai('heart',32,1.6)}</div><h3 class="serif">感谢你的${CASHIER.giving[cashKind][0]}</h3>
+      <div class="done-amt">$${amt} · ${esc(p.name.replace('示例 · ',''))}</div>
+      <p class="small muted">奉献得恩典：比例待定。${DEMO_FLAG}</p>
+      <a class="btn outline block" href="#/report/parish/${p.id}" data-sheet-close>查看牧区奉献透明报告</a></div>`,{title:''});
+  };
+  $$('[data-csign]',sc).forEach(b=>b.onclick=()=>{
+    const e=CASHIER.events.find(x=>x.id===b.dataset.csign);
+    const el=openSheet(`<p class="sheet-text">报名「${esc(e.title)}」· ${esc(e.when)}<br>${e.fee?`费用 $${e.fee}（演示）`:'免费'}</p>
+      <label class="fld"><span>参加人数</span><input type="number" min="1" value="1"></label>
+      <button class="btn gold block" data-csign-ok>确认报名（演示）</button>`,{title:'活动报名'});
+    el.addEventListener('click',ev=>{if(ev.target.closest('[data-csign-ok]')){APP.cashEvents=APP.cashEvents||{};APP.cashEvents[e.id]=1;appSave();closeSheet(el);route2();toast('报名成功（演示）')}});
+  });
+  $$('[data-cbuy]',sc).forEach(b=>b.onclick=()=>{APP.cashBooks=APP.cashBooks||{};APP.cashBooks[b.dataset.cbuy]=(APP.cashBooks[b.dataset.cbuy]||0)+1;appSave();route2()});
+  const bp=$('[data-cbooks-pay]',sc);if(bp)bp.onclick=()=>{
+    const n=Object.values(APP.cashBooks).reduce((a,b)=>a+b,0);
+    openSheet(`<div class="done-box"><div class="done-orb">${ai('check',32,2)}</div><h3 class="serif">订单已提交</h3><div class="done-amt">${n} 本书 · 牧区自取</div><p class="small muted">${DEMO_FLAG}</p></div>`,{title:''});
+    APP.cashBooks={};appSave();
+  };
+}
+
+/* ======================= 4. 圣地朝圣 · 宣教旅行 ======================= */
+function tourCardHtml(tr,cls=''){
+  return `<a class="tour-card ${cls} has-pic" href="#/tours/${tr.id}">${imgLayer(tr.img,{shade:'deep'})}<span class="illus">示意图</span>
+    <span class="woah-tag">与 WoahTour 联动</span>
+    <div class="tour-b"><span class="v6-eyebrow">${esc(tr.en)}</span><b class="serif">${esc(tr.name)}</b>
+      <small>${ai('pin',12)} ${esc(tr.place)}</small>
+      <div class="tour-meta"><span>${tr.days} 天</span><span>余 ${tr.left} 席</span>${sagAmt(tr.usd*10,13)}</div></div></a>`;
+}
+function pgTours(){
+  return `${navbar({title:'圣地朝圣 · 宣教旅行',back:1})}
+  <div class="pad"><p class="v6-lead">与 <b>WoahTour</b> 联动的信仰之旅：牧师带队、每日灵修、圣地讲解。行程与价格均为示例。</p></div>
+  <div class="tour-list">${TOURS.map(tr=>tourCardHtml(tr)).join('')}</div>
+  <div class="pad">${v6Note('演示：不产生真实预订与付款。正式运营需旅行社资质。')}</div>`;
+}
+let tourImg=0;
+function pgTourDetail(m){
+  const tr=tourOf(m[1]);const pastor=person(tr.pastor);const saved=!!(APP.tourSaved&&APP.tourSaved[tr.id]);
+  const img=tr.imgs[tourImg%tr.imgs.length];
+  return `${navbar({title:'',back:1,transparent:true,cls:'light-nav'})}
+  <div class="tour-hero has-pic">${imgLayer(img,{shade:'deep'})}<span class="illus">示意图</span><span class="woah-tag">与 WoahTour 联动</span>
+    <div class="tour-thumbs">${tr.imgs.map((k,i)=>`<button class="pd-th ${i===tourImg%tr.imgs.length?'on':''} has-pic" data-timg="${i}">${imgLayer(k)}</button>`).join('')}</div>
+    <div class="v6-hero-b"><span class="v6-eyebrow">${esc(tr.en)}</span><h1 class="serif">${esc(tr.name)}</h1><p>${ai('pin',13)} ${esc(tr.place)}</p></div></div>
+  <div class="pad">
+    <div class="tour-facts">
+      <div><small>行程</small><b>${tr.days} 天</b></div>
+      <div><small>出发</small><b>${esc(tr.date.replace(' 出发（示例）',''))}</b></div>
+      <div><small>名额</small><b>余 ${tr.left} / ${tr.seats}</b></div>
+    </div>
+    <div class="tag-row">${tr.tags.map(x=>`<span class="tag-pill">${esc(x)}</span>`).join('')}</div>
+    <p class="tour-intro">${esc(tr.intro)}</p>
+    <div class="card pad16 leader-card">${avatar(pastor,{size:46})}<div><small>带队牧师</small><b>${v6Name(pastor)}</b><small>${esc(pastor.church||'')}</small></div>${roleBadge('pastor')}</div>
+    <div class="group-h" style="padding-left:2px">行程安排</div>
+    <ol class="itin">${tr.plan.map(([d,x])=>`<li><span class="it-d">${esc(d)}</span><p>${esc(x)}</p></li>`).join('')}</ol>
+    <div class="card pad16 price-card"><div><small>参考价格（每人）</small>${sagAmt(tr.usd*10,18)}<small>约 $${tr.usd.toLocaleString('en-US')} · 演示折算，比例待定</small></div></div>
+    <div class="woah-box">${ai('globe',18)}<div><b>与 WoahTour 联动</b><small>行程由 WoahTour 合作安排，机票、住宿与当地接待以其确认为准（演示）。</small></div></div>
+    ${v6Note('演示：不产生真实预订与付款。')}
+  </div>
+  <div class="bottom-bar"><button class="btn outline" data-tsave="${tr.id}">${saved?'已收藏 ✓':'收藏'}</button><button class="btn gold" data-tbook="${tr.id}">咨询 · 预报名（演示）</button></div>`;
+}
+function bindTourDetail(sc,m){
+  const tr=tourOf(m[1]);
+  $$('[data-timg]',sc).forEach(b=>b.onclick=()=>{tourImg=+b.dataset.timg;route2()});
+  const s=$('[data-tsave]',sc);if(s)s.onclick=()=>{APP.tourSaved=APP.tourSaved||{};APP.tourSaved[tr.id]=!APP.tourSaved[tr.id];appSave();route2()};
+  const b=$('[data-tbook]',sc);if(b)b.onclick=()=>{
+    const el=openSheet(`<p class="sheet-text">「${esc(tr.name)}」· ${esc(tr.date)}</p>
+      <label class="fld"><span>同行人数</span><input type="number" min="1" value="1"></label>
+      <label class="fld"><span>想了解的问题（选填）</span><textarea rows="2" placeholder="例如：是否适合长者参加"></textarea></label>
+      <button class="btn gold block" data-tbook-ok>提交预报名（演示）</button>
+      <p class="small muted center" style="margin-top:8px">演示：不会产生真实预订与付款。</p>`,{title:'预报名'});
+    el.addEventListener('click',e=>{if(e.target.closest('[data-tbook-ok]')){closeSheet(el);toast('已提交预报名，WoahTour 顾问将联系你（演示）')}});
+  };
+}
+
+/* ======================= 5. 婚礼 · 人生大事 ======================= */
+function pgLife(){
+  return `${navbar({title:'婚礼 · 人生大事',back:1})}
+  <div class="pad"><p class="v6-lead">人生的重要时刻，有牧师同行，有同工机构预备礼品。每一步都可以在这里预约与了解。</p></div>
+  <div class="life-list">${LIFE_EVENTS.map(l=>`<a class="life-card has-pic" href="#/life/${l.id}">${imgLayer(l.img,{shade:'deep'})}<span class="illus">示意图</span>
+      <div class="life-b"><span class="v6-eyebrow">${esc(l.en)}</span><b class="serif">${esc(l.name)}</b><small>${esc(l.lead)}</small></div></a>`).join('')}</div>
+  <div class="pad">${v6Note('演示：预约不产生真实订单。同工机构均为演示，尚未签约。')}</div>`;
+}
+function lifeSupplierHtml([id,what,role]){
+  const o=orgOf(id);const isOrg=o&&o.id===id&&typeof o.local==='string'&&!PEOPLE[id];
+  if(isOrg){
+    return `<a class="sup-row" href="#/giving/org/${o.id}"><div class="sup-img has-pic">${imgLayer('org-'+o.id)}</div><div><b>${esc(o.local)}</b><small>${esc(what)}</small></div><span class="partner-flag">演示，尚未签约</span></a>`;
+  }
+  const pp=person(id);
+  return `<a class="sup-row" href="#/fellow/person/${id}">${avatar(pp,{size:44})}<div><b>${v6Name(pp)}</b><small>${esc(what)}</small></div>${roleBadge('pastor')}</a>`;
+}
+function pgLifeDetail(m){
+  const l=lifeOf(m[1]);
+  return `${navbar({title:l.name,back:1,transparent:true,cls:'light-nav'})}
+  ${v6Hero(l.img,esc(l.en),esc(l.name),esc(l.lead))}
+  <div class="pad">
+    <div class="group-h" style="padding-left:2px">一站式流程</div>
+    <ol class="life-steps">${l.steps.map(([a,b],i)=>`<li><span class="ls-num">${i+1}</span><div><b>${esc(a)}</b><p>${esc(b)}</p></div></li>`).join('')}</ol>
+    <div class="group-h" style="padding-left:2px">牧师与同工供应商</div>
+    <div class="sup-list">${l.suppliers.map(lifeSupplierHtml).join('')}</div>
+    ${v6Note('演示：预约不产生真实订单与付款。')}
+  </div>
+  <div class="bottom-bar"><button class="btn gold" data-life-book="${l.id}">预约咨询（演示）</button></div>`;
+}
+function bindLifeDetail(sc,m){
+  const l=lifeOf(m[1]);
+  const b=$('[data-life-book]',sc);if(b)b.onclick=()=>{
+    const el=openSheet(`<label class="fld"><span>期望日期</span><input type="date"></label>
+      <label class="fld"><span>所在城市</span><input placeholder="例如：悉尼"></label>
+      <label class="fld"><span>需要的服务</span><div class="chips">${l.steps.map(s=>`<button type="button" class="chip" data-ls>${esc(s[0])}</button>`).join('')}</div></label>
+      <label class="fld"><span>留言（选填）</span><textarea rows="2"></textarea></label>
+      <button class="btn gold block" data-life-ok>提交预约（演示）</button>`,{title:'预约 · '+l.name});
+    el.addEventListener('click',e=>{const c=e.target.closest('[data-ls]');if(c)c.classList.toggle('on');if(e.target.closest('[data-life-ok]')){closeSheet(el);toast('预约已提交，牧师与同工机构将联系你（演示）')}});
+  };
+}
+
+/* ======================= 6. 牧者课程 · 一对一辅导 ======================= */
+let pcTab='course';
+function pgPastorCourses(){
+  const courses=PASTOR_COURSES.map(c=>{const ps=person(c.pastor);return `<a class="pc-card" href="#/food/pcourse/${c.id}">
+    <div class="pc-img has-pic">${imgLayer(c.img,{shade:'mid'})}<span class="illus">示意图</span></div>
+    <div class="pc-b"><b>${esc(c.title)}</b><small>${v6Name(ps)} 牧师 · ${c.lessons} 次 · ${c.students} 人学习</small>${sagAmt(c.sag)}</div>${ai('chev',16)}</a>`}).join('');
+  const coun=COUNSELORS.map(c=>{const ps=person(c.pastor);return `<div class="cn-card">
+    <div class="cn-h">${avatar(ps,{size:52})}<div><b>${v6Name(ps)} <span class="cert-pill">认证牧师</span></b><div class="tag-row">${c.fields.map(f=>`<span class="tag-pill">${f}</span>`).join('')}</div></div></div>
+    <div class="cn-slots">${c.slots.map(s=>`<button class="chip" data-slot="${c.id}|${s}">${s}</button>`).join('')}</div>
+    <div class="cn-f"><span>每次 50 分钟 · ${sagAmt(c.sag)}</span><button class="btn sm gold" data-book-cn="${c.id}">预约</button></div></div>`}).join('');
+  return `${navbar({title:'牧者课程 · 一对一辅导',back:1})}
+  <div class="pc-banner has-pic">${imgLayer('counsel-1to1',{shade:'deep'})}<span class="illus">示意图</span><div><span class="v6-eyebrow">PASTORAL CARE</span><b class="serif">跟随牧者，一起成长</b><small>认证牧师开设课程，也提供一对一陪伴与辅导。</small></div></div>
+  <div class="seg-sticky">${seg([['course','牧者课程'],['counsel','一对一辅导']],pcTab,'data-pctab')}</div>
+  <div class="pad">${pcTab==='course'?`<div class="pc-list">${courses}</div>`:`<div class="cn-list">${coun}</div>
+    <p class="small muted">牧师辅导是属灵陪伴，不代替专业心理或医疗帮助。如有紧急情况，请拨打当地紧急电话或寻求专业协助。</p>`}</div>
+  <div class="pad">${v6Note('课程与辅导费用为演示，不产生真实扣款。')}</div>`;
+}
+function openCounselBook(cid,slot){
+  const c=COUNSELORS.find(x=>x.id===cid)||COUNSELORS[0];const ps=person(c.pastor);
+  const el=openSheet(`<div class="cn-h" style="margin-bottom:12px">${avatar(ps,{size:46})}<div><b>${v6Name(ps)} 牧师</b><small>${c.fields.join(' · ')}</small></div></div>
+    <label class="fld"><span>选择时段</span><div class="chips">${c.slots.map(s=>`<button type="button" class="chip ${s===slot?'on':''}" data-sl>${s}</button>`).join('')}</div></label>
+    <label class="fld"><span>想谈的主题（选填）</span><textarea rows="2" placeholder="简单写下你想分享的事"></textarea></label>
+    <div class="grace-calc"><span>辅导费用</span>${sagAmt(c.sag,16)}</div>
+    <button class="btn gold block" data-cn-ok>确认预约（演示）</button>
+    <p class="small muted center" style="margin-top:8px">演示：不产生真实扣款。</p>`,{title:'预约一对一辅导'});
+  el.addEventListener('click',e=>{const s=e.target.closest('[data-sl]');if(s){$$('[data-sl]',el).forEach(x=>x.classList.toggle('on',x===s))}
+    if(e.target.closest('[data-cn-ok]')){closeSheet(el);toast('预约已提交，牧师会确认时段（演示）')}});
+}
+function bindPastorCourses(sc){
+  $$('[data-pctab]',sc).forEach(b=>b.onclick=()=>{pcTab=b.dataset.pctab;route2()});
+  $$('[data-book-cn]',sc).forEach(b=>b.onclick=()=>openCounselBook(b.dataset.bookCn));
+  $$('[data-slot]',sc).forEach(b=>b.onclick=()=>{const [id,s]=b.dataset.slot.split('|');openCounselBook(id,s)});
+}
+function pgPCourse(m){
+  const c=PASTOR_COURSES.find(x=>x.id===m[1])||PASTOR_COURSES[0];const ps=person(c.pastor);
+  const joined=!!(APP.pcJoined&&APP.pcJoined[c.id]);
+  return `${navbar({title:'牧者课程',back:1,transparent:true,cls:'light-nav'})}
+  ${v6Hero(c.img,'牧者课程',esc(c.title),`${v6Name(ps)} 牧师 · ${c.lessons} 次 · ${c.students} 人学习`)}
+  <div class="pad">
+    <p class="tour-intro">${esc(c.desc)}</p>
+    <div class="card pad16 leader-card">${avatar(ps,{size:46})}<div><small>授课牧师</small><b>${v6Name(ps)}</b><small>${esc(ps.church||'')}</small></div>${roleBadge('pastor')}</div>
+    <div class="group-h" style="padding-left:2px">课程大纲</div>
+    <div class="list" style="margin:0">${c.outline.map((o,i)=>`<div class="li"><span class="ls-n">${i+1}</span><div class="li-b"><div class="li-t"><b>${esc(o)}</b></div></div><span class="muted small">第 ${i+1} 周</span></div>`).join('')}</div>
+    <div class="card pad16 price-card" style="margin-top:12px"><div><small>课程费用</small>${sagAmt(c.sag,18)}<small>含线上课程与小组讨论 · 演示</small></div></div>
+    ${v6Note('演示：不产生真实扣款。')}
+  </div>
+  <div class="bottom-bar"><button class="btn ${joined?'outline':'gold'}" data-pc-join="${c.id}">${joined?'已报名 ✓ · 进入课程群':'报名课程（演示）'}</button></div>`;
+}
+function bindPCourse(sc){
+  const b=$('[data-pc-join]',sc);if(b)b.onclick=()=>{APP.pcJoined=APP.pcJoined||{};if(APP.pcJoined[b.dataset.pcJoin]){go('#/chat/g1');return}APP.pcJoined[b.dataset.pcJoin]=1;appSave();route2();toast('报名成功（演示）')};
+}
+
+/* ======================= 7. 基督徒交友 · 婚恋 ======================= */
+function dateCardHtml(d){
+  const p=person(d.pid);
+  return `<a class="date-card" href="#/fellow/dating/${d.id}">
+    <div class="date-photo has-pic">${imgLayer(d.img,{pos:'center 20%'})}</div>
+    <div class="date-b"><b>${v6Name(p)} <small>${d.age}</small></b>
+      <small>${ai('pin',12)} ${esc(d.city)} · ${esc(d.church.replace('示例 · ',''))}</small>
+      <div class="date-badges">${d.verified?`<span class="vf">${ai('check',11)} 已核验</span>`:`<span class="vf wait">核验中</span>`}${d.pastor?`<span class="pe">${ai('shield',11)} 牧师推荐</span>`:''}</div>
+      <div class="tag-row">${d.tags.map(x=>`<span class="tag-pill">${x}</span>`).join('')}</div></div></a>`;
+}
+function pgDating(){
+  return `${navbar({title:'基督徒交友 · 婚恋',back:1})}
+  <div class="date-banner has-pic">${imgLayer('dating-fellowship',{shade:'deep'})}<span class="illus">示意图</span><div><span class="v6-eyebrow">CHRISTIAN FELLOWSHIP</span><b class="serif">在基督里彼此认识</b><small>以牧区为背书，牧师推荐，资料经平台核验。</small></div></div>
+  <div class="date-steps"><span><i>1</i>提交资料 · 平台核验</span><span><i>2</i>牧者推荐</span><span><i>3</i>牧者陪同下认识</span></div>
+  <div class="pad date-list">${DATING.map(dateCardHtml).join('')}</div>
+  <div class="pad">${v6Note('仅限成年人。资料均为示例人物。请勿向陌生人透露财务信息。')}</div>`;
+}
+function pgDatingDetail(m){
+  const d=datingOf(m[1]);const p=person(d.pid);const ps=d.pastor?person(d.pastor):null;
+  const asked=!!(APP.dateReq&&APP.dateReq[d.id]);
+  return `${navbar({title:'',back:1,transparent:true,cls:'light-nav'})}
+  <div class="date-hero has-pic">${imgLayer(d.img,{pos:'center 15%'})}<span class="illus">示意图</span>
+    <div class="v6-hero-b"><h1 class="serif">${v6Name(p)} <small>${d.age}</small></h1><p>${ai('pin',13)} ${esc(d.city)} · ${esc(d.church.replace('示例 · ',''))}</p>
+</div></div>
+  <div class="pad">
+    <div class="date-badges date-badges-row">${d.verified?`<span class="vf">${ai('check',12)} 身份与信仰已核验</span>`:`<span class="vf wait">核验中</span>`}${ps?`<span class="pe">${ai('shield',12)} 牧师推荐</span>`:''}</div>
+    <div class="card pad16"><b>关于我</b><p class="tour-intro" style="margin:6px 0 0">${esc(d.bio)}</p><div class="tag-row">${d.tags.map(x=>`<span class="tag-pill">${x}</span>`).join('')}</div></div>
+    <div class="list" style="margin:12px 0"><div class="li"><div class="li-b"><div class="li-t"><b>信仰历程</b></div></div><span class="muted small">${esc(d.faith)}</span></div>
+      <div class="li"><div class="li-b"><div class="li-t"><b>所属牧区 / 教会</b></div></div><span class="muted small">${esc(d.church.replace('示例 · ',''))}</span></div></div>
+    ${ps?`<div class="card pad16 endorse"><div class="cn-h">${avatar(ps,{size:42})}<div><small>推荐牧师</small><b>${v6Name(ps)}</b></div></div><p>「${esc(d.endorse)}」</p></div>`:`<p class="small muted">该资料尚未获得牧者推荐。</p>`}
+    ${v6Note('认识过程可由牧者陪同安排。仅限成年人；资料为示例。')}
+  </div>
+  <div class="bottom-bar"><a class="btn outline" href="#/chat/p-${d.pid}">先发消息</a><button class="btn gold" data-date-req="${d.id}">${asked?'已请牧师引荐 ✓':'请牧师引荐（演示）'}</button></div>`;
+}
+function bindDatingDetail(sc){
+  const b=$('[data-date-req]',sc);if(b)b.onclick=()=>{APP.dateReq=APP.dateReq||{};APP.dateReq[b.dataset.dateReq]=1;appSave();route2();toast('已提交，推荐牧师会与双方联系（演示）')};
+}
+
+/* ======================= 8. 奉献透明报告 ======================= */
+const RPT_COLORS=['#C2A04E','#8E4551','#7F6F4A','#922437','#B98A4A','#7A5A2E'];
+function donutSvg(items,unit){
+  const total=items.reduce((a,[,v])=>a+v,0)||1;
+  const R=54,C=2*Math.PI*R;let off=0;
+  const arcs=items.map(([,v],i)=>{const len=C*v/total;const s=`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${RPT_COLORS[i%RPT_COLORS.length]}" stroke-width="18" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 70 70)"/>`;off+=len;return s}).join('');
+  const center=unit==='orders'?`${fmtNum(total)}<tspan font-size="11" dy="16" x="70">笔订单</tspan>`:`$${fmtNum(total)}`;
+  return `<svg class="donut" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="${R}" fill="none" stroke="#EFE4CF" stroke-width="18"/>${arcs}<text x="70" y="74" text-anchor="middle" class="donut-t">${center}</text></svg>`;
+}
+function legendHtml(items,unit){
+  const total=items.reduce((a,[,v])=>a+v,0)||1;
+  return `<ul class="rpt-legend">${items.map(([n,v],i)=>`<li><i style="background:${RPT_COLORS[i%RPT_COLORS.length]}"></i><span>${esc(n)}</span><b>${unit==='orders'?fmtNum(v)+' 笔':'$'+fmtNum(v)}</b><small>${Math.round(v/total*100)}%</small></li>`).join('')}</ul>`;
+}
+function barsHtml(months,unit){
+  const max=Math.max(...months.map(([,v])=>v))||1;
+  return `<div class="rpt-bars">${months.map(([m,v])=>`<div class="rb"><span class="rb-v">${unit==='orders'?fmtNum(v):'$'+fmtNum(v)}</span><i style="height:${Math.round(v/max*100)}%"></i><span class="rb-m">${m}</span></div>`).join('')}</div>`;
+}
+function useBarsHtml(items,unit){
+  const total=items.reduce((a,[,v])=>a+v,0)||1;
+  return `<div class="use-list">${items.map(([n,v],i)=>`<div class="use-row"><div class="ur-h"><span>${esc(n)}</span><b>${unit==='orders'?fmtNum(v)+' 笔':'$'+fmtNum(v)}</b></div><div class="use-bar"><i style="width:${Math.round(v/total*100)}%;background:${RPT_COLORS[(i+1)%RPT_COLORS.length]}"></i></div></div>`).join('')}</div>`;
+}
+function pgReport(m){
+  const kind=m[1],id=m[2];
+  const isParish=kind==='parish';
+  const obj=isParish?parishOf(id):orgOf(id);
+  const r=REPORTS[id]||REPORTS[isParish?'p1':'mai'];
+  const title=isParish?obj.name.replace('示例 · ',''):(obj.local||obj.name);
+  const unit=r.unit;
+  return `${navbar({title:'奉献透明报告',back:1})}
+  <div class="rpt-head has-pic">${imgLayer(isParish?'parish-'+obj.id:'org-'+obj.id,{shade:'deep'})}<span class="illus">示意图</span>
+    <div><span class="v6-eyebrow">${isParish?'牧区':'同工机构'} · ${esc(r.period)}</span><h1 class="serif">${esc(title)}</h1><span class="v6-demo-pill">示例数据 · 演示</span></div></div>
+  <div class="pad">
+    <div class="rpt-kpis">
+      <div><b>${unit==='orders'?fmtNum(r.total):'$'+fmtNum(r.total)}</b><span>${unit==='orders'?'平台订单':'收到奉献'}</span></div>
+      <div><b>${unit==='orders'?r.income.length:fmtNum(r.people)}</b><span>${unit==='orders'?'产品类别':'奉献人次'}</span></div>
+      <div><b>已核对</b><span>${isParish?'牧师与财务同工':'机构与平台'}</span></div>
+    </div>
+    <section class="card pad16 rpt-sec"><h3>${unit==='orders'?'订单构成':'奉献来源'}</h3>
+      <div class="donut-row">${donutSvg(r.income,unit)}${legendHtml(r.income,unit)}</div></section>
+    <section class="card pad16 rpt-sec"><h3>${unit==='orders'?'收入用于':'奉献用于'}</h3>${useBarsHtml(r.use,unit)}</section>
+    <section class="card pad16 rpt-sec"><h3>月度趋势</h3>${barsHtml(r.months,unit)}</section>
+    <section class="card pad16 rpt-sec"><h3>公开说明</h3>
+      <ul class="fact-ul"><li>报告每季度发布一次，由${isParish?'牧区牧师与财务同工':'机构与平台'}共同核对（演示流程）。</li><li>匿名奉献不显示个人姓名。</li><li>肢体可在牧区群内提出疑问。</li></ul></section>
+    ${v6Note('示例数据 · 演示，未上链。')}
+  </div>
+  <div class="bottom-bar"><button class="btn outline" data-rpt-dl>${ai('doc',16)} 下载报告（演示）</button><button class="btn gold" data-rpt-share>分享</button></div>`;
+}
+function bindReport(sc){
+  const d=$('[data-rpt-dl]',sc);if(d)d.onclick=()=>toast('报告下载为演示占位');
+  const s=$('[data-rpt-share]',sc);if(s)s.onclick=()=>toast('分享报告（演示）');
+}
+
+/* ======================= 入口注入 ======================= */
+(function v6Entries(){
+  // 灵粮：读经计划 + 牧者课程
+  if(typeof pgFood==='function'){
+    const _=pgFood;
+    pgFood=function(){
+      let html=_.call(this);
+      const block=`<div class="shelf-h"><h2>读经计划</h2><a href="#/food/plans">全部 ${ai('chev',13)}</a></div>
+        <div class="shelf plan-shelf">${READ_PLANS.map(pl=>planCardHtml(pl)).join('')}</div>
+        <div class="pad" style="margin-top:6px"><a class="v6-entry has-pic" href="#/food/pastor-courses">${imgLayer('counsel-1to1',{shade:'deep'})}<span class="v6e-b"><b>牧者课程 · 一对一辅导</b><small>认证牧师开设课程，付费预约辅导（演示）</small></span>${ai('chev',16)}</a></div>`;
+      const anchor=`${shelf('直播祷告日 · 回放','#/live','')}`;
+      if(html.includes(`<div class="shelf-h"><h2>直播祷告日`)) html=html.replace(`<div class="shelf-h"><h2>直播祷告日`, block+`<div class="shelf-h"><h2>直播祷告日`);
+      else html+=block;
+      return html;
+    };
+  }
+  // 团契：见证墙 + 交友
+  if(typeof pgFellow==='function'){
+    const _=pgFellow;
+    pgFellow=function(m,q){
+      let html=_.call(this,m,q);
+      const block=`<div class="v6-duo">
+        <a class="v6-duo-i has-pic" href="#/fellow/testimonies">${imgLayer('testimony-1',{shade:'deep'})}<b>见证墙</b><small>祷告蒙应允的见证</small></a>
+        <a class="v6-duo-i has-pic" href="#/fellow/dating">${imgLayer('dating-fellowship',{shade:'deep'})}<b>基督徒交友 · 婚恋</b><small>牧师推荐 · 已核验</small></a>
+      </div>`;
+      if(html.includes('<div class="list conv-list"')) html=html.replace('<div class="list conv-list"', block+'<div class="list conv-list"');
+      else html+=block;
+      return html;
+    };
+  }
+  // 代祷详情（已蒙应允）：写成见证
+  if(typeof pgWallDetail==='function'){
+    const _=pgWallDetail;
+    pgWallDetail=function(m){
+      let html=_.call(this,m);
+      const p=typeof wallPost==='function'?wallPost(m[1]):null;
+      if(p&&p.answered&&!html.includes('data-to-ts')){
+        const link=`<div class="pad"><a class="to-ts" data-to-ts href="#/fellow/testimonies">${ai('dove',16)}<span><b>祷告蒙应允 · 写成见证</b><small>把神的恩典分享给更多肢体</small></span>${ai('chev',14)}</a></div>`;
+        html=html.replace('<div class="bottom-bar">', link+'<div class="bottom-bar">');
+      }
+      return html;
+    };
+  }
+  // 奉献：朝圣旅行 + 人生大事
+  if(typeof pgGiving==='function'){
+    const _=pgGiving;
+    pgGiving=function(m,q){
+      let html=_.call(this,m,q);
+      const block=`<div class="shelf-h"><h2>圣地朝圣 · 宣教旅行</h2><a href="#/tours">全部 ${ai('chev',13)}</a></div>
+        <div class="shelf tour-shelf">${TOURS.map(tr=>tourCardHtml(tr,'sm')).join('')}</div>
+        <div class="pad"><a class="v6-entry has-pic" href="#/life">${imgLayer('life-wedding',{shade:'deep'})}<span class="v6e-b"><b>婚礼 · 人生大事</b><small>婚礼、婴儿奉献礼、追思礼拜 · 牧师与同工机构一站式</small></span>${ai('chev',16)}</a></div>`;
+      if(html.includes('<div class="pad quick-links">')) html=html.replace('<div class="pad quick-links">', block+'<div class="pad quick-links">');
+      else html+=block;
+      return html;
+    };
+  }
+  // 牧区主页：收银台、透明报告、牧师后台
+  if(typeof pgParishDetail==='function'){
+    const _=pgParishDetail;
+    pgParishDetail=function(m){
+      let html=_.call(this,m);
+      const p=parishOf(m[1]);if(!p)return html;
+      if(!html.includes('v6-parish-svc')){
+        const block=`<div class="v6-parish-svc">
+          <a href="#/parish/${p.id}/cashier" class="vps has-pic">${imgLayer('cashier-offer',{shade:'deep'})}<span>${ai('heart',16)}</span><b>牧区收银台</b><small>奉献 · 活动报名 · 书籍</small></a>
+          <a href="#/report/parish/${p.id}" class="vps has-pic">${imgLayer('parish-church',{shade:'deep'})}<span>${ai('chart',16)}</span><b>奉献透明报告</b><small>来源与用途公开</small></a>
+          <a href="${ADMIN_URL}" target="_blank" rel="noopener" class="vps admin has-pic">${imgLayer('counsel-1to1',{shade:'deep'})}<span>${ai('settings',16)}</span><b>牧师后台</b><small>牧师管理牧区（独立版本）</small></a>
+        </div>`;
+        const k=html.indexOf('<div class="seg-sticky">');
+        if(k>=0) html=html.slice(0,k)+block+html.slice(k);
+        else if(html.includes('<div class="bottom-bar">')) html=html.replace('<div class="bottom-bar">', block+'<div class="bottom-bar">');
+        else html+=block;
+      }
+      return html;
+    };
+  }
+  // 店铺：透明报告
+  if(typeof pgOrg==='function'){
+    const _=pgOrg;
+    pgOrg=function(m){
+      let html=_.call(this,m);
+      const o=orgOf(m[1]);
+      if(o&&REPORTS[o.id]&&!html.includes('v6-shop-report')){
+        const link=`<div class="pad"><a class="to-ts v6-shop-report" href="#/report/shop/${o.id}">${ai('chart',16)}<span><b>奉献透明报告</b><small>订单构成与收入用途（示例数据）</small></span>${ai('chev',14)}</a></div>`;
+        const i=html.lastIndexOf('<p class="small muted center"');
+        html=i>=0?html.slice(0,i)+link+html.slice(i):html+link;
+      }
+      return html;
+    };
+  }
+})();
+
+if(typeof defRoute==='function'){
+  defRoute(/^\/food\/plans$/,{tab:'food',render:pgPlans});
+  defRoute(/^\/food\/plans\/(\w+)$/,{tab:'food',render:pgPlanDetail,bind:bindPlanDetail});
+  defRoute(/^\/food\/pastor-courses$/,{tab:'food',render:pgPastorCourses,bind:bindPastorCourses});
+  defRoute(/^\/food\/pcourse\/(\w+)$/,{tab:'food',render:pgPCourse,bind:bindPCourse});
+  defRoute(/^\/fellow\/testimonies$/,{tab:'fellow',render:pgTestimonies,bind:bindTestimonies});
+  defRoute(/^\/fellow\/testimony\/(\w+)$/,{tab:'fellow',render:pgTestimonyDetail,bind:bindTestimonyDetail});
+  defRoute(/^\/fellow\/dating$/,{tab:'fellow',render:pgDating});
+  defRoute(/^\/fellow\/dating\/(\w+)$/,{tab:'fellow',render:pgDatingDetail,bind:bindDatingDetail});
+  defRoute(/^\/parish\/(p\d+)\/cashier$/,{tab:'parish',render:pgCashier,bind:bindCashier});
+  defRoute(/^\/tours$/,{tab:'giving',render:pgTours});
+  defRoute(/^\/tours\/(\w+)$/,{tab:'giving',render:pgTourDetail,bind:bindTourDetail});
+  defRoute(/^\/life$/,{tab:'giving',render:pgLife});
+  defRoute(/^\/life\/(\w+)$/,{tab:'giving',render:pgLifeDetail,bind:bindLifeDetail});
+  defRoute(/^\/report\/(parish|shop)\/([\w-]+)$/,{tab:'giving',render:pgReport,bind:bindReport});
+}
 
 /* 首次进入列表页短暂显示骨架屏（演示） */
 const SKL_SEEN=new Set();

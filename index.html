@@ -695,6 +695,234 @@ body.immerse .icon-btn{border-color:rgba(233,217,176,.25);background:transparent
   .cflow{grid-template-columns:1fr}
   .esc-nums{grid-template-columns:1fr 1fr}
 }
+
+/* ===== 直播祷告日 / 社交 / 牧区群 · social workflow ===== */
+.soc-sample{display:inline-block;font-size:11px;padding:0 7px;border-radius:999px;border:1px solid rgba(200,155,60,.6);color:#8A6A2A;margin-left:4px;vertical-align:middle;line-height:1.6}
+.soc-sample.light{color:#F2DFAE;border-color:rgba(233,217,176,.6)}
+.soc-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#B5452F;color:#fff;font-size:11px;font-style:normal;font-weight:600}
+.soc-badge.light{background:#F2DFAE;color:#2E473B}
+.soc-wrap{max-width:820px}
+.soc-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin-bottom:14px}
+.soc-tabs a{text-align:center;padding:12px 0;font-family:var(--serif);font-size:17px;color:var(--muted);position:relative}
+.soc-tabs a.on{color:var(--gold);font-weight:600}
+.soc-tabs a.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--gold);border-radius:3px}
+.soc-sub{margin-bottom:18px}
+.soc-list.card{padding:0;overflow:hidden}
+.soc-list{display:flex;flex-direction:column;gap:10px}
+.soc-list.card{gap:0}
+.soc-list-label{margin:18px 0 8px}
+.soc-entry{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:6px}
+.soc-entry-ic{width:38px;height:38px;border-radius:10px;background:var(--olive);color:#F2DFAE;display:grid;place-items:center;font-family:var(--serif);flex-shrink:0}
+.soc-entry-ic.gold-bg{background:var(--gold);color:#fff}
+.soc-arrow{margin-left:auto;color:var(--muted);font-size:20px}
+.soc-entry-row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.soc-entry-row:last-child{border-bottom:0}
+.soc-thread,.soc-friend{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.soc-thread:last-child,.soc-friend:last-child{border-bottom:0}
+.soc-thread-main{flex:1;min-width:0}
+.soc-thread-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.soc-time{margin-left:auto}
+.soc-thread-last{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soc-letter{padding:4px 16px;background:var(--paper2);font-size:12px;color:var(--muted);font-weight:600}
+.soc-head-actions{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.avatar.sm-av{width:36px;height:36px;font-size:15px}
+.avatar.xs-av{width:30px;height:30px;font-size:13px}
+.soc-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--paper2);padding:4px;border-radius:999px;margin-bottom:14px}
+.soc-seg.sm{display:inline-grid;margin:10px 0}
+.soc-seg a{text-align:center;padding:7px 18px;border-radius:999px;font-size:14px;color:var(--cedar)}
+.soc-seg a.on{background:#fff;color:var(--olive);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.soc-myid{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.soc-try{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.soc-try button{border:1px dashed var(--gold);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;color:var(--cedar)}
+.soc-person{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.soc-person-main{flex:1;min-width:160px}
+.soc-person.mini{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;background:#fff8}
+.soc-profile{display:flex;gap:16px;align-items:center}
+.soc-profile-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.soc-req{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.soc-req:last-child{border-bottom:0}
+.soc-req-act{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.soc-qr{text-align:center}
+.soc-qr .avatar{margin:0 auto}
+.soc-switch-row{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.soc-switch-row:last-child{border-bottom:0}
+.soc-switch-row input{position:absolute;opacity:0}
+.soc-switch-row i{width:46px;height:26px;border-radius:13px;background:#D8CFC0;position:relative;transition:.2s;flex-shrink:0}
+.soc-switch-row i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.soc-switch-row input:checked+i{background:var(--olive)}
+.soc-switch-row input:checked+i:after{left:23px}
+.soc-phrases{display:flex;flex-direction:column;gap:6px}
+.soc-phrases label{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.soc-phrases input{accent-color:var(--olive)}
+.soc-scan-frame{position:relative;width:min(260px,70vw);aspect-ratio:1;margin:0 auto 12px;border-radius:18px;background:linear-gradient(160deg,#1F3329,#2E473B);display:grid;place-items:center;color:rgba(242,223,174,.7);font-size:13px;overflow:hidden;border:2px solid var(--gold)}
+.soc-scan-line{position:absolute;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,#F2D48A,transparent);animation:socScan 2.2s ease-in-out infinite}
+@keyframes socScan{0%,100%{top:12%}50%{top:86%}}
+
+/* chat */
+.soc-chat{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.soc-chat-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--paper2)}
+.soc-chat-head>div,.soc-chat-head>a:nth-child(3){flex:1}
+.soc-more{font-size:20px;color:var(--cedar);padding:4px 8px}
+.soc-chat-body{padding:16px 14px;min-height:320px;max-height:60vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;background:#FBF8F2}
+.soc-sys{align-self:center;font-size:12px;color:var(--muted);background:var(--paper3);padding:3px 12px;border-radius:999px;text-align:center}
+.soc-bub-row{display:flex;gap:8px;align-items:flex-end;max-width:86%}
+.soc-bub-row.me{align-self:flex-end;flex-direction:row-reverse}
+.soc-bub-row.them{align-self:flex-start}
+.soc-bub{padding:9px 13px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:14.5px;line-height:1.6}
+.soc-bub.me{background:var(--olive);color:#F7EFDC;border-color:var(--olive)}
+.soc-bub-time{font-size:11px;color:var(--muted);white-space:nowrap}
+.soc-bub-name{margin:0 0 2px 4px}
+.soc-pray-card{display:flex;flex-direction:column;gap:6px;min-width:180px}
+.soc-bub.me .soc-pray-card .gold{color:#F2DFAE}
+.soc-chat-quick{display:flex;gap:6px;padding:8px 12px 0;flex-wrap:wrap;background:#fff}
+.soc-chat-quick button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;color:var(--cedar)}
+.soc-composer{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--line);align-items:center}
+.soc-composer input{flex:1;height:40px;border:1px solid var(--line);border-radius:999px;padding:0 14px;outline:none;min-width:0}
+.soc-plus{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);font-size:20px;color:var(--olive)}
+.soc-locked{padding:14px;text-align:center;background:var(--paper2);display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:14px}
+.soc-pinned{padding:8px 14px;background:var(--gold-pale);font-size:13px;color:var(--cedar);border-bottom:1px solid var(--gold-soft)}
+
+/* parish groups */
+.soc-apply-row{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border-radius:14px;border:1px dashed var(--gold);background:var(--gold-pale);color:var(--olive);font-family:var(--serif);font-size:16px;margin-bottom:12px}
+.soc-groups{display:flex;flex-direction:column;gap:12px}
+.soc-g-card{display:flex;align-items:center;gap:12px;padding:12px}
+.soc-g-card-main{display:flex;gap:12px;align-items:center;flex:1;min-width:0}
+.soc-g-info h4{margin:2px 0;font-size:17px}
+.soc-g-top{display:flex;gap:6px}
+.soc-g-cover{width:72px;height:72px;border-radius:14px;display:grid;place-items:center;color:#F2DFAE;font-size:26px;flex-shrink:0}
+.soc-g-cover.sm{width:38px;height:38px;border-radius:10px;font-size:16px}
+.soc-g-cover.lg{width:84px;height:84px;border:2px solid rgba(233,217,176,.5)}
+.soc-mine h4{margin:14px 0 6px}
+.soc-g-hero{padding:40px 0 34px;color:#F4EEDF}
+.soc-g-hero h1{color:#F7EFDC;font-size:30px;margin:4px 0}
+.crumb.light,.crumb.light a{color:#E9D9B0}
+.soc-g-hero-row{display:flex;gap:16px;align-items:center;margin-top:12px}
+.soc-avatars{display:flex;gap:14px;flex-wrap:wrap}
+.soc-avatars.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.soc-av-item{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;font-size:12.5px;width:84px}
+.soc-avatars.grid .soc-av-item{width:auto}
+.soc-av-item b{font-weight:500;font-size:12.5px}
+.soc-notice{margin-bottom:10px}
+.soc-row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.soc-row-main{flex:1;min-width:0}
+.soc-gpray-form{display:flex;gap:10px;align-items:flex-end;margin-top:10px;flex-wrap:wrap}
+.soc-gpray-form .field{flex:1;min-width:200px}
+.soc-g-foot{position:sticky;bottom:0;display:flex;gap:10px;justify-content:center;align-items:center;padding:14px;margin-top:24px;background:rgba(249,246,240,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:5}
+.soc-cover-pick{display:flex;gap:10px;flex-wrap:wrap}
+.soc-cover-pick input{position:absolute;opacity:0}
+.soc-cover-pick label{cursor:pointer}
+.soc-cover-pick input:checked+span{outline:3px solid var(--gold);outline-offset:2px}
+.soc-group-field{padding:10px 12px;border-radius:10px;background:var(--gold-pale)}
+
+/* home & me */
+.soc-home-card{display:flex;flex-direction:column;gap:12px}
+.soc-home-card.live{background:radial-gradient(120% 90% at 20% 0%,#3A5848,#1F3329);color:#F4EEDF;border-color:#1F3329}
+.soc-home-card.live h2{color:#F7EFDC}
+.soc-home-card.live .muted{color:rgba(244,238,223,.75)}
+.soc-home-card.live .soc-sample{color:#F2DFAE}
+.soc-home-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.soc-home-links a{display:flex;flex-direction:column;padding:10px;border-radius:12px;background:var(--paper2);border:1px solid var(--line)}
+
+/* live */
+.lv-hero{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 10% 0%,#3A5848,#1F3329);color:#F4EEDF;margin-bottom:26px}
+.lv-hero-main{padding:28px 26px;display:flex;flex-direction:column;gap:8px}
+.lv-hero h2{color:#F7EFDC;font-size:28px;margin:0}
+.lv-hero-side .art{height:100%;min-height:220px;border-radius:0}
+.lv-hero-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lv-live-pill{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;padding:4px 12px;border-radius:999px;background:rgba(181,69,47,.9);color:#fff;font-size:12.5px;cursor:pointer}
+.lv-live-pill i{width:8px;height:8px;border-radius:50%;background:#fff;animation:lvBlink 1.2s infinite}
+@keyframes lvBlink{50%{opacity:.3}}
+.lv-cd{display:flex;gap:8px;margin-top:6px}
+.lv-cd span{display:flex;align-items:baseline;gap:3px;background:rgba(249,246,240,.1);border:1px solid rgba(233,217,176,.3);border-radius:10px;padding:6px 10px}
+.lv-cd b{font-family:var(--serif-en);font-size:26px;color:#F2DFAE;line-height:1}
+.lv-cd i{font-style:normal;font-size:12px;opacity:.8}
+.lv-sched{display:flex;flex-direction:column;gap:12px}
+.lv-row{display:flex;gap:16px;align-items:center}
+.lv-row.next{border-color:var(--gold)}
+.lv-dow{width:76px;flex-shrink:0;text-align:center;border-radius:14px;background:var(--olive);color:#F2DFAE;padding:10px 4px}
+.lv-dow b{display:block;font-family:var(--serif);font-size:20px}
+.lv-dow span{font-size:13px}
+.lv-row-main{flex:1;min-width:0}
+.lv-row-main h4{margin:3px 0}
+.lv-row-top{display:flex;gap:6px;flex-wrap:wrap}
+.lv-row-act{display:flex;flex-direction:column;gap:6px}
+.lv-segs-static{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.lv-segs-static h4{margin:2px 0}
+.lv-replays{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.lv-replay{overflow:hidden;padding:0}
+.lv-rp-thumb{position:relative;display:block}
+.lv-rp-thumb .art{height:150px;border-radius:0}
+.lv-rp-play{position:absolute;inset:0;display:grid;place-items:center;color:#F7EFDC;font-size:34px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.lv-rp-dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:1px 7px;border-radius:6px}
+.lv-replay h4{margin:0 0 4px;font-size:17px}
+.lv-player{position:relative;border-radius:18px;overflow:hidden;background:#1F3329}
+.lv-player .art{height:240px;border-radius:0}
+.lv-play-big{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(200,155,60,.9);color:#fff;font-size:26px}
+.lv-player-bar{display:flex;align-items:center;gap:10px;padding:8px 14px;color:#F2DFAE;font-size:12px;background:#1A2A22}
+.lv-player-bar i{flex:1;height:4px;background:rgba(255,255,255,.2);border-radius:2px}
+.lv-chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lv-chapters button{display:flex;flex-direction:column;gap:4px;text-align:left;cursor:pointer}
+
+/* live room */
+.lv-room{display:grid;grid-template-columns:1.1fr 1fr;gap:0;max-width:1100px;margin:0 auto;min-height:calc(100vh - 72px);background:#14211B}
+.lv-stage{position:relative;overflow:hidden;min-height:520px;color:#F4EEDF}
+.lv-stage-bg,.lv-stage-bg .art{position:absolute;inset:0;height:100%;border-radius:0}
+.lv-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,33,27,.55),rgba(20,33,27,.05) 30%,rgba(20,33,27,.25) 60%,rgba(20,33,27,.85))}
+.lv-stage-top{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:center;z-index:3;flex-wrap:wrap}
+.lv-back{color:#F2DFAE;font-size:14px;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.25)}
+.lv-back.dark{background:transparent;color:var(--olive);font-size:22px;padding:0 4px}
+.lv-online{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.35);font-size:12.5px}
+.lv-stage-host{position:absolute;top:56px;left:12px;display:flex;gap:8px;align-items:center;z-index:3;background:rgba(0,0,0,.3);padding:5px 12px 5px 5px;border-radius:999px;font-size:13px}
+.lv-stage-title{position:absolute;top:104px;left:14px;z-index:3;font-family:var(--serif);font-size:18px;color:#F7EFDC;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.lv-danmaku{position:absolute;left:0;right:0;top:26%;height:44%;z-index:2;pointer-events:none;overflow:hidden}
+.lv-dm{position:absolute;right:0;transform:translateX(100%);white-space:nowrap;padding:4px 12px;border-radius:999px;background:rgba(20,33,27,.55);font-size:13.5px;animation:lvFly linear forwards;max-width:none}
+.lv-dm b{color:#F2DFAE;font-weight:500;margin-right:4px}
+.lv-dm.amen{color:#F2D48A}
+.lv-dm.req{border:1px solid rgba(233,217,176,.45)}
+.lv-dm.mine{background:rgba(200,155,60,.55)}
+@keyframes lvFly{from{transform:translateX(100%);right:0}to{transform:translateX(-100%);right:100%}}
+.lv-subtitle{position:absolute;left:12px;right:12px;bottom:14px;z-index:3;background:rgba(20,33,27,.7);border:1px solid rgba(233,217,176,.35);border-radius:12px;padding:10px 14px;font-family:var(--serif);font-size:15px;line-height:1.6;display:flex;flex-direction:column;gap:2px}
+.lv-subtitle.static{position:static;border-radius:0}
+.lv-sub-ref{color:#F2D48A;font-size:12.5px;letter-spacing:.05em}
+.lv-panel{display:flex;flex-direction:column;background:#1A2A22;color:#F4EEDF;padding:12px;min-height:0}
+.lv-segbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lv-segbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:1px solid rgba(233,217,176,.25);color:#E9D9B0;font-size:14px;cursor:pointer;font-family:var(--serif)}
+.lv-segbar button i{font-style:normal;font-size:11px;opacity:.7}
+.lv-segbar button.on{background:var(--gold);color:#1F3329;border-color:var(--gold);font-weight:600}
+.lv-seg-desc{color:rgba(244,238,223,.75);margin:8px 2px}
+.lv-feed{flex:1;min-height:220px;max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:6px 2px}
+.lv-feed-item{font-size:13.5px;line-height:1.5;background:rgba(249,246,240,.07);padding:5px 10px;border-radius:10px;align-self:flex-start;max-width:100%}
+.lv-feed-who{color:#F2DFAE;margin-right:6px}
+.lv-feed-item.amen{color:#F2D48A}
+.lv-feed-item.mine{background:rgba(200,155,60,.22)}
+.lv-req-tag{font-style:normal;font-size:11px;border:1px solid rgba(233,217,176,.5);border-radius:4px;padding:0 4px;margin-right:5px;color:#F2DFAE}
+.lv-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 8px}
+.lv-amen{position:relative;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#D6AE56,#B3852B);color:#fff;font-family:var(--serif);font-size:16px;letter-spacing:.1em;cursor:pointer}
+.lv-amen small{font-size:11px;opacity:.85;margin-left:4px}
+.lv-float{position:absolute;left:50%;top:-6px;transform:translateX(-50%);color:#F2D48A;font-size:14px;animation:lvUp 1.1s ease-out forwards;pointer-events:none}
+@keyframes lvUp{to{top:-40px;opacity:0}}
+.lv-composer{display:flex;gap:8px}
+.lv-composer input{flex:1;height:40px;border-radius:999px;border:1px solid rgba(233,217,176,.3);background:rgba(249,246,240,.08);color:#F7EFDC;padding:0 14px;outline:none;min-width:0}
+.lv-composer input::placeholder{color:rgba(244,238,223,.5)}
+.lv-panel .muted{color:rgba(244,238,223,.6)}
+.lv-modal textarea{min-height:90px}
+
+@media (max-width:860px){
+  .lv-hero{grid-template-columns:1fr}
+  .lv-hero-side{display:none}
+  .lv-room{grid-template-columns:1fr}
+  .lv-stage{min-height:0;aspect-ratio:3/4;max-height:72vh}
+  .lv-segs-static{grid-template-columns:repeat(2,1fr)}
+  .lv-replays{grid-template-columns:1fr}
+  .lv-chapters{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:520px){
+  .lv-row{flex-wrap:wrap}
+  .lv-row-act{flex-direction:row;width:100%}
+  .soc-home-links{grid-template-columns:1fr}
+  .soc-g-hero h1{font-size:24px}
+  .lv-cd b{font-size:22px}
+}
 </style></head>
 <body>
 <script>const DOTS="195.6,0.0;201.7,0.0;238.3,0.0;244.4,0.0;250.6,0.0;256.7,0.0;262.8,0.0;268.9,0.0;275.0,0.0;342.2,0.0;348.3,0.0;354.4,0.0;360.6,0.0;366.7,0.0;372.8,0.0;378.9,0.0;385.0,0.0;391.1,0.0;397.2,0.0;403.3,0.0;409.4,0.0;415.6,0.0;421.7,0.0;427.8,0.0;433.9,0.0;660.0,0.0;666.1,0.0;745.6,0.0;751.7,0.0;757.8,0.0;763.9,0.0;770.0,0.0;776.1,0.0;782.2,0.0;788.3,0.0;794.4,0.0;800.6,0.0;806.7,0.0;812.8,0.0;886.1,0.0;892.2,0.0;898.3,0.0;910.6,0.0;916.7,0.0;155.8,6.1;161.9,6.1;168.1,6.1;174.2,6.1;180.3,6.1;186.4,6.1;204.7,6.1;216.9,6.1;223.1,6.1;229.2,6.1;235.3,6.1;241.4,6.1;253.6,6.1;265.8,6.1;271.9,6.1;351.4,6.1;357.5,6.1;363.6,6.1;369.7,6.1;375.8,6.1;381.9,6.1;388.1,6.1;394.2,6.1;400.3,6.1;406.4,6.1;412.5,6.1;418.6,6.1;424.7,6.1;430.8,6.1;436.9,6.1;650.8,6.1;693.6,6.1;699.7,6.1;730.3,6.1;736.4,6.1;742.5,6.1;748.6,6.1;754.7,6.1;760.8,6.1;766.9,6.1;773.1,6.1;779.2,6.1;785.3,6.1;791.4,6.1;797.5,6.1;803.6,6.1;809.7,6.1;815.8,6.1;821.9,6.1;828.1,6.1;834.2,6.1;840.3,6.1;846.4,6.1;852.5,6.1;858.6,6.1;61.1,12.2;67.2,12.2;73.3,12.2;189.4,12.2;195.6,12.2;201.7,12.2;207.8,12.2;213.9,12.2;238.3,12.2;256.7,12.2;262.8,12.2;268.9,12.2;275.0,12.2;287.2,12.2;293.3,12.2;299.4,12.2;305.6,12.2;354.4,12.2;360.6,12.2;366.7,12.2;372.8,12.2;378.9,12.2;385.0,12.2;391.1,12.2;397.2,12.2;403.3,12.2;409.4,12.2;415.6,12.2;427.8,12.2;433.9,12.2;562.2,12.2;568.3,12.2;580.6,12.2;690.6,12.2;696.7,12.2;708.9,12.2;715.0,12.2;721.1,12.2;727.2,12.2;733.3,12.2;739.4,12.2;745.6,12.2;751.7,12.2;757.8,12.2;763.9,12.2;770.0,12.2;776.1,12.2;782.2,12.2;788.3,12.2;794.4,12.2;800.6,12.2;806.7,12.2;812.8,12.2;818.9,12.2;825.0,12.2;831.1,12.2;837.2,12.2;843.3,12.2;849.4,12.2;855.6,12.2;861.7,12.2;867.8,12.2;873.9,12.2;880.0,12.2;886.1,12.2;892.2,12.2;898.3,12.2;904.4,12.2;910.6,12.2;916.7,12.2;922.8,12.2;928.9,12.2;935.0,12.2;941.1,12.2;3.1,18.3;39.7,18.3;45.8,18.3;51.9,18.3;58.1,18.3;64.2,18.3;70.3,18.3;76.4,18.3;82.5,18.3;88.6,18.3;94.7,18.3;100.8,18.3;106.9,18.3;113.1,18.3;119.2,18.3;125.3,18.3;131.4,18.3;137.5,18.3;143.6,18.3;149.7,18.3;155.8,18.3;161.9,18.3;168.1,18.3;174.2,18.3;180.3,18.3;198.6,18.3;229.2,18.3;241.4,18.3;247.5,18.3;253.6,18.3;265.8,18.3;296.4,18.3;302.5,18.3;308.6,18.3;314.7,18.3;363.6,18.3;369.7,18.3;375.8,18.3;381.9,18.3;388.1,18.3;394.2,18.3;400.3,18.3;406.4,18.3;412.5,18.3;418.6,18.3;553.1,18.3;559.2,18.3;565.3,18.3;571.4,18.3;577.5,18.3;583.6,18.3;589.7,18.3;595.8,18.3;601.9,18.3;626.4,18.3;644.7,18.3;656.9,18.3;663.1,18.3;669.2,18.3;675.3,18.3;681.4,18.3;687.5,18.3;693.6,18.3;699.7,18.3;711.9,18.3;718.1,18.3;724.2,18.3;730.3,18.3;736.4,18.3;742.5,18.3;748.6,18.3;754.7,18.3;760.8,18.3;766.9,18.3;773.1,18.3;779.2,18.3;785.3,18.3;791.4,18.3;797.5,18.3;803.6,18.3;809.7,18.3;815.8,18.3;821.9,18.3;828.1,18.3;834.2,18.3;840.3,18.3;846.4,18.3;852.5,18.3;858.6,18.3;864.7,18.3;870.8,18.3;876.9,18.3;883.1,18.3;889.2,18.3;895.3,18.3;901.4,18.3;907.5,18.3;913.6,18.3;919.7,18.3;925.8,18.3;931.9,18.3;938.1,18.3;944.2,18.3;950.3,18.3;956.4,18.3;962.5,18.3;968.6,18.3;974.7,18.3;980.8,18.3;986.9,18.3;993.1,18.3;999.2,18.3;0.0,24.4;6.1,24.4;12.2,24.4;18.3,24.4;24.4,24.4;42.8,24.4;55.0,24.4;61.1,24.4;67.2,24.4;73.3,24.4;79.4,24.4;85.6,24.4;91.7,24.4;97.8,24.4;103.9,24.4;110.0,24.4;116.1,24.4;122.2,24.4;128.3,24.4;134.4,24.4;140.6,24.4;146.7,24.4;152.8,24.4;158.9,24.4;165.0,24.4;171.1,24.4;177.2,24.4;183.3,24.4;189.4,24.4;195.6,24.4;201.7,24.4;207.8,24.4;213.9,24.4;220.0,24.4;226.1,24.4;232.2,24.4;238.3,24.4;244.4,24.4;250.6,24.4;256.7,24.4;299.4,24.4;305.6,24.4;311.7,24.4;317.8,24.4;323.9,24.4;354.4,24.4;360.6,24.4;366.7,24.4;372.8,24.4;378.9,24.4;385.0,24.4;391.1,24.4;397.2,24.4;458.3,24.4;543.9,24.4;550.0,24.4;556.1,24.4;562.2,24.4;568.3,24.4;574.4,24.4;580.6,24.4;586.7,24.4;592.8,24.4;605.0,24.4;617.2,24.4;623.3,24.4;629.4,24.4;635.6,24.4;641.7,24.4;647.8,24.4;653.9,24.4;660.0,24.4;666.1,24.4;672.2,24.4;678.3,24.4;684.4,24.4;690.6,24.4;696.7,24.4;702.8,24.4;708.9,24.4;715.0,24.4;721.1,24.4;727.2,24.4;733.3,24.4;739.4,24.4;745.6,24.4;751.7,24.4;757.8,24.4;763.9,24.4;770.0,24.4;776.1,24.4;782.2,24.4;788.3,24.4;794.4,24.4;800.6,24.4;806.7,24.4;812.8,24.4;818.9,24.4;825.0,24.4;831.1,24.4;837.2,24.4;843.3,24.4;849.4,24.4;855.6,24.4;861.7,24.4;867.8,24.4;873.9,24.4;880.0,24.4;886.1,24.4;892.2,24.4;898.3,24.4;904.4,24.4;910.6,24.4;916.7,24.4;922.8,24.4;928.9,24.4;935.0,24.4;941.1,24.4;947.2,24.4;953.3,24.4;959.4,24.4;965.6,24.4;971.7,24.4;977.8,24.4;983.9,24.4;990.0,24.4;996.1,24.4;58.1,30.6;64.2,30.6;70.3,30.6;76.4,30.6;82.5,30.6;88.6,30.6;94.7,30.6;100.8,30.6;106.9,30.6;113.1,30.6;119.2,30.6;125.3,30.6;131.4,30.6;137.5,30.6;143.6,30.6;149.7,30.6;155.8,30.6;161.9,30.6;168.1,30.6;174.2,30.6;180.3,30.6;186.4,30.6;192.5,30.6;198.6,30.6;204.7,30.6;210.8,30.6;216.9,30.6;223.1,30.6;229.2,30.6;235.3,30.6;241.4,30.6;247.5,30.6;253.6,30.6;259.7,30.6;265.8,30.6;271.9,30.6;284.2,30.6;302.5,30.6;308.6,30.6;314.7,30.6;357.5,30.6;363.6,30.6;369.7,30.6;375.8,30.6;381.9,30.6;436.9,30.6;443.1,30.6;449.2,30.6;528.6,30.6;534.7,30.6;540.8,30.6;546.9,30.6;553.1,30.6;565.3,30.6;571.4,30.6;577.5,30.6;583.6,30.6;589.7,30.6;595.8,30.6;608.1,30.6;614.2,30.6;620.3,30.6;626.4,30.6;632.5,30.6;638.6,30.6;644.7,30.6;650.8,30.6;656.9,30.6;663.1,30.6;669.2,30.6;675.3,30.6;681.4,30.6;687.5,30.6;693.6,30.6;699.7,30.6;705.8,30.6;711.9,30.6;718.1,30.6;724.2,30.6;730.3,30.6;736.4,30.6;742.5,30.6;748.6,30.6;754.7,30.6;760.8,30.6;766.9,30.6;773.1,30.6;779.2,30.6;785.3,30.6;791.4,30.6;797.5,30.6;803.6,30.6;809.7,30.6;815.8,30.6;821.9,30.6;828.1,30.6;834.2,30.6;840.3,30.6;846.4,30.6;852.5,30.6;858.6,30.6;864.7,30.6;870.8,30.6;876.9,30.6;883.1,30.6;889.2,30.6;895.3,30.6;901.4,30.6;907.5,30.6;913.6,30.6;919.7,30.6;925.8,30.6;931.9,30.6;938.1,30.6;944.2,30.6;950.3,30.6;956.4,30.6;962.5,30.6;968.6,30.6;974.7,30.6;980.8,30.6;986.9,30.6;993.1,30.6;42.8,36.7;48.9,36.7;55.0,36.7;61.1,36.7;67.2,36.7;73.3,36.7;79.4,36.7;85.6,36.7;91.7,36.7;97.8,36.7;103.9,36.7;110.0,36.7;116.1,36.7;122.2,36.7;128.3,36.7;134.4,36.7;140.6,36.7;146.7,36.7;152.8,36.7;158.9,36.7;165.0,36.7;171.1,36.7;177.2,36.7;183.3,36.7;189.4,36.7;195.6,36.7;201.7,36.7;207.8,36.7;213.9,36.7;220.0,36.7;226.1,36.7;232.2,36.7;238.3,36.7;287.2,36.7;293.3,36.7;299.4,36.7;366.7,36.7;372.8,36.7;378.9,36.7;519.4,36.7;525.6,36.7;531.7,36.7;537.8,36.7;543.9,36.7;562.2,36.7;568.3,36.7;574.4,36.7;580.6,36.7;586.7,36.7;592.8,36.7;598.9,36.7;605.0,36.7;611.1,36.7;617.2,36.7;623.3,36.7;629.4,36.7;635.6,36.7;641.7,36.7;647.8,36.7;653.9,36.7;660.0,36.7;666.1,36.7;672.2,36.7;678.3,36.7;684.4,36.7;690.6,36.7;696.7,36.7;702.8,36.7;708.9,36.7;715.0,36.7;721.1,36.7;727.2,36.7;733.3,36.7;739.4,36.7;745.6,36.7;751.7,36.7;757.8,36.7;763.9,36.7;770.0,36.7;776.1,36.7;782.2,36.7;788.3,36.7;794.4,36.7;800.6,36.7;806.7,36.7;812.8,36.7;818.9,36.7;825.0,36.7;831.1,36.7;837.2,36.7;843.3,36.7;849.4,36.7;855.6,36.7;861.7,36.7;867.8,36.7;873.9,36.7;880.0,36.7;886.1,36.7;892.2,36.7;898.3,36.7;904.4,36.7;910.6,36.7;916.7,36.7;922.8,36.7;928.9,36.7;935.0,36.7;947.2,36.7;959.4,36.7;965.6,36.7;971.7,36.7;977.8,36.7;51.9,42.8;58.1,42.8;64.2,42.8;70.3,42.8;82.5,42.8;119.2,42.8;125.3,42.8;131.4,42.8;137.5,42.8;143.6,42.8;149.7,42.8;155.8,42.8;161.9,42.8;168.1,42.8;174.2,42.8;180.3,42.8;186.4,42.8;192.5,42.8;198.6,42.8;204.7,42.8;210.8,42.8;216.9,42.8;223.1,42.8;229.2,42.8;235.3,42.8;284.2,42.8;290.3,42.8;296.4,42.8;302.5,42.8;320.8,42.8;516.4,42.8;522.5,42.8;528.6,42.8;534.7,42.8;540.8,42.8;546.9,42.8;583.6,42.8;589.7,42.8;595.8,42.8;601.9,42.8;608.1,42.8;614.2,42.8;620.3,42.8;626.4,42.8;632.5,42.8;638.6,42.8;644.7,42.8;650.8,42.8;656.9,42.8;663.1,42.8;669.2,42.8;675.3,42.8;681.4,42.8;687.5,42.8;693.6,42.8;699.7,42.8;705.8,42.8;711.9,42.8;718.1,42.8;724.2,42.8;730.3,42.8;736.4,42.8;742.5,42.8;748.6,42.8;754.7,42.8;760.8,42.8;766.9,42.8;773.1,42.8;779.2,42.8;785.3,42.8;791.4,42.8;797.5,42.8;803.6,42.8;809.7,42.8;815.8,42.8;821.9,42.8;828.1,42.8;834.2,42.8;840.3,42.8;846.4,42.8;852.5,42.8;858.6,42.8;864.7,42.8;870.8,42.8;876.9,42.8;883.1,42.8;889.2,42.8;895.3,42.8;901.4,42.8;907.5,42.8;913.6,42.8;919.7,42.8;925.8,42.8;950.3,42.8;61.1,48.9;73.3,48.9;134.4,48.9;140.6,48.9;146.7,48.9;152.8,48.9;158.9,48.9;165.0,48.9;171.1,48.9;177.2,48.9;183.3,48.9;189.4,48.9;195.6,48.9;201.7,48.9;207.8,48.9;213.9,48.9;220.0,48.9;226.1,48.9;232.2,48.9;238.3,48.9;287.2,48.9;293.3,48.9;299.4,48.9;305.6,48.9;311.7,48.9;317.8,48.9;323.9,48.9;488.9,48.9;537.8,48.9;543.9,48.9;562.2,48.9;568.3,48.9;574.4,48.9;580.6,48.9;586.7,48.9;592.8,48.9;598.9,48.9;605.0,48.9;611.1,48.9;617.2,48.9;623.3,48.9;629.4,48.9;635.6,48.9;641.7,48.9;647.8,48.9;653.9,48.9;660.0,48.9;666.1,48.9;672.2,48.9;678.3,48.9;684.4,48.9;690.6,48.9;696.7,48.9;702.8,48.9;708.9,48.9;715.0,48.9;721.1,48.9;727.2,48.9;733.3,48.9;739.4,48.9;745.6,48.9;751.7,48.9;757.8,48.9;763.9,48.9;770.0,48.9;776.1,48.9;782.2,48.9;788.3,48.9;794.4,48.9;800.6,48.9;806.7,48.9;812.8,48.9;818.9,48.9;825.0,48.9;831.1,48.9;837.2,48.9;843.3,48.9;849.4,48.9;855.6,48.9;861.7,48.9;867.8,48.9;873.9,48.9;880.0,48.9;886.1,48.9;941.1,48.9;947.2,48.9;131.4,55.0;137.5,55.0;143.6,55.0;149.7,55.0;155.8,55.0;161.9,55.0;168.1,55.0;174.2,55.0;180.3,55.0;186.4,55.0;192.5,55.0;198.6,55.0;204.7,55.0;210.8,55.0;216.9,55.0;223.1,55.0;229.2,55.0;235.3,55.0;241.4,55.0;247.5,55.0;253.6,55.0;259.7,55.0;265.8,55.0;284.2,55.0;290.3,55.0;296.4,55.0;302.5,55.0;308.6,55.0;314.7,55.0;320.8,55.0;326.9,55.0;333.1,55.0;479.7,55.0;491.9,55.0;528.6,55.0;540.8,55.0;559.2,55.0;565.3,55.0;571.4,55.0;577.5,55.0;583.6,55.0;589.7,55.0;595.8,55.0;601.9,55.0;608.1,55.0;614.2,55.0;620.3,55.0;626.4,55.0;632.5,55.0;638.6,55.0;644.7,55.0;650.8,55.0;656.9,55.0;663.1,55.0;669.2,55.0;675.3,55.0;681.4,55.0;687.5,55.0;693.6,55.0;699.7,55.0;705.8,55.0;711.9,55.0;718.1,55.0;724.2,55.0;730.3,55.0;736.4,55.0;742.5,55.0;748.6,55.0;754.7,55.0;760.8,55.0;766.9,55.0;773.1,55.0;779.2,55.0;785.3,55.0;791.4,55.0;797.5,55.0;803.6,55.0;809.7,55.0;815.8,55.0;821.9,55.0;828.1,55.0;834.2,55.0;840.3,55.0;846.4,55.0;852.5,55.0;858.6,55.0;864.7,55.0;870.8,55.0;876.9,55.0;938.1,55.0;944.2,55.0;140.6,61.1;146.7,61.1;152.8,61.1;158.9,61.1;165.0,61.1;171.1,61.1;177.2,61.1;183.3,61.1;189.4,61.1;195.6,61.1;201.7,61.1;207.8,61.1;213.9,61.1;220.0,61.1;226.1,61.1;232.2,61.1;238.3,61.1;244.4,61.1;250.6,61.1;256.7,61.1;262.8,61.1;268.9,61.1;275.0,61.1;281.1,61.1;287.2,61.1;293.3,61.1;299.4,61.1;305.6,61.1;311.7,61.1;317.8,61.1;323.9,61.1;330.0,61.1;336.1,61.1;342.2,61.1;476.7,61.1;482.8,61.1;488.9,61.1;495.0,61.1;519.4,61.1;525.6,61.1;531.7,61.1;537.8,61.1;543.9,61.1;550.0,61.1;556.1,61.1;562.2,61.1;568.3,61.1;574.4,61.1;580.6,61.1;586.7,61.1;592.8,61.1;598.9,61.1;605.0,61.1;611.1,61.1;617.2,61.1;623.3,61.1;629.4,61.1;635.6,61.1;641.7,61.1;647.8,61.1;653.9,61.1;660.0,61.1;666.1,61.1;672.2,61.1;678.3,61.1;684.4,61.1;690.6,61.1;696.7,61.1;702.8,61.1;708.9,61.1;715.0,61.1;721.1,61.1;727.2,61.1;733.3,61.1;739.4,61.1;745.6,61.1;751.7,61.1;757.8,61.1;763.9,61.1;770.0,61.1;776.1,61.1;782.2,61.1;788.3,61.1;794.4,61.1;800.6,61.1;806.7,61.1;812.8,61.1;818.9,61.1;825.0,61.1;831.1,61.1;837.2,61.1;843.3,61.1;849.4,61.1;855.6,61.1;861.7,61.1;867.8,61.1;873.9,61.1;880.0,61.1;886.1,61.1;935.0,61.1;941.1,61.1;149.7,67.2;155.8,67.2;161.9,67.2;168.1,67.2;174.2,67.2;180.3,67.2;186.4,67.2;192.5,67.2;198.6,67.2;204.7,67.2;210.8,67.2;216.9,67.2;223.1,67.2;229.2,67.2;235.3,67.2;241.4,67.2;247.5,67.2;253.6,67.2;259.7,67.2;265.8,67.2;271.9,67.2;278.1,67.2;284.2,67.2;290.3,67.2;296.4,67.2;302.5,67.2;308.6,67.2;314.7,67.2;320.8,67.2;326.9,67.2;333.1,67.2;491.9,67.2;498.1,67.2;510.3,67.2;516.4,67.2;522.5,67.2;528.6,67.2;534.7,67.2;540.8,67.2;546.9,67.2;553.1,67.2;559.2,67.2;565.3,67.2;571.4,67.2;577.5,67.2;583.6,67.2;589.7,67.2;595.8,67.2;601.9,67.2;608.1,67.2;614.2,67.2;620.3,67.2;626.4,67.2;632.5,67.2;638.6,67.2;644.7,67.2;650.8,67.2;656.9,67.2;663.1,67.2;669.2,67.2;675.3,67.2;681.4,67.2;687.5,67.2;693.6,67.2;699.7,67.2;705.8,67.2;711.9,67.2;718.1,67.2;724.2,67.2;730.3,67.2;736.4,67.2;742.5,67.2;748.6,67.2;754.7,67.2;760.8,67.2;766.9,67.2;773.1,67.2;779.2,67.2;785.3,67.2;791.4,67.2;797.5,67.2;803.6,67.2;809.7,67.2;815.8,67.2;821.9,67.2;828.1,67.2;834.2,67.2;840.3,67.2;846.4,67.2;852.5,67.2;858.6,67.2;864.7,67.2;870.8,67.2;876.9,67.2;883.1,67.2;889.2,67.2;895.3,67.2;165.0,73.3;171.1,73.3;177.2,73.3;183.3,73.3;189.4,73.3;195.6,73.3;201.7,73.3;207.8,73.3;213.9,73.3;220.0,73.3;226.1,73.3;232.2,73.3;238.3,73.3;244.4,73.3;250.6,73.3;256.7,73.3;262.8,73.3;268.9,73.3;275.0,73.3;281.1,73.3;287.2,73.3;293.3,73.3;299.4,73.3;305.6,73.3;311.7,73.3;317.8,73.3;336.1,73.3;342.2,73.3;348.3,73.3;488.9,73.3;495.0,73.3;501.1,73.3;507.2,73.3;513.3,73.3;519.4,73.3;525.6,73.3;531.7,73.3;537.8,73.3;543.9,73.3;550.0,73.3;556.1,73.3;562.2,73.3;568.3,73.3;574.4,73.3;580.6,73.3;586.7,73.3;592.8,73.3;598.9,73.3;605.0,73.3;611.1,73.3;617.2,73.3;623.3,73.3;629.4,73.3;635.6,73.3;641.7,73.3;647.8,73.3;653.9,73.3;660.0,73.3;666.1,73.3;672.2,73.3;678.3,73.3;684.4,73.3;690.6,73.3;696.7,73.3;702.8,73.3;708.9,73.3;715.0,73.3;721.1,73.3;727.2,73.3;733.3,73.3;739.4,73.3;745.6,73.3;751.7,73.3;757.8,73.3;763.9,73.3;770.0,73.3;776.1,73.3;782.2,73.3;788.3,73.3;794.4,73.3;800.6,73.3;806.7,73.3;812.8,73.3;818.9,73.3;825.0,73.3;831.1,73.3;837.2,73.3;843.3,73.3;849.4,73.3;855.6,73.3;861.7,73.3;867.8,73.3;873.9,73.3;880.0,73.3;886.1,73.3;155.8,79.4;161.9,79.4;168.1,79.4;174.2,79.4;180.3,79.4;186.4,79.4;192.5,79.4;198.6,79.4;204.7,79.4;210.8,79.4;216.9,79.4;223.1,79.4;229.2,79.4;235.3,79.4;241.4,79.4;247.5,79.4;253.6,79.4;259.7,79.4;265.8,79.4;271.9,79.4;278.1,79.4;284.2,79.4;290.3,79.4;296.4,79.4;302.5,79.4;308.6,79.4;314.7,79.4;326.9,79.4;498.1,79.4;504.2,79.4;510.3,79.4;516.4,79.4;522.5,79.4;528.6,79.4;534.7,79.4;540.8,79.4;546.9,79.4;553.1,79.4;559.2,79.4;565.3,79.4;571.4,79.4;577.5,79.4;583.6,79.4;589.7,79.4;595.8,79.4;608.1,79.4;614.2,79.4;620.3,79.4;626.4,79.4;632.5,79.4;638.6,79.4;644.7,79.4;650.8,79.4;656.9,79.4;663.1,79.4;669.2,79.4;675.3,79.4;681.4,79.4;687.5,79.4;693.6,79.4;699.7,79.4;705.8,79.4;711.9,79.4;718.1,79.4;724.2,79.4;730.3,79.4;736.4,79.4;742.5,79.4;748.6,79.4;754.7,79.4;760.8,79.4;766.9,79.4;773.1,79.4;779.2,79.4;785.3,79.4;791.4,79.4;797.5,79.4;803.6,79.4;809.7,79.4;815.8,79.4;821.9,79.4;828.1,79.4;834.2,79.4;840.3,79.4;846.4,79.4;852.5,79.4;858.6,79.4;864.7,79.4;870.8,79.4;876.9,79.4;883.1,79.4;895.3,79.4;158.9,85.6;165.0,85.6;171.1,85.6;177.2,85.6;183.3,85.6;189.4,85.6;195.6,85.6;201.7,85.6;207.8,85.6;213.9,85.6;220.0,85.6;226.1,85.6;232.2,85.6;238.3,85.6;244.4,85.6;250.6,85.6;256.7,85.6;262.8,85.6;268.9,85.6;275.0,85.6;281.1,85.6;287.2,85.6;293.3,85.6;299.4,85.6;305.6,85.6;317.8,85.6;501.1,85.6;507.2,85.6;513.3,85.6;519.4,85.6;531.7,85.6;543.9,85.6;550.0,85.6;556.1,85.6;562.2,85.6;568.3,85.6;574.4,85.6;611.1,85.6;617.2,85.6;623.3,85.6;629.4,85.6;635.6,85.6;641.7,85.6;647.8,85.6;653.9,85.6;660.0,85.6;666.1,85.6;672.2,85.6;678.3,85.6;684.4,85.6;690.6,85.6;696.7,85.6;702.8,85.6;708.9,85.6;715.0,85.6;721.1,85.6;727.2,85.6;733.3,85.6;739.4,85.6;745.6,85.6;751.7,85.6;757.8,85.6;763.9,85.6;770.0,85.6;776.1,85.6;782.2,85.6;788.3,85.6;794.4,85.6;800.6,85.6;806.7,85.6;812.8,85.6;818.9,85.6;825.0,85.6;831.1,85.6;837.2,85.6;843.3,85.6;849.4,85.6;855.6,85.6;861.7,85.6;867.8,85.6;873.9,85.6;898.3,85.6;155.8,91.7;161.9,91.7;168.1,91.7;174.2,91.7;180.3,91.7;186.4,91.7;192.5,91.7;198.6,91.7;204.7,91.7;210.8,91.7;216.9,91.7;223.1,91.7;229.2,91.7;235.3,91.7;241.4,91.7;247.5,91.7;253.6,91.7;259.7,91.7;265.8,91.7;271.9,91.7;278.1,91.7;284.2,91.7;290.3,91.7;296.4,91.7;302.5,91.7;479.7,91.7;485.8,91.7;491.9,91.7;498.1,91.7;504.2,91.7;534.7,91.7;540.8,91.7;559.2,91.7;565.3,91.7;571.4,91.7;577.5,91.7;620.3,91.7;626.4,91.7;632.5,91.7;638.6,91.7;644.7,91.7;650.8,91.7;656.9,91.7;663.1,91.7;669.2,91.7;675.3,91.7;681.4,91.7;687.5,91.7;693.6,91.7;699.7,91.7;705.8,91.7;711.9,91.7;718.1,91.7;724.2,91.7;730.3,91.7;736.4,91.7;742.5,91.7;748.6,91.7;754.7,91.7;760.8,91.7;766.9,91.7;773.1,91.7;779.2,91.7;785.3,91.7;791.4,91.7;797.5,91.7;803.6,91.7;809.7,91.7;815.8,91.7;821.9,91.7;828.1,91.7;834.2,91.7;840.3,91.7;846.4,91.7;852.5,91.7;858.6,91.7;158.9,97.8;165.0,97.8;171.1,97.8;177.2,97.8;183.3,97.8;189.4,97.8;195.6,97.8;201.7,97.8;207.8,97.8;213.9,97.8;220.0,97.8;226.1,97.8;232.2,97.8;238.3,97.8;244.4,97.8;250.6,97.8;256.7,97.8;262.8,97.8;268.9,97.8;275.0,97.8;281.1,97.8;287.2,97.8;293.3,97.8;476.7,97.8;482.8,97.8;488.9,97.8;495.0,97.8;525.6,97.8;543.9,97.8;556.1,97.8;562.2,97.8;574.4,97.8;580.6,97.8;586.7,97.8;592.8,97.8;598.9,97.8;605.0,97.8;611.1,97.8;617.2,97.8;623.3,97.8;629.4,97.8;635.6,97.8;641.7,97.8;647.8,97.8;653.9,97.8;660.0,97.8;666.1,97.8;672.2,97.8;678.3,97.8;684.4,97.8;690.6,97.8;696.7,97.8;702.8,97.8;708.9,97.8;715.0,97.8;721.1,97.8;727.2,97.8;733.3,97.8;739.4,97.8;745.6,97.8;751.7,97.8;757.8,97.8;763.9,97.8;770.0,97.8;776.1,97.8;782.2,97.8;788.3,97.8;794.4,97.8;800.6,97.8;806.7,97.8;812.8,97.8;818.9,97.8;825.0,97.8;831.1,97.8;843.3,97.8;849.4,97.8;892.2,97.8;161.9,103.9;168.1,103.9;174.2,103.9;180.3,103.9;186.4,103.9;192.5,103.9;198.6,103.9;204.7,103.9;210.8,103.9;216.9,103.9;223.1,103.9;229.2,103.9;235.3,103.9;241.4,103.9;247.5,103.9;253.6,103.9;259.7,103.9;265.8,103.9;271.9,103.9;278.1,103.9;284.2,103.9;479.7,103.9;485.8,103.9;491.9,103.9;540.8,103.9;577.5,103.9;583.6,103.9;589.7,103.9;595.8,103.9;601.9,103.9;608.1,103.9;614.2,103.9;620.3,103.9;626.4,103.9;632.5,103.9;638.6,103.9;644.7,103.9;650.8,103.9;656.9,103.9;663.1,103.9;669.2,103.9;675.3,103.9;681.4,103.9;687.5,103.9;693.6,103.9;699.7,103.9;705.8,103.9;711.9,103.9;718.1,103.9;724.2,103.9;730.3,103.9;736.4,103.9;742.5,103.9;748.6,103.9;754.7,103.9;760.8,103.9;766.9,103.9;773.1,103.9;779.2,103.9;785.3,103.9;791.4,103.9;797.5,103.9;803.6,103.9;809.7,103.9;815.8,103.9;821.9,103.9;828.1,103.9;852.5,103.9;889.2,103.9;165.0,110.0;171.1,110.0;177.2,110.0;183.3,110.0;189.4,110.0;195.6,110.0;201.7,110.0;207.8,110.0;213.9,110.0;220.0,110.0;226.1,110.0;232.2,110.0;238.3,110.0;244.4,110.0;250.6,110.0;256.7,110.0;262.8,110.0;268.9,110.0;275.0,110.0;281.1,110.0;287.2,110.0;501.1,110.0;507.2,110.0;513.3,110.0;519.4,110.0;525.6,110.0;605.0,110.0;611.1,110.0;617.2,110.0;623.3,110.0;629.4,110.0;635.6,110.0;641.7,110.0;647.8,110.0;653.9,110.0;660.0,110.0;666.1,110.0;672.2,110.0;678.3,110.0;684.4,110.0;690.6,110.0;696.7,110.0;702.8,110.0;708.9,110.0;715.0,110.0;721.1,110.0;727.2,110.0;733.3,110.0;739.4,110.0;745.6,110.0;751.7,110.0;757.8,110.0;763.9,110.0;770.0,110.0;776.1,110.0;782.2,110.0;788.3,110.0;794.4,110.0;800.6,110.0;806.7,110.0;812.8,110.0;818.9,110.0;825.0,110.0;831.1,110.0;855.6,110.0;873.9,110.0;880.0,110.0;886.1,110.0;174.2,116.1;180.3,116.1;186.4,116.1;192.5,116.1;198.6,116.1;204.7,116.1;210.8,116.1;216.9,116.1;223.1,116.1;229.2,116.1;235.3,116.1;241.4,116.1;247.5,116.1;253.6,116.1;259.7,116.1;265.8,116.1;271.9,116.1;278.1,116.1;479.7,116.1;485.8,116.1;491.9,116.1;498.1,116.1;504.2,116.1;510.3,116.1;516.4,116.1;522.5,116.1;528.6,116.1;601.9,116.1;608.1,116.1;614.2,116.1;620.3,116.1;626.4,116.1;632.5,116.1;638.6,116.1;644.7,116.1;650.8,116.1;656.9,116.1;663.1,116.1;669.2,116.1;675.3,116.1;681.4,116.1;687.5,116.1;693.6,116.1;699.7,116.1;705.8,116.1;711.9,116.1;718.1,116.1;724.2,116.1;730.3,116.1;736.4,116.1;742.5,116.1;748.6,116.1;754.7,116.1;760.8,116.1;766.9,116.1;773.1,116.1;779.2,116.1;785.3,116.1;791.4,116.1;797.5,116.1;803.6,116.1;809.7,116.1;815.8,116.1;821.9,116.1;828.1,116.1;834.2,116.1;864.7,116.1;177.2,122.2;189.4,122.2;195.6,122.2;201.7,122.2;207.8,122.2;213.9,122.2;220.0,122.2;226.1,122.2;232.2,122.2;238.3,122.2;244.4,122.2;250.6,122.2;256.7,122.2;262.8,122.2;268.9,122.2;476.7,122.2;482.8,122.2;488.9,122.2;495.0,122.2;501.1,122.2;507.2,122.2;513.3,122.2;519.4,122.2;525.6,122.2;531.7,122.2;537.8,122.2;543.9,122.2;556.1,122.2;562.2,122.2;568.3,122.2;574.4,122.2;586.7,122.2;592.8,122.2;598.9,122.2;605.0,122.2;611.1,122.2;617.2,122.2;623.3,122.2;629.4,122.2;635.6,122.2;641.7,122.2;647.8,122.2;653.9,122.2;660.0,122.2;666.1,122.2;672.2,122.2;678.3,122.2;684.4,122.2;690.6,122.2;696.7,122.2;702.8,122.2;708.9,122.2;715.0,122.2;721.1,122.2;727.2,122.2;733.3,122.2;739.4,122.2;745.6,122.2;751.7,122.2;757.8,122.2;763.9,122.2;770.0,122.2;776.1,122.2;782.2,122.2;788.3,122.2;794.4,122.2;800.6,122.2;806.7,122.2;812.8,122.2;818.9,122.2;825.0,122.2;831.1,122.2;837.2,122.2;192.5,128.3;198.6,128.3;204.7,128.3;210.8,128.3;216.9,128.3;223.1,128.3;229.2,128.3;271.9,128.3;473.6,128.3;479.7,128.3;485.8,128.3;491.9,128.3;498.1,128.3;504.2,128.3;510.3,128.3;516.4,128.3;522.5,128.3;528.6,128.3;534.7,128.3;540.8,128.3;546.9,128.3;553.1,128.3;559.2,128.3;565.3,128.3;571.4,128.3;577.5,128.3;583.6,128.3;589.7,128.3;595.8,128.3;601.9,128.3;608.1,128.3;614.2,128.3;620.3,128.3;626.4,128.3;632.5,128.3;644.7,128.3;650.8,128.3;656.9,128.3;663.1,128.3;669.2,128.3;675.3,128.3;681.4,128.3;687.5,128.3;693.6,128.3;699.7,128.3;705.8,128.3;711.9,128.3;718.1,128.3;724.2,128.3;730.3,128.3;736.4,128.3;742.5,128.3;748.6,128.3;754.7,128.3;760.8,128.3;766.9,128.3;773.1,128.3;779.2,128.3;785.3,128.3;791.4,128.3;797.5,128.3;803.6,128.3;809.7,128.3;815.8,128.3;821.9,128.3;828.1,128.3;834.2,128.3;189.4,134.4;201.7,134.4;207.8,134.4;213.9,134.4;220.0,134.4;226.1,134.4;275.0,134.4;464.4,134.4;470.6,134.4;476.7,134.4;482.8,134.4;488.9,134.4;495.0,134.4;501.1,134.4;507.2,134.4;513.3,134.4;519.4,134.4;525.6,134.4;531.7,134.4;537.8,134.4;543.9,134.4;550.0,134.4;556.1,134.4;562.2,134.4;568.3,134.4;574.4,134.4;580.6,134.4;586.7,134.4;592.8,134.4;605.0,134.4;611.1,134.4;617.2,134.4;623.3,134.4;629.4,134.4;635.6,134.4;653.9,134.4;660.0,134.4;666.1,134.4;672.2,134.4;678.3,134.4;684.4,134.4;690.6,134.4;696.7,134.4;702.8,134.4;708.9,134.4;715.0,134.4;721.1,134.4;727.2,134.4;733.3,134.4;739.4,134.4;745.6,134.4;751.7,134.4;757.8,134.4;763.9,134.4;770.0,134.4;776.1,134.4;782.2,134.4;788.3,134.4;794.4,134.4;800.6,134.4;806.7,134.4;812.8,134.4;818.9,134.4;825.0,134.4;831.1,134.4;855.6,134.4;192.5,140.6;204.7,140.6;210.8,140.6;216.9,140.6;223.1,140.6;284.2,140.6;461.4,140.6;467.5,140.6;473.6,140.6;479.7,140.6;485.8,140.6;491.9,140.6;498.1,140.6;504.2,140.6;510.3,140.6;516.4,140.6;522.5,140.6;528.6,140.6;534.7,140.6;540.8,140.6;546.9,140.6;553.1,140.6;559.2,140.6;565.3,140.6;571.4,140.6;577.5,140.6;583.6,140.6;589.7,140.6;595.8,140.6;608.1,140.6;614.2,140.6;620.3,140.6;626.4,140.6;632.5,140.6;638.6,140.6;656.9,140.6;687.5,140.6;693.6,140.6;699.7,140.6;705.8,140.6;711.9,140.6;718.1,140.6;724.2,140.6;730.3,140.6;736.4,140.6;742.5,140.6;748.6,140.6;754.7,140.6;760.8,140.6;766.9,140.6;773.1,140.6;779.2,140.6;785.3,140.6;791.4,140.6;797.5,140.6;803.6,140.6;809.7,140.6;815.8,140.6;821.9,140.6;207.8,146.7;213.9,146.7;220.0,146.7;226.1,146.7;275.0,146.7;281.1,146.7;458.3,146.7;464.4,146.7;470.6,146.7;476.7,146.7;482.8,146.7;488.9,146.7;495.0,146.7;501.1,146.7;507.2,146.7;513.3,146.7;519.4,146.7;525.6,146.7;531.7,146.7;537.8,146.7;543.9,146.7;550.0,146.7;556.1,146.7;562.2,146.7;568.3,146.7;574.4,146.7;580.6,146.7;586.7,146.7;592.8,146.7;598.9,146.7;611.1,146.7;617.2,146.7;623.3,146.7;629.4,146.7;635.6,146.7;641.7,146.7;647.8,146.7;653.9,146.7;660.0,146.7;696.7,146.7;702.8,146.7;708.9,146.7;715.0,146.7;721.1,146.7;727.2,146.7;733.3,146.7;739.4,146.7;745.6,146.7;757.8,146.7;763.9,146.7;770.0,146.7;776.1,146.7;782.2,146.7;788.3,146.7;794.4,146.7;800.6,146.7;806.7,146.7;812.8,146.7;210.8,152.8;216.9,152.8;223.1,152.8;229.2,152.8;253.6,152.8;290.3,152.8;455.3,152.8;461.4,152.8;467.5,152.8;473.6,152.8;479.7,152.8;485.8,152.8;491.9,152.8;498.1,152.8;504.2,152.8;510.3,152.8;516.4,152.8;522.5,152.8;528.6,152.8;534.7,152.8;540.8,152.8;546.9,152.8;553.1,152.8;559.2,152.8;565.3,152.8;571.4,152.8;577.5,152.8;583.6,152.8;589.7,152.8;595.8,152.8;601.9,152.8;614.2,152.8;620.3,152.8;626.4,152.8;632.5,152.8;638.6,152.8;644.7,152.8;650.8,152.8;656.9,152.8;705.8,152.8;711.9,152.8;718.1,152.8;724.2,152.8;730.3,152.8;736.4,152.8;760.8,152.8;766.9,152.8;773.1,152.8;779.2,152.8;785.3,152.8;791.4,152.8;220.0,158.9;226.1,158.9;232.2,158.9;238.3,158.9;244.4,158.9;250.6,158.9;458.3,158.9;464.4,158.9;470.6,158.9;476.7,158.9;482.8,158.9;488.9,158.9;495.0,158.9;501.1,158.9;507.2,158.9;513.3,158.9;519.4,158.9;525.6,158.9;531.7,158.9;537.8,158.9;543.9,158.9;550.0,158.9;556.1,158.9;562.2,158.9;568.3,158.9;574.4,158.9;580.6,158.9;586.7,158.9;592.8,158.9;598.9,158.9;605.0,158.9;617.2,158.9;623.3,158.9;629.4,158.9;635.6,158.9;641.7,158.9;647.8,158.9;653.9,158.9;708.9,158.9;715.0,158.9;721.1,158.9;727.2,158.9;763.9,158.9;770.0,158.9;776.1,158.9;782.2,158.9;788.3,158.9;794.4,158.9;837.2,158.9;241.4,165.0;247.5,165.0;253.6,165.0;259.7,165.0;265.8,165.0;455.3,165.0;461.4,165.0;467.5,165.0;473.6,165.0;479.7,165.0;485.8,165.0;491.9,165.0;498.1,165.0;504.2,165.0;510.3,165.0;516.4,165.0;522.5,165.0;528.6,165.0;534.7,165.0;540.8,165.0;546.9,165.0;553.1,165.0;559.2,165.0;565.3,165.0;571.4,165.0;577.5,165.0;583.6,165.0;589.7,165.0;595.8,165.0;601.9,165.0;608.1,165.0;620.3,165.0;626.4,165.0;632.5,165.0;638.6,165.0;644.7,165.0;705.8,165.0;711.9,165.0;718.1,165.0;773.1,165.0;779.2,165.0;785.3,165.0;791.4,165.0;797.5,165.0;834.2,165.0;256.7,171.1;262.8,171.1;458.3,171.1;464.4,171.1;470.6,171.1;476.7,171.1;482.8,171.1;488.9,171.1;495.0,171.1;501.1,171.1;507.2,171.1;513.3,171.1;519.4,171.1;525.6,171.1;531.7,171.1;537.8,171.1;543.9,171.1;550.0,171.1;556.1,171.1;562.2,171.1;568.3,171.1;574.4,171.1;580.6,171.1;586.7,171.1;592.8,171.1;598.9,171.1;605.0,171.1;611.1,171.1;617.2,171.1;623.3,171.1;708.9,171.1;715.0,171.1;721.1,171.1;776.1,171.1;782.2,171.1;788.3,171.1;794.4,171.1;800.6,171.1;843.3,171.1;265.8,177.2;296.4,177.2;308.6,177.2;461.4,177.2;467.5,177.2;473.6,177.2;479.7,177.2;485.8,177.2;491.9,177.2;498.1,177.2;504.2,177.2;510.3,177.2;516.4,177.2;522.5,177.2;528.6,177.2;534.7,177.2;540.8,177.2;546.9,177.2;553.1,177.2;559.2,177.2;565.3,177.2;571.4,177.2;577.5,177.2;583.6,177.2;589.7,177.2;595.8,177.2;601.9,177.2;608.1,177.2;614.2,177.2;620.3,177.2;638.6,177.2;711.9,177.2;718.1,177.2;791.4,177.2;797.5,177.2;840.3,177.2;846.4,177.2;268.9,183.3;281.1,183.3;293.3,183.3;299.4,183.3;305.6,183.3;311.7,183.3;317.8,183.3;323.9,183.3;330.0,183.3;464.4,183.3;470.6,183.3;476.7,183.3;482.8,183.3;488.9,183.3;495.0,183.3;501.1,183.3;507.2,183.3;513.3,183.3;519.4,183.3;525.6,183.3;531.7,183.3;537.8,183.3;543.9,183.3;550.0,183.3;556.1,183.3;562.2,183.3;568.3,183.3;574.4,183.3;580.6,183.3;586.7,183.3;592.8,183.3;598.9,183.3;605.0,183.3;611.1,183.3;617.2,183.3;623.3,183.3;629.4,183.3;635.6,183.3;715.0,183.3;776.1,183.3;849.4,183.3;290.3,189.4;296.4,189.4;302.5,189.4;308.6,189.4;314.7,189.4;320.8,189.4;326.9,189.4;333.1,189.4;473.6,189.4;479.7,189.4;485.8,189.4;491.9,189.4;498.1,189.4;504.2,189.4;510.3,189.4;516.4,189.4;522.5,189.4;528.6,189.4;534.7,189.4;540.8,189.4;546.9,189.4;553.1,189.4;559.2,189.4;565.3,189.4;571.4,189.4;577.5,189.4;583.6,189.4;589.7,189.4;595.8,189.4;601.9,189.4;608.1,189.4;614.2,189.4;620.3,189.4;626.4,189.4;632.5,189.4;724.2,189.4;760.8,189.4;779.2,189.4;846.4,189.4;287.2,195.6;293.3,195.6;299.4,195.6;305.6,195.6;311.7,195.6;317.8,195.6;323.9,195.6;330.0,195.6;336.1,195.6;342.2,195.6;348.3,195.6;354.4,195.6;519.4,195.6;525.6,195.6;531.7,195.6;537.8,195.6;543.9,195.6;550.0,195.6;556.1,195.6;562.2,195.6;568.3,195.6;574.4,195.6;580.6,195.6;586.7,195.6;592.8,195.6;598.9,195.6;605.0,195.6;611.1,195.6;617.2,195.6;623.3,195.6;629.4,195.6;770.0,195.6;782.2,195.6;818.9,195.6;825.0,195.6;284.2,201.7;290.3,201.7;296.4,201.7;302.5,201.7;308.6,201.7;314.7,201.7;320.8,201.7;326.9,201.7;333.1,201.7;339.2,201.7;345.3,201.7;351.4,201.7;357.5,201.7;528.6,201.7;534.7,201.7;540.8,201.7;546.9,201.7;553.1,201.7;559.2,201.7;565.3,201.7;571.4,201.7;577.5,201.7;583.6,201.7;589.7,201.7;595.8,201.7;601.9,201.7;608.1,201.7;614.2,201.7;620.3,201.7;626.4,201.7;773.1,201.7;785.3,201.7;809.7,201.7;815.8,201.7;821.9,201.7;281.1,207.8;287.2,207.8;293.3,207.8;299.4,207.8;305.6,207.8;311.7,207.8;317.8,207.8;323.9,207.8;330.0,207.8;336.1,207.8;342.2,207.8;348.3,207.8;354.4,207.8;360.6,207.8;531.7,207.8;537.8,207.8;543.9,207.8;550.0,207.8;556.1,207.8;562.2,207.8;568.3,207.8;574.4,207.8;580.6,207.8;586.7,207.8;592.8,207.8;598.9,207.8;605.0,207.8;611.1,207.8;617.2,207.8;776.1,207.8;782.2,207.8;806.7,207.8;812.8,207.8;818.9,207.8;825.0,207.8;278.1,213.9;284.2,213.9;290.3,213.9;296.4,213.9;302.5,213.9;308.6,213.9;314.7,213.9;320.8,213.9;326.9,213.9;333.1,213.9;339.2,213.9;345.3,213.9;351.4,213.9;357.5,213.9;363.6,213.9;369.7,213.9;375.8,213.9;528.6,213.9;534.7,213.9;540.8,213.9;546.9,213.9;553.1,213.9;559.2,213.9;565.3,213.9;571.4,213.9;577.5,213.9;583.6,213.9;589.7,213.9;595.8,213.9;601.9,213.9;608.1,213.9;785.3,213.9;809.7,213.9;815.8,213.9;821.9,213.9;834.2,213.9;870.8,213.9;883.1,213.9;907.5,213.9;275.0,220.0;281.1,220.0;287.2,220.0;293.3,220.0;299.4,220.0;305.6,220.0;311.7,220.0;317.8,220.0;323.9,220.0;330.0,220.0;336.1,220.0;342.2,220.0;348.3,220.0;354.4,220.0;360.6,220.0;366.7,220.0;372.8,220.0;378.9,220.0;385.0,220.0;391.1,220.0;531.7,220.0;537.8,220.0;543.9,220.0;550.0,220.0;556.1,220.0;562.2,220.0;568.3,220.0;574.4,220.0;580.6,220.0;586.7,220.0;592.8,220.0;598.9,220.0;605.0,220.0;788.3,220.0;880.0,220.0;886.1,220.0;892.2,220.0;898.3,220.0;278.1,226.1;284.2,226.1;290.3,226.1;296.4,226.1;302.5,226.1;308.6,226.1;314.7,226.1;320.8,226.1;326.9,226.1;333.1,226.1;339.2,226.1;345.3,226.1;351.4,226.1;357.5,226.1;363.6,226.1;369.7,226.1;375.8,226.1;381.9,226.1;388.1,226.1;394.2,226.1;400.3,226.1;534.7,226.1;540.8,226.1;546.9,226.1;553.1,226.1;559.2,226.1;565.3,226.1;571.4,226.1;577.5,226.1;583.6,226.1;589.7,226.1;595.8,226.1;601.9,226.1;797.5,226.1;889.2,226.1;895.3,226.1;901.4,226.1;907.5,226.1;931.9,226.1;287.2,232.2;293.3,232.2;299.4,232.2;305.6,232.2;311.7,232.2;317.8,232.2;323.9,232.2;330.0,232.2;336.1,232.2;342.2,232.2;348.3,232.2;354.4,232.2;360.6,232.2;366.7,232.2;372.8,232.2;378.9,232.2;385.0,232.2;391.1,232.2;397.2,232.2;537.8,232.2;543.9,232.2;550.0,232.2;556.1,232.2;562.2,232.2;568.3,232.2;574.4,232.2;580.6,232.2;586.7,232.2;592.8,232.2;598.9,232.2;605.0,232.2;825.0,232.2;849.4,232.2;892.2,232.2;910.6,232.2;284.2,238.3;290.3,238.3;296.4,238.3;302.5,238.3;308.6,238.3;314.7,238.3;320.8,238.3;326.9,238.3;333.1,238.3;339.2,238.3;345.3,238.3;351.4,238.3;357.5,238.3;363.6,238.3;369.7,238.3;375.8,238.3;381.9,238.3;388.1,238.3;394.2,238.3;540.8,238.3;546.9,238.3;553.1,238.3;559.2,238.3;565.3,238.3;571.4,238.3;577.5,238.3;583.6,238.3;589.7,238.3;595.8,238.3;601.9,238.3;608.1,238.3;950.3,238.3;293.3,244.4;299.4,244.4;305.6,244.4;311.7,244.4;317.8,244.4;323.9,244.4;330.0,244.4;336.1,244.4;342.2,244.4;348.3,244.4;354.4,244.4;360.6,244.4;366.7,244.4;372.8,244.4;378.9,244.4;385.0,244.4;391.1,244.4;537.8,244.4;543.9,244.4;550.0,244.4;556.1,244.4;562.2,244.4;568.3,244.4;574.4,244.4;580.6,244.4;586.7,244.4;592.8,244.4;598.9,244.4;605.0,244.4;611.1,244.4;861.7,244.4;867.8,244.4;873.9,244.4;898.3,244.4;296.4,250.6;302.5,250.6;308.6,250.6;314.7,250.6;320.8,250.6;326.9,250.6;333.1,250.6;339.2,250.6;345.3,250.6;351.4,250.6;357.5,250.6;363.6,250.6;369.7,250.6;375.8,250.6;381.9,250.6;388.1,250.6;534.7,250.6;540.8,250.6;546.9,250.6;553.1,250.6;559.2,250.6;565.3,250.6;571.4,250.6;577.5,250.6;583.6,250.6;589.7,250.6;595.8,250.6;601.9,250.6;608.1,250.6;632.5,250.6;638.6,250.6;852.5,250.6;858.6,250.6;864.7,250.6;870.8,250.6;876.9,250.6;895.3,250.6;901.4,250.6;305.6,256.7;311.7,256.7;317.8,256.7;323.9,256.7;330.0,256.7;336.1,256.7;342.2,256.7;348.3,256.7;354.4,256.7;360.6,256.7;366.7,256.7;372.8,256.7;378.9,256.7;385.0,256.7;537.8,256.7;543.9,256.7;550.0,256.7;556.1,256.7;562.2,256.7;568.3,256.7;574.4,256.7;580.6,256.7;586.7,256.7;592.8,256.7;598.9,256.7;605.0,256.7;623.3,256.7;629.4,256.7;635.6,256.7;843.3,256.7;849.4,256.7;855.6,256.7;861.7,256.7;867.8,256.7;873.9,256.7;880.0,256.7;886.1,256.7;892.2,256.7;898.3,256.7;904.4,256.7;308.6,262.8;314.7,262.8;320.8,262.8;326.9,262.8;333.1,262.8;339.2,262.8;345.3,262.8;351.4,262.8;357.5,262.8;363.6,262.8;369.7,262.8;375.8,262.8;381.9,262.8;388.1,262.8;540.8,262.8;546.9,262.8;553.1,262.8;559.2,262.8;565.3,262.8;571.4,262.8;577.5,262.8;583.6,262.8;589.7,262.8;595.8,262.8;626.4,262.8;632.5,262.8;840.3,262.8;846.4,262.8;852.5,262.8;858.6,262.8;864.7,262.8;870.8,262.8;876.9,262.8;883.1,262.8;889.2,262.8;895.3,262.8;901.4,262.8;907.5,262.8;305.6,268.9;311.7,268.9;317.8,268.9;323.9,268.9;330.0,268.9;336.1,268.9;342.2,268.9;348.3,268.9;354.4,268.9;360.6,268.9;366.7,268.9;372.8,268.9;378.9,268.9;385.0,268.9;543.9,268.9;550.0,268.9;556.1,268.9;562.2,268.9;568.3,268.9;574.4,268.9;580.6,268.9;586.7,268.9;592.8,268.9;623.3,268.9;629.4,268.9;818.9,268.9;825.0,268.9;831.1,268.9;837.2,268.9;843.3,268.9;849.4,268.9;855.6,268.9;861.7,268.9;867.8,268.9;873.9,268.9;880.0,268.9;886.1,268.9;892.2,268.9;898.3,268.9;904.4,268.9;910.6,268.9;308.6,275.0;314.7,275.0;320.8,275.0;326.9,275.0;333.1,275.0;339.2,275.0;345.3,275.0;351.4,275.0;357.5,275.0;363.6,275.0;369.7,275.0;540.8,275.0;546.9,275.0;553.1,275.0;559.2,275.0;565.3,275.0;571.4,275.0;577.5,275.0;583.6,275.0;589.7,275.0;595.8,275.0;626.4,275.0;815.8,275.0;821.9,275.0;828.1,275.0;834.2,275.0;840.3,275.0;846.4,275.0;852.5,275.0;858.6,275.0;864.7,275.0;870.8,275.0;876.9,275.0;883.1,275.0;889.2,275.0;895.3,275.0;901.4,275.0;907.5,275.0;913.6,275.0;919.7,275.0;305.6,281.1;311.7,281.1;317.8,281.1;323.9,281.1;330.0,281.1;336.1,281.1;342.2,281.1;348.3,281.1;354.4,281.1;360.6,281.1;543.9,281.1;550.0,281.1;556.1,281.1;562.2,281.1;568.3,281.1;574.4,281.1;580.6,281.1;586.7,281.1;818.9,281.1;825.0,281.1;831.1,281.1;837.2,281.1;843.3,281.1;849.4,281.1;855.6,281.1;861.7,281.1;867.8,281.1;873.9,281.1;880.0,281.1;886.1,281.1;892.2,281.1;898.3,281.1;904.4,281.1;910.6,281.1;916.7,281.1;922.8,281.1;302.5,287.2;308.6,287.2;314.7,287.2;320.8,287.2;326.9,287.2;333.1,287.2;339.2,287.2;345.3,287.2;351.4,287.2;357.5,287.2;363.6,287.2;546.9,287.2;553.1,287.2;559.2,287.2;565.3,287.2;571.4,287.2;577.5,287.2;583.6,287.2;589.7,287.2;821.9,287.2;828.1,287.2;834.2,287.2;840.3,287.2;846.4,287.2;852.5,287.2;858.6,287.2;864.7,287.2;870.8,287.2;876.9,287.2;883.1,287.2;889.2,287.2;895.3,287.2;901.4,287.2;907.5,287.2;913.6,287.2;919.7,287.2;925.8,287.2;305.6,293.3;311.7,293.3;317.8,293.3;323.9,293.3;330.0,293.3;336.1,293.3;342.2,293.3;348.3,293.3;354.4,293.3;550.0,293.3;556.1,293.3;562.2,293.3;568.3,293.3;574.4,293.3;580.6,293.3;825.0,293.3;831.1,293.3;837.2,293.3;843.3,293.3;849.4,293.3;855.6,293.3;861.7,293.3;867.8,293.3;873.9,293.3;880.0,293.3;886.1,293.3;892.2,293.3;898.3,293.3;904.4,293.3;910.6,293.3;916.7,293.3;922.8,293.3;302.5,299.4;308.6,299.4;314.7,299.4;320.8,299.4;326.9,299.4;333.1,299.4;339.2,299.4;345.3,299.4;351.4,299.4;553.1,299.4;559.2,299.4;565.3,299.4;571.4,299.4;577.5,299.4;821.9,299.4;828.1,299.4;834.2,299.4;840.3,299.4;846.4,299.4;876.9,299.4;883.1,299.4;889.2,299.4;895.3,299.4;901.4,299.4;907.5,299.4;913.6,299.4;919.7,299.4;299.4,305.6;305.6,305.6;311.7,305.6;317.8,305.6;323.9,305.6;330.0,305.6;336.1,305.6;825.0,305.6;886.1,305.6;892.2,305.6;898.3,305.6;904.4,305.6;910.6,305.6;916.7,305.6;302.5,311.7;308.6,311.7;314.7,311.7;320.8,311.7;326.9,311.7;333.1,311.7;339.2,311.7;889.2,311.7;895.3,311.7;901.4,311.7;907.5,311.7;913.6,311.7;986.9,311.7;299.4,317.8;305.6,317.8;311.7,317.8;317.8,317.8;323.9,317.8;983.9,317.8;990.0,317.8;296.4,323.9;302.5,323.9;308.6,323.9;314.7,323.9;907.5,323.9;980.8,323.9;986.9,323.9;299.4,330.0;305.6,330.0;311.7,330.0;317.8,330.0;971.7,330.0;977.8,330.0;296.4,336.1;302.5,336.1;308.6,336.1;962.5,336.1;968.6,336.1;293.3,342.2;299.4,342.2;305.6,342.2;311.7,342.2;296.4,348.3;302.5,348.3;293.3,354.4;308.6,360.6;314.7,360.6;320.8,360.6";
@@ -2531,7 +2759,7 @@ function walletFactsBox(){
 
 /* ----- 个人中心 ----- */
 function meSubnav(on){
-  const items=[['me','#/me','个人中心'],['wallet','#/me/wallet','VC 链上钱包'],['ledger','#/ledger','{LEDGER}'],['prayer','#/prayer/mine','我的代祷']];
+  const items=[['me','#/me','个人中心'],['wallet','#/me/wallet','VC 链上钱包'],['onchain','#/me/wallet/onchain','链上数据'],['ledger','#/ledger','{LEDGER}'],['prayer','#/prayer/mine','我的代祷']];
   return `<div class="pray-sub">${items.map(([k,h,n])=>`<a href="${h}" class="${on===k?'on':''}">${n}</a>`).join('')}</div>`;
 }
 function walletSummaryMini(k){
@@ -2573,6 +2801,7 @@ function pgWallet(){
   `<section class="sec tight pray-sec"><div class="wrap">
     ${meSubnav('wallet')}
     ${walletDemoTools()}
+    ${typeof onchainCard==='function'?onchainCard(true):''}
     <div class="wallet-two">${walletCardFull('builtin')}${walletCardFull('external')}</div>
     <div class="card pad" style="margin-top:18px"><h4>付款钱包</h4>
       <p class="small muted">发起付费代祷、转账时使用的钱包。可随时切换。</p>
@@ -2722,6 +2951,7 @@ function pgWalletExternal(){
         <div class="ext-list">${EXT_WALLETS.map(x=>`<button class="ext-item" data-w="pick-ext" data-id="${x.id}"><span class="ext-ico">${x.name.slice(0,1)}</span><span><b>${x.name}</b><small>${x.kind} · ${x.desc}</small></span><span>›</span></button>`).join('')}</div>
         <p class="small muted" style="margin-top:12px">连接只读取地址并请求签名，不会获取私钥。${DEMO_FLAG}</p>
       </div>
+      ${typeof ocLookupBox==='function'?ocLookupBox():''}
     </div></section>`;
   }
   return pageHead('<a href="#/me/wallet">VC 链上钱包</a> / 外部钱包','External Wallet','外部钱包','Connected external wallet',
@@ -2739,6 +2969,7 @@ function pgWalletExternal(){
         <button class="btn sm ghost" data-w="disconnect">断开连接</button>
       </div>
     </div>
+    ${typeof ocLookupBox==='function'?ocLookupBox():''}
     ${walletFactsBox()}
     <h3 class="pray-h">交易记录</h3>
     ${walletTxList('external')}
@@ -3017,6 +3248,319 @@ function handleWalletAction(b,e){
   }
 }
 
+/* ===== VC 链上只读数据（真实链，不发交易、不触碰私钥） ===== */
+const VC_ONCHAIN = {
+  name:'V-Critical', symbol:'VC', decimals:6, chain:'BNB Smart Chain', chainId:56, standard:'BEP-20',
+  address:'0x050ea889771e0cbc6ff01bfc68cfba16ef491f22',
+  referral:'0x10C8bc6D4d885D2c33A51e9C68376d8402273F61',
+  site:'https://v-critical.com',
+  bscscanToken:'https://bscscan.com/token/0x050ea889771e0cbc6ff01bfc68cfba16ef491f22',
+  rpcs:[
+    'https://bsc-dataseed.binance.org/',
+    'https://bsc-dataseed1.binance.org/',
+    'https://bsc-dataseed2.binance.org/',
+    'https://bsc-rpc.publicnode.com',
+    'https://rpc-bsc.48.club'
+  ],
+  logsRpcs:['https://bsc-rpc.publicnode.com','https://rpc-bsc.48.club'],
+  sel:{name:'0x06fdde03',symbol:'0x95d89b41',decimals:'0x313ce567',totalSupply:'0x18160ddd',balanceOf:'0x70a08231',getGlobalStats:'0x6b4169c3',getTotalCommunities:'0xc883b84e'},
+  transferTopic:'0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef',
+  sampleLookup:'0xadf6ece81341dd4d43e87e54910c40f28ae615b7'
+};
+const LIVE_FLAG='<span class="live-flag">链上实时</span>';
+const onchainCache={stats:null,logs:null,logsStatus:'',lookup:null,error:null,rpc:null};
+
+function fmtVN(ts){
+  return new Date(ts).toLocaleString('zh-CN',{timeZone:'Asia/Saigon',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})+'（越南时间 UTC+7）';
+}
+function padTopicAddr(addr){return '0x'+addr.slice(2).toLowerCase().padStart(64,'0')}
+function unpackAddr(topic){return '0x'+topic.slice(-40)}
+function decodeUint(hex){return BigInt(hex||'0x0')}
+function decodeStr(hex){
+  if(!hex||hex==='0x')return '';
+  const h=hex.slice(2);
+  if(h.length<=64){
+    const ln=parseInt(h.slice(0,2),16);
+    return ln?BufferSafe(h.slice(2,2+ln*2)):hex;
+  }
+  const off=parseInt(h.slice(0,64),16)*2;
+  const ln=parseInt(h.slice(off,off+64),16);
+  const raw=h.slice(off+64,off+64+ln*2);
+  return BufferSafe(raw);
+}
+function BufferSafe(hex){
+  try{return decodeURIComponent(hex.replace(/../g,c=>'%'+c))}catch(e){
+    let s='';for(let i=0;i<hex.length;i+=2)s+=String.fromCharCode(parseInt(hex.slice(i,i+2),16));return s.replace(/\0/g,'');
+  }
+}
+function fmtUnits(raw,dec){
+  const n=typeof raw==='bigint'?raw:BigInt(raw||0);
+  const base=10n**BigInt(dec);
+  const neg=n<0n; const a=neg?-n:n;
+  const whole=a/base, frac=a%base;
+  const fs=frac.toString().padStart(dec,'0').replace(/0+$/,'');
+  const w=whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  return (neg?'-':'')+w+(fs?'.'+fs:'');
+}
+
+async function ocRpc(method,params,opts){
+  const list=(opts&&opts.logs)?VC_ONCHAIN.logsRpcs.concat(VC_ONCHAIN.rpcs):VC_ONCHAIN.rpcs;
+  const tried=[];
+  for(const url of list){
+    try{
+      const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+      const t=setTimeout(()=>ctrl&&ctrl.abort(), opts&&opts.timeout||18000);
+      const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:ctrl?ctrl.signal:undefined});
+      clearTimeout(t);
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      const j=await res.json();
+      if(j.error)throw new Error(j.error.message||JSON.stringify(j.error));
+      onchainCache.rpc=url;
+      return j.result;
+    }catch(e){tried.push((url.replace(/^https?:\/\//,'').replace(/\/$/,''))+': '+(e.name==='AbortError'?'超时':e.message));}
+  }
+  throw new Error('所有备用 RPC 均未能读取。'+tried.join('；'));
+}
+async function ocCall(to,data){return ocRpc('eth_call',[{to,data},'latest'])}
+
+async function loadVcStats(force){
+  if(!force&&onchainCache.stats&&Date.now()-onchainCache.stats.at<60e3)return onchainCache.stats;
+  const C=VC_ONCHAIN;
+  const [name,symbol,decimalsHex,supplyHex,statsHex,commHex,blockHex]=await Promise.all([
+    ocCall(C.address,C.sel.name),
+    ocCall(C.address,C.sel.symbol),
+    ocCall(C.address,C.sel.decimals),
+    ocCall(C.address,C.sel.totalSupply),
+    ocCall(C.address,C.sel.getGlobalStats),
+    ocCall(C.referral,C.sel.getTotalCommunities),
+    ocRpc('eth_blockNumber',[])
+  ]);
+  const dec=Number(decodeUint(decimalsHex));
+  const chunks=[];
+  if(statsHex&&statsHex!=='0x'){const h=statsHex.slice(2);for(let i=0;i<h.length;i+=64)chunks.push(h.slice(i,i+64))}
+  const stats={
+    name:decodeStr(name)||C.name, symbol:decodeStr(symbol)||C.symbol, decimals:dec,
+    totalSupply:decodeUint(supplyHex),
+    rebateSpent:chunks[0]?decodeUint('0x'+chunks[0]):0n,
+    rebatePaid:chunks[1]?decodeUint('0x'+chunks[1]):0n,
+    preachers:chunks[2]?Number(decodeUint('0x'+chunks[2])):null,
+    merchants:chunks[3]?Number(decodeUint('0x'+chunks[3])):null,
+    rebateClosed:chunks[4]?Number(decodeUint('0x'+chunks[4]))!==0:null,
+    communities:commHex?Number(decodeUint(commHex)):null,
+    block:Number(decodeUint(blockHex)),
+    at:Date.now(), rpc:onchainCache.rpc
+  };
+  onchainCache.stats=stats; onchainCache.error=null;
+  return stats;
+}
+async function loadVcLogs(force){
+  if(!force&&onchainCache.logs)return onchainCache.logs;
+  onchainCache.logsStatus='正在按区块窗口并行检索 Transfer 事件（大约需要几十秒）…';
+  ocRenderIfVisible();
+  const C=VC_ONCHAIN;
+  const head=Number(decodeUint(await ocRpc('eth_blockNumber',[],{logs:1})));
+  const span=10000, maxWin=25, batchSize=5;
+  const found=[];
+  let scannedFrom=head;
+  let failed=null;
+  for(let i=0;i<maxWin;i+=batchSize){
+    const end=Math.min(i+batchSize,maxWin);
+    const jobs=[];
+    for(let j=i;j<end;j++){
+      const to=head-j*span, frm=Math.max(0,to-span+1);
+      scannedFrom=Math.min(scannedFrom,frm);
+      jobs.push(ocRpc('eth_getLogs',[{address:C.address,topics:[C.transferTopic],fromBlock:'0x'+frm.toString(16),toBlock:'0x'+to.toString(16)}],{logs:1,timeout:25000})
+        .then(logs=>({j,frm,to,logs})).catch(e=>({j,frm,to,error:e})));
+    }
+    onchainCache.logsStatus=`正在检索区块窗口 ${i+1}–${end}/${maxWin}…`;
+    ocRenderIfVisible();
+    const results=await Promise.all(jobs);
+    results.sort((a,b)=>a.j-b.j);
+    for(const r of results){
+      if(r.error){failed=r.error;break}
+      if(r.logs&&r.logs.length)found.push(...r.logs);
+    }
+    if(failed){
+      if(i===0) throw failed;
+      onchainCache.logsStatus='部分窗口未能读完：'+failed.message;
+      break;
+    }
+    if(found.length>=8)break;
+  }
+  found.sort((a,b)=>Number(a.blockNumber)-Number(b.blockNumber));
+  const items=found.slice(-10).reverse().map(lg=>({
+    hash:lg.transactionHash, block:Number(lg.blockNumber),
+    from:unpackAddr(lg.topics[1]), to:unpackAddr(lg.topics[2]),
+    amount:decodeUint(lg.data)
+  }));
+  onchainCache.logs={items,head,scannedFrom,at:Date.now()};
+  onchainCache.logsStatus=items.length?'':'在已检索的区块范围内没有发现 Transfer 事件';
+  return onchainCache.logs;
+}
+async function loadVcBalance(addr){
+  const a=addr.trim();
+  if(!/^0x[0-9a-fA-F]{40}$/.test(a))throw new Error('请输入或粘贴 0x 开头的 40 位十六进制地址');
+  const data=VC_ONCHAIN.sel.balanceOf+padTopicAddr(a).slice(2);
+  const raw=await ocCall(VC_ONCHAIN.address,data);
+  const dec=(onchainCache.stats&&onchainCache.stats.decimals)||6;
+  return {addr:a, raw:decodeUint(raw), decimals:dec, at:Date.now(), rpc:onchainCache.rpc};
+}
+
+function ocLegend(){
+  return `<div class="oc-legend">${LIVE_FLAG} 来自 BNB Smart Chain 公开 RPC 的只读调用，不经过平台服务器，也不发交易。${DEMO_FLAG} 是本页演示钱包的示例余额与示例地址，不是链上真实资产。</div>`;
+}
+function onchainCard(compact){
+  const err=onchainCache.error;
+  const s=onchainCache.stats;
+  const body=!s&&!err?`<p class="small muted" id="ocStatsWait">正在通过公开 RPC 读取 V-Critical 合约…</p>`:
+    err&&!s?`<div class="oc-error"><b>暂时读不到链上数据</b><p>${err}</p><p class="small muted">请稍后点「刷新」，或直接打开 BscScan。本页不会写入链，也不会索要私钥。</p><button class="btn sm gold" data-oc="refresh">重试</button></div>`:
+    renderOcStats(s,compact);
+  return `<div class="card pad oc-card" id="ocCard">
+    <div class="wc-head"><div><div class="small gold">VC 链上实时数据 ${LIVE_FLAG}</div>
+      <h3 style="font-size:22px;margin:2px 0">V-Critical（VC）</h3></div>
+      <button class="btn sm ghost" data-oc="refresh">刷新</button></div>
+    ${ocLegend()}
+    ${body}
+  </div>`;
+}
+function renderOcStats(s,compact){
+  const C=VC_ONCHAIN, dec=s.decimals;
+  const rpcHost=s.rpc?s.rpc.replace(/^https?:\/\//,'').replace(/\/$/,''):'—';
+  return `<div class="oc-facts">
+      <div><span>名称 / 简称</span><b>${s.name} / ${s.symbol}</b></div>
+      <div><span>网络 · 标准 · 小数位</span><b>${C.chain}（chain ${C.chainId}）· ${C.standard} · ${dec}</b></div>
+      <div><span>合约地址</span><b class="mono">${C.address} <button class="text-link" data-oc="copy" data-addr="${C.address}">复制</button></b></div>
+      <div><span>总供应量 totalSupply</span><b>${fmtUnits(s.totalSupply,dec)} ${s.symbol} ${LIVE_FLAG}</b></div>
+      <div><span>布道者 / 返利商家 / 社区</span><b>${s.preachers??'—'} / ${s.merchants??'—'} / ${s.communities??'—'} ${LIVE_FLAG}</b></div>
+      <div><span>返利已拨付 / 已领取（getGlobalStats）</span><b>${fmtUnits(s.rebateSpent,dec)} / ${fmtUnits(s.rebatePaid,dec)} ${s.symbol} ${LIVE_FLAG}</b></div>
+    </div>
+    <p class="small muted" style="margin-top:10px">更新于 ${fmtVN(s.at)} · 区块 ${s.block.toLocaleString()} · RPC ${rpcHost}。指标口径与 <a href="${C.site}" target="_blank" rel="noopener">v-critical.com</a> 市场页一致，数据直接从合约读取。官方站点未展示价格、流通量或持币地址数，本页也不编造这些数字。${s.rebateClosed?' 返利通道已关闭。':''}</p>
+    <div class="w-actions">
+      <a class="btn sm gold" href="${C.bscscanToken}" target="_blank" rel="noopener">在 BscScan 打开合约</a>
+      <a class="btn sm ghost" href="#/me/wallet/onchain">查地址余额与最近转账</a>
+    </div>
+    ${compact?'':renderOcLogs()}`;
+}
+function renderOcLogs(){
+  const L=onchainCache.logs, dec=(onchainCache.stats&&onchainCache.stats.decimals)||6;
+  const status=onchainCache.logsStatus;
+  if(!L) return `<div class="oc-logs"><h4>最近 Transfer 事件</h4><p class="small muted">${status||'准备检索最近转账…'}</p></div>`;
+  const list=L.items.length?`<div class="wtx-list">${L.items.map(t=>`<div class="wtx">
+      <div><b>${fmtUnits(t.amount,dec)} VC</b>
+        <div class="small muted"><span class="mono">${shortAddr(t.from)}</span> → <span class="mono">${shortAddr(t.to)}</span></div>
+        <div class="small muted">区块 ${t.block.toLocaleString()} · <a href="https://bscscan.com/tx/${t.hash}" target="_blank" rel="noopener" class="mono">${shortAddr(t.hash)}</a></div></div>
+    </div>`).join('')}</div>`:`<p class="muted">${status||'未发现转账。'}</p>`;
+  return `<div class="oc-logs"><h4>最近 Transfer 事件 ${LIVE_FLAG}</h4>
+    ${list}
+    <p class="small muted">已扫描区块 ${L.scannedFrom.toLocaleString()}–${L.head.toLocaleString()}（公开 RPC 对 eth_getLogs 有区块窗口限制，故分段检索）。完整记录请看 <a href="${VC_ONCHAIN.bscscanToken}#tokentxns" target="_blank" rel="noopener">BscScan 转账列表</a>。更新于 ${fmtVN(L.at)}</p></div>`;
+}
+function ocLookupBox(prefill){
+  const L=onchainCache.lookup;
+  const result=L?`<div class="oc-lookup-result">
+      <div class="small gold">${LIVE_FLAG} 只读余额</div>
+      <div class="wm-bal">${fmtUnits(L.raw,L.decimals)} <small>VC</small></div>
+      <div class="mono small">${L.addr}</div>
+      <p class="small muted">${fmtVN(L.at)} · <a href="https://bscscan.com/token/${VC_ONCHAIN.address}?a=${L.addr}" target="_blank" rel="noopener">在 BscScan 查看该地址</a></p>
+    </div>`:'';
+  return `<div class="card pad oc-lookup" id="ocLookup">
+    <h4>只读查看真实余额</h4>
+    <p class="small muted">输入或粘贴一个 BNB Smart Chain 地址，页面只调用 <span class="mono">balanceOf</span>，不会请求签名，也不会发交易。</p>
+    <div class="field"><label>钱包地址</label><input id="ocAddr" class="mono" placeholder="0x…" value="${prefill||(L&&L.addr)||''}"></div>
+    <div class="w-actions">
+      <button class="btn sm gold" data-oc="lookup">读取链上余额</button>
+      <button class="btn sm ghost" data-oc="sample">填入一笔近期转账里出现过的地址</button>
+    </div>
+    <div id="ocLookupOut">${result}</div>
+  </div>`;
+}
+
+function pgWalletOnchain(){
+  const q=(typeof parse==='function'&&parse().q)||{};
+  return pageHead('<a href="#/me/wallet">VC 链上钱包</a> / 链上数据','On-chain VC','V-Critical 链上数据','Read-only · BNB Smart Chain',
+    'Eddie 已确认：圣爱工坊使用的就是 WoahFun 的链上 VC，也就是 v-critical.com 上的 V-Critical。本页只读展示，不发交易。')+
+  `<section class="sec tight pray-sec"><div class="wrap pray-narrow">
+    ${meSubnav('wallet')}
+    ${onchainCard()}
+    ${ocLookupBox(q.a||'')}
+  </div></section>`;
+}
+
+/* 覆盖钱包页里原先「代币是否同一」的待确认表述（Eddie 已确认是同一枚 VC；恩典与链上 VC 的兑换关系仍待确认） */
+function walletFactsBox(){
+  const C=VC_ONCHAIN;
+  return `<div class="chain-facts">
+    <div><span>网络</span><b>${C.chain} · chain ${C.chainId}</b></div>
+    <div><span>代币</span><b>V-Critical（VC）· ${C.standard} · ${C.decimals} 位小数</b></div>
+    <div><span>合约</span><b class="mono">${shortAddr(C.address)}</b></div>
+    <div><span>与 WoahFun / v-critical.com</span><b>Eddie 已确认：使用同一枚链上 VC</b></div>
+    <div><span>{CF}与链上 VC 的兑换关系</span><b>待确认 ${asked('q23')}</b></div>
+    <p class="small muted">合约地址来自 v-critical.com 前端与 WoahFun 源码。上方内置 / 外部钱包的余额和地址仍是${DEMO_FLAG}，真实数据见「VC 链上实时数据」。 <a href="#/me/wallet/onchain">打开链上数据页</a></p>
+  </div>`;
+}
+
+function ocWantLogs(){return /#\/me\/wallet\/onchain/.test(location.hash||'')}
+async function ocBoot(force){
+  try{
+    await loadVcStats(force);
+    ocRenderIfVisible();
+    if(ocWantLogs()){
+      try{await loadVcLogs(force);}catch(e){onchainCache.logsStatus='最近转账暂不可用：'+e.message;}
+      ocRenderIfVisible();
+    }
+  }catch(e){
+    onchainCache.error=e.message||String(e);
+    ocRenderIfVisible();
+  }
+}
+function ocRenderIfVisible(){
+  const card=$('#ocCard'); if(!card)return;
+  const compact=!ocWantLogs();
+  const tmp=document.createElement('div'); tmp.innerHTML=T(onchainCard(compact));
+  if(tmp.firstElementChild)card.replaceWith(tmp.firstElementChild);
+  const look=$('#ocLookup');
+  if(look){
+    const keep=$('#ocAddr')&&$('#ocAddr').value;
+    const d=document.createElement('div'); d.innerHTML=T(ocLookupBox(keep));
+    if(d.firstElementChild)look.replaceWith(d.firstElementChild);
+  }
+}
+function injectOcCss(){
+  if($('#ocCss'))return;
+  const s=document.createElement('style'); s.id='ocCss';
+  s.textContent=`.live-flag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid #2E473B;color:#2E473B;background:#E8F0EA;white-space:nowrap;vertical-align:middle}
+  .oc-legend{font-size:13px;color:var(--muted);line-height:1.65;margin:10px 0 14px}
+  .oc-facts>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed rgba(46,71,59,.1);font-size:14px}
+  .oc-facts span{color:var(--muted);flex:0 0 42%}
+  .oc-facts b{text-align:right}
+  .oc-error{background:#F8EEEA;border-radius:12px;padding:14px;margin-top:8px}
+  .oc-logs{margin-top:18px}
+  .oc-lookup{margin-top:16px}
+  .oc-lookup-result{margin-top:14px;padding:12px;border-radius:12px;background:#F7F3EA;border:1px solid rgba(200,155,60,.35)}
+  @media (max-width:640px){.oc-facts>div{flex-direction:column;align-items:flex-start}.oc-facts b{text-align:left}}`;
+  document.head.appendChild(s);
+}
+function bindOnchain(){
+  injectOcCss();
+  if(!window._ocDelegated){
+    window._ocDelegated=1;
+    document.addEventListener('click',e=>{
+      const b=e.target.closest&&e.target.closest('[data-oc]'); if(!b)return;
+      e.preventDefault();
+      const k=b.dataset.oc;
+      if(k==='copy'){const a=b.dataset.addr;if(navigator.clipboard)navigator.clipboard.writeText(a).catch(()=>{});toast('已复制地址')}
+      else if(k==='refresh'){onchainCache.stats=null;onchainCache.logs=null;onchainCache.error=null;toast('正在重新读取链上数据');ocBoot(true)}
+      else if(k==='sample'){const inp=$('#ocAddr');if(inp)inp.value=VC_ONCHAIN.sampleLookup;toast('已填入近期 Transfer 中出现过的地址，可点读取')}
+      else if(k==='lookup'){
+        const inp=$('#ocAddr'); const v=inp?inp.value.trim():'';
+        toast('正在读取 chain 上的余额…');
+        loadVcBalance(v).then(r=>{onchainCache.lookup=r;ocRenderIfVisible();toast('已读到链上余额（只读）')}).catch(err=>toast(err.message||'读取失败'));
+      }
+    });
+  }
+  const hash=location.hash||'';
+  if(hash.indexOf('#/me/wallet')===0) ocBoot(false);
+}
+
 /* ===== 第一阶段：购物得恩典 / 奉献得恩典（覆盖 v1 同名函数） ===== */
 const SRC={shop:{name:'购物',en:'Purchase',c:'#2E473B',ico:'cart'},special:{name:'{SP}',en:'Designated Offering',c:'#C89B3C',ico:'heart'},fixed:{name:'{FX}',en:'Fixed Offering',c:'#4A3525',ico:'dove'}};
 const ratioOf=m=>m.ratio??RATES.specialDefault;
@@ -3290,7 +3834,7 @@ function route(){
   switch(a){case undefined:html=pgHome();break;case 'map':html=pgMap(q);break;case 'country':html=pgCountry(b);break;case 'coop':html=pgCoop(b);break;case 'product':html=pgProduct(b);break;
     case 'cart':html=pgCart();break;case 'checkout':html=pgCheckout(q);break;case 'voucher':html=pgVoucher(b);break;case 'mercy':html=pgSpecialList(q);break;
     case 'give':{const c=parts[2];html=b==='special'?(c?pgSpecial(c):pgSpecialList(q)):b==='fixed'?pgFixed():b==='done'?pgGiveDone(c):pgGive();break}
-    case 'treasury':html=b?pgMode(b,q):pgTreasury();break;case 'ledger':html=pgLedger(q);break;case 'about':html=pgAbout();break;case 'me':html=b==='wallet'?(parts[2]==='builtin'?pgWalletBuiltin():parts[2]==='external'?pgWalletExternal():parts[2]==='receive'?pgWalletReceive(q):parts[2]==='send'?pgWalletSend(q):pgWallet()):pgMe();break;
+    case 'treasury':html=b?pgMode(b,q):pgTreasury();break;case 'ledger':html=pgLedger(q);break;case 'about':html=pgAbout();break;case 'me':html=b==='wallet'?(parts[2]==='onchain'?pgWalletOnchain():parts[2]==='builtin'?pgWalletBuiltin():parts[2]==='external'?pgWalletExternal():parts[2]==='receive'?pgWalletReceive(q):parts[2]==='send'?pgWalletSend(q):pgWallet()):pgMe();break;
     case 'prayer':{const c=parts[2];html=b==='new'?pgPrayerNew():b==='r'?pgPrayerDetail(c):b==='pastor'?pgPastor(c):b==='pastors'?pgPastorList():b==='mine'?pgPrayerMine():b==='confirm'?pgPrayerConfirm():b==='crisis'?pgPrayerCrisis():b==='pray'?pgPrayGuide(c):b==='personal'?pgPersonal(c):b==='session'?pgPastorSession(c,q):b==='contract'?pgContract(c):pgPrayer(q);break}case 'nodes':html=pgNodes(q);break;default:html=pgHome()}
   const soon=['treasury','nodes'].includes(a)?`<div class="soon-bar">即将开放 · 第一阶段聚焦「{SHOPG}」与「{GIVEG}」，本板块为后续规划预览</div>`:'';
   if(typeof clearPrayTimer==='function')clearPrayTimer();
@@ -3300,7 +3844,7 @@ function route(){
   $$('#nav a').forEach(el=>el.classList.toggle('on',el.getAttribute('href')===(map[a]||key)));
   $('#drawer').classList.remove('open');
   if(!q.keep)window.scrollTo(0,0);
-  bindPage();bindGive();bindPrayer();if(typeof bindWallet==='function')bindWallet();countUp();
+  bindPage();bindGive();bindPrayer();if(typeof bindWallet==='function')bindWallet();if(typeof bindOnchain==='function')bindOnchain();countUp();
 }
 function setQ(k,v){const {parts,q}=parse();q[k]=v;q.keep=1;location.hash='#/'+parts.join('/')+'?'+new URLSearchParams(q)}
 function bindPage(){
@@ -3381,5 +3925,929 @@ function init(){
   const {q}=parse();if(q.guide)setTimeout(()=>Guide.open(),300);
 }
 document.addEventListener('DOMContentLoaded',init);
+
+/* ===== 直播祷告日 / 社交（通讯录、好友、牧区群）示例数据 · social workflow ===== */
+const SAMPLE_FLAG='<span class="soc-sample">示例</span>';
+const escS=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- 直播 ---------- */
+const LIVE_WEEKLY=[
+  {id:'w-fri',dow:5,time:'20:00',dur:60,title:'周五晚 · 全球联祷直播',host:'示例牧者 林恩慈',church:'示例 · 悉尼恩典堂',theme:'为世界各地产地教会与肢体家庭代祷',lang:'普通话 · 英文字幕'},
+  {id:'w-wed',dow:3,time:'06:30',dur:30,title:'周三清晨 · 晨更祷告直播',host:'示例牧者 赵守望',church:'示例 · 多伦多恩典华人团契',theme:'一日之始，同心赞美与交托',lang:'普通话'},
+  {id:'w-sun',dow:0,time:'19:00',dur:75,title:'主日晚 · 宣教代祷直播',host:'示例牧者 王以琳',church:'示例 · 新加坡河畔福音堂',theme:'为未得之民与宣教士代祷',lang:'普通话 · 越南语字幕'}
+];
+const LIVE_SEGMENTS=[
+  {id:'praise',name:'赞美',en:'Praise',min:'0–15 分钟',verse:{ref:'《诗篇》95:1-2',text:'来啊，我们要向耶和华歌唱，向拯救我们的磐石欢呼！我们要来感谢他，用诗歌向他欢呼！'},
+    leader:'主领带领两首诗歌，众人同心赞美。'},
+  {id:'word',name:'读经',en:'Scripture',min:'15–25 分钟',verse:{ref:'《马太福音》18:20',text:'因为无论在哪里，有两三个人奉我的名聚会，那里就有我在他们中间。'},
+    leader:'主领朗读经文，简短分享「同心合意的祷告」。'},
+  {id:'inter',name:'代祷',en:'Intercession',min:'25–50 分钟',verse:{ref:'《雅各书》5:16',text:'所以你们要彼此认罪，互相代求，使你们可以得医治。义人祈祷所发的力量是大有功效的。'},
+    leader:'逐条为直播间递上的代祷事项祷告，线上牧者带领分组代祷。'},
+  {id:'bless',name:'祈福',en:'Blessing',min:'50–60 分钟',verse:{ref:'《民数记》6:24-26',text:'愿耶和华赐福给你，保护你。愿耶和华使他的脸光照你，赐恩给你。愿耶和华向你仰脸，赐你平安。'},
+    leader:'主领为所有参与的平信徒祝福，同声说「阿们」。'}
+];
+const LIVE_DANMAKU=[
+  {who:'示例 · 多伦多 姊妹 A',text:'为父亲的手术代祷，求主赐平安',type:'req'},
+  {who:'示例 · 悉尼 陈弟兄',text:'阿们',type:'amen'},
+  {who:'示例 · 伦敦 执事',text:'为产地教会的净水项目祷告',type:'req'},
+  {who:'示例 · 广州 周姊妹',text:'阿们！愿主怜悯',type:'amen'},
+  {who:'一位匿名肢体',text:'求主医治家里的关系',type:'req'},
+  {who:'示例 · 温哥华 李弟兄',text:'感谢主，上周的祷告蒙应允了',type:'amen'},
+  {who:'示例 · 墨尔本 小组',text:'为青年人的信心代祷',type:'req'},
+  {who:'示例 · 上海 平信徒',text:'阿们',type:'amen'},
+  {who:'示例 · 河内 苗族团契',text:'为宣教士的安全祷告',type:'req'},
+  {who:'示例 · 多伦多 姊妹 B',text:'主啊，求祢看顾',type:'amen'}
+];
+const LIVE_REPLAYS=[
+  {id:'rp1',title:'全球联祷直播 · 为受灾地区与救援人员代祷',date:'2026/11/27（周五）',dur:'58:12',host:'示例牧者 林恩慈',views:1284,segs:['赞美','读经','代祷','祈福']},
+  {id:'rp2',title:'宣教代祷直播 · 为东南亚宣教士祷告',date:'2026/11/22（主日）',dur:'72:40',host:'示例牧者 王以琳',views:936,segs:['赞美','读经','代祷','祈福']},
+  {id:'rp3',title:'晨更祷告直播 · 诗篇 23 篇默想',date:'2026/11/25（周三）',dur:'29:05',host:'示例牧者 赵守望',views:512,segs:['赞美','读经','代祷']},
+  {id:'rp4',title:'全球联祷直播 · 感恩节特别祷告日',date:'2026/11/20（周五）',dur:'64:18',host:'示例牧者 林恩慈',views:1670,segs:['赞美','读经','代祷','祈福']}
+];
+const LIVE_MY_REQUESTS=[
+  {id:'lr1',text:'求主赐下母亲复查的平安',time:'本周五 20:14',status:'已在直播中代祷',amens:23},
+  {id:'lr2',text:'为孩子的学业与信心祷告',time:'上周五',status:'已在直播中代祷',amens:41}
+];
+
+/* ---------- 社交：人员 ---------- */
+const SOC_PEOPLE=[
+  {id:'u-lin',uid:'80261435',name:'示例 · 林弟兄',initial:'林',letter:'L',role:'平信徒',church:'示例 · 悉尼恩典堂',color:'#2E473B',friend:1},
+  {id:'u-zhou',uid:'71930582',name:'示例 · 周姊妹',initial:'周',letter:'Z',role:'平信徒',church:'示例 · 广州某团契',color:'#4A3525',friend:1},
+  {id:'u-wang',uid:'66021847',name:'示例牧者 王以琳',initial:'王',letter:'W',role:'认证牧者',church:'示例 · 新加坡河畔福音堂',color:'#8A6A2A',friend:1},
+  {id:'u-chen',uid:'55810293',name:'示例 · 陈弟兄',initial:'陈',letter:'C',role:'平信徒',church:'示例 · 上海某团契',color:'#3F5E4E',friend:1},
+  {id:'u-he',uid:'60447721',name:'示例 · 何姊妹',initial:'何',letter:'H',role:'平信徒',church:'示例 · 多伦多恩典华人团契',color:'#6B4F3A',friend:0},
+  {id:'u-liu',uid:'73118056',name:'示例 · 刘弟兄',initial:'刘',letter:'L',role:'平信徒',church:'示例 · 温哥华某华人教会',color:'#2C4A5E',friend:0},
+  {id:'u-zhao',uid:'69032214',name:'示例牧者 赵守望',initial:'赵',letter:'Z',role:'认证牧者',church:'示例 · 多伦多恩典华人团契',color:'#8A6A2A',friend:0},
+  {id:'u-xu',uid:'71560938',name:'示例 · 许姊妹',initial:'许',letter:'X',role:'平信徒',church:'示例 · 墨尔本某团契',color:'#5A4A6A',friend:1},
+  {id:'u-lin2',uid:'74882017',name:'示例牧者 林恩慈',initial:'林',letter:'L',role:'认证牧者',church:'示例 · 悉尼恩典堂',color:'#8A6A2A',friend:0}
+];
+const SOC_ME={id:'me',uid:'70001234',name:'示例 · 平信徒（我）',initial:'平',role:'平信徒',church:'示例 · 悉尼恩典堂',color:'#2E473B'};
+const SOC_PHRASES=['在团契活动里认识的','朋友介绍的','看了你的主页','一起祷告或代祷过','在牧区群里见过你','想认识一下'];
+const SOC_CHANNELS=[['byId','通过用户 ID 搜到我'],['byClub','通过牧区群成员列表加我'],['byScan','扫我的二维码'],['byCard','通过我分享的名片加我']];
+
+const SOC_REQ_IN=[
+  {id:'ri1',uid:'u-he',phrase:2,channel:'扫码',time:'今天 09:12',status:'pending'},
+  {id:'ri2',uid:'u-zhao',phrase:4,channel:'牧区群成员',time:'昨天',status:'pending'}
+];
+const SOC_REQ_OUT=[
+  {id:'ro1',uid:'u-liu',phrase:0,time:'今天 08:40',status:'pending'},
+  {id:'ro2',uid:'u-lin2',phrase:1,time:'3 天前',status:'rejected'}
+];
+const SOC_THREADS=[
+  {id:'t-support',uid:'support',name:'平台客服',initial:'客',color:'#C89B3C',kind:'support',pinned:1,last:'欢迎来到圣爱工坊，有任何问题都可以留言（示例）',time:'昨天',unread:0},
+  {id:'t-lin',uid:'u-lin',last:'今晚晨更小组一起为你祷告，阿们。',time:'10:24',unread:2},
+  {id:'t-wang',uid:'u-wang',last:'平安。周日代祷直播我会为主领，欢迎递上代祷事项。',time:'昨天',unread:0},
+  {id:'t-zhou',uid:'u-zhou',last:'谢谢你为我妈妈代祷！',time:'周三',unread:0},
+  {id:'t-xu',uid:'u-xu',last:'[代祷卡片] 求主医治祖母',time:'周一',unread:0}
+];
+const SOC_MSGS={
+  't-lin':[
+    {who:'them',text:'平安！看到你在广场发的代祷了。',time:'10:18'},
+    {who:'them',text:'我们小组今晚一起记念，愿主赐下平安。',time:'10:19'},
+    {who:'me',text:'谢谢林弟兄，心里很得安慰。',time:'10:21'},
+    {who:'them',text:'今晚晨更小组一起为你祷告，阿们。',time:'10:24'}
+  ],
+  't-wang':[
+    {who:'me',text:'王牧者平安，想请教小组带领的事。',time:'昨天 19:02'},
+    {who:'them',text:'平安。周日代祷直播我会为主领，欢迎递上代祷事项。',time:'昨天 19:10'}
+  ],
+  't-zhou':[
+    {who:'them',text:'谢谢你为我妈妈代祷！',time:'周三 21:00'}
+  ],
+  't-xu':[
+    {who:'them',text:'求主医治祖母，让她在病中仍有平安。',time:'周一 08:30',card:1}
+  ],
+  't-support':[
+    {who:'them',text:'欢迎来到圣爱工坊，有任何问题都可以留言（示例）',time:'昨天'}
+  ]
+};
+
+/* ---------- 牧区群（对应 WoahFun 俱乐部） ---------- */
+const PARISH_GROUPS=[
+  {id:'g1',name:'示例 · 悉尼晨更小组',city:'悉尼',members:36,owner:'示例牧者 林恩慈',admins:['示例 · 林弟兄'],threshold:'需牧者推荐',status:'joined',hot:92,
+    intro:'每周清晨一起读经祷告的小组，彼此守望、互相代求。',rules:'1. 群内代祷事项请勿外传。\n2. 不发布广告与募捐链接。\n3. 彼此尊重，以爱心说诚实话。',
+    tone:['#2E473B','#557A63'],unread:3,joinedAt:'2026/09/12'},
+  {id:'g2',name:'示例 · 多伦多恩典华人团契',city:'多伦多',members:128,owner:'示例牧者 赵守望',admins:['示例 · 何姊妹'],threshold:'任何人可申请',status:'joined',hot:88,
+    intro:'多伦多华人肢体的线上团契，每周五一起参加全球联祷直播。',rules:'1. 尊重隐私，代祷内容不截图外传。\n2. 牧者与管理员负责内容审核。',
+    tone:['#4A3525','#7A5A3E'],unread:0},
+  {id:'g3',name:'示例 · 产地宣教伙伴群（越南西原）',city:'邦美蜀',members:64,owner:'示例牧者 阮氏兰',admins:[],threshold:'需认证平信徒',status:'pending',hot:70,
+    intro:'连接消费国平信徒与越南西原产地教会，彼此代祷、了解圣物背后的故事。',rules:'1. 以爱心交流，尊重当地文化。\n2. 代祷与感谢回传经牧者整理。',
+    tone:['#3D5A4A','#6E8F78'],unread:0},
+  {id:'g4',name:'示例 · 青年职场祷告群',city:'线上',members:210,owner:'示例牧者 王以琳',admins:['示例 · 陈弟兄','示例 · 许姊妹'],threshold:'任何人可申请',status:'none',hot:81,
+    intro:'为职场中的青年基督徒彼此代祷，每月一次线上分享。',rules:'1. 不讨论公司机密。\n2. 鼓励见证与代祷。',
+    tone:['#2C4A5E','#4F7A92'],unread:0},
+  {id:'g5',name:'示例 · 伦敦长老会关怀小组',city:'伦敦',members:42,owner:'示例牧者 约翰·示例',admins:[],threshold:'仅限本堂会友',status:'none',hot:40,
+    intro:'关怀探访与代祷的小组，服事长者与新移民家庭。',rules:'1. 探访信息仅限组内。',
+    tone:['#5A4A6A','#80709A'],unread:0},
+  {id:'g6',name:'示例 · 墨尔本姊妹祷告会',city:'墨尔本',members:57,owner:'示例牧者 马利亚·示例',admins:[],threshold:'仅限姊妹',status:'rejected',hot:35,
+    intro:'姊妹们每月聚集祷告，为家庭与孩子守望。',rules:'1. 彼此守密。',
+    tone:['#6B4F3A','#9A7A5E'],unread:0}
+];
+const PARISH_MEMBERS={
+  g1:[['me','成员'],['u-lin','管理员'],['u-lin2','牧者'],['u-zhou','成员'],['u-xu','成员'],['u-he','成员']],
+  g2:[['me','成员'],['u-zhao','牧者'],['u-he','管理员'],['u-chen','成员']],
+  g3:[['u-wang','牧者']],g4:[['u-wang','牧者'],['u-chen','管理员'],['u-xu','管理员']],g5:[],g6:[]
+};
+const PARISH_NOTICES={
+  g1:[{text:'本周五 20:00 全球联祷直播，小组一起线上参加，请提前预约提醒。',time:'今天',by:'示例牧者 林恩慈'},
+      {text:'下周二清晨 6:30 晨更改在线上进行，链接见群聊置顶。',time:'3 天前',by:'示例 · 林弟兄'}],
+  g2:[{text:'本月关怀探访报名开始，欢迎肢体参与。',time:'昨天',by:'示例牧者 赵守望'}]
+};
+const PARISH_EVENTS={
+  g1:[{title:'线上晨更 · 诗篇 23 篇',when:'12/08（周二）06:30',place:'线上',seats:'不限'},
+      {title:'全球联祷直播祷告日',when:'12/04（周五）20:00',place:'直播间',seats:'不限',live:'#/live/room'},
+      {title:'小组线下聚餐与分享',when:'12/13（主日）12:30',place:'悉尼某教会副堂（示例）',seats:'余 8 席'}],
+  g2:[{title:'关怀探访',when:'12/12（周六）14:00',place:'多伦多（示例）',seats:'余 5 席'}],
+  g4:[{title:'职场见证分享会',when:'12/19（周六）20:00',place:'线上',seats:'余 30 席'}]
+};
+const PARISH_PRAYERS={
+  g1:[
+    {id:'r3',title:'求主医治亲子关系中的怒气',from:'示例 · 悉尼晨更小组 组员',prayed:4,link:'#/prayer/r/r3'},
+    {id:'gp2',title:'为小组一位姊妹的母亲手术代祷',from:'示例 · 林弟兄',prayed:12},
+    {id:'gp3',title:'感谢主：上周的工作面试蒙应允',from:'示例 · 周姊妹',prayed:9,answered:1}
+  ],
+  g2:[
+    {id:'gp4',title:'为新移民家庭的居留手续祷告',from:'示例 · 何姊妹',prayed:7}
+  ]
+};
+const PARISH_CHAT={
+  g1:[
+    {who:'sys',text:'示例牧者 林恩慈 发布了公告：本周五 20:00 全球联祷直播'},
+    {who:'u-lin2',text:'平安，各位。今晚我们一起为亲子关系中的肢体祷告。',time:'19:40'},
+    {who:'u-lin',text:'阿们，我会在直播间递上这个代祷事项。',time:'19:42'},
+    {who:'me',text:'我也一起。愿主赐下温柔与智慧。',time:'19:45'}
+  ]
+};
+
+/* ---------- 需求确认新增项 ---------- */
+const SOCIAL_CONFIRM_QS=[
+  {id:'q28',tag:'直播技术',q:'线上直播祷告日用平台自建直播，还是接入第三方直播（如 YouTube / Zoom / 声网等）？',
+    opts:['平台自建直播间','接入第三方直播并嵌入平台','先用第三方，之后再自建','还不确定']},
+  {id:'q29',tag:'直播频率',q:'直播祷告日的频率和固定时间怎么定？演示里放了每周三次：周三清晨、周五晚上、主日晚上。',
+    opts:['每周一次（周五晚）','每周多次（按演示）','每月一次','按节期或特别祷告日','还不确定']},
+  {id:'q30',tag:'直播打赏',q:'直播间是否允许平信徒打赏链上 {CV} 给主领牧者或平台？',
+    opts:['不允许，只做祷告与递交代祷事项','允许，但仅作为自愿感谢','允许，并设上限','还不确定']},
+  {id:'q31',tag:'牧区群创建',q:'谁可以创建「牧区群」？是否需要平台审核？',
+    opts:['只有认证牧者 / 教会可以创建，平台审核','认证平信徒也可以申请创建，平台审核','任何人可创建，事后审核','还不确定']},
+  {id:'q32',tag:'好友隐私',q:'好友与私聊的隐私规则怎么定？（参照 WoahFun：四种「添加我的方式」开关、申请须本人通过、可拉黑举报）',
+    opts:['沿用 WoahFun 的规则','牧者可直接私信平信徒，平信徒之间须先成为好友','只允许同一牧区群成员之间加好友','还不确定']}
+];
+
+/* ===== 每周线上直播祷告日 · social workflow ===== */
+let LIVE_TIMERS=[];
+function clearLiveTimers(){LIVE_TIMERS.forEach(t=>clearInterval(t));LIVE_TIMERS=[]}
+function ensureLiveState(){S.liveRemind??={};S.liveReqs??=[];S.liveSeg??='inter';S.liveOnline??=1286;S.liveAmens??=347}
+const DOW_CN=['日','一','二','三','四','五','六'];
+function nextOccurrence(w,from=new Date()){
+  const [hh,mm]=w.time.split(':').map(Number);
+  const d=new Date(from);d.setHours(hh,mm,0,0);
+  let diff=(w.dow-d.getDay()+7)%7;
+  if(diff===0&&d<=from)diff=7;
+  d.setDate(d.getDate()+diff);return d;
+}
+function fmtDT(d){return `${d.getMonth()+1}/${d.getDate()}（周${DOW_CN[d.getDay()]}）${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+function cdParts(target){let s=Math.max(0,Math.floor((target-new Date())/1000));const dd=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);const ss=s%60;return [dd,h,m,ss]}
+function cdHtml(target){const [d,h,m,s]=cdParts(target);return `<span><b>${d}</b><i>天</i></span><span><b>${String(h).padStart(2,'0')}</b><i>时</i></span><span><b>${String(m).padStart(2,'0')}</b><i>分</i></span><span><b>${String(s).padStart(2,'0')}</b><i>秒</i></span>`}
+function startCountdown(el,target){if(!el)return;const tick=()=>{if(!document.body.contains(el))return;el.innerHTML=cdHtml(target)};tick();LIVE_TIMERS.push(setInterval(tick,1000))}
+function liveUpcoming(){return LIVE_WEEKLY.map(w=>({...w,at:nextOccurrence(w)})).sort((a,b)=>a.at-b.at)}
+function remindBtn(id,cls=''){ensureLiveState();const on=!!S.liveRemind[id];return `<button type="button" class="btn sm ${on?'ghost':'gold'} ${cls}" data-lv="remind" data-id="${id}">${on?'✓ 已预约提醒':'预约提醒'}</button>`}
+function liveSubnav(on){
+  const items=[['home','#/live','直播日程'],['room','#/live/room','进入直播间'],['replay','#/live?t=replay','回放'],['mine','#/live?t=mine','我的预约与代祷']];
+  return `<div class="pray-sub">${items.map(([k,h,n])=>`<a href="${h}" class="${on===k?'on':''}">${n}</a>`).join('')}</div>`;
+}
+
+/* ---------- 日程页 ---------- */
+function pgLive(q){
+  ensureLiveState();
+  const up=liveUpcoming();const next=up[0];
+  const tab=q.t||'sched';
+  const week=LIVE_WEEKLY.map(w=>{const at=nextOccurrence(w);return {...w,at}});
+  return pageHead('<a href="#/">圣爱殿堂</a> / 直播祷告日','Live Prayer Day','每周线上直播祷告日','Weekly online prayer gathering',
+    '每周固定的线上祷告日，由主领牧者带领赞美、读经、代祷与祈福。平信徒可以预约提醒、进入直播间，并把自己的代祷事项递上去。以下日程、牧者与人数均为示例。')+
+  `<section class="sec tight pray-sec"><div class="wrap">
+    ${liveSubnav(tab==='replay'?'replay':tab==='mine'?'mine':'home')}
+    <div class="lv-hero">
+      <div class="lv-hero-main">
+        <div class="lv-live-pill" data-lv="go-room"><i></i>直播间演示 · 示例直播中</div>
+        <div class="small" style="color:#E9D9B0;margin-top:14px">下一场 · ${fmtDT(next.at)}</div>
+        <h2>${next.title}</h2>
+        <p>主领：${next.host}（${next.church}） · ${next.dur} 分钟 · ${next.lang}</p>
+        <div class="lv-cd" id="lvCdNext"></div>
+        <div class="lv-hero-cta">${remindBtn(next.id)}<a class="btn ghost-light sm" href="#/live/room">进入直播间演示 →</a></div>
+      </div>
+      <div class="lv-hero-side">
+        ${art('dove',['#2E473B','#557A63'],'示例画面 · 直播间')}
+      </div>
+    </div>
+
+    ${tab==='replay'?replayList():tab==='mine'?liveMine():scheduleList(week)}
+    <p class="vc-policy" style="margin-top:22px">直播用自建还是第三方、直播频率、是否能打赏 {CV}：<b>待确认</b> ${asked('q28')} ${asked('q29')} ${asked('q30')}</p>
+  </div></section>`;
+}
+function scheduleList(week){
+  return `<h3 class="pray-h">每周固定祷告日 <span class="small muted">每周重复 · 示例</span></h3>
+  <div class="lv-sched">${week.map((w,i)=>`<div class="card pad lv-row ${i===0?'next':''}">
+      <div class="lv-dow"><b>周${DOW_CN[w.dow]}</b><span>${w.time}</span></div>
+      <div class="lv-row-main">
+        <div class="lv-row-top">${i===0?'<span class="tag ok">下一场</span>':''}<span class="tag">${w.dur} 分钟</span>${S.liveRemind[w.id]?'<span class="tag tier-vc1">已预约</span>':''}</div>
+        <h4>${w.title}</h4>
+        <div class="small muted">主领：${w.host} · ${w.church}</div>
+        <div class="small muted">${w.theme} · ${w.lang}</div>
+        <div class="small">下场：${fmtDT(w.at)}</div>
+      </div>
+      <div class="lv-row-act">${remindBtn(w.id)}${i===0?`<a class="btn sm ghost" href="#/live/room">直播间</a>`:''}</div>
+    </div>`).join('')}</div>
+  <h3 class="pray-h">祷告程序 <span class="small muted">每场四段 · 示例</span></h3>
+  <div class="lv-segs-static">${LIVE_SEGMENTS.map((s,i)=>`<div class="card pad"><div class="small gold">${i+1} · ${s.en}</div><h4>${s.name}</h4><div class="small muted">${s.min}</div><p class="small">${s.leader}</p></div>`).join('')}</div>`;
+}
+function replayList(){
+  return `<h3 class="pray-h">回放列表 <span class="small muted">示例</span></h3>
+  <div class="lv-replays">${LIVE_REPLAYS.map(r=>`<div class="card lv-replay">
+    <a class="lv-rp-thumb" href="#/live/replay/${r.id}">${art('dove',['#1F3329','#3F5E4E'],'')}<span class="lv-rp-play">▶</span><span class="lv-rp-dur">${r.dur}</span></a>
+    <div class="pad">
+      <h4>${r.title}</h4>
+      <div class="small muted">${r.date} · 主领 ${r.host}</div>
+      <div class="small muted">${r.views.toLocaleString()} 次观看（示例） · ${r.segs.join(' · ')}</div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><a class="btn sm gold" href="#/live/replay/${r.id}">观看回放</a><button class="btn sm ghost" data-toast="已收藏回放（演示）">收藏</button></div>
+    </div></div>`).join('')}</div>`;
+}
+function liveMine(){
+  ensureLiveState();
+  const rem=LIVE_WEEKLY.filter(w=>S.liveRemind[w.id]);
+  const reqs=[...S.liveReqs,...LIVE_MY_REQUESTS];
+  return `<h3 class="pray-h">我的预约提醒</h3>
+  ${rem.length?`<div class="lv-sched">${rem.map(w=>`<div class="card pad lv-row"><div class="lv-dow"><b>周${DOW_CN[w.dow]}</b><span>${w.time}</span></div><div class="lv-row-main"><h4>${w.title}</h4><div class="small muted">主领：${w.host} · 下场 ${fmtDT(nextOccurrence(w))}</div></div><div class="lv-row-act">${remindBtn(w.id)}</div></div>`).join('')}</div>`:`<p class="muted">还没有预约。到 <a class="link" href="#/live">直播日程</a> 点「预约提醒」。</p>`}
+  <h3 class="pray-h">我递上的代祷事项 <span class="small muted">示例</span></h3>
+  <div class="soc-list">${reqs.map(r=>`<div class="card pad soc-row"><div class="soc-row-main"><b>${escS(r.text)}</b><div class="small muted">${r.time} · ${r.status} · ${r.amens} 人回应「阿们」</div></div></div>`).join('')}</div>`;
+}
+
+/* ---------- 直播间 ---------- */
+function pgLiveRoom(){
+  ensureLiveState();
+  const seg=LIVE_SEGMENTS.find(s=>s.id===S.liveSeg)||LIVE_SEGMENTS[2];
+  const fri=LIVE_WEEKLY[0];
+  return `<section class="lv-room" id="lvRoom">
+    <div class="lv-stage" id="lvStage">
+      <div class="lv-stage-bg">${art('cross',['#1F3329','#3A5848'],'')}</div>
+      <div class="lv-stage-top">
+        <a class="lv-back" href="#/live">‹ 日程</a>
+        <span class="lv-live-pill on"><i></i>直播中</span>
+        <span class="lv-online">${ic('user',13)} <b id="lvOnline">${S.liveOnline.toLocaleString()}</b> 人在线</span>
+        <span class="soc-sample light">示例画面</span>
+      </div>
+      <div class="lv-stage-host">
+        <div class="avatar sm-av" style="background:#8A6A2A">林</div>
+        <div><b>${fri.host}</b><div class="small">${fri.church} · 主领</div></div>
+      </div>
+      <div class="lv-stage-title">${fri.title}</div>
+      <div class="lv-danmaku" id="lvDanmaku"></div>
+      <div class="lv-subtitle" id="lvSubtitle"><span class="lv-sub-ref">${seg.verse.ref}</span><span>${seg.verse.text}</span></div>
+    </div>
+    <div class="lv-panel">
+      <div class="lv-segbar" id="lvSegbar">${LIVE_SEGMENTS.map((s,i)=>`<button type="button" class="${s.id===seg.id?'on':''}" data-lv="seg" data-id="${s.id}"><i>${i+1}</i>${s.name}</button>`).join('')}</div>
+      <div class="lv-seg-desc small" id="lvSegDesc">${seg.min} · ${seg.leader}</div>
+      <div class="lv-feed" id="lvFeed"></div>
+      <div class="lv-actions">
+        <button type="button" class="btn gold sm" data-lv="submit">✍ 递上我的代祷事项</button>
+        <button type="button" class="lv-amen" data-lv="amen">阿们 <small id="lvAmenN">${S.liveAmens}</small></button>
+        <button type="button" class="btn ghost sm" data-lv="tip" title="是否能打赏待确认">打赏 {CV}（待确认）</button>
+      </div>
+      <form class="lv-composer" id="lvForm"><input id="lvInput" maxlength="60" placeholder="说点什么… 或写「阿们」"><button class="btn sm">发送</button></form>
+      <p class="small muted" style="margin:8px 0 0">演示直播间，画面与弹幕均为示例，不接真实直播。${asked('q28')}</p>
+    </div>
+  </section>`;
+}
+function dmItem(d){return `<div class="lv-dm ${d.type} ${d.mine?'mine':''}"><b>${escS(d.who)}</b> ${escS(d.text)}</div>`}
+function feedItem(d){return `<div class="lv-feed-item ${d.type} ${d.mine?'mine':''}"><span class="lv-feed-who">${escS(d.who)}</span><span>${d.type==='req'?'<em class="lv-req-tag">代祷</em>':''}${escS(d.text)}</span></div>`}
+function spawnDanmaku(d){
+  const box=$('#lvDanmaku');if(!box)return;
+  const el=document.createElement('div');el.innerHTML=dmItem(d);const node=el.firstElementChild;
+  const lanes=4;node.style.top=(6+(spawnDanmaku._i=(spawnDanmaku._i||0)+1)%lanes*24)+'%';
+  node.style.animationDuration=(9+Math.random()*3)+'s';
+  box.appendChild(node);setTimeout(()=>node.remove(),13000);
+  const feed=$('#lvFeed');if(feed){feed.insertAdjacentHTML('beforeend',feedItem(d));while(feed.children.length>40)feed.firstElementChild.remove();feed.scrollTop=feed.scrollHeight}
+}
+function pgLiveReplay(id){
+  const r=LIVE_REPLAYS.find(x=>x.id===id)||LIVE_REPLAYS[0];
+  return pageHead(`<a href="#/live?t=replay">回放列表</a> / 回放`,'Replay',r.title,'Recorded prayer gathering',`${r.date} · 主领 ${r.host} · 时长 ${r.dur} · ${SAMPLE_FLAG}`)+
+  `<section class="sec tight pray-sec"><div class="wrap pray-narrow">
+    ${liveSubnav('replay')}
+    <div class="lv-player">${art('dove',['#1F3329','#3A5848'],'')}<button class="lv-play-big" data-toast="回放播放为演示占位">▶</button>
+      <div class="lv-player-bar"><span>00:00</span><i><b style="width:0%"></b></i><span>${r.dur}</span></div>
+      <div class="lv-subtitle static"><span class="lv-sub-ref">《雅各书》5:16</span><span>所以你们要彼此认罪，互相代求，使你们可以得医治。</span></div>
+    </div>
+    <h3 class="pray-h">祷告程序分段</h3>
+    <div class="lv-chapters">${r.segs.map((s,i)=>`<button type="button" class="card pad" data-toast="跳到「${s}」段落（演示）"><b>${i+1}. ${s}</b><span class="small muted">${['00:00','14:20','25:10','50:05'][i]}</span></button>`).join('')}</div>
+    <h3 class="pray-h">本场代祷事项（示例）</h3>
+    <div class="soc-list">${LIVE_DANMAKU.filter(d=>d.type==='req').map(d=>`<div class="card pad soc-row"><div class="soc-row-main"><b>${d.text}</b><div class="small muted">${d.who}</div></div></div>`).join('')}</div>
+    <p style="margin-top:18px"><a class="link" href="#/live?t=replay">← 返回回放列表</a></p>
+  </div></section>`;
+}
+function openLiveSubmit(){
+  openModal(`<div class="box confirm-box lv-modal"><div class="small gold">直播间 · 递交代祷事项</div><h3>递上我的代祷事项</h3>
+    <div class="field"><textarea id="lvReqTx" maxlength="80" placeholder="简短写下一件事，例如：求主赐下母亲复查的平安"></textarea></div>
+    <label class="check"><input type="checkbox" id="lvReqAnon"><span>匿名递交（弹幕中显示「一位匿名肢体」）</span></label>
+    <p class="small muted">递交后先由直播助理整理，主领会在「代祷」段落带领众人为此祷告。请不要写电话、住址等隐私。${SAMPLE_FLAG}</p>
+    <div class="offer-btns" style="justify-content:center;margin-top:14px"><button class="btn ghost sm" data-lv="close">取消</button><button class="btn gold sm" data-lv="submit-ok">递上</button></div></div>`);
+}
+
+/* ===== 社交：通讯录、加好友、私聊、牧区群 · 参照 WoahFun 社交板块 / 俱乐部 · social workflow ===== */
+function ensureSocialState(){
+  S.socFriends??={};S.socReqIn??={};S.socReqOut??={};S.socMsgs??={};S.socPrivacy??={byId:1,byClub:1,byScan:1,byCard:1};
+  S.socGroups??={};S.socCreated??=[];S.socGPray??={};S.socGChat??={};S.reqGroup??={};
+  S.socQrVer??=1;
+}
+const socPerson=id=>id==='me'?SOC_ME:id==='support'?{id:'support',name:'平台客服',initial:'客',color:'#C89B3C',role:'客服'}:SOC_PEOPLE.find(p=>p.id===id);
+const socAvatar=(p,cls='')=>`<div class="avatar ${cls}" style="background:${p.color||'#2E473B'}">${p.initial||p.name.slice(-2,-1)}</div>`;
+function isFriend(id){ensureSocialState();const p=socPerson(id);if(!p)return false;return S.socFriends[id]!==undefined?!!S.socFriends[id]:!!p.friend}
+function friendList(){return SOC_PEOPLE.filter(p=>isFriend(p.id))}
+function reqInList(){ensureSocialState();return SOC_REQ_IN.map(r=>({...r,status:S.socReqIn[r.id]||r.status}))}
+function reqOutList(){ensureSocialState();return [...(S.socUserOut||[]),...SOC_REQ_OUT.map(r=>({...r,status:S.socReqOut[r.id]||r.status}))]}
+function pendingInCount(){return reqInList().filter(r=>r.status==='pending').length}
+function outPendingFor(uid){return reqOutList().some(r=>r.uid===uid&&r.status==='pending')}
+function socialSubnav(on){
+  const items=[['chat','#/social','私聊'],['contacts','#/social/contacts','通讯录'],['add','#/social/add','添加朋友'],['requests','#/social/requests','新的朋友'],['groups','#/social/groups','牧区群'],['privacy','#/social/privacy','隐私']];
+  const n=pendingInCount();
+  return `<div class="soc-tabs">
+    <a href="#/social" class="${on==='chat'?'on':''}">私聊</a>
+    <a href="#/social/groups" class="${on==='groups'||on==='group'?'on':''}">牧区群</a>
+  </div>
+  <div class="pray-sub soc-sub">${items.map(([k,h,t])=>`<a href="${h}" class="${on===k?'on':''}">${t}${k==='requests'&&n?` <em class="soc-badge">${n}</em>`:''}</a>`).join('')}</div>`;
+}
+function roleTag(p){return p.role==='认证牧者'?`<span class="tag tier-vc1">认证牧者</span>`:p.role?`<span class="tag">${p.role}</span>`:''}
+function relationBtn(p){
+  if(isFriend(p.id))return `<a class="btn sm gold" href="#/social/chat/t-${p.id.replace('u-','')}">发消息</a>`;
+  const inc=reqInList().find(r=>r.uid===p.id&&r.status==='pending');
+  if(inc)return `<button class="btn sm gold" data-so="accept" data-id="${inc.id}">通过申请</button>`;
+  if(outPendingFor(p.id))return `<button class="btn sm ghost" disabled>已申请</button>`;
+  return `<button class="btn sm gold" data-so="add" data-uid="${p.id}">加好友</button>`;
+}
+
+/* ---------- 社交首屏：私聊 ---------- */
+function pgSocial(){
+  ensureSocialState();
+  const list=[...SOC_THREADS].sort((a,b)=>(b.pinned||0)-(a.pinned||0));
+  const unread=list.reduce((s,t)=>s+(t.unread||0),0);
+  return pageHead('<a href="#/">圣爱殿堂</a> / <a href="#/me">个人中心</a> / 社交','Fellowship','社交 · 私聊与牧区群','Private chats & parish groups',
+    '参照 WoahFun 社交板块：页内分「私聊」「牧区群」两栏（对应 WoahFun 的「私聊」「俱乐部」）。私聊列表顶部是「通讯录」。以下人物与消息均为示例。')+
+  `<section class="sec tight pray-sec"><div class="wrap soc-wrap">
+    ${socialSubnav('chat')}
+    <a class="soc-entry card" href="#/social/contacts"><span class="soc-entry-ic">${ic('users',20)}</span><b>通讯录</b><span class="small muted">新的朋友 · 我的牧区群 · 好友</span>${pendingInCount()?`<em class="soc-badge">${pendingInCount()}</em>`:''}<span class="soc-arrow">›</span></a>
+    <div class="soc-list-label small muted">最近会话${unread?` · ${unread} 条未读`:''}</div>
+    <div class="soc-list card">${list.map(t=>{const p=t.uid==='support'?socPerson('support'):socPerson(t.uid);return `<a class="soc-thread" href="#/social/chat/${t.id}">
+      ${socAvatar(p)}
+      <div class="soc-thread-main"><div class="soc-thread-top"><b>${p.name}</b>${t.pinned?'<span class="tag">置顶</span>':''}${roleTag(p)}<span class="small muted soc-time">${t.time}</span></div>
+      <div class="soc-thread-last small muted">${t.last}</div></div>
+      ${t.unread?`<em class="soc-badge">${t.unread}</em>`:''}</a>`}).join('')}</div>
+    <p class="small muted" style="margin-top:16px">参照 WoahFun：平台客服默认置顶；会话按置顶、再按最近消息排序。好友须经申请通过后才能私聊。</p>
+  </div></section>`;
+}
+
+/* ---------- 私聊 ---------- */
+function threadMsgs(tid){ensureSocialState();return [...(SOC_MSGS[tid]||[]),...(S.socMsgs[tid]||[])]}
+function pgChat(tid){
+  ensureSocialState();
+  const t=SOC_THREADS.find(x=>x.id===tid);
+  let p, name;
+  if(t){p=t.uid==='support'?socPerson('support'):socPerson(t.uid)}
+  else {const uid='u-'+tid.replace('t-','');p=socPerson(uid)||SOC_ME}
+  name=p.name;
+  const friend=p.id==='support'||isFriend(p.id);
+  const msgs=threadMsgs(tid);
+  return `<section class="sec tight pray-sec soc-chat-sec"><div class="wrap soc-wrap">
+    <div class="soc-chat card">
+      <div class="soc-chat-head"><a href="#/social" class="lv-back dark">‹</a>${socAvatar(p,'sm-av')}<div><b>${name}</b><div class="small muted">${p.role||''}${p.church?' · '+p.church:''} · 示例</div></div>
+        <button class="soc-more" data-toast="会话菜单：置顶 / 标为已读 / 免打扰 / 删除（演示，参照 WoahFun）">⋯</button></div>
+      <div class="soc-chat-body" id="socChatBody">
+        <div class="soc-sys">聊天记录保存 1 年（示例，参照 WoahFun）</div>
+        ${msgs.map(m=>chatBubble(m)).join('')}
+      </div>
+      ${friend?`<div class="soc-chat-quick"><button type="button" data-so="quick" data-tid="${tid}" data-tx="阿们 🙏">阿们 🙏</button><button type="button" data-so="quickcard" data-tid="${tid}">＋ 代祷卡片</button><button type="button" data-so="quick" data-tid="${tid}" data-tx="愿主赐你平安。">愿主赐你平安</button></div>
+      <form class="soc-composer" id="socChatForm" data-tid="${tid}"><button type="button" class="soc-plus" data-toast="附加入口：照片 / 拍照（演示，参照 WoahFun 第一期）">＋</button><input id="socChatIn" maxlength="300" placeholder="写消息…"><button class="btn sm gold">发送</button></form>`
+      :`<div class="soc-locked">对方还不是您的好友，通过好友申请后才能私聊。<a class="btn sm gold" data-so="add" data-uid="${p.id}">加好友</a></div>`}
+    </div>
+    <p class="small muted" style="margin-top:12px">私聊演示，消息只保存在本机浏览器。${SAMPLE_FLAG}</p>
+  </div></section>`;
+}
+function chatBubble(m){
+  if(m.who==='sys')return `<div class="soc-sys">${escS(m.text)}</div>`;
+  const mine=m.who==='me';
+  const body=m.card?`<div class="soc-pray-card"><div class="small gold">代祷卡片 · 示例</div><b>${escS(m.text)}</b><a class="btn sm ghost" href="#/prayer/pray/r2">一起代祷</a></div>`:escS(m.text);
+  return `<div class="soc-bub-row ${mine?'me':'them'}"><div class="soc-bub ${mine?'me':'them'} ${m.card?'carded':''}">${body}</div>${m.time?`<span class="soc-bub-time">${m.time}</span>`:''}</div>`;
+}
+
+/* ---------- 通讯录 ---------- */
+function pgContacts(){
+  ensureSocialState();
+  const fr=friendList().slice().sort((a,b)=>a.letter.localeCompare(b.letter));
+  const groups={};fr.forEach(p=>(groups[p.letter]??=[]).push(p));
+  const myGroups=allParishGroups().filter(g=>groupStatus(g)==='joined');
+  return pageHead('<a href="#/social">社交</a> / 通讯录','Contacts','通讯录','Friends, requests and parish groups',
+    '参照 WoahFun 通讯录：保留「新的朋友」「我的牧区群」（对应 WoahFun「我的俱乐部」）和好友 A–Z 列表；页头有「添加朋友」「我的二维码」。')+
+  `<section class="sec tight pray-sec"><div class="wrap soc-wrap">
+    ${socialSubnav('contacts')}
+    <div class="soc-head-actions"><a class="btn sm gold" href="#/social/add">添加朋友</a><a class="btn sm ghost" href="#/social/qr">我的二维码</a></div>
+    <div class="soc-list card">
+      <a class="soc-entry-row" href="#/social/requests"><span class="soc-entry-ic gold-bg">新</span><b>新的朋友</b>${pendingInCount()?`<em class="soc-badge">${pendingInCount()} 条待处理</em>`:''}<span class="soc-arrow">›</span></a>
+      <a class="soc-entry-row" href="#/social/groups?mine=1"><span class="soc-entry-ic">群</span><b>我的牧区群</b><span class="small muted">${myGroups.length} 个</span><span class="soc-arrow">›</span></a>
+    </div>
+    <div class="soc-list-label small muted">好友 ${fr.length}</div>
+    ${fr.length?`<div class="soc-list card">${Object.keys(groups).sort().map(L=>`<div class="soc-letter">${L}</div>${groups[L].map(p=>`<a class="soc-friend" href="#/social/u/${p.id}">${socAvatar(p)}<div class="soc-thread-main"><b>${p.name}</b><div class="small muted">${p.role} · ${p.church}</div></div><span class="soc-arrow">›</span></a>`).join('')}`).join('')}</div>`
+      :`<div class="card pad" style="text-align:center"><p class="muted">还没有好友</p><a class="btn sm gold" href="#/social/add">添加朋友</a></div>`}
+    <p class="small muted" style="margin-top:14px">已成为好友的才会进入好友索引。全部为示例人物。</p>
+  </div></section>`;
+}
+
+/* ---------- 添加朋友：搜索 ID / 扫码 ---------- */
+function pgAddFriend(q){
+  ensureSocialState();
+  const mode=q.m||'id';
+  const kw=(q.id||'').trim();
+  let result='';
+  if(mode==='id'&&kw){
+    const p=SOC_PEOPLE.find(x=>x.uid===kw);
+    if(kw===SOC_ME.uid)result=`<div class="card pad"><p class="muted">这是你自己</p></div>`;
+    else if(p&&!S.socPrivacy.byId&&false){}
+    else if(p)result=personResultCard(p,'用户 ID');
+    else result=`<div class="card pad"><p class="muted">未找到这位{L}。可能不存在，或对方关闭了「通过用户 ID 搜到我」。</p><p class="small muted">试试示例 ID：60447721（何姊妹）、73118056（刘弟兄）、69032214（赵守望）</p></div>`;
+  }
+  return pageHead('<a href="#/social/contacts">通讯录</a> / 添加朋友','Add Friend','添加朋友','Search by user ID or scan a QR code',
+    '参照 WoahFun：可以搜索用户 ID、扫对方二维码发好友申请。点「加好友」后必须从固定附言里选一条，再「发送申请」。')+
+  `<section class="sec tight pray-sec"><div class="wrap soc-wrap">
+    ${socialSubnav('add')}
+    <div class="soc-myid card pad"><span class="small muted">我的用户 ID</span><b class="mono">${SOC_ME.uid}</b><button class="text-link" data-so="copyid">复制</button>${SAMPLE_FLAG}</div>
+    <div class="soc-seg"><a href="#/social/add" class="${mode==='id'?'on':''}">搜索用户 ID</a><a href="#/social/add?m=scan" class="${mode==='scan'?'on':''}">扫码</a></div>
+    ${mode==='id'?`<form class="card pad" id="socSearchForm"><div class="field"><label>用户 ID</label><input id="socSearchId" value="${escS(kw)}" placeholder="输入对方的用户 ID" inputmode="numeric"></div>
+      <p class="small muted">精确匹配。用户 ID 是 8 位数字（示例）。</p><button class="btn gold block">查找</button></form>
+      <div class="soc-try small">示例 ID：${['60447721','73118056','69032214'].map(u=>`<button type="button" data-so="tryid" data-id="${u}">${u}</button>`).join('')}</div>
+      <div style="margin-top:14px">${result}</div>`
+    :`<div class="card pad soc-scan">
+        <div class="soc-scan-frame"><div class="soc-scan-line"></div><span>扫码取景框（演示）</span></div>
+        <p class="small muted" style="text-align:center">演示中不调用摄像头。点下方按钮模拟扫到一位{L}的二维码。</p>
+        <div class="offer-btns" style="justify-content:center"><button class="btn gold sm" data-so="scan-ok" data-uid="u-liu">模拟扫码成功</button><button class="btn ghost sm" data-so="scan-bad">模拟扫到失效码</button></div>
+        <div class="field" style="margin-top:14px"><label>或粘贴名片链接 / 联系码</label><div style="display:flex;gap:8px"><input id="socCode" placeholder="粘贴链接或联系码"><button class="btn sm" type="button" data-so="scan-ok" data-uid="u-he">打开</button></div></div>
+        <div id="socScanRes"></div>
+      </div>`}
+  </div></section>`;
+}
+function personResultCard(p,channel){
+  return `<div class="card pad soc-person">${socAvatar(p,'lg')}<div class="soc-person-main"><b>${p.name}</b><div class="small muted">用户 ID ${p.uid} · ${p.role}</div><div class="small muted">${p.church}</div><div class="small muted">来源：${channel} ${SAMPLE_FLAG}</div></div>
+    <div class="soc-person-act">${relationBtn(p)}</div></div>`;
+}
+
+/* ---------- 好友资料 ---------- */
+function pgMember(uid){
+  ensureSocialState();
+  const p=socPerson(uid);if(!p||p.id==='me')return pageHead('<a href="#/social/contacts">通讯录</a>','Missing','没有找到这个{L}','','')+'';
+  const myGroups=allParishGroups().filter(g=>(PARISH_MEMBERS[g.id]||[]).some(m=>m[0]===uid));
+  return pageHead(`<a href="#/social/contacts">通讯录</a> / 资料`,'Profile',p.name,'Member profile',`${p.role} · ${p.church} · 用户 ID ${p.uid} · ${SAMPLE_FLAG}`)+
+  `<section class="sec tight pray-sec"><div class="wrap soc-wrap">
+    ${socialSubnav('contacts')}
+    <div class="card pad soc-profile">${socAvatar(p,'lg')}<div><h3 style="margin:0">${p.name}</h3><div style="margin:6px 0">${roleTag(p)}</div><div class="small muted">${p.church}</div></div></div>
+    <div class="soc-profile-actions">${relationBtn(p)}${isFriend(uid)?`<button class="btn sm ghost" data-toast="已关注（演示）：关注与好友分开，关注只看对方动态">关注</button>`:''}<button class="btn sm ghost" data-toast="更多：删除好友 / 拉黑 / 举报（演示，参照 WoahFun）">⋯</button></div>
+    <h3 class="pray-h">共同的牧区群</h3>
+    <div class="soc-list card">${myGroups.length?myGroups.map(g=>`<a class="soc-entry-row" href="#/social/group/${g.id}"><span class="soc-g-cover sm" style="background:linear-gradient(135deg,${g.tone[1]},${g.tone[0]})">✝</span><b>${g.name}</b><span class="soc-arrow">›</span></a>`).join(''):'<p class="muted" style="padding:14px">暂无</p>'}</div>
+  </div></section>`;
+}
+
+/* ---------- 新的朋友 ---------- */
+function pgRequests(q){
+  ensureSocialState();
+  const tab=q.t==='sent'?'sent':'received';
+  const stTxt={pending:'待通过',accepted:'已通过',rejected:'已拒绝',withdrawn:'已撤回'};
+  const rows=tab==='sent'?reqOutList():reqInList();
+  return pageHead('<a href="#/social/contacts">通讯录</a> / 新的朋友','New Friends','新的朋友','Friend requests',
+    '参照 WoahFun：分「收到的」「发出的」。收到的可「通过」或「拒绝」；通过即成为好友并可私聊，无需回关。附言只能是固定模板中的一句。')+
+  `<section class="sec tight pray-sec"><div class="wrap soc-wrap">
+    ${socialSubnav('requests')}
+    <div class="soc-seg"><a href="#/social/requests" class="${tab==='received'?'on':''}">收到的${pendingInCount()?` (${pendingInCount()})`:''}</a><a href="#/social/requests?t=sent" class="${tab==='sent'?'on':''}">发出的</a></div>
+    ${rows.length?`<div class="soc-list card">${rows.map(r=>{const p=socPerson(r.uid);return `<div class="soc-req">
+      <a href="#/social/u/${p.id}">${socAvatar(p)}</a>
+      <div class="soc-thread-main"><b>${p.name}</b><div class="small">附言：${SOC_PHRASES[r.phrase]||'附言'}</div><div class="small muted">${r.time}${r.channel?' · 来自'+r.channel:''}</div></div>
+      <div class="soc-req-act">${tab==='received'&&r.status==='pending'?`<button class="btn sm gold" data-so="accept" data-id="${r.id}">通过</button><button class="btn sm ghost" data-so="reject" data-id="${r.id}">拒绝</button>`
+        :r.status==='accepted'?`<a class="btn sm gold" href="#/social/chat/t-${p.id.replace('u-','')}">发消息</a>`
+        :tab==='sent'&&r.status==='pending'?`<span class="tag">待通过</span><button class="text-link small" data-so="withdraw" data-id="${r.id}">撤回</button>`
+        :`<span class="tag">${stTxt[r.status]}</span>`}</div></div>`}).join('')}</div>`
+    :`<div class="card pad" style="text-align:center"><p class="muted">没有新的申请</p></div>`}
+    <p class="small muted" style="margin-top:14px">参照 WoahFun：同一人被拒绝 3 次后 7 天内不能再申请；被拉黑后不能申请。${asked('q32')}</p>
+  </div></section>`;
+}
+
+/* ---------- 我的二维码 ---------- */
+function pgMyQr(){
+  ensureSocialState();
+  return pageHead('<a href="#/social/contacts">通讯录</a> / 我的二维码','My QR Code','我的二维码','Let others add you',
+    '参照 WoahFun：二维码、昵称、头像；可保存、分享、复制链接、重置。重置后旧二维码立即失效。')+
+  `<section class="sec tight pray-sec"><div class="wrap soc-wrap">
+    ${socialSubnav('contacts')}
+    <div class="card pad soc-qr">${socAvatar(SOC_ME,'lg')}<h3 style="margin:8px 0 2px">${SOC_ME.name}</h3><div class="small muted">用户 ID ${SOC_ME.uid}</div>
+      <div class="qr-box" style="margin:16px auto">${qr('AGAPE-FRIEND-'+SOC_ME.uid+'-v'+S.socQrVer,210)}</div>
+      <p class="small muted" style="text-align:center">扫一扫上面的二维码，加我为好友 ${SAMPLE_FLAG}（示例二维码，第 ${S.socQrVer} 版）</p>
+      <div class="offer-btns" style="justify-content:center"><button class="btn sm gold" data-toast="二维码已保存（演示）">保存图片</button><button class="btn sm ghost" data-toast="已打开分享（演示）">分享</button><button class="btn sm ghost" data-so="copyid">复制链接</button><button class="btn sm ghost" data-so="resetqr">重置二维码</button></div>
+    </div>
+  </div></section>`;
+}
+
+/* ---------- 隐私：添加我的方式 ---------- */
+function pgSocPrivacy(){
+  ensureSocialState();
+  return pageHead('<a href="#/social/contacts">通讯录</a> / 隐私','Privacy','隐私 · 添加我的方式','How others can add me',
+    '参照 WoahFun：四个独立开关，默认全开。关掉某一项后，别人不能再用这种方式加你；打开了也要你本人通过。')+
+  `<section class="sec tight pray-sec"><div class="wrap soc-wrap">
+    ${socialSubnav('privacy')}
+    <div class="soc-list card">${SOC_CHANNELS.map(([k,n])=>`<label class="soc-switch-row"><span>${n}</span><input type="checkbox" data-so="priv" data-k="${k}" ${S.socPrivacy[k]?'checked':''}><i></i></label>`).join('')}</div>
+    <h3 class="pray-h">拉黑名单</h3>
+    <div class="card pad"><p class="muted">还没有拉黑任何人 ${SAMPLE_FLAG}</p></div>
+    <p class="vc-policy" style="margin-top:18px">好友与私聊隐私规则：<b>待确认</b> ${asked('q32')}</p>
+  </div></section>`;
+}
+
+/* ---------- 牧区群 ---------- */
+function allParishGroups(){ensureSocialState();return [...S.socCreated,...PARISH_GROUPS]}
+function groupOf(id){return allParishGroups().find(g=>g.id===id)}
+function groupStatus(g){ensureSocialState();return S.socGroups[g.id]||g.status||'none'}
+function groupMembers(g){const base=PARISH_MEMBERS[g.id]||[['me','群主']];return base}
+function groupStatusTag(g){const s=groupStatus(g);return s==='joined'?'<span class="tag ok">已加入</span>':s==='pending'?'<span class="tag tier-vc1">审核中</span>':s==='rejected'?'<span class="tag full">未通过，可以再申请</span>':''}
+function groupCover(g,cls=''){return `<div class="soc-g-cover ${cls}" style="background:radial-gradient(120% 90% at 30% 20%,${g.tone[1]},${g.tone[0]})"><span>✝</span></div>`}
+
+function pgGroups(q){
+  ensureSocialState();
+  const mine=q.mine==='1';
+  const sort=q.sort||'hot';
+  const kw=(q.kw||'').trim();
+  let list=allParishGroups();
+  if(kw)list=list.filter(g=>g.name.includes(kw));
+  list=list.slice().sort((a,b)=>sort==='new'?(b.created||0)-(a.created||0)||0:(b.hot||0)-(a.hot||0));
+  const joined=allParishGroups().filter(g=>groupStatus(g)==='joined');
+  const managed=allParishGroups().filter(g=>g.mineCreated);
+  const progress=allParishGroups().filter(g=>['pending','rejected'].includes(groupStatus(g))||g.applyPending);
+  return pageHead('<a href="#/social">社交</a> / 牧区群','Parish Groups','牧区群','Parish groups, like WoahFun clubs',
+    '「牧区群」对应 WoahFun 的俱乐部：可浏览、搜索、申请加入；加入一律审核。牧区群可以有自己的公告、群内代祷和活动。以下群、教会与牧者均为虚构示例。')+
+  `<section class="sec tight pray-sec"><div class="wrap soc-wrap">
+    ${socialSubnav('groups')}
+    <a class="soc-apply-row" href="#/social/groups/create">＋ 创建牧区群 <span class="small">需平台审核 · 创建门槛待确认 ${asked('q31')}</span></a>
+    <a class="soc-entry card" href="#/social/groups?mine=${mine?'':'1'}"><span class="soc-entry-ic">群</span><b>我的牧区群</b><span class="small muted">${joined.length} 个已加入</span><span class="soc-arrow">›</span></a>
+    ${mine?`<div class="card pad soc-mine">
+        <h4>我管理的</h4>${managed.length?managed.map(g=>groupRow(g)).join(''):'<p class="small muted">还没有管理的牧区群</p>'}
+        <h4>已加入</h4>${joined.filter(g=>!g.mineCreated).map(g=>groupRow(g)).join('')||'<p class="small muted">还没有加入的牧区群</p>'}
+        <h4>申请进度</h4>${progress.map(g=>groupRow(g)).join('')||'<p class="small muted">没有进行中的申请</p>'}
+      </div>`
+    :`<form class="soc-search" id="socGroupSearch"><input id="socGroupKw" value="${escS(kw)}" placeholder="搜索牧区群名称"><button class="btn sm">搜索</button></form>
+      <div class="soc-seg sm"><a href="#/social/groups?sort=hot" class="${sort==='hot'?'on':''}">热门</a><a href="#/social/groups?sort=new" class="${sort==='new'?'on':''}">最新</a></div>
+      <div class="soc-groups">${list.length?list.map(g=>groupCard(g)).join(''):'<div class="card pad"><p class="muted">没有找到牧区群，可清空搜索。</p></div>'}</div>`}
+  </div></section>`;
+}
+function groupRow(g){return `<a class="soc-entry-row" href="#/social/group/${g.id}">${groupCover(g,'sm')}<b>${g.name}</b>${groupStatusTag(g)}<span class="soc-arrow">›</span></a>`}
+function groupCard(g){
+  const s=groupStatus(g);
+  return `<div class="card soc-g-card">
+    <a class="soc-g-card-main" href="#/social/group/${g.id}">${groupCover(g)}
+      <div class="soc-g-info"><div class="soc-g-top">${groupStatusTag(g)}${g.applyPending?'<span class="tag tier-vc1">开办申请 · 审核中</span>':''}</div><h4>${g.name}</h4>
+      <div class="small muted">${g.city} · ${g.members} 人 · ${g.threshold}</div></div></a>
+    <div class="soc-g-side">${s==='joined'?`<a class="btn sm gold" href="#/social/group/${g.id}/chat">聊天${g.unread?` <em class="soc-badge light">${g.unread}</em>`:''}</a>`:`<a class="btn sm ghost" href="#/social/group/${g.id}">${s==='pending'?'查看':'了解'}</a>`}</div>
+  </div>`;
+}
+
+/* ---------- 牧区群主页 ---------- */
+function groupPrayers(g){
+  ensureSocialState();
+  const seed=(PARISH_PRAYERS[g.id]||[]);
+  const userReqs=(typeof allReqs==='function'?allReqs():[]).filter(r=>r.vis==='group'&&S.reqGroup[r.id]===g.id&&r.id!=='r3').map(r=>({id:r.id,title:r.title,from:r.from,prayed:(r.prayed||0)+(S.prayed[r.id]?1:0),link:'#/prayer/r/'+r.id}));
+  const extra=(S.socGPray[g.id]||[]);
+  const evTitles=new Set((PARISH_EVENTS[g.id]||[]).map(e=>e.title));
+  return [...extra,...userReqs,...seed].filter(x=>!evTitles.has(x.title));
+}
+function pgGroupHome(id){
+  ensureSocialState();
+  const g=groupOf(id);if(!g)return pageHead('<a href="#/social/groups">牧区群</a>','Missing','找不到这个牧区群','','')+`<section class="sec tight"><div class="wrap"><a class="btn ghost" href="#/social/groups">返回列表</a></div></section>`;
+  const s=groupStatus(g);
+  const joined=s==='joined';
+  const mem=groupMembers(g);
+  const notices=PARISH_NOTICES[g.id]||[];
+  const events=PARISH_EVENTS[g.id]||[];
+  const prayers=groupPrayers(g);
+  const leaders=mem.filter(m=>m[1]!=='成员');
+  const foot=joined?`<a class="btn gold" href="#/social/group/${g.id}/chat">聊天</a><a class="btn ghost" href="#/social/group/${g.id}?tab=members">成员</a>`
+    :s==='pending'?`<button class="btn ghost" disabled>审核中</button><button class="text-link" data-so="g-withdraw" data-id="${g.id}">撤回申请</button>`
+    :`<button class="btn gold" data-so="g-join" data-id="${g.id}">申请加入</button>`;
+  return `<section class="soc-g-hero" style="background:radial-gradient(120% 90% at 30% 10%,${g.tone[1]},${g.tone[0]})"><div class="wrap">
+      <div class="crumb light"><a href="#/social/groups">牧区群</a> / ${g.name}</div>
+      <div class="soc-g-hero-row">${groupCover(g,'lg')}<div><div class="small" style="color:#E9D9B0">${g.city} · ${g.members} 人 · ${SAMPLE_FLAG}</div><h1>${g.name}</h1>
+        <div class="small" style="color:#F4EEDF">牧者：${g.owner}${g.admins.length?' · 管理员：'+g.admins.join('、'):''}</div>${groupStatusTag(g)}${g.applyPending?'<span class="tag tier-vc1">开办申请 · 审核中</span>':''}</div></div>
+    </div></section>
+  <section class="sec tight pray-sec"><div class="wrap soc-wrap">
+    <div class="card pad"><h4>简介</h4><p class="small">${g.intro}</p><h4>加入门槛</h4><p class="small">${g.threshold} · 加入一律由牧者或管理员审核 ${asked('q31')}</p>
+      <details><summary>牧区群规则</summary><p class="small" style="white-space:pre-line">${g.rules}</p></details></div>
+    ${s==='rejected'?`<div class="perm-note">申请未通过，可以再申请。</div>`:''}
+    ${!joined?`<div class="perm-note">参照 WoahFun 俱乐部：未加入可以看公开资料；群内代祷、成员和群聊只对已加入的成员开放。演示中下方内容仍可浏览。${s==='pending'?'（您的申请正在审核）':''}</div>`:''}
+
+    <h3 class="pray-h">牧者与管理员</h3>
+    <div class="soc-avatars">${leaders.length?leaders.map(([uid,role])=>{const p=socPerson(uid);return `<a class="soc-av-item" href="${uid==='me'?'#/me':'#/social/u/'+uid}">${socAvatar(p)}<b>${p.name}</b><span class="small muted">${role}</span></a>`}).join(''):`<div class="soc-av-item"><div class="avatar" style="background:#8A6A2A">${g.owner.slice(-2,-1)}</div><b>${g.owner}</b><span class="small muted">牧者</span></div>`}</div>
+
+    <h3 class="pray-h">公告</h3>
+    ${notices.length?notices.map(n=>`<div class="card pad soc-notice"><div class="small gold">📌 置顶公告 · ${n.time} · ${n.by}</div><p class="small" style="margin:4px 0 0">${n.text}</p></div>`).join(''):'<p class="muted small">暂无公告</p>'}
+
+    <h3 class="pray-h" id="gpray">群内代祷 <span class="small muted">仅本群成员可见 · 即代祷的「仅小组可见」</span></h3>
+    <div class="soc-list">${prayers.length?prayers.map(p=>`<div class="card pad soc-row"><div class="soc-row-main">${p.link?`<a href="${p.link}"><b>${escS(p.title)}</b></a>`:`<b>${escS(p.title)}</b>`}<div class="small muted">${p.from} · ${p.prayed||0} 人代祷 ${p.answered?'· <span class="gold">已蒙应允</span>':''}</div></div>
+      <a class="btn sm ghost" href="${p.link?p.link.replace('/r/','/pray/'):'#/prayer/personal'}">代祷</a></div>`).join(''):'<div class="card pad"><p class="muted small">本群还没有代祷事项</p></div>'}</div>
+    ${joined?`<form class="soc-gpray-form card pad" id="socGPrayForm" data-id="${g.id}"><div class="field" style="margin:0"><label>在本群发起代祷（仅本群成员可见）</label><input id="socGPrayTx" maxlength="60" placeholder="例如：为小组一位肢体的家人代祷"></div><button class="btn sm gold">发布到本群</button></form>`:''}
+
+    <h3 class="pray-h">活动</h3>
+    <div class="soc-list">${events.length?events.map(e=>`<div class="card pad soc-row"><div class="soc-row-main"><b>${e.title}</b><div class="small muted">${e.when} · ${e.place} · ${e.seats}</div></div>${e.live?`<a class="btn sm gold" href="${e.live}">进直播间</a>`:`<button class="btn sm ghost" data-toast="已报名（演示）">报名</button>`}</div>`).join(''):'<div class="card pad"><p class="muted small">暂无活动</p></div>'}</div>
+
+    <h3 class="pray-h" id="members">成员 <span class="small muted">${g.members} 人</span></h3>
+    <div class="soc-avatars grid">${mem.map(([uid,role])=>{const p=socPerson(uid);return `<a class="soc-av-item" href="${uid==='me'?'#/me':'#/social/u/'+uid}">${socAvatar(p)}<b>${uid==='me'?'我':p.name.replace('示例 · ','')}</b><span class="small muted">${role}</span></a>`}).join('')}</div>
+    <p class="small muted">参照 WoahFun：群成员网格，点头像打开资料，可从成员资料发起好友申请（对方可关闭「通过牧区群成员列表加我」）。${asked('q32')}</p>
+    <div class="soc-g-foot">${foot}</div>
+  </div></section>`;
+}
+
+/* ---------- 牧区群群聊 ---------- */
+function pgGroupChat(id){
+  ensureSocialState();
+  const g=groupOf(id);if(!g)return pgGroups({});
+  const s=groupStatus(g);
+  const msgs=[...(PARISH_CHAT[g.id]||[{who:'sys',text:`欢迎来到 ${g.name}（示例）`}]),...(S.socGChat[g.id]||[])];
+  const notice=(PARISH_NOTICES[g.id]||[])[0];
+  return `<section class="sec tight pray-sec soc-chat-sec"><div class="wrap soc-wrap">
+    <div class="soc-chat card">
+      <div class="soc-chat-head"><a href="#/social/groups" class="lv-back dark">‹</a>${groupCover(g,'sm')}<a href="#/social/group/${g.id}" style="flex:1"><b>${g.name}</b><div class="small muted">${g.members} 人 · 点标题回群主页</div></a>
+        <button class="soc-more" data-toast="群设置：成员 / 公告 / 免打扰 / 退出牧区群（演示，参照 WoahFun）">⚙</button></div>
+      ${notice?`<div class="soc-pinned">📌 ${notice.text}</div>`:''}
+      <div class="soc-chat-body" id="socChatBody">${msgs.map(m=>{
+        if(m.who==='sys')return `<div class="soc-sys">${escS(m.text)}</div>`;
+        const mine=m.who==='me';const p=socPerson(m.who);
+        return `<div class="soc-bub-row ${mine?'me':'them'}">${mine?'':socAvatar(p,'xs-av')}<div>${mine?'':`<div class="soc-bub-name small muted">${p.name}</div>`}<div class="soc-bub ${mine?'me':'them'}">${escS(m.text)}</div></div>${m.time?`<span class="soc-bub-time">${m.time}</span>`:''}</div>`}).join('')}</div>
+      ${s==='joined'?`<form class="soc-composer" id="socGChatForm" data-id="${g.id}"><button type="button" class="soc-plus" data-toast="附加入口：照片（演示）">＋</button><input id="socGChatIn" maxlength="300" placeholder="在群里说点什么…"><button class="btn sm gold">发送</button></form>`
+        :`<div class="soc-locked">加入牧区群后才能参与群聊。${s==='pending'?'（申请审核中）':`<button class="btn sm gold" data-so="g-join" data-id="${g.id}">申请加入</button>`}</div>`}
+    </div>
+  </div></section>`;
+}
+
+/* ---------- 创建牧区群 ---------- */
+function pgGroupCreate(){
+  ensureSocialState();
+  return pageHead('<a href="#/social/groups">牧区群</a> / 创建','Create a Parish Group','创建牧区群','Apply to open a parish group',
+    '参照 WoahFun「申请开俱乐部」：填写名称、封面、简介、规则、加入门槛，提交后由平台审核；通过后出现在「我管理的」，申请人为群主。')+
+  `<section class="sec tight pray-sec"><div class="wrap soc-wrap">
+    ${socialSubnav('groups')}
+    <div class="perm-note">创建门槛：<b>待确认</b>（演示默认：认证牧者或教会可申请，平台审核）。 ${asked('q31')}</div>
+    <form class="card pad" id="socCreateForm">
+      <div class="field"><label>名称（必填，最多 24 字）</label><input id="gcName" maxlength="24" placeholder="例如：示例 · 温哥华晨祷小组"></div>
+      <div class="field"><label>封面</label><div class="soc-cover-pick">${[['#2E473B','#557A63'],['#4A3525','#7A5A3E'],['#2C4A5E','#4F7A92'],['#5A4A6A','#80709A']].map((t,i)=>`<label><input type="radio" name="gcTone" value="${i}" ${i===0?'checked':''}><span class="soc-g-cover" style="background:radial-gradient(120% 90% at 30% 20%,${t[1]},${t[0]})"><span>✝</span></span></label>`).join('')}</div></div>
+      <div class="field"><label>简介（必填，最多 200 字）</label><textarea id="gcIntro" maxlength="200" placeholder="这个牧区群一起做什么？"></textarea></div>
+      <div class="field"><label>规则（必填，最多 400 字）</label><textarea id="gcRules" maxlength="400" placeholder="例如：群内代祷事项请勿外传。"></textarea></div>
+      <div class="g2-fields"><div class="field"><label>所在地</label><select id="gcCity"><option>线上</option><option>悉尼</option><option>多伦多</option><option>温哥华</option><option>伦敦</option><option>新加坡</option></select></div>
+      <div class="field"><label>加入门槛</label><select id="gcTh"><option>任何人可申请</option><option>需牧者推荐</option><option>需认证平信徒</option><option>仅限本堂会友</option></select></div></div>
+      <label class="check"><input type="checkbox" id="gcPledge"><span>我承诺：牧区群不以宗教名义牟利，尊重成员隐私，代祷内容不外传。</span></label>
+      <button class="btn gold block">提交创建申请</button>
+      <p class="small muted" style="margin-top:10px">示例流程，不会提交给任何人。</p>
+    </form>
+  </div></section>`;
+}
+
+/* ---------- 加好友附言底板 ---------- */
+function openPhraseSheet(uid){
+  const p=socPerson(uid);
+  openModal(`<div class="box confirm-box lv-modal"><div class="small gold">发送好友申请</div><h3>加 ${p.name} 为好友</h3>
+    <div class="soc-person mini">${socAvatar(p)}<div><b>${p.name}</b><div class="small muted">用户 ID ${p.uid}</div></div></div>
+    <p class="small" style="margin:12px 0 6px"><b>选择一句附言</b>（必选，不能自己写）</p>
+    <div class="soc-phrases">${SOC_PHRASES.map((t,i)=>`<label><input type="radio" name="socPhrase" value="${i}"><span>${t}</span></label>`).join('')}</div>
+    <p class="small muted" id="socPhraseHint">参照 WoahFun：附言做成固定模板，不提供自由输入。</p>
+    <div class="offer-btns" style="justify-content:center;margin-top:14px"><button class="btn ghost sm" data-so="close">取消</button><button class="btn gold sm" data-so="send-req" data-uid="${uid}">发送申请</button></div></div>`);
+}
+
+/* ===== 直播 / 社交 路由与交互 · social workflow =====
+   在 app4.js 之后加载，包装 route / bindPage，不改动它们的内部逻辑。 */
+(()=>{
+const _route=route;
+const SOC_ROUTES={live:1,social:1};
+function socDispatch(a,parts,q){
+  const b=parts[1],c=parts[2];
+  if(a==='live')return b==='room'?pgLiveRoom():b==='replay'?pgLiveReplay(c):pgLive(q);
+  if(b===undefined)return pgSocial();
+  if(b==='contacts')return pgContacts();
+  if(b==='add')return pgAddFriend(q);
+  if(b==='requests')return pgRequests(q);
+  if(b==='qr')return pgMyQr();
+  if(b==='privacy')return pgSocPrivacy();
+  if(b==='chat')return pgChat(c||'t-lin');
+  if(b==='u')return pgMember(c);
+  if(b==='groups')return c==='create'?pgGroupCreate():pgGroups(q);
+  if(b==='group')return parts[3]==='chat'?pgGroupChat(c):pgGroupHome(c);
+  return pgSocial();
+}
+route=function(){
+  clearLiveTimers();
+  const {parts,q}=parse();const a=parts[0];
+  if(!SOC_ROUTES[a]){_route();afterRoute(a,parts,q);return}
+  ensureLiveState();ensureSocialState();
+  const html=socDispatch(a,parts,q);
+  if(typeof clearPrayTimer==='function')clearPrayTimer();
+  document.body.classList.toggle('immerse',a==='live'&&parts[1]==='room');
+  $('#app').innerHTML=T(`<div class="fade-in">${html}</div>`);
+  $$('#nav a').forEach(el=>el.classList.toggle('on',el.getAttribute('href')==='#/'+a));
+  $('#drawer').classList.remove('open');
+  if(!q.keep)window.scrollTo(0,0);
+  bindPage();bindGive();bindPrayer();if(typeof bindWallet==='function')bindWallet();countUp();
+  afterRoute(a,parts,q);
+};
+function afterRoute(a,parts,q){
+  bindSocial();
+  if(a==='live'&&parts[1]===undefined){const n=liveUpcoming()[0];startCountdown($('#lvCdNext'),n.at)}
+  if(a==='live'&&parts[1]==='room')startLiveRoom();
+  injectPrayerGroup();
+}
+
+/* ---------- 导航 / 首页 / 个人中心 / 页脚 入口（运行时插入，避免改共享文件） ---------- */
+function addNavEntries(){
+  const nav=$('#nav');
+  if(nav&&!nav.querySelector('[data-soc-nav]')){
+    const ref=[...nav.querySelectorAll('a')].find(x=>x.getAttribute('href')==='#/prayer');
+    const a1=`<a href="#/live" data-soc-nav>直播祷告日</a>`,a2=`<a href="#/social" data-soc-nav>社交</a>`;
+    if(ref)ref.insertAdjacentHTML('afterend',a1+a2);else nav.insertAdjacentHTML('afterbegin',a1+a2);
+  }
+  const dr=$('#drawer .panel');
+  if(dr&&!dr.querySelector('[data-soc-nav]')){
+    const ref=[...dr.querySelectorAll(':scope > a')].find(x=>x.getAttribute('href')==='#/prayer');
+    const h=`<a href="#/live" data-soc-nav>直播祷告日<span>Live Prayer</span></a><a href="#/social" data-soc-nav>社交 · 牧区群<span>Fellowship</span></a>`;
+    if(ref)ref.insertAdjacentHTML('afterend',h);
+  }
+  const fcols=$$('.ftr .cols > div');
+  const f1=fcols.find(d=>/第一阶段/.test(d.querySelector('h5')?.textContent||''));
+  if(f1&&!f1.querySelector('[data-soc-nav]'))f1.insertAdjacentHTML('beforeend',`<a href="#/live" data-soc-nav>直播祷告日</a><a href="#/social" data-soc-nav>社交 · 私聊</a><a href="#/social/groups" data-soc-nav>牧区群</a>`);
+}
+function homeEntries(){
+  const app=$('#app');if(!app||app.querySelector('.soc-home-sec'))return;
+  const secs=[...app.querySelectorAll(':scope > div > section, :scope > section')];
+  const anchor=secs.find(s=>/代祷广场 · 彼此守望/.test(s.textContent))||secs[secs.length-1];
+  if(!anchor)return;
+  const next=liveUpcoming()[0];
+  const joined=allParishGroups().filter(g=>groupStatus(g)==='joined').length;
+  anchor.insertAdjacentHTML('afterend',`<section class="sec tight soc-home-sec"><div class="wrap">
+    <div class="grid g2 split" style="align-items:stretch">
+      <div class="card pad soc-home-card live">
+        <div class="lv-live-pill"><i></i>每周线上直播祷告日</div>
+        <h2 style="font-size:26px;margin-top:10px">${next.title}</h2>
+        <p class="muted small">主领：${next.host} · 下一场 ${fmtDT(next.at)} ${SAMPLE_FLAG}</p>
+        <div class="lv-cd light" id="lvCdHome"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">${remindBtn(next.id)}<a class="btn ghost sm" href="#/live">直播日程与回放</a><a class="btn ghost sm" href="#/live/room">进入直播间</a></div>
+      </div>
+      <div class="card pad soc-home-card">
+        <div class="eyebrow">Fellowship</div><h2 style="font-size:26px">社交 · 通讯录与牧区群</h2>
+        <p class="muted small">加好友、私聊，加入牧区群一起代祷。参照 WoahFun 社交板块与俱乐部。${SAMPLE_FLAG}</p>
+        <div class="soc-home-links">
+          <a href="#/social"><b>私聊</b><span class="small muted">最近会话</span></a>
+          <a href="#/social/contacts"><b>通讯录</b><span class="small muted">${friendList().length} 位好友${pendingInCount()?` · ${pendingInCount()} 条新申请`:''}</span></a>
+          <a href="#/social/groups"><b>牧区群</b><span class="small muted">已加入 ${joined} 个</span></a>
+        </div>
+        <a class="btn gold sm" style="align-self:flex-start;margin-top:auto" href="#/social">进入社交 →</a>
+      </div>
+    </div></section>`);
+  startCountdown($('#lvCdHome'),next.at);
+}
+function meEntries(){
+  const app=$('#app');if(!app||app.querySelector('.soc-me-sec'))return;
+  const grid=app.querySelector('.me-grid');if(!grid)return;
+  grid.insertAdjacentHTML('beforeend',`
+    <a class="card pad soc-me-sec" href="#/social"><div class="small gold">社交</div><h3 style="font-size:20px;margin:4px 0">私聊与通讯录</h3><p class="small muted">好友、好友申请、二维码、私聊。${pendingInCount()?`<em class="soc-badge">${pendingInCount()} 条待处理</em>`:''}</p></a>
+    <a class="card pad" href="#/social/groups"><div class="small gold">牧区群</div><h3 style="font-size:20px;margin:4px 0">我的牧区群</h3><p class="small muted">已加入 ${allParishGroups().filter(g=>groupStatus(g)==='joined').length} 个 · 群内代祷与活动。</p></a>
+    <a class="card pad" href="#/live"><div class="small gold">直播祷告日</div><h3 style="font-size:20px;margin:4px 0">预约与回放</h3><p class="small muted">已预约 ${Object.values(S.liveRemind||{}).filter(Boolean).length} 场 · 递上的代祷事项。</p></a>`);
+  const sub=app.querySelector('.pray-sub');
+  if(sub&&!sub.querySelector('[data-soc-nav]'))sub.insertAdjacentHTML('beforeend',`<a href="#/social" data-soc-nav>社交</a><a href="#/social/groups" data-soc-nav>牧区群</a>`);
+}
+
+/* ---------- 需求确认清单：追加 q28–q32 ---------- */
+function addConfirmQs(){
+  if(typeof CONFIRM_QS==='undefined')return;
+  SOCIAL_CONFIRM_QS.forEach(x=>{if(!CONFIRM_QS.some(y=>y.id===x.id))CONFIRM_QS.push(x)});
+}
+
+/* ---------- 代祷「仅小组可见」联动牧区群 ---------- */
+function myJoinedGroups(){return allParishGroups().filter(g=>groupStatus(g)==='joined')}
+function reqGroupOf(r){
+  if(!r||r.vis!=='group')return null;
+  ensureSocialState();
+  const gid=S.reqGroup[r.id]||(r.id==='r3'?'g1':null);
+  return gid?groupOf(gid):null;
+}
+let PENDING_GROUP=null;
+function injectPrayerGroup(){
+  const vis=$('#prVis');
+  if(vis&&!$('#prGroupField')){
+    const gs=myJoinedGroups();
+    vis.insertAdjacentHTML('afterend',`<div class="field soc-group-field" id="prGroupField" style="margin-top:10px;display:none"><label>选择牧区群（「仅小组」= 仅这个牧区群的成员可见）</label>
+      <select id="prGroup">${gs.map(g=>`<option value="${g.id}">${g.name}</option>`).join('')}</select>
+      <p class="small muted">没有合适的牧区群？<a class="link" href="#/social/groups">浏览牧区群</a> · <a class="link" href="#/social/groups/create">创建牧区群</a></p></div>`);
+    const upd=()=>{$('#prGroupField').style.display=vis.value==='group'?'':'none'};
+    vis.addEventListener('change',upd);upd();
+    const form=$('#prayForm');
+    if(form)form.addEventListener('submit',()=>{const sel=$('#prGroup');PENDING_GROUP=vis.value==='group'&&sel?sel.value:null},true);
+  }
+  // 详情页：显示属于哪个牧区群
+  const {parts}=parse();
+  if(parts[0]==='prayer'&&parts[1]==='r'){
+    const r=getReq(parts[2]);const g=reqGroupOf(r);
+    const note=$('#app .perm-note');
+    if(g&&note&&!note.querySelector('.soc-glink')){
+      const joined=groupStatus(g)==='joined';
+      note.insertAdjacentHTML('beforeend',` <a class="soc-glink link" href="#/social/group/${g.id}#gpray">所属牧区群：${g.name} →</a>${joined?'':' <span class="small">（您尚未加入该牧区群，正式版将隐藏正文）</span>'}`);
+    }
+  }
+}
+if(typeof pendingForm==='function'){
+  const _pf=pendingForm;
+  pendingForm=function(){const f=_pf();const sel=$('#prGroup');const vis=$('#prVis');f.groupId=vis&&vis.value==='group'&&sel?sel.value:null;return f};
+}
+if(typeof doSubmitPrayer==='function'){
+  const _ds=doSubmitPrayer;
+  doSubmitPrayer=function(tier,form){
+    const before=(S.userReqs||[]).length;
+    const r=_ds(tier,form);
+    try{const arr=S.userReqs||[];if(arr.length>before){const nr=arr[0];const gid=(form&&form.groupId)||PENDING_GROUP;if(nr.vis==='group'&&gid){ensureSocialState();S.reqGroup[nr.id]=gid;save()}}}catch(e){}
+    PENDING_GROUP=null;return r;
+  };
+}
+
+/* ---------- 直播间动态 ---------- */
+function startLiveRoom(){
+  const box=$('#lvDanmaku');if(!box)return;
+  let i=0;
+  const push=()=>{if(!document.body.contains(box))return;spawnDanmaku(LIVE_DANMAKU[i%LIVE_DANMAKU.length]);i++};
+  for(let k=0;k<3;k++)setTimeout(push,k*700);
+  LIVE_TIMERS.push(setInterval(push,2600));
+  LIVE_TIMERS.push(setInterval(()=>{const el=$('#lvOnline');if(!el)return;S.liveOnline=Math.max(900,S.liveOnline+Math.round(Math.random()*14-6));el.textContent=S.liveOnline.toLocaleString()},3000));
+}
+function setSeg(id){
+  ensureLiveState();S.liveSeg=id;save();
+  const s=LIVE_SEGMENTS.find(x=>x.id===id);
+  $$('#lvSegbar button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+  const sub=$('#lvSubtitle');if(sub)sub.innerHTML=`<span class="lv-sub-ref">${s.verse.ref}</span><span>${s.verse.text}</span>`;
+  const d=$('#lvSegDesc');if(d)d.textContent=`${s.min} · ${s.leader}`;
+}
+
+/* ---------- 交互 ---------- */
+function bindSocial(){
+  addNavEntries();addConfirmQs();
+  const {parts}=parse();const a=parts[0];
+  if(a===undefined)homeEntries();
+  if(a==='me'&&!parts[1])meEntries();
+  ensureLiveState();ensureSocialState();
+
+  $$('[data-lv]').forEach(b=>b.onclick=e=>{
+    const k=b.dataset.lv;
+    if(k==='remind'){e.preventDefault();const id=b.dataset.id;S.liveRemind[id]=!S.liveRemind[id];save();toast(S.liveRemind[id]?'已预约提醒：开播前 15 分钟通知您（演示）':'已取消预约提醒');routeKeep()}
+    else if(k==='go-room'){location.hash='#/live/room'}
+    else if(k==='seg'){setSeg(b.dataset.id)}
+    else if(k==='amen'){S.liveAmens++;save();const n=$('#lvAmenN');if(n)n.textContent=S.liveAmens;spawnDanmaku({who:'示例 · 您（平信徒）',text:'阿们',type:'amen',mine:1});floatAmen(b)}
+    else if(k==='submit'){openLiveSubmit()}
+    else if(k==='close'){closeModal()}
+    else if(k==='submit-ok'){const tx=($('#lvReqTx')||{}).value?.trim();if(!tx)return toast('请写下代祷事项');const anon=$('#lvReqAnon')&&$('#lvReqAnon').checked;const who=anon?'一位匿名肢体':'示例 · 您（平信徒）';S.liveReqs.unshift({id:'ulr-'+Date.now(),text:tx,time:'刚刚',status:'已递交，等待主领整理',amens:0});save();closeModal();spawnDanmaku({who,text:tx,type:'req',mine:1});toast('代祷事项已递上，会在「代祷」段落由主领带领祷告（演示）')}
+    else if(k==='tip'){openModal(`<div class="box confirm-box lv-modal"><div class="small gold">待确认 ${asked('q30')}</div><h3>直播打赏 {CV}</h3><p>是否允许在直播间打赏链上{CV}，还没有决定。为避免被理解为「为钱祷告」，演示中不提供打赏功能。</p><div class="offer-btns" style="justify-content:center;margin-top:14px"><button class="btn ghost sm" data-lv="close">知道了</button><a class="btn gold sm" href="#/prayer/confirm?qid=q30" data-lv="close">去需求确认清单</a></div></div>`)}
+  });
+  const lf=$('#lvForm');if(lf)lf.onsubmit=e=>{e.preventDefault();const inp=$('#lvInput');const tx=inp.value.trim();if(!tx)return;const amen=/阿们|阿门|amen/i.test(tx);spawnDanmaku({who:'示例 · 您（平信徒）',text:tx,type:amen?'amen':'chat',mine:1});inp.value=''};
+
+  $$('[data-so]').forEach(b=>b.onclick=e=>{
+    const k=b.dataset.so;
+    if(k==='close'){closeModal()}
+    else if(k==='add'){e.preventDefault();openPhraseSheet(b.dataset.uid)}
+    else if(k==='send-req'){const sel=$('input[name=socPhrase]:checked');if(!sel){const h=$('#socPhraseHint');if(h){h.textContent='请选一条附言';h.style.color='#8A4A2A'}return}
+      S.socUserOut??=[];const uid=b.dataset.uid;if(!outPendingFor(uid))S.socUserOut.unshift({id:'uo-'+Date.now(),uid,phrase:+sel.value,time:'刚刚',status:'pending'});save();closeModal();toast('已发送，等待对方通过。');routeKeep()}
+    else if(k==='accept'){const r=reqInList().find(x=>x.id===b.dataset.id);S.socReqIn[b.dataset.id]='accepted';if(r)S.socFriends[r.uid]=1;save();toast('已通过，你们已成为好友，可以私聊了');routeKeep()}
+    else if(k==='reject'){S.socReqIn[b.dataset.id]='rejected';save();toast('已拒绝');routeKeep()}
+    else if(k==='withdraw'){const id=b.dataset.id;if((S.socUserOut||[]).some(x=>x.id===id))S.socUserOut=S.socUserOut.filter(x=>x.id!==id);else S.socReqOut[id]='withdrawn';save();toast('已撤回申请');routeKeep()}
+    else if(k==='copyid'){navigator.clipboard&&navigator.clipboard.writeText(SOC_ME.uid).catch(()=>{});toast('已复制')}
+    else if(k==='tryid'){location.hash='#/social/add?id='+b.dataset.id}
+    else if(k==='scan-ok'){const p=socPerson(b.dataset.uid);const box=$('#socScanRes');if(box){box.innerHTML=T(`<div style="margin-top:14px">${personResultCard(p,'扫码')}</div>`);bindSocial()}}
+    else if(k==='scan-bad'){const box=$('#socScanRes');if(box)box.innerHTML='<p class="perm-note" style="margin-top:14px">这个二维码或名片已失效</p>'}
+    else if(k==='resetqr'){S.socQrVer++;save();toast('已换成新的二维码。旧码已失效。');routeKeep()}
+    else if(k==='quick'){pushChat(b.dataset.tid,{who:'me',text:b.dataset.tx,time:'刚刚'});routeKeep()}
+    else if(k==='quickcard'){pushChat(b.dataset.tid,{who:'me',text:'求主赐下家人身体的康复与平安（示例）',time:'刚刚',card:1});routeKeep()}
+    else if(k==='g-join'){S.socGroups[b.dataset.id]='pending';save();toast('申请已提交，等待牧者或管理员审核（演示）');routeKeep()}
+    else if(k==='g-withdraw'){S.socGroups[b.dataset.id]='none';save();toast('已撤回申请');routeKeep()}
+  });
+  $$('[data-so="priv"]').forEach(c=>c.onchange=()=>{S.socPrivacy[c.dataset.k]=c.checked?1:0;save();toast('已保存')});
+
+  const sf=$('#socSearchForm');if(sf)sf.onsubmit=e=>{e.preventDefault();location.hash='#/social/add?id='+encodeURIComponent($('#socSearchId').value.trim())};
+  const gs=$('#socGroupSearch');if(gs)gs.onsubmit=e=>{e.preventDefault();location.hash='#/social/groups?kw='+encodeURIComponent($('#socGroupKw').value.trim())};
+  const cf=$('#socChatForm');if(cf)cf.onsubmit=e=>{e.preventDefault();const inp=$('#socChatIn');const tx=inp.value.trim();if(!tx)return;pushChat(cf.dataset.tid,{who:'me',text:tx,time:'刚刚'});routeKeep()};
+  const gf=$('#socGChatForm');if(gf)gf.onsubmit=e=>{e.preventDefault();const inp=$('#socGChatIn');const tx=inp.value.trim();if(!tx)return;(S.socGChat[gf.dataset.id]??=[]).push({who:'me',text:tx,time:'刚刚'});save();routeKeep()};
+  const gp=$('#socGPrayForm');if(gp)gp.onsubmit=e=>{e.preventDefault();const inp=$('#socGPrayTx');const tx=inp.value.trim();if(!tx)return toast('请写下代祷事项');(S.socGPray[gp.dataset.id]??=[]).unshift({id:'ugp-'+Date.now(),title:tx,from:'示例 · 您（平信徒）',prayed:0});save();toast('已发布到本群，仅本群成员可见（演示）');routeKeep()};
+  const cr=$('#socCreateForm');if(cr)cr.onsubmit=e=>{e.preventDefault();
+    const name=$('#gcName').value.trim(),intro=$('#gcIntro').value.trim(),rules=$('#gcRules').value.trim();
+    if(!name)return toast('请填写名称');if(!intro)return toast('请填写简介');if(!rules)return toast('请填写规则');if(!$('#gcPledge').checked)return toast('请先勾选承诺');
+    const tones=[['#2E473B','#557A63'],['#4A3525','#7A5A3E'],['#2C4A5E','#4F7A92'],['#5A4A6A','#80709A']];
+    const ti=+(($('input[name=gcTone]:checked')||{}).value||0);
+    const id='gc-'+Date.now();
+    S.socCreated.unshift({id,name:name.startsWith('示例')?name:'示例 · '+name,city:$('#gcCity').value,members:1,owner:'示例 · 平信徒（我）',admins:[],threshold:$('#gcTh').value,status:'joined',hot:0,intro,rules,tone:tones[ti],mineCreated:1,applyPending:1,created:Date.now()});
+    save();toast('已提交，等待平台审核（演示）');location.hash='#/social/group/'+id};
+  const body=$('#socChatBody');if(body)body.scrollTop=body.scrollHeight;
+}
+function pushChat(tid,m){ensureSocialState();(S.socMsgs[tid]??=[]).push(m);save()}
+function routeKeep(){const {parts,q}=parse();q.keep=1;const h='#/'+parts.join('/')+'?'+new URLSearchParams(q);if(location.hash===h)route();else location.hash=h}
+function floatAmen(btn){const el=document.createElement('span');el.className='lv-float';el.textContent='阿们';btn.appendChild(el);setTimeout(()=>el.remove(),1200)}
+
+addConfirmQs();
+})();
 </script>
 </body></html>

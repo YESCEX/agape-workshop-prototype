@@ -1462,6 +1462,15 @@ body.m-app.immerse{background:#141B2E}
 body.m-app .immerse-wrap{min-height:calc(100dvh - var(--m-top) - var(--sat));padding:16px 16px calc(var(--m-tab) + var(--sab) + 24px)}
 body.m-app.m-immersive .immerse-wrap{padding-bottom:calc(var(--sab) + 24px)}
 
+/* ---------- 触控尺寸补强：常用小控件 ≥ 44px ---------- */
+body.m-app .pray-sub a,body.m-app .soc-sub a{min-height:44px;padding:8px 16px}
+body.m-app .btn.sm{min-height:44px}
+body.m-app .ask-dot{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px}
+body.m-app .lv-back,body.m-app .bb-back{display:inline-flex;align-items:center;min-height:44px}
+body.m-app .bb-chip{min-height:40px}
+body.m-app .text-link{display:inline-flex;align-items:center;min-height:36px;padding:4px 6px}
+body.m-app .guide .gh button{min-width:44px;min-height:44px;display:inline-grid;place-items:center}
+
 /* ===== 手机版圣经翻页书 ===== */
 body.m-book{padding:0;overflow:hidden;background:#07090F}
 body.m-book .m-top,body.m-book .m-tab,body.m-book .guide-fab{display:none!important}

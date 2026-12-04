@@ -1942,6 +1942,92 @@ body.sec-me{--paper:#F8F3E8;--paper2:#F1E9D8}
 
 .ecc-dl dd .ecc-amt{flex-wrap:nowrap;white-space:nowrap}
 .ecc-dl dd{max-width:62%;overflow:hidden}
+
+/* ===== App v5（t25u）===== */
+.earn-card,.earn-entry-card{display:flex;align-items:flex-start;gap:12px;padding:14px 14px;margin:0 0 10px;border-radius:16px;background:#FFFBF4;border:1px solid rgba(194,160,78,.28);color:inherit;text-decoration:none}
+.earn-entry-card{align-items:center;margin:12px 16px 4px}
+.earn-entry-card>div{flex:1;min-width:0}
+.earn-entry-card b{display:block;font-size:15px}
+.earn-entry-card small{display:block;margin-top:3px;color:#6A5A42;font-size:12px;line-height:1.4}
+.earn-n{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#9B1B30,#7A1526);color:#FBEEDA;font-size:13px;font-weight:700}
+.earn-b{flex:1;min-width:0}
+.earn-b b{display:block;font-size:15px}
+.earn-b p{margin:4px 0 0;font-size:13px;color:#6A5A42;line-height:1.5}
+.earn-ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:#6A5A42;line-height:1.55}
+.pending-tag{display:inline-block;margin:8px 0 0;padding:2px 8px;border-radius:999px;background:rgba(79,98,55,.12);color:#4F6237;font-size:11px}
+.earn-line{margin:0 16px 12px;padding:6px 10px;border-radius:10px;background:rgba(194,160,78,.14);color:#6A4E1F;font-size:12px;display:flex;align-items:center;gap:6px}
+.wcard .earn-line{margin:0 12px 12px}
+.grace-pending,.grace-pending-mini{margin-top:6px;font-size:12px;color:#4F6237}
+.sag-price{display:flex;align-items:center;gap:8px;margin-top:8px}
+.sag-price b{font-size:22px;color:#6A4E1F}
+.sag-price small{display:block;font-size:11.5px;color:#7A6A52;font-weight:400}
+.v5-me-links{margin:8px 0 0}
+.ms-link{display:flex;align-items:center;gap:10px;margin:0 16px 8px;padding:12px 14px;border-radius:14px;background:#FFFBF4;border:1px solid rgba(194,160,78,.22);color:inherit;text-decoration:none;font-size:14px}
+.ms-link span{flex:1}
+.ms-link b{font-weight:600;color:#6A4E1F;font-size:13px}
+
+/* map connection lines — override v3 hiding of map svg */
+.v5-map{background:radial-gradient(120% 90% at 50% 18%,#E8D9B4,#3A2A16)}
+.v5-map svg.map-lines{position:absolute;inset:0;width:100%;height:100%;opacity:1!important;pointer-events:none;z-index:1;display:block}
+.v5-map .map-pin{z-index:2}
+.map-arc{stroke-dasharray:6 8;stroke-linecap:round;animation:mapDash 8s linear infinite}
+@keyframes mapDash{to{stroke-dashoffset:-140}}
+@media (prefers-reduced-motion:reduce){
+  .map-arc{animation:none;stroke-dasharray:none}
+}
+
+.parish-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 16px 8px;padding:10px 6px;border-radius:16px;background:#F8EFEA;border:1px solid rgba(142,74,69,.16)}
+.parish-stats div{text-align:center}
+.parish-stats b{display:block;font-size:16px;color:#8E4A45;font-family:var(--serif),serif}
+.parish-stats span{font-size:10.5px;color:#7A5A52;line-height:1.3}
+.parish-lead-row{display:flex;gap:12px;overflow-x:auto;padding:0 16px 8px;-webkit-overflow-scrolling:touch}
+.pl-i{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;text-decoration:none;color:inherit;font-size:11px}
+.nav-btn{display:flex;flex-direction:column;gap:2px;margin:0 16px 10px;padding:10px 14px;border-radius:14px;background:#FFFBF4;border:1px solid rgba(142,74,69,.2);color:#8E4A45;text-decoration:none;font-weight:600}
+.nav-btn small{font-weight:400;color:#7A5A52;font-size:11.5px}
+.media-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.media-tile{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:0;padding:0;background:#2A1B10}
+.media-tile.video{aspect-ratio:16/10}
+.play-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(42,27,16,.62);color:#F6E3AE;z-index:2}
+.mt-cap{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 8px;background:linear-gradient(transparent,rgba(28,20,13,.78));color:#F6EEDC;font-size:11px;z-index:2;text-align:left}
+.media-full{min-height:240px;border-radius:16px;overflow:hidden}
+.group-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(142,74,69,.12)}
+.gr-b{flex:1}
+.gr-b b{display:block}
+.gr-b small{color:#7A5A52}
+.steps-line{display:flex;align-items:center;gap:6px;margin:0 0 16px;font-size:12px;color:#8A7A62}
+.steps-line span.on{color:#8E4A45;font-weight:650}
+.steps-line i{flex:1;height:1px;background:rgba(142,74,69,.28)}
+
+/* shop */
+.cat-scroll{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-scroll .chip{flex:0 0 auto;padding:7px 12px;border-radius:999px;border:1px solid rgba(79,98,55,.28);background:#F1F4E9;color:#4F6237;font-size:13px}
+.cat-scroll .chip.on{background:#4F6237;color:#F6F0E4;border-color:#4F6237}
+.cat-pill{display:inline-block;margin:8px 0 4px;padding:2px 8px;border-radius:999px;background:rgba(79,98,55,.12);color:#4F6237;font-size:11px}
+.pd-gallery{position:relative}
+.pd-thumbs{display:flex;gap:8px;padding:8px 16px 0;overflow-x:auto}
+.pd-th{width:56px;height:56px;border-radius:10px;overflow:hidden;padding:0;border:2px solid transparent;background:#2A1B10;flex:0 0 auto}
+.pd-th.on{border-color:#C2A04E}
+.shop-badge{position:absolute;left:14px;bottom:16px;z-index:2;padding:3px 8px;border-radius:999px;background:rgba(42,27,16,.55);color:#F6EEDC;font-size:11px}
+.prod-org-link{display:block;font-size:13px;color:#4F6237;text-decoration:none;margin-bottom:4px}
+.org-hero{position:relative;height:180px;overflow:hidden}
+
+/* chat translate / media / voice */
+.tr-btn{display:inline-block;margin:4px 0 0;padding:0;border:0;background:none;color:#8A6422;font-size:11px;text-decoration:underline;cursor:pointer}
+.tr-box{margin-top:4px;padding:8px 10px;border-radius:10px;background:rgba(194,160,78,.12);font-size:13px;color:#4A3A28;line-height:1.45}
+.tr-box small{display:block;color:#8A7A62;font-size:10px;margin-bottom:2px}
+.tr-box p{margin:0}
+.msg-media{max-width:220px;border-radius:14px;overflow:hidden;position:relative;background:#2A1B10}
+.msg-media img{display:block;width:100%;height:auto}
+.msg-media.video .play-badge{width:36px;height:36px}
+.voice-hud{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:40;padding:14px 18px;border-radius:18px;background:rgba(42,27,16,.92);color:#F6E3AE;text-align:center;min-width:180px}
+.vh-wave{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:28px;margin-bottom:6px}
+.vh-wave i{width:3px;background:#E6C478;border-radius:2px;height:8px;animation:vh 1s ease-in-out infinite}
+.vh-wave i:nth-child(odd){animation-delay:.15s}
+.vh-wave i:nth-child(3n){animation-delay:.3s;height:16px}
+@keyframes vh{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1.4)}}
+@media (prefers-reduced-motion:reduce){.vh-wave i{animation:none}}
+.ci-btn.rec{background:#9B1B30;color:#FBEEDA}
 </style></head>
 <body class="a-app">
 <div id="stage"></div>
@@ -4074,10 +4160,10 @@ const APP_RATES={
 const VND_PER_USD=25500;
 /* 代祷墙发布规则（Eddie t17u 已确定，取代旧 A/B/C 方案） */
 const WALL_TIERS=[
-  {id:'free', cost:0,   cap:7,    name:'免费发布',   note:'每 7 天可免费发布一次'},
-  {id:'vc1',  cost:1,   cap:7,    name:'1圣爱果',      note:'不受时间限制'},
-  {id:'vc10', cost:10,  cap:21,   name:'10圣爱果',     note:'不受时间限制'},
-  {id:'vc100',cost:100, cap:null, name:'100圣爱果',    note:'不受时间限制 · 不限人数'},
+  {id:'free', cost:0,   cap:7,    earn:0,   earnCap:null, name:'免费发布',   note:'每 7 天可免费发布一次'},
+  {id:'vc1',  cost:1,   cap:7,    earn:0.5, earnCap:null, name:'1圣爱果',      note:'不受时间限制 · 代祷者各得 0.5 恩典'},
+  {id:'vc10', cost:10,  cap:21,   earn:1.5, earnCap:null, name:'10圣爱果',     note:'不受时间限制 · 代祷者各得 1.5 恩典'},
+  {id:'vc100',cost:100, cap:null, earn:5,   earnCap:81,   name:'100圣爱果',    note:'不受时间限制 · 不限人数，前 81 名代祷者各得 5 恩典'},
 ];
 const WALL_TIER=id=>WALL_TIERS.find(t=>t.id===id)||WALL_TIERS[0];
 const FREE_GAP_MS=7*24*60*60*1000;
@@ -4115,7 +4201,7 @@ navbar=function(o={}){
 /* ===== App v3（t18u）：示例图片。所有示例图由 AI 生成，统一暖色、自然光、摄影 / 绘画风格；人物均为通用示意形象，不代表真实员工。
    文件随构建复制到 output/img/*.webp，按需懒加载。 ===== */
 const IMG_KEYS=new Set(['pers-shepherd','bible-book','stained-dove','cross-sage','parish-church','jesus-blessing','dove-gold','jesus-come','cross-glow','chapel-quiet','artisan-cl','artisan-kho','artisan-mai','artisan-ro','artisan-ttx','av-ai','av-chen','av-he','av-lin','av-lin2','av-liu','av-me','av-nguyen','av-support','av-wang','av-xu','av-zhao','av-zhou','bible-creation','bible-epistle','bible-gospel','bible-psalm','course-c1','course-c2','course-c3','course-c4','fixed-hero','food-hero','grp-g1','grp-g2','lib-l1','lib-l2','lib-l3','lib-l4','lib-l5','live-hero','map-world','org-cl','org-kho','org-mai','org-ro','org-ttx','parish-p1','parish-p2','parish-p3','parish-p4','parish-p5','parish-p6','pers-hero','prod-kho','prod-kho4','prod-kho5','prod-mai1','prod-mai2','prod-mai3','prod-mai4','prod-p1','prod-p10','prod-p11','prod-p12','prod-p2','prod-p3','prod-p4','prod-p5','prod-p6','prod-p7','prod-p8','prod-p9','prod-ro1','prod-ro2','prod-ro3','prod-ro4','prod-ro5','prod-ttx1','prod-ttx2','prod-ttx3','prod-ttx4','prod-ttx5','prod-ttx6','prod-ttx7','prod-ttx8','prod-ttx9','rp-rp1','rp-rp2','rp-rp3','rp-rp4','sp-m1','sp-m2','sp-m3','sp-m4','sp-m5','sp-m6','vault-1','vault-2','vault-3','vault-4','vault-5']);
-const IMG_ALIAS={'prod-kho1':'prod-kho','prod-kho2':'prod-kho','prod-kho3':'prod-kho','grp-p1':'parish-p1','grp-p2':'parish-p2','grp-p3':'parish-p3','grp-p4':'parish-p4','grp-p5':'parish-p5','grp-p6':'parish-p6'};
+const IMG_ALIAS={'gal-p1a':'parish-p1','gal-p1b':'parish-church','gal-p1c':'chapel-quiet','gal-p1d':'cross-sage','gal-p1e':'pers-shepherd','gal-p2a':'parish-p2','gal-p2b':'chapel-quiet','gal-p2c':'cross-glow','gal-p3a':'parish-p3','gal-p3b':'stained-dove','gal-p3c':'bible-book','gal-p4a':'parish-p4','gal-p4b':'artisan-kho','gal-p4c':'prod-kho','gal-p5a':'parish-p5','gal-p5b':'cross-sage','gal-p6a':'parish-p6','gal-p6b':'dove-gold','vid-p1a':'live-hero','vid-p1b':'food-hero','vid-p2a':'pers-shepherd','vid-p3a':'bible-gospel','vid-p4a':'artisan-kho','prod-kho1':'prod-kho','prod-kho2':'prod-kho','prod-kho3':'prod-kho','grp-p1':'parish-p1','grp-p2':'parish-p2','grp-p3':'parish-p3','grp-p4':'parish-p4','grp-p5':'parish-p5','grp-p6':'parish-p6'};
 function imgKey(k){k=IMG_ALIAS[k]||k;return IMG_KEYS.has(k)?k:null}
 function imgUrl(k){k=imgKey(k);return k?`img/${k}.webp`:''}
 /* 作为背景层的图片（放在元素内容之前），带一层暖色暗角保证文字可读 */
@@ -7085,6 +7171,918 @@ function bindVcCenter(sc){
   const auxAddr=$('#eccAuxAddr',sc);if(auxAddr)auxAddr.addEventListener('input',()=>eccAuxQuote(sc));
 }
 
+/* ===== App v5：七种语言（与 WoahFun 相同：zh / zh_TW / vi / en / ko / ja / th） ===== */
+const LANGS7=[
+  {id:'zh',name:'简体中文',bcp:'zh-CN'},
+  {id:'zh_TW',name:'繁體中文',bcp:'zh-TW'},
+  {id:'vi',name:'Tiếng Việt',bcp:'vi-VN'},
+  {id:'en',name:'English',bcp:'en-US'},
+  {id:'ko',name:'한국어',bcp:'ko-KR'},
+  {id:'ja',name:'日本語',bcp:'ja-JP'},
+  {id:'th',name:'ไทย',bcp:'th-TH'},
+];
+function normLang(v){
+  if(!v)return 'zh';
+  const s=String(v).replace('-','_');
+  if(s==='zh_tw'||s==='zh_HK'||s==='zh_MO'||s==='zh_Hant')return 'zh_TW';
+  if(LANGS7.some(x=>x.id===s))return s;
+  const low=s.toLowerCase();
+  const hit=LANGS7.find(x=>x.id.toLowerCase()===low||x.bcp.toLowerCase()===String(v).toLowerCase());
+  return hit?hit.id:'zh';
+}
+const I18N={};
+
+/* terms keys used by tab bar / navbar */
+I18N.zh={
+  terms:{fellowship:'团契',parish:'牧区',food:'灵粮',giving:'奉献',mall:'恩典市集',me:'我的',wall:'代祷墙',personal:'个人祷告',pastor:'牧师',certifiedPastor:'认证牧师',partnerOrg:'同工机构',sagCenter:'圣爱果 · 恩典中心',partner:'同工伙伴'},
+  'common.back':'返回','common.save':'保存','common.cancel':'取消','common.confirm':'确认','common.demo':'演示','common.more':'更多','common.search':'搜索',
+  'grace.title':'获得恩典','grace.sub':'以下是目前已经确定的得恩典方式。恩典为待释放圣爱果，暂不可兑现、不可转让。',
+  'grace.1.t':'每日个人祷告','grace.1.d':'每天完成一次个人祷告，得 1 恩典。同一天重复完成不重复计算。',
+  'grace.2.t':'为付费代祷祷告','grace.2.d':'用圣爱果发布的代祷，完成代祷的肢体可得恩典（感谢与记念）。',
+  'grace.2.a':'1 圣爱果帖：每位代祷者得 0.5 恩典（最多 7 人）。','grace.2.b':'10 圣爱果帖：每位代祷者得 1.5 恩典（最多 21 人）。','grace.2.c':'100 圣爱果帖：不限人数代祷，前 81 名各得 5 恩典。',
+  'grace.3.t':'消费得恩典','grace.3.d':'在恩典市集购买同工机构的产品，可获恩典。比例待定。',
+  'grace.4.t':'奉献得恩典','grace.4.d':'专项奉献与固定奉献可获恩典。比例待定。',
+  'grace.pending':'比例待定','grace.ref':'演示参考，比例待定',
+  'pray.earn':'代祷可得 {n} 恩典','pray.earn100':'不限人数 · 前 81 名代祷者各得 5 恩典','pray.got':'+{n} 恩典（感谢与记念）',
+  'parish.discover':'发现牧区','parish.mine':'我的牧区','parish.list':'列表','parish.map':'地图','parish.apply':'申请开设牧区',
+  'parish.home':'牧区主页','parish.pastors':'牧师与管理者','parish.groups':'小组','parish.members':'成员','parish.stats':'牧区足迹',
+  'parish.giving':'累计奉献','parish.prayers':'代祷次数','parish.shops':'同工店铺','parish.events':'活动场次','parish.nav':'导航前往','parish.media':'图片 / 视频资料库',
+  'parish.photos':'图片','parish.videos':'视频','parish.schedule':'聚会安排','parish.leader':'组长','parish.applyLeader':'申请担任组长',
+  'parish.leaderQueue':'组长申请审核','parish.cert':'牧师认证','parish.certApply':'申请牧师认证','parish.multiPastor':'本牧区有多位认证牧师',
+  'shop.cats':'产品分类','shop.all':'全部','shop.story':'机构故事与影响','shop.impact':'影响力','shop.specs':'商品说明','shop.maker':'工匠与产地',
+  'shop.priceSag':'圣爱果价','shop.add':'加入购物车','shop.buy':'立即购买','shop.cart':'购物车',
+  'cat.craft':'手作工艺','cat.coffee':'咖啡茶饮','cat.textile':'布艺服饰','cat.home':'家居装饰','cat.gift':'圣物礼品','cat.food':'食品','cat.book':'书籍乐器',
+  'chat.translate':'翻译','chat.hideTr':'收起译文','chat.trDemo':'（演示翻译）','chat.hold':'按住说话','chat.release':'松开发送','chat.photo':'图片','chat.video':'视频',
+  'me.lang':'语言','me.earnEntry':'获得恩典',
+  'map.hint':'点标记进入牧区 · 金线为牧区之间的守望连结（示意）',
+};
+I18N.zh_TW={
+  terms:{fellowship:'團契',parish:'牧區',food:'靈糧',giving:'奉獻',mall:'恩典市集',me:'我的',wall:'代禱牆',personal:'個人禱告',pastor:'牧師',certifiedPastor:'認證牧師',partnerOrg:'同工機構',sagCenter:'聖愛果 · 恩典中心',partner:'同工夥伴'},
+  'common.back':'返回','common.save':'儲存','common.cancel':'取消','common.confirm':'確認','common.demo':'演示','common.more':'更多','common.search':'搜尋',
+  'grace.title':'獲得恩典','grace.sub':'以下是目前已經確定的得恩典方式。恩典為待釋放聖愛果，暫不可兌現、不可轉讓。',
+  'grace.1.t':'每日個人禱告','grace.1.d':'每天完成一次個人禱告，得 1 恩典。同一天重複完成不重複計算。',
+  'grace.2.t':'為付費代禱禱告','grace.2.d':'用聖愛果發布的代禱，完成代禱的肢體可得恩典（感謝與記念）。',
+  'grace.2.a':'1 聖愛果帖：每位代禱者得 0.5 恩典（最多 7 人）。','grace.2.b':'10 聖愛果帖：每位代禱者得 1.5 恩典（最多 21 人）。','grace.2.c':'100 聖愛果帖：不限人數代禱，前 81 名各得 5 恩典。',
+  'grace.3.t':'消費得恩典','grace.3.d':'在恩典市集購買同工機構的產品，可獲恩典。比例待定。',
+  'grace.4.t':'奉獻得恩典','grace.4.d':'專項奉獻與固定奉獻可獲恩典。比例待定。',
+  'grace.pending':'比例待定','grace.ref':'演示參考，比例待定',
+  'pray.earn':'代禱可得 {n} 恩典','pray.earn100':'不限人數 · 前 81 名代禱者各得 5 恩典','pray.got':'+{n} 恩典（感謝與記念）',
+  'parish.discover':'發現牧區','parish.mine':'我的牧區','parish.list':'列表','parish.map':'地圖','parish.apply':'申請開設牧區',
+  'parish.home':'牧區主頁','parish.pastors':'牧師與管理者','parish.groups':'小組','parish.members':'成員','parish.stats':'牧區足跡',
+  'parish.giving':'累計奉獻','parish.prayers':'代禱次數','parish.shops':'同工店鋪','parish.events':'活動場次','parish.nav':'導航前往','parish.media':'圖片 / 影片資料庫',
+  'parish.photos':'圖片','parish.videos':'影片','parish.schedule':'聚會安排','parish.leader':'組長','parish.applyLeader':'申請擔任組長',
+  'parish.leaderQueue':'組長申請審核','parish.cert':'牧師認證','parish.certApply':'申請牧師認證','parish.multiPastor':'本牧區有多位認證牧師',
+  'shop.cats':'產品分類','shop.all':'全部','shop.story':'機構故事與影響','shop.impact':'影響力','shop.specs':'商品說明','shop.maker':'工匠與產地',
+  'shop.priceSag':'聖愛果價','shop.add':'加入購物車','shop.buy':'立即購買','shop.cart':'購物車',
+  'cat.craft':'手作工藝','cat.coffee':'咖啡茶飲','cat.textile':'布藝服飾','cat.home':'家居裝飾','cat.gift':'聖物禮品','cat.food':'食品','cat.book':'書籍樂器',
+  'chat.translate':'翻譯','chat.hideTr':'收起譯文','chat.trDemo':'（演示翻譯）','chat.hold':'按住說話','chat.release':'鬆開發送','chat.photo':'圖片','chat.video':'影片',
+  'me.lang':'語言','me.earnEntry':'獲得恩典',
+  'map.hint':'點標記進入牧區 · 金線為牧區之間的守望連結（示意）',
+};
+I18N.en={
+  terms:{fellowship:'Fellowship',parish:'Parish',food:'Daily Bread',giving:'Giving',mall:'Grace Market',me:'Me',wall:'Prayer Wall',personal:'Daily Prayer',pastor:'Pastor',certifiedPastor:'Certified Pastor',partnerOrg:'Partner Workshop',sagCenter:'Agape Fruit · Grace Center',partner:'Ministry Partner'},
+  'common.back':'Back','common.save':'Save','common.cancel':'Cancel','common.confirm':'Confirm','common.demo':'Demo','common.more':'More','common.search':'Search',
+  'grace.title':'How to receive Grace','grace.sub':'These are the confirmed ways to receive Grace. Grace is pending Agape Fruit and is not redeemable or transferable.',
+  'grace.1.t':'Daily personal prayer','grace.1.d':'Complete one personal prayer each day to receive 1 Grace. Repeating the same day does not add more.',
+  'grace.2.t':'Pray for a paid request','grace.2.d':'When you pray for a request posted with Agape Fruit, you may receive Grace as thanksgiving and remembrance.',
+  'grace.2.a':'1 Agape Fruit post: 0.5 Grace each (up to 7 people).','grace.2.b':'10 Agape Fruit post: 1.5 Grace each (up to 21 people).','grace.2.c':'100 Agape Fruit post: unlimited pray-ers; the first 81 each receive 5 Grace.',
+  'grace.3.t':'Purchases','grace.3.d':'Buying from partner workshops in the Grace Market earns Grace. Rate to be confirmed.',
+  'grace.4.t':'Giving','grace.4.d':'Special and regular giving earn Grace. Rate to be confirmed.',
+  'grace.pending':'Rate to be confirmed','grace.ref':'Demo only, rate to be confirmed',
+  'pray.earn':'Praying earns {n} Grace','pray.earn100':'Unlimited pray-ers · first 81 each receive 5 Grace','pray.got':'+{n} Grace (thanksgiving)',
+  'parish.discover':'Discover','parish.mine':'My parishes','parish.list':'List','parish.map':'Map','parish.apply':'Apply to open a parish',
+  'parish.home':'Parish page','parish.pastors':'Pastors & leaders','parish.groups':'Groups','parish.members':'Members','parish.stats':'Parish footprint',
+  'parish.giving':'Giving received','parish.prayers':'Prayers','parish.shops':'Partner shops','parish.events':'Events','parish.nav':'Directions','parish.media':'Photo & video library',
+  'parish.photos':'Photos','parish.videos':'Videos','parish.schedule':'Gatherings','parish.leader':'Group leader','parish.applyLeader':'Apply to be a group leader',
+  'parish.leaderQueue':'Group-leader applications','parish.cert':'Pastor certification','parish.certApply':'Apply for pastor certification','parish.multiPastor':'This parish has more than one certified pastor',
+  'shop.cats':'Categories','shop.all':'All','shop.story':'Story and impact','shop.impact':'Impact','shop.specs':'Details','shop.maker':'Maker and origin',
+  'shop.priceSag':'Price in Agape Fruit','shop.add':'Add to cart','shop.buy':'Buy now','shop.cart':'Cart',
+  'cat.craft':'Handicrafts','cat.coffee':'Coffee & tea','cat.textile':'Textiles','cat.home':'Home','cat.gift':'Gifts','cat.food':'Food','cat.book':'Books & music',
+  'chat.translate':'Translate','chat.hideTr':'Hide translation','chat.trDemo':'(demo translation)','chat.hold':'Hold to talk','chat.release':'Release to send','chat.photo':'Photo','chat.video':'Video',
+  'me.lang':'Language','me.earnEntry':'How to receive Grace',
+  'map.hint':'Tap a pin to open a parish · Gold lines show fellowship between parishes (illustration)',
+};
+I18N.vi={
+  terms:{fellowship:'Tương giao',parish:'Giáo khu',food:'Lương thực',giving:'Dâng hiến',mall:'Chợ Ân điển',me:'Tôi',wall:'Tường cầu thay',personal:'Cầu nguyện mỗi ngày',pastor:'Mục sư',certifiedPastor:'Mục sư được công nhận',partnerOrg:'Cơ quan đồng công',sagCenter:'Trái Thánh Ái · Trung tâm Ân điển',partner:'Đồng công'},
+  'common.back':'Trở lại','common.save':'Lưu','common.cancel':'Hủy','common.confirm':'Xác nhận','common.demo':'Bản xem','common.more':'Thêm','common.search':'Tìm',
+  'grace.title':'Nhận Ân điển','grace.sub':'Đây là các cách đã xác định để nhận Ân điển. Ân điển là Thánh Ái quả chờ giải phóng, chưa đổi được và không chuyển nhượng.',
+  'grace.1.t':'Cầu nguyện cá nhân mỗi ngày','grace.1.d':'Hoàn thành một lần cầu nguyện cá nhân mỗi ngày để nhận 1 Ân điển. Làm lại trong cùng ngày không tính thêm.',
+  'grace.2.t':'Cầu thay cho bài đăng trả phí','grace.2.d':'Khi bạn cầu thay cho yêu cầu đăng bằng Thánh Ái quả, bạn có thể nhận Ân điển như lời cảm tạ.',
+  'grace.2.a':'Bài 1 Thánh Ái quả: mỗi người 0,5 Ân điển (tối đa 7 người).','grace.2.b':'Bài 10 Thánh Ái quả: mỗi người 1,5 Ân điển (tối đa 21 người).','grace.2.c':'Bài 100 Thánh Ái quả: không giới hạn người cầu; 81 người đầu mỗi người nhận 5 Ân điển.',
+  'grace.3.t':'Mua sắm','grace.3.d':'Mua sản phẩm của cơ quan đồng công tại Chợ Ân điển sẽ nhận Ân điển. Tỷ lệ chưa xác định.',
+  'grace.4.t':'Dâng hiến','grace.4.d':'Dâng đặc biệt và dâng thường xuyên nhận Ân điển. Tỷ lệ chưa xác định.',
+  'grace.pending':'Tỷ lệ chưa xác định','grace.ref':'Chỉ để minh họa, tỷ lệ chưa xác định',
+  'pray.earn':'Cầu thay nhận {n} Ân điển','pray.earn100':'Không giới hạn người · 81 người đầu mỗi người 5 Ân điển','pray.got':'+{n} Ân điển (cảm tạ)',
+  'parish.discover':'Khám phá','parish.mine':'Giáo khu của tôi','parish.list':'Danh sách','parish.map':'Bản đồ','parish.apply':'Xin mở giáo khu',
+  'parish.home':'Trang giáo khu','parish.pastors':'Mục sư và quản trị','parish.groups':'Nhóm','parish.members':'Thành viên','parish.stats':'Dấu ấn giáo khu',
+  'parish.giving':'Tổng dâng hiến','parish.prayers':'Lần cầu thay','parish.shops':'Cửa hàng đồng công','parish.events':'Sự kiện','parish.nav':'Chỉ đường','parish.media':'Thư viện ảnh / video',
+  'parish.photos':'Ảnh','parish.videos':'Video','parish.schedule':'Lịch nhóm','parish.leader':'Trưởng nhóm','parish.applyLeader':'Xin làm trưởng nhóm',
+  'parish.leaderQueue':'Duyệt đơn trưởng nhóm','parish.cert':'Công nhận mục sư','parish.certApply':'Nộp đơn công nhận mục sư','parish.multiPastor':'Giáo khu này có nhiều mục sư được công nhận',
+  'shop.cats':'Danh mục','shop.all':'Tất cả','shop.story':'Câu chuyện và tác động','shop.impact':'Tác động','shop.specs':'Chi tiết','shop.maker':'Nghệ nhân và nguồn gốc',
+  'shop.priceSag':'Giá Thánh Ái quả','shop.add':'Thêm vào giỏ','shop.buy':'Mua ngay','shop.cart':'Giỏ hàng',
+  'cat.craft':'Thủ công','cat.coffee':'Cà phê & trà','cat.textile':'Vải vóc','cat.home':'Đồ gia dụng','cat.gift':'Quà tặng','cat.food':'Thực phẩm','cat.book':'Sách & nhạc',
+  'chat.translate':'Dịch','chat.hideTr':'Ẩn bản dịch','chat.trDemo':'(bản dịch minh họa)','chat.hold':'Giữ để nói','chat.release':'Thả để gửi','chat.photo':'Ảnh','chat.video':'Video',
+  'me.lang':'Ngôn ngữ','me.earnEntry':'Nhận Ân điển',
+  'map.hint':'Chạm ghim để mở giáo khu · Đường vàng là mối liên kết (minh họa)',
+};
+I18N.ko={
+  terms:{fellowship:'교제',parish:'목구',food:'양식',giving:'헌금',mall:'은혜 장터',me:'나',wall:'중보 게시판',personal:'개인 기도',pastor:'목사',certifiedPastor:'인증 목사',partnerOrg:'동역 기관',sagCenter:'성애과 · 은혜 센터',partner:'동역 파트너'},
+  'common.back':'뒤로','common.save':'저장','common.cancel':'취소','common.confirm':'확인','common.demo':'데모','common.more':'더보기','common.search':'검색',
+  'grace.title':'은혜 받는 방법','grace.sub':'현재 확정된 은혜 적립 방식입니다. 은혜는 아직 해제되지 않은 성애과이며, 환전하거나 양도할 수 없습니다.',
+  'grace.1.t':'매일 개인 기도','grace.1.d':'하루에 한 번 개인 기도를 완료하면 은혜 1을 받습니다. 같은 날 반복해도 추가되지 않습니다.',
+  'grace.2.t':'유료 중보를 위해 기도','grace.2.d':'성애과로 올린 중보 글에 기도하면, 감사와 기념으로 은혜를 받을 수 있습니다.',
+  'grace.2.a':'성애과 1 게시: 기도자 1명당 은혜 0.5 (최대 7명).','grace.2.b':'성애과 10 게시: 기도자 1명당 은혜 1.5 (최대 21명).','grace.2.c':'성애과 100 게시: 인원 제한 없음, 처음 81명에게 각 은혜 5.',
+  'grace.3.t':'소비','grace.3.d':'은혜 장터에서 동역 기관 상품을 사면 은혜를 받습니다. 비율은 미정입니다.',
+  'grace.4.t':'헌금','grace.4.d':'특별 헌금과 정기 헌금으로 은혜를 받습니다. 비율은 미정입니다.',
+  'grace.pending':'비율 미정','grace.ref':'데모 참고, 비율 미정',
+  'pray.earn':'기도하면 은혜 {n}','pray.earn100':'인원 제한 없음 · 처음 81명 각 은혜 5','pray.got':'+{n} 은혜 (감사와 기념)',
+  'parish.discover':'목구 찾기','parish.mine':'내 목구','parish.list':'목록','parish.map':'지도','parish.apply':'목구 개설 신청',
+  'parish.home':'목구 홈','parish.pastors':'목사와 관리자','parish.groups':'소그룹','parish.members':'성도','parish.stats':'목구 발자취',
+  'parish.giving':'누적 헌금','parish.prayers':'중보 횟수','parish.shops':'동역 상점','parish.events':'모임','parish.nav':'길 찾기','parish.media':'사진 / 영상 자료실',
+  'parish.photos':'사진','parish.videos':'영상','parish.schedule':'모임 일정','parish.leader':'그룹장','parish.applyLeader':'그룹장 신청',
+  'parish.leaderQueue':'그룹장 신청 심사','parish.cert':'목사 인증','parish.certApply':'목사 인증 신청','parish.multiPastor':'이 목구에는 인증 목사가 여러 명 있습니다',
+  'shop.cats':'분류','shop.all':'전체','shop.story':'이야기와 영향','shop.impact':'영향','shop.specs':'상품 설명','shop.maker':'장인와 산지',
+  'shop.priceSag':'성애과 가격','shop.add':'담기','shop.buy':'바로 구매','shop.cart':'장바구니',
+  'cat.craft':'수공예','cat.coffee':'커피·차','cat.textile':'직물','cat.home':'홈','cat.gift':'선물','cat.food':'식품','cat.book':'책·음악',
+  'chat.translate':'번역','chat.hideTr':'번역 숨기기','chat.trDemo':'(데모 번역)','chat.hold':'길게 눌러 말하기','chat.release':'손을 떼면 전송','chat.photo':'사진','chat.video':'영상',
+  'me.lang':'언어','me.earnEntry':'은혜 받는 방법',
+  'map.hint':'핀을 눌러 목구로 이동 · 금색 선은 목구 사이의 연결(예시)',
+};
+I18N.ja={
+  terms:{fellowship:'フェローシップ',parish:'牧区',food:'霊の糧',giving:'奉献',mall:'恵みの市',me:'マイページ',wall:'とりなしの壁',personal:'個人の祈り',pastor:'牧師',certifiedPastor:'認証牧師',partnerOrg:'同労機関',sagCenter:'聖愛果 · 恵みセンター',partner:'同労パートナー'},
+  'common.back':'戻る','common.save':'保存','common.cancel':'キャンセル','common.confirm':'確認','common.demo':'デモ','common.more':'その他','common.search':'検索',
+  'grace.title':'恵みの受け方','grace.sub':'現在確定している恵みの受け方です。恵みは未解放の聖愛果であり、換金・譲渡はできません。',
+  'grace.1.t':'毎日の個人の祈り','grace.1.d':'一日一回、個人の祈りを終えると恵み 1 を受けます。同じ日に繰り返しても増えません。',
+  'grace.2.t':'有料のとりなしに祈る','grace.2.d':'聖愛果で投稿されたとりなしに祈ると、感謝と記念として恵みを受けることがあります。',
+  'grace.2.a':'聖愛果 1 の投稿：祈る人ひとり 0.5（最大 7 人）。','grace.2.b':'聖愛果 10 の投稿：ひとり 1.5（最大 21 人）。','grace.2.c':'聖愛果 100 の投稿：人数制限なし。先着 81 人が各 5 の恵みを受けます。',
+  'grace.3.t':'お買い物','grace.3.d':'恵みの市で同労機関の品を買うと恵みを受けます。比率は未定です。',
+  'grace.4.t':'奉献','grace.4.d':'特別奉献と定期奉献で恵みを受けます。比率は未定です。',
+  'grace.pending':'比率は未定','grace.ref':'デモ参考、比率は未定',
+  'pray.earn':'祈ると恵み {n}','pray.earn100':'人数制限なし · 先着 81 人が各 5','pray.got':'+{n} 恵み（感謝と記念）',
+  'parish.discover':'牧区を探す','parish.mine':'私の牧区','parish.list':'リスト','parish.map':'地図','parish.apply':'牧区開設を申請',
+  'parish.home':'牧区ページ','parish.pastors':'牧師と管理者','parish.groups':'グループ','parish.members':'メンバー','parish.stats':'牧区の足跡',
+  'parish.giving':'累計奉献','parish.prayers':'とりなし回数','parish.shops':'同労ショップ','parish.events':'集会','parish.nav':'経路案内','parish.media':'写真 / 動画ライブラリ',
+  'parish.photos':'写真','parish.videos':'動画','parish.schedule':'集会予定','parish.leader':'グループリーダー','parish.applyLeader':'リーダーに応募',
+  'parish.leaderQueue':'リーダー申請の審査','parish.cert':'牧師認証','parish.certApply':'牧師認証を申請','parish.multiPastor':'この牧区には複数の認証牧師がいます',
+  'shop.cats':'カテゴリー','shop.all':'すべて','shop.story':'物語と影響','shop.impact':'影響','shop.specs':'商品説明','shop.maker':'作り手と産地',
+  'shop.priceSag':'聖愛果価格','shop.add':'カートに入れる','shop.buy':'今すぐ購入','shop.cart':'カート',
+  'cat.craft':'手工芸','cat.coffee':'コーヒー・茶','cat.textile':'布製品','cat.home':'暮らし','cat.gift':'ギフト','cat.food':'食品','cat.book':'本・音楽',
+  'chat.translate':'翻訳','chat.hideTr':'訳を隠す','chat.trDemo':'（デモ翻訳）','chat.hold':'長押しで話す','chat.release':'離して送信','chat.photo':'写真','chat.video':'動画',
+  'me.lang':'言語','me.earnEntry':'恵みの受け方',
+  'map.hint':'ピンをタップして牧区を開く · 金の線は牧区同士の結びつき（イメージ）',
+};
+I18N.th={
+  terms:{fellowship:'สามัคคีธรรม',parish:'เขตอภิบาล',food:'อาหารฝ่ายวิญญาณ',giving:'ถวาย',mall:'ตลาดพระคุณ',me:'ของฉัน',wall:'กำแพงอธิษฐาน',personal:'อธิษฐานส่วนตัว',pastor:'ศิษยาภิบาล',certifiedPastor:'ศิษยาภิบาลที่รับรอง',partnerOrg:'หน่วยงานร่วมงาน',sagCenter:'ผลรักบริสุทธิ์ · ศูนย์พระคุณ',partner:'หุ้นส่วนพันธกิจ'},
+  'common.back':'กลับ','common.save':'บันทึก','common.cancel':'ยกเลิก','common.confirm':'ยืนยัน','common.demo':'เดโม','common.more':'เพิ่มเติม','common.search':'ค้นหา',
+  'grace.title':'วิธีรับพระคุณ','grace.sub':'นี่คือวิธีรับพระคุณที่กำหนดแล้ว พระคุณคือผลรักบริสุทธิ์ที่ยังไม่ปล่อย และยังแลกหรือโอนไม่ได้',
+  'grace.1.t':'อธิษฐานส่วนตัวทุกวัน','grace.1.d':'ทำอธิษฐานส่วนตัววันละครั้ง จะได้พระคุณ 1 การทำซ้ำในวันเดียวกันไม่นับเพิ่ม',
+  'grace.2.t':'อธิษฐานแทนโพสต์ที่จ่าย','grace.2.d':'เมื่อคุณอธิษฐานแทนคำขอที่โพสต์ด้วยผลรักบริสุทธิ์ คุณอาจได้รับพระคุณเป็นการขอบพระคุณ',
+  'grace.2.a':'โพสต์ 1 ผล: ผู้ละ 0.5 พระคุณ (สูงสุด 7 คน)','grace.2.b':'โพสต์ 10 ผล: ผู้ละ 1.5 พระคุณ (สูงสุด 21 คน)','grace.2.c':'โพสต์ 100 ผล: ไม่จำกัดจำนวน คน 81 คนแรกได้คนละ 5 พระคุณ',
+  'grace.3.t':'การใช้จ่าย','grace.3.d':'ซื้อสินค้าจากหน่วยงานร่วมงานในตลาดพระคุณแล้วได้รับพระคุณ อัตรายังไม่กำหนด',
+  'grace.4.t':'การถวาย','grace.4.d':'ถวายพิเศษและถวายประจำได้รับพระคุณ อัตรายังไม่กำหนด',
+  'grace.pending':'อัตรายังไม่กำหนด','grace.ref':'สำหรับเดโม อัตรายังไม่กำหนด',
+  'pray.earn':'อธิษฐานแล้วได้ {n} พระคุณ','pray.earn100':'ไม่จำกัดจำนวน · 81 คนแรกได้คนละ 5','pray.got':'+{n} พระคุณ (ขอบพระคุณ)',
+  'parish.discover':'ค้นหาเขต','parish.mine':'เขตของฉัน','parish.list':'รายการ','parish.map':'แผนที่','parish.apply':'สมัครเปิดเขตอภิบาล',
+  'parish.home':'หน้าเขต','parish.pastors':'ศิษยาภิบาลและผู้ดูแล','parish.groups':'กลุ่มย่อย','parish.members':'สมาชิก','parish.stats':'ร่องรอยของเขต',
+  'parish.giving':'ยอดถวายรวม','parish.prayers':'ครั้งอธิษฐานแทน','parish.shops':'ร้านร่วมงาน','parish.events':'กิจกรรม','parish.nav':'นำทาง','parish.media':'คลังรูป / วิดีโอ',
+  'parish.photos':'รูป','parish.videos':'วิดีโอ','parish.schedule':'ตารางชุมนุม','parish.leader':'หัวหน้ากลุ่ม','parish.applyLeader':'สมัครเป็นหัวหน้ากลุ่ม',
+  'parish.leaderQueue':'พิจารณาคำขอหัวหน้ากลุ่ม','parish.cert':'การรับรองศิษยาภิบาล','parish.certApply':'สมัครรับรองศิษยาภิบาล','parish.multiPastor':'เขตนี้มีศิษยาภิบาลที่รับรองหลายท่าน',
+  'shop.cats':'หมวดหมู่','shop.all':'ทั้งหมด','shop.story':'เรื่องราวและผลกระทบ','shop.impact':'ผลกระทบ','shop.specs':'รายละเอียด','shop.maker':'ช่างและแหล่งผลิต',
+  'shop.priceSag':'ราคาผลรักบริสุทธิ์','shop.add':'ใส่ตะกร้า','shop.buy':'ซื้อเลย','shop.cart':'ตะกร้า',
+  'cat.craft':'งานฝีมือ','cat.coffee':'กาแฟและชา','cat.textile':'ผ้า','cat.home':'ของใช้ในบ้าน','cat.gift':'ของขวัญ','cat.food':'อาหาร','cat.book':'หนังสือและดนตรี',
+  'chat.translate':'แปล','chat.hideTr':'ซ่อนคำแปล','chat.trDemo':'(คำแปลเดโม)','chat.hold':'กดค้างเพื่อพูด','chat.release':'ปล่อยเพื่อส่ง','chat.photo':'รูป','chat.video':'วิดีโอ',
+  'me.lang':'ภาษา','me.earnEntry':'วิธีรับพระคุณ',
+  'map.hint':'แตะหมุดเพื่อเปิดเขต · เส้นทองคือสายสัมพันธ์ระหว่างเขต (ภาพประกอบ)',
+};
+
+function t(k,vars){
+  const lang=normLang(APP&&APP.lang);
+  const pack=I18N[lang]||I18N.zh;
+  let s=pack[k];
+  if(s==null)s=(I18N.zh||{})[k];
+  if(s==null)s=k;
+  if(vars)s=s.replace(/\{(\w+)\}/g,(_,n)=>vars[n]==null?'':vars[n]);
+  return s;
+}
+function applyLang(){
+  if(typeof APP==='undefined')return;
+  APP.lang=normLang(APP.lang||'zh');
+  const pack=I18N[APP.lang]||I18N.zh;
+  if(pack.terms&&typeof TERMS==='object')Object.assign(TERMS,pack.terms);
+  const meta=LANGS7.find(x=>x.id===APP.lang);
+  if(meta&&document.documentElement)document.documentElement.lang=meta.bcp;
+}
+
+/* ===== App v5（t25u）：获得恩典、牧区主页与地图连线、恩典市集店铺分类、七国语言、聊天翻译/语音/图片视频 ===== */
+const SAG_PER_USD=10; /* 演示折算，标「比例待定」 */
+const SHOP_CATS=[
+  {id:'craft',ico:'stitch'},{id:'coffee',ico:'coffee'},{id:'textile',ico:'stitch'},
+  {id:'home',ico:'gift'},{id:'gift',ico:'gift'},{id:'food',ico:'wheat'},{id:'book',ico:'book'}
+];
+const PRODUCT_CAT={
+  mai1:'craft',mai2:'gift',mai3:'home',mai4:'textile',
+  ro1:'home',ro2:'textile',ro3:'gift',ro4:'coffee',ro5:'coffee',
+  kho1:'coffee',kho2:'coffee',kho3:'coffee',kho4:'coffee',kho5:'home',
+  ttx1:'home',ttx2:'home',ttx3:'home',ttx4:'home',ttx5:'home',ttx6:'coffee',ttx7:'home',ttx8:'gift',ttx9:'craft'
+};
+function productCat(id){return PRODUCT_CAT[id]||'gift'}
+function catName(id){return t('cat.'+id)}
+function sagOfUsd(u){if(u==null)return null;if(Array.isArray(u))return null;return +(u*SAG_PER_USD).toFixed(2)}
+function sagPriceHtml(it){
+  const u=it.usd!=null?it.usd:(it.vnd!=null?usdOf(it.vnd):null);
+  const sag=typeof u==='number'?sagOfUsd(u):null;
+  const moneyLine=it.vnd!=null?`${vndText(it.vnd)}${usdText(u)?' · '+usdText(u):''}`:(it.usd!=null?money(it.usd):'');
+  if(sag==null)return `<div class="price pending"><b>${t('grace.pending')}</b><span>${esc(it.note||moneyLine||'')}</span></div>`;
+  return `<div class="price sag-price">${sagIco(18)}<div><b>${fmtNum(sag)} ${TERMS.sag}</b><small>${moneyLine} · ${t('grace.ref')}</small></div></div>
+    <div class="grace-pending">${t('grace.3.t')} · ${t('grace.pending')}</div>`;
+}
+
+/* ---------- 获得恩典 ---------- */
+function graceEarnForPost(p){
+  const tier=WALL_TIER(p&&p.tier);
+  if(!tier||!tier.earn)return 0;
+  const n=wallCount(p);
+  if(tier.earnCap&&n>tier.earnCap)return 0;
+  if(tier.cap&&n>tier.cap)return 0;
+  return tier.earn;
+}
+function earnLineHtml(p){
+  const tier=WALL_TIER(p&&p.tier);
+  if(!tier||!tier.earn)return '';
+  if(tier.earnCap)return `<div class="earn-line">${sagIco(14)} ${t('pray.earn100')}</div>`;
+  return `<div class="earn-line">${sagIco(14)} ${t('pray.earn',{n:tier.earn})}</div>`;
+}
+function pgGraceWays(){
+  const items=[
+    {n:'1',href:'#/personal'},
+    {n:'2',href:'#/fellow/wall',extra:`<ul class="earn-ul"><li>${t('grace.2.a')}</li><li>${t('grace.2.b')}</li><li>${t('grace.2.c')}</li></ul>`},
+    {n:'3',href:'#/giving',extra:`<p class="pending-tag">${t('grace.pending')}</p>`},
+    {n:'4',href:'#/giving?t=special',extra:`<p class="pending-tag">${t('grace.pending')}</p>`},
+  ];
+  return `${navbar({title:t('grace.title'),back:1})}
+  <div class="pad">
+    <p class="small muted" style="margin:0 2px 14px">${t('grace.sub')}</p>
+    ${items.map((x,i)=>`<a class="earn-card" href="${x.href}">
+      <span class="earn-n">${x.n}</span>
+      <div class="earn-b"><b>${t('grace.'+x.n+'.t')}</b><p>${t('grace.'+x.n+'.d')}</p>${x.extra||''}</div>
+      ${ai('chev',16)}
+    </a>`).join('')}
+  </div>`;
+}
+
+/* wrap wall cards / compose / amen */
+(function wrapWallEarn(){
+  if(typeof wallCard==='function'){
+    const _=wallCard;
+    wallCard=function(p){return _.call(this,p).replace('</article>',earnLineHtml(p)+'</article>')}
+  }
+  if(typeof pgWallDetail==='function'){
+    const _=pgWallDetail;
+    pgWallDetail=function(m){return _.call(this,m).replace('</article>',earnLineHtml(wallPost(m[1]))+'</article>')}
+  }
+  if(typeof tierOption==='function'){
+    const _=tierOption;
+    tierOption=function(tier){
+      let html=_.call(this,tier);
+      if(tier.earn){
+        const line=tier.earnCap?t('pray.earn100'):t('pray.earn',{n:tier.earn});
+        html=html.replace('</small>',' · '+line+'</small>');
+      }
+      return html;
+    };
+  }
+  if(typeof openAmenSheet==='function'){
+    const _=openAmenSheet;
+    openAmenSheet=function(p){
+      const already=!!(APP.gracePrayed&&APP.gracePrayed[p.id]);
+      const can=APP.wallPrayed[p.id]&&!already;
+      let award=0;
+      if(can){
+        const tier=WALL_TIER(p.tier);
+        if(tier&&tier.earn){
+          const n=wallCount(p);
+          if(!(tier.earnCap&&n>tier.earnCap))award=tier.earn;
+        }
+      }
+      if(award){
+        APP.gracePrayed=APP.gracePrayed||{};
+        APP.gracePrayed[p.id]=award;
+        APP.ledger=APP.ledger||[];
+        APP.ledger.unshift({t:`代祷 · ${p.title||''}`,g:award,date:dayKey(),src:'pray'});
+        appSave();
+      }
+      _.call(this,p);
+      if(award){
+        const box=document.querySelector('#sheetLayer .amen-done');
+        if(box){
+          const d=document.createElement('div');
+          d.className='done-amt';
+          d.innerHTML=`${sagIco(16)} <b>${t('pray.got',{n:award})}</b>`;
+          box.appendChild(d);
+        }
+      }
+    };
+  }
+})();
+
+/* wrap 圣爱果 grace tab + 我的 entry + settings language */
+(function wrapMeVc(){
+  if(typeof pgVcCenter==='function'){
+    const _=pgVcCenter;
+    pgVcCenter=function(m,q){
+      let html=_.call(this,m,q);
+      const tab=(m&&m[1])||'grace';
+      if(tab==='grace'||!m||!m[1]){
+        const block=`<a class="earn-entry-card" href="#/me/grace-ways"><span class="earn-n">+</span><div><b>${t('grace.title')}</b><small>${t('grace.1.t')} · ${t('grace.2.t')} · ${t('grace.3.t')} · ${t('grace.4.t')}</small></div>${ai('chev',16)}</a>`;
+        if(html.includes('class="ecc-page"') && !html.includes('earn-entry-card'))
+          html=html.replace(/<div class="ecc-page"[^>]*>/, m=>m+block);
+      }
+      return html;
+    };
+  }
+  if(typeof pgMe==='function'){
+    const _=pgMe;
+    pgMe=function(){
+      let html=_.call(this);
+      const lang=LANGS7.find(x=>x.id===normLang(APP.lang));
+      const row=`<div class="v5-me-links">
+        <a class="ms-link" href="#/me/grace-ways">${ai('flame',18)}<span>${t('me.earnEntry')}</span>${ai('chev',14)}</a>
+        <a class="ms-link" href="#/me/settings">${ai('globe',18)}<span>${t('me.lang')}</span><b>${lang?lang.name:''}</b>${ai('chev',14)}</a>
+      </div>`;
+      if(html.includes('<div class="group-h">资产</div>'))
+        html=html.replace('<div class="group-h">资产</div>', row+'<div class="group-h">资产</div>');
+      else
+        html=html.replace('<a class="ecc-entry" href="#/me/vc">', row+'<a class="ecc-entry" href="#/me/vc">');
+      return html;
+    };
+  }
+  if(typeof pgSettings==='function'){
+    pgSettings=function(){
+      const cur=normLang(APP.lang);
+      return `${navbar({title:t('me.lang'),back:1})}
+      <div class="group-h">${t('me.lang')}</div>
+      <div class="list">${LANGS7.map(x=>`<button class="li" data-lang="${x.id}"><div class="li-b"><div class="li-t"><b>${x.name}</b></div></div>${cur===x.id?ai('check',20):''}</button>`).join('')}</div>
+      <p class="small muted" style="padding:0 20px 12px">简体中文、繁體中文、Tiếng Việt、English、한국어、日本語、ไทย（与 WoahFun 相同的七种语言）。</p>
+      <div class="group-h">${t('common.more')}</div>
+      <div class="list"><button class="li" data-geo><div class="sq-ico nave">${ai('globe',22)}</div><div class="li-b"><div class="li-t"><b>当前地区</b></div><div class="li-s">牧区、恩典市集与专项奉献按此筛选</div></div><b>${esc(geoLabel())}</b><span class="chev">${ai('chev',16)}</span></button></div>
+      <div class="group-h">关于</div>
+      <div class="list"><div class="li"><div class="li-b"><div class="li-t"><b>版本</b></div></div><span class="muted small">手机 App 演示版 v5</span></div></div>`;
+    };
+    const _bind=bindSettings;
+    bindSettings=function(sc){
+      bindGeo(sc);
+      $$('[data-lang]',sc).forEach(b=>b.onclick=()=>{
+        APP.lang=normLang(b.dataset.lang);appSave();applyLang();
+        if(NAV.cur&&NAV.cur.hit)syncTabbar(NAV.cur.hit);
+        route2();toast(LANGS7.find(x=>x.id===APP.lang).name);
+      });
+    };
+  }
+})();
+
+/* ---------- 牧区数据补充 ---------- */
+(function enrichParishes(){
+  const extra={
+    p1:{pastors:['lin2','wang'],address:'12 Mary St, Sydney NSW 2000（示例）',lon:151.21,lat:-33.87,
+      stats:{giving:18600,prayers:1280,shops:4,events:18},
+      groups:[{id:'sg1',name:'晨更小组',members:36,leader:'lin'},{id:'sg2',name:'青年小组',members:24,leader:'chen'},{id:'sg3',name:'姊妹祷告会',members:18,leader:'zhou'}],
+      gallery:['gal-p1a','gal-p1b','gal-p1c','gal-p1d','gal-p1e'],videos:[{id:'vid-p1a',title:'周五联祷回放（示例）'},{id:'vid-p1b',title:'晨更诗篇 23 篇（示例）'}]},
+    p2:{pastors:['zhao','lin2'],address:'88 Dundas St E, Toronto（示例）',lon:-79.38,lat:43.65,
+      stats:{giving:22400,prayers:960,shops:2,events:11},
+      groups:[{id:'sg4',name:'关怀探访小组',members:22,leader:'he'}],
+      gallery:['gal-p2a','gal-p2b','gal-p2c'],videos:[{id:'vid-p2a',title:'探访分享（示例）'}]},
+    p3:{pastors:['wang'],address:'River Valley Rd, Singapore（示例）',lon:103.83,lat:1.29,
+      stats:{giving:15200,prayers:740,shops:3,events:9},
+      groups:[{id:'sg5',name:'青年职场祷告群',members:210,leader:'xu'}],
+      gallery:['gal-p3a','gal-p3b','gal-p3c'],videos:[{id:'vid-p3a',title:'查经直播回放（示例）'}]},
+    p4:{pastors:['nguyen'],address:'Buôn Ma Thuột, Đắk Lắk（示例）',lon:108.05,lat:12.67,
+      stats:{giving:4200,prayers:310,shops:2,events:6},
+      groups:[{id:'sg6',name:'产地代祷小组',members:64,leader:'nguyen'}],
+      gallery:['gal-p4a','gal-p4b','gal-p4c'],videos:[{id:'vid-p4a',title:'产地见证（示例）'}]},
+    p5:{pastors:['wang','zhao'],address:'42 Highbury Grove, London（示例）',lon:-0.11,lat:51.55,
+      stats:{giving:9100,prayers:420,shops:1,events:7},
+      groups:[{id:'sg7',name:'长者关怀小组',members:28,leader:'liu'}],
+      gallery:['gal-p5a','gal-p5b'],videos:[]},
+    p6:{pastors:['lin2'],address:'200 Collins St, Melbourne（示例）',lon:144.96,lat:-37.81,
+      stats:{giving:6300,prayers:540,shops:1,events:8},
+      groups:[{id:'sg8',name:'姊妹祷告会',members:40,leader:'zhou'}],
+      gallery:['gal-p6a','gal-p6b'],videos:[]},
+  };
+  if(typeof PARISHES==='undefined')return;
+  PARISHES.forEach(p=>{
+    const e=extra[p.id];if(!e)return;
+    if(!p.pastors)p.pastors=e.pastors||[p.pastor];
+    p.address=e.address;if(e.lon!=null)p.lon=e.lon;if(e.lat!=null)p.lat=e.lat;
+    p.stats=e.stats;
+    if(e.groups)p.groups=e.groups;
+    p.gallery=e.gallery||[];p.videos=e.videos||[];
+  });
+})();
+
+function parishPastors(p){return (p.pastors&&p.pastors.length?p.pastors:[p.pastor]).map(id=>person(id)).filter(Boolean)}
+function mapsDirUrl(p){
+  if(p.lat!=null&&p.lon!=null)return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.lat+','+p.lon)}`;
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.address||p.cityName||p.name)}`;
+}
+
+/* 地图：过滤后的牧区之间画发光连线 */
+function v5ParishMap(list){
+  const pts=list.map(p=>{
+    const c=(p.lon!=null&&p.lat!=null)?{lon:p.lon,lat:p.lat}:(geoCity(p.country,p.city)||geoCountry(p.country));
+    const [x,y]=P(c.lon,c.lat);
+    return {p,x,y,left:x/10,top:y/3.64};
+  });
+  let paths='';
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j];
+      const mx=(a.x+b.x)/2, my=Math.min(a.y,b.y)-Math.abs(a.x-b.x)*0.18;
+      paths+=`<path class="map-arc" d="M${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}"/>`;
+    }
+  }
+  const pins=pts.map(({p,left,top})=>`<a href="#/parish/${p.id}" class="map-pin ${parishStatus(p)}" style="left:${left}%;top:${top}%"><i></i><span>${esc(p.cityName)}</span></a>`).join('');
+  return `<div class="map-wrap has-pic v5-map">${imgLayer('map-world')}
+    <svg class="map-lines" viewBox="0 0 1000 364" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="mapGlow" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#E6C478"/><stop offset=".5" stop-color="#922437"/><stop offset="1" stop-color="#C2A04E"/>
+        </linearGradient>
+        <filter id="mapBlur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.2" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g fill="none" stroke="url(#mapGlow)" stroke-width="3.2" filter="url(#mapBlur)">${paths}</g>
+    </svg>
+    ${pins}</div>
+    <p class="small muted center" style="padding:6px 16px">${t('map.hint')}</p>`;
+}
+if(typeof parishMap==='function'){
+  parishMap=function(list){return v5ParishMap(list)};
+}
+
+/* 牧区主页增强 */
+let parishMediaTab='photos';
+function mediaBodyHtml(p){
+  const photos=p.gallery||[];
+  const vids=p.videos||[];
+  return `<div class="chips">${[['photos',t('parish.photos')],['videos',t('parish.videos')]].map(([k,n])=>`<button class="chip ${parishMediaTab===k?'on':''}" data-mtab="${k}">${n}</button>`).join('')}</div>
+    ${parishMediaTab==='videos'
+      ?`<div class="media-grid">${vids.map(v=>`<button class="media-tile video has-pic" data-vid="${v.id}">${imgLayer(v.id,{shade:'mid'})}<span class="play-badge">${ai('play',22)}</span><span class="mt-cap">${esc(v.title)}</span><span class="illus">示意图</span></button>`).join('')||`<p class="muted center" style="padding:24px">暂无视频</p>`}</div>`
+      :`<div class="media-grid">${photos.map(k=>`<button class="media-tile has-pic" data-pic="${k}">${imgLayer(k)}<span class="illus">示意图</span></button>`).join('')||`<p class="muted center" style="padding:24px">暂无图片</p>`}</div>`}`;
+}
+function groupsBodyHtml(p,joined){
+  return (p.groups||[]).map(g=>{
+    const lead=g.leader?person(g.leader):null;
+    const leadName=lead?lead.name.replace('示例 · ','').replace('示例牧者 ',''):'';
+    return `<div class="group-row">
+      <div class="gr-b"><b>${esc(g.name)}</b><small>${g.members} 人${lead?' · '+t('parish.leader')+' '+esc(leadName):''}</small></div>
+      ${joined?`<a class="btn sm outline" href="#/parish/${p.id}/leader-apply?g=${g.id}">${t('parish.applyLeader')}</a>`:''}
+    </div>`;
+  }).join('')||'<p class="muted center" style="padding:20px">暂无小组</p>';
+}
+function parishStatsHtml(p){
+  const st=p.stats||{giving:0,prayers:0,shops:0,events:(p.events||[]).length};
+  return `<div class="parish-stats">
+      <div><b>${fmtNum(st.giving)}</b><span>${t('parish.giving')}</span></div>
+      <div><b>${fmtNum(st.prayers)}</b><span>${t('parish.prayers')}</span></div>
+      <div><b>${fmtNum(p.members)}</b><span>${t('parish.members')}</span></div>
+      <div><b>${st.shops}</b><span>${t('parish.shops')}</span></div>
+    </div>`;
+}
+function parishPeopleNavHtml(p){
+  const pastors=parishPastors(p);
+  return `<div class="parish-lead-row">
+      ${pastors.map(x=>`<a class="pl-i" href="#/fellow/person/${x.id}">${avatar(x,{size:42})}<span>${esc(x.name.replace('示例牧者 ','').replace('示例 · ',''))}</span></a>`).join('')}
+    </div>
+    ${p.address?`<a class="nav-btn" href="${mapsDirUrl(p)}" target="_blank" rel="noopener">${ai('pin',16)} ${t('parish.nav')}<small>${esc(p.address)}</small></a>`:''}`;
+}
+function parishExtrasHtml(p){
+  return parishStatsHtml(p)+parishPeopleNavHtml(p);
+}
+
+(function wrapParishDetail(){
+  if(typeof pgParishDetail!=='function')return;
+  const _=pgParishDetail,_bind=bindParishDetail;
+  pgParishDetail=function(m){
+    const p=parishOf(m[1]);if(!p)return _.call(this,m);
+    const joined=parishStatus(p)==='joined';
+    const saved=parishTab;
+    if(parishTab==='media')parishTab='members';
+    let html=_.call(this,m);
+    parishTab=saved;
+    if(!html.includes('data-ptab="media"')){
+      html=html.replace(/data-ptab="members"[^>]*>成员<\/button>/,
+        m0=>m0+`<button role="tab" class="${parishTab==='media'?'on':''}" data-ptab="media" aria-selected="${parishTab==='media'}">${normLang(APP.lang)==='zh'||normLang(APP.lang)==='zh_TW'?'资料库':t('parish.media')}</button>`);
+    }
+    if(!html.includes('class="parish-stats"')){
+      if(/<div class="pd-stats">[\s\S]*?<\/div>/.test(html))
+        html=html.replace(/<div class="pd-stats">[\s\S]*?<\/div>/, parishStatsHtml(p));
+      else if(html.includes('<div class="seg-sticky">'))
+        html=html.replace('<div class="seg-sticky">', parishExtrasHtml(p)+'<div class="seg-sticky">');
+      const extras=parishPeopleNavHtml(p);
+      if(html.includes('<div class="seg-sticky">') && !html.includes('class="parish-lead-row"'))
+        html=html.replace('<div class="seg-sticky">', extras+'<div class="seg-sticky">');
+    }
+    const start=html.indexOf('<div class="pad pd-body">');
+    const end=html.indexOf('<div class="bottom-bar">');
+    if(start>=0&&end>start){
+      let body=null;
+      if(parishTab==='media')body=mediaBodyHtml(p);
+      else if(parishTab==='groups')body=groupsBodyHtml(p,joined);
+      if(body)html=html.slice(0,start)+'<div class="pad pd-body">'+body+'</div>'+html.slice(end);
+    }
+    return html;
+  };
+  bindParishDetail=function(sc,m){
+    _bind(sc,m);
+    $$('[data-ptab]',sc).forEach(b=>b.onclick=()=>{parishTab=b.dataset.ptab;route2()});
+    $$('[data-mtab]',sc).forEach(b=>b.onclick=()=>{parishMediaTab=b.dataset.mtab;route2()});
+    $$('[data-pic]',sc).forEach(b=>b.onclick=()=>{
+      openSheet(`<div class="media-full has-pic">${imgLayer(b.dataset.pic,{shade:'none'})}<span class="illus">示意图</span></div>`,{title:t('parish.photos')});
+    });
+    $$('[data-vid]',sc).forEach(b=>b.onclick=()=>toast('视频资料为演示占位，示意为封面图'));
+  };
+})();
+
+/* 牧师认证 + 组长申请 */
+function pgPastorCert(){
+  const apps=APP.pastorCerts||[];
+  return `${navbar({title:t('parish.cert'),back:1})}
+  <div class="pad">
+    <div class="steps-line"><span class="on">填写按立资料</span><i></i><span>平台审核</span><i></i><span>${t('certifiedPastor')}</span></div>
+    <div class="form">
+      <label class="fld"><span>姓名</span><input id="pcName" placeholder="牧师姓名"></label>
+      <label class="fld"><span>按立 / 所属教会</span><input id="pcChurch" placeholder="按立机构或所属教会"></label>
+      <label class="fld"><span>服事经历（示例）</span><textarea id="pcBio" rows="3" placeholder="牧会、宣教或关怀经历"></textarea></label>
+    </div>
+    <p class="small muted">牧师认证由平台批准。审核标准见需求确认清单。</p>
+    <button class="btn gold block" data-pc-submit>${t('parish.certApply')}</button>
+    ${apps.length?`<div class="group-h">${t('parish.cert')}</div><div class="list" style="margin:0">${apps.map(a=>`<div class="li"><div class="li-b"><div class="li-t"><b>${esc(a.name)}</b></div><div class="li-s">${esc(a.church)} · ${a.time}</div></div>${a.status==='ok'?'<span class="spill ok">已认证</span>':a.status==='no'?'<span class="spill no">未通过</span>':'<span class="spill wait">平台审核中</span>'}</div>`).join('')}</div>`:''}
+  </div>`;
+}
+function bindPastorCert(sc){
+  const b=$('[data-pc-submit]',sc);if(!b)return;
+  b.onclick=()=>{
+    const name=$('#pcName',sc).value.trim()||PEOPLE.me.name;
+    const church=$('#pcChurch',sc).value.trim()||'（未填）';
+    (APP.pastorCerts||(APP.pastorCerts=[])).unshift({id:'pc-'+Date.now(),name,church,time:'刚刚',status:'pending'});
+    appSave();route2();toast('已提交平台审核（演示）');
+  };
+}
+function pgLeaderApply(m,q){
+  const p=parishOf(m[1]);if(!p)return navbar({title:t('parish.applyLeader'),back:1});
+  const gid=q.g;const groups=p.groups||[];
+  return `${navbar({title:t('parish.applyLeader'),back:1})}
+  <div class="pad">
+    <p class="small muted">组长申请由本牧区牧师审核与管理。</p>
+    <div class="form">
+      <label class="fld"><span>${t('parish.groups')}</span>
+        <select id="lgGroup">${groups.map(g=>`<option value="${g.id}" ${g.id===gid?'selected':''}>${esc(g.name)}</option>`).join('')}</select>
+      </label>
+      <label class="fld"><span>申请说明</span><textarea id="lgNote" rows="3" placeholder="愿在小组里如何服事"></textarea></label>
+    </div>
+    <button class="btn gold block" data-lg-ok>${t('common.confirm')}</button>
+  </div>`;
+}
+function bindLeaderApply(sc,m){
+  const p=parishOf(m[1]);if(!p)return;
+  const b=$('[data-lg-ok]',sc);if(!b)return;
+  b.onclick=()=>{
+    const gid=$('#lgGroup',sc).value;
+    const g=(p.groups||[]).find(x=>x.id===gid);
+    (APP.leaderApps||(APP.leaderApps=[])).unshift({id:'lg-'+Date.now(),parish:p.id,group:gid,groupName:g?g.name:gid,note:$('#lgNote',sc).value.trim(),time:'刚刚',status:'pending',name:PEOPLE.me.name});
+    appSave();toast('已提交牧师审核（演示）');back('#/parish/'+p.id);
+  };
+}
+
+(function wrapPastorAdmin(){
+  if(typeof pgPastorManage==='function'){
+    const _=pgPastorManage;
+    pgPastorManage=function(m){
+      let html=_.call(this,m);
+      const apps=(APP.leaderApps||[]).filter(a=>!m||!m[1]||a.parish===m[1]||true);
+      const block=`<div class="group-h">${t('parish.leaderQueue')}</div>
+        <div class="list" style="margin:0 0 14px">${apps.length?apps.map(a=>`<div class="li"><div class="li-b"><div class="li-t"><b>${esc(a.name)}</b></div><div class="li-s">${esc(a.groupName||'')} · ${a.time}${a.note?' · '+esc(a.note):''}</div></div>
+          ${a.status==='pending'?`<div class="req-act"><button class="btn sm ghost" data-lg="no" data-id="${a.id}">驳回</button><button class="btn sm gold" data-lg="ok" data-id="${a.id}">通过</button></div>`:a.status==='ok'?'<span class="spill ok">已通过</span>':'<span class="spill no">已驳回</span>'}</div>`).join(''):'<p class="muted small center" style="padding:12px">暂无组长申请</p>'}</div>
+        <div class="pad"><a class="btn outline block" href="#/parish/cert">${t('parish.certApply')}</a></div>`;
+      return html+block;
+    };
+    const _b=bindPastorManage;
+    bindPastorManage=function(sc,m){
+      _b(sc,m);
+      $$('[data-lg]',sc).forEach(b=>b.onclick=()=>{const a=(APP.leaderApps||[]).find(x=>x.id===b.dataset.id);if(a)a.status=b.dataset.lg;appSave();route2()});
+    };
+  }
+  if(typeof pgAdminReview==='function'){
+    const _=pgAdminReview,_b=bindAdminReview;
+    pgAdminReview=function(){
+      let html=_.call(this);
+      const apps=APP.pastorCerts||[];
+      const more=`<div class="sec-h" style="padding-left:2px"><h2>${t('parish.cert')}</h2></div>
+        <div class="list" style="margin:0 0 16px">${apps.length?apps.map(a=>`<div class="li"><div class="li-b"><div class="li-t"><b>${esc(a.name)}</b></div><div class="li-s">${esc(a.church)} · ${a.time}</div></div>
+          ${a.status==='pending'?`<div class="req-act"><button class="btn sm ghost" data-pc="no" data-id="${a.id}">驳回</button><button class="btn sm gold" data-pc="ok" data-id="${a.id}">认证通过</button></div>`:a.status==='ok'?'<span class="spill ok">已认证</span>':'<span class="spill no">已驳回</span>'}</div>`).join(''):'<p class="muted small center" style="padding:12px">暂无新的认证申请。可在「申请牧师认证」提交演示申请。</p>'}</div>
+        <div class="pad"><a class="btn outline block" href="#/parish/cert">${t('parish.certApply')}</a></div>`;
+      return html+more;
+    };
+    bindAdminReview=function(sc){
+      _b(sc);
+      $$('[data-pc]',sc).forEach(b=>b.onclick=()=>{const a=(APP.pastorCerts||[]).find(x=>x.id===b.dataset.id);if(a)a.status=b.dataset.pc;appSave();route2()});
+    };
+  }
+})();
+
+/* ---------- 恩典市集：分类 + 店铺 + 商品详情增强 ---------- */
+let mallCat='all';
+let orgCat='all';
+(function wrapMall(){
+  if(typeof priceHtml==='function'){
+    const _=priceHtml;
+    priceHtml=function(it){
+      const u=it.usd!=null?it.usd:(it.vnd!=null?usdOf(it.vnd):null);
+      const sag=typeof u==='number'?sagOfUsd(u):null;
+      const base=_.call(this,it);
+      if(sag==null)return base.replace('恩典',t('grace.pending'));
+      return base.replace(/· [^<]*恩典/ ,` · ${sagIco(12)} ${fmtNum(sag)} ${TERMS.sag}`)
+                 +`<div class="grace-pending-mini">${t('grace.pending')}</div>`;
+    };
+  }
+  if(typeof pgGiving==='function'){
+    const _=pgGiving,_b=bindGiving;
+    pgGiving=function(m,q){
+      const tab=q.t||givingTab;
+      let html=_.call(this,m,q);
+      if(tab==='mall'||!q.t){
+        const chips=`<div class="cat-scroll" role="tablist">${[{id:'all',label:t('shop.all')}].concat(SHOP_CATS.map(c=>({id:c.id,label:catName(c.id)}))).map(c=>`<button class="chip ${mallCat===c.id?'on':''}" data-mcat="${c.id}">${c.label}</button>`).join('')}</div>`;
+        html=html.replace(`<div class="shelf-h"><h2>${TERMS.partnerOrg}</h2>`,`<div class="shelf-h"><h2>${t('shop.cats')}</h2></div>${chips}<div class="shelf-h"><h2>${TERMS.partnerOrg}</h2>`);
+        if(mallCat!=='all'){
+          /* hide products not in cat by adding a marker — filter after render in bind */
+        }
+      }
+      if(tab==='fixed'||tab==='special'){
+        html=html.replace(/每 1 美元记 [^。]+恩典/g, t('grace.4.t')+' · '+t('grace.pending'));
+        html=html.replace(/100 美元 → [^<]+恩典/g, t('grace.pending'));
+      }
+      html=html.replace(/购物每 1 美元记 [^。]+。/, t('grace.3.d'));
+      return html;
+    };
+    bindGiving=function(sc,m,q){
+      _b(sc,m,q);
+      $$('[data-mcat]',sc).forEach(b=>b.onclick=()=>{mallCat=b.dataset.mcat;route2()});
+      if(mallCat!=='all'){
+        $$('.prod-card',sc).forEach(card=>{
+          const href=(card.querySelector('a')||{}).href||'';
+          const id=(href.split('/product/')[1]||'').split('?')[0];
+          if(id&&productCat(id)!==mallCat)card.style.display='none';
+        });
+      }
+    };
+  }
+  if(typeof pgOrg==='function'){
+    const _=pgOrg,_bind=typeof bindCartButtons==='function'?bindCartButtons:()=>{};
+    pgOrg=function(m){
+      const o=orgOf(m[1])||PARTNER_ORGS[0];
+      const cats=[...new Set(o.products.map(p=>productCat(p.id)))];
+      const list=o.products.filter(p=>orgCat==='all'||productCat(p.id)===orgCat);
+      const impact=o.id==='mai'?'服务残障与弱势工匠的公平贸易工坊（公开资料，演示）':o.id==='ro'?'残障工匠就业与静音茶室（公开资料，演示）':o.id==='kho'?'K\'Ho 族家庭合作社精品咖啡（公开资料，演示）':o.id==='ttx'?'听障青年就业：精油、手工皂与茶（公开资料，演示）':(o.facts&&o.facts[0])||'';
+      return `${navbar({title:o.local,back:1,transparent:true,cls:'light-nav',right:cartBtn()})}
+      <div class="org-hero${imgCls('org-'+o.id)}" style="background:radial-gradient(120% 90% at 30% 10%,${o.tone[1]},${o.tone[0]})">${imgLayer('org-'+o.id,{shade:'deep'})}<span class="illus">示意图</span><span class="shop-badge">${TERMS.partnerOrg} · ${t('common.demo')}</span></div>
+      <div class="pad org-head">
+        <span class="partner-flag">${TERMS.partnerFlag||'同工机构（演示，尚未签约）'}</span>
+        <h2 class="serif">${esc(o.name)}</h2>
+        <p class="muted small">${ai('pin',13)} ${esc(o.cityName)}${o.addr?' · '+esc(o.addr):''} · ${esc(o.kind)}</p>
+      </div>
+      <div class="pad">
+        <div class="card pad16"><h3 style="font-size:16px">${t('shop.story')}</h3>
+          <ul class="fact-ul">${o.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+          <p class="small" style="margin:8px 0 0">${t('shop.impact')}：${esc(impact)}</p>
+        </div>
+        ${imgUrl('artisan-'+o.id)?`<figure class="artisan-fig has-pic">${imgLayer('artisan-'+o.id)}<span class="illus">示意图</span><figcaption>工匠手艺示意 · 图中人物为通用示意形象，并非该机构员工</figcaption></figure>`:''}
+      </div>
+      <div class="cat-scroll shop-cats">${[{id:'all',label:t('shop.all')}].concat(cats.map(c=>({id:c,label:catName(c)}))).map(c=>`<button class="chip ${orgCat===c.id?'on':''}" data-ocat="${c.id}">${c.label}</button>`).join('')}</div>
+      <div class="shelf-h"><h2>${t('shop.cats')}</h2><span class="partner-flag">演示，尚未签约</span></div>
+      <div class="prod-grid">${list.map(p=>productCard(itemInfo(p.id))).join('')||'<p class="muted" style="padding:0 16px">产品清单待机构提供。</p>'}</div>
+      <p class="small muted center" style="padding:10px 24px">${t('grace.3.d')} ${DEMO_FLAG}</p>`;
+    };
+    /* bind is bindCartButtons via a-main; we'll also hook in v5AfterRoute */
+    window.bindOrgV5=function(sc){
+      $$('[data-ocat]',sc).forEach(b=>b.onclick=()=>{orgCat=b.dataset.ocat;route2()});
+    };
+  }
+  if(typeof pgProductApp==='function'){
+    const _=pgProductApp;
+    pgProductApp=function(m){
+      const it=itemInfo(m[1]);if(!it)return _.call(this,m);
+      const o=it.org;const tone=it.tone||['#3A2A16','#5A4028'];
+      const gallery=['prod-'+it.id].concat(o?o.products.filter(p=>p.id!==it.id).slice(0,3).map(p=>'prod-'+p.id):[]).filter(k=>imgUrl(k));
+      const specs=it.unit?`${it.name}`:(it.name);
+      return `${navbar({title:'',back:1,transparent:true,right:cartBtn(),cls:'light-nav'})}
+      <div class="pd-gallery">
+        <div class="pd-img${imgCls('prod-'+it.id)}" style="background:radial-gradient(120% 90% at 30% 15%,${tone[1]},${tone[0]})">${imgLayer('prod-'+it.id)}<span class="illus">示意图</span></div>
+        ${gallery.length>1?`<div class="pd-thumbs">${gallery.map((k,i)=>`<button class="pd-th ${i===0?'on':''} has-pic" data-swap="${k}">${imgLayer(k)}</button>`).join('')}</div>`:''}
+      </div>
+      <div class="pad prod-detail">
+        ${o?`<a class="prod-org-link" href="#/giving/org/${o.id}">${esc(o.local)} · ${esc(o.cityName)} <span class="partner-flag">演示，尚未签约</span></a>`:`<span class="muted small">示例产地</span>`}
+        <span class="cat-pill">${catName(productCat(it.id))}</span>
+        <h2 class="serif">${esc(it.name)}</h2>
+        ${sagPriceHtml(it)}
+        <div class="card pad16" style="margin-top:14px"><h3 style="font-size:16px">${t('shop.specs')}</h3><p class="small" style="margin:6px 0 0">${esc(specs)}${it.note?' · '+esc(it.note):''}。图片为示意图。${DEMO_FLAG}</p></div>
+        ${o?`<div class="card pad16" style="margin-top:12px"><h3 style="font-size:16px">${t('shop.maker')}</h3><ul class="fact-ul">${o.facts.slice(0,3).map(f=>`<li>${esc(f)}</li>`).join('')}</ul><p class="small muted" style="margin:6px 0 0">${esc(o.craft||'')}</p></div>`:''}
+        <p class="small muted" style="margin:12px 2px 0">${t('grace.3.d')} ${TERMS.disclaimer||''}</p>
+      </div>
+      <div class="bottom-bar">${cartBtn()}<button class="btn outline" data-add="${it.id}">${t('shop.add')}</button><button class="btn gold" data-buynow="${it.id}">${t('shop.buy')}</button></div>`;
+    };
+    const _bp=bindProductApp;
+    bindProductApp=function(sc){
+      _bp(sc);
+      $$('[data-swap]',sc).forEach(b=>b.onclick=()=>{
+        const main=sc.querySelector('.pd-img');
+        if(main){main.innerHTML=imgLayer(b.dataset.swap)+'<span class="illus">示意图</span>';main.className='pd-img has-pic'}
+        $$('[data-swap]',sc).forEach(x=>x.classList.toggle('on',x===b));
+      });
+    };
+  }
+  if(typeof openCheckoutSheet==='function'){
+    const _=openCheckoutSheet;
+    openCheckoutSheet=function(){
+      _.apply(this,arguments);
+      const calc=document.querySelector('#sheetLayer .grace-calc');
+      if(calc)calc.innerHTML=`<span>${t('grace.3.t')}</span><b class="serif">${t('grace.pending')}</b>`;
+    };
+  }
+  if(typeof openCartSheet==='function'){
+    const _=openCartSheet;
+    openCartSheet=function(){
+      _.apply(this,arguments);
+      const sum=document.querySelector('#sheetLayer .cart-sum');
+      if(sum){
+        const g=sum.querySelector('div:nth-child(2)');
+        if(g)g.innerHTML=`<span>${t('grace.3.t')}</span><b class="gold">${t('grace.pending')}</b>`;
+      }
+    };
+  }
+})();
+
+/* ---------- 聊天：翻译、语音输入、图片/视频 ---------- */
+const CHAT_TR={
+  '弟兄姊妹平安，今晚 6:30 我们一起读诗篇 23 篇。':{en:'Peace to you, brothers and sisters. Tonight at 6:30 we will read Psalm 23 together.',vi:'Bình an cho anh chị em. Tối nay 6:30 chúng ta cùng đọc Thi Thiên 23.'},
+  '我会准时参加，也为小组里身体软弱的肢体祷告。':{en:'I will be there on time, and I will also pray for those in the group who are unwell.',vi:'Tôi sẽ đến đúng giờ, và cũng cầu nguyện cho những anh chị em trong nhóm đang yếu đuối.'},
+  '今晚晨更小组一起为你祷告，阿们。':{en:'The morning group will pray for you tonight. Amen.',vi:'Nhóm cầu nguyện sáng nay sẽ cầu cho bạn. Amen.'},
+  '我们小组今晚一起记念，愿主赐下平安。':{en:'Our group will remember you tonight. May the Lord give you peace.',vi:'Nhóm chúng tôi sẽ nhớ đến bạn tối nay. Xin Chúa ban bình an.'},
+  '平安。我们先安静一会儿，今天你愿意把什么交托给主？':{en:'Peace to you. Let us be still for a moment. What would you like to entrust to the Lord today?',vi:'Bình an cho bạn. Chúng ta hãy yên lặng một chút. Hôm nay bạn muốn giao phó điều gì cho Chúa?'},
+  '平安。我在这里。你可以把心里的事说出来。':{en:'Peace to you. I am here. You can speak what is on your heart.',vi:'Bình an. Tôi ở đây. Bạn có thể nói điều trong lòng.'},
+};
+function demoTranslate(text){
+  const lang=normLang(APP.lang);
+  const hit=CHAT_TR[text];
+  if(lang==='zh'||lang==='zh_TW'){
+    return (hit&&hit.en)||'Peace to you. (demo translation of this message)';
+  }
+  if(hit)return hit[lang]||hit.en||hit.vi;
+  return text+' '+t('chat.trDemo');
+}
+(function wrapChat(){
+  if(typeof bubbleHtml==='function'){
+    const _=bubbleHtml;
+    bubbleHtml=function(msg,th,i){
+      if(msg.type==='image'||msg.type==='video'){
+        const me=msg.who==='me';
+        const src=msg.src||imgUrl('chapel-quiet');
+        const body=msg.type==='video'
+          ?`<div class="msg-media video"><img src="${esc(src)}" alt=""><span class="play-badge">${ai('play',22)}</span></div>`
+          :`<div class="msg-media"><img src="${esc(src)}" alt=""></div>`;
+        return `<div class="msg ${me?'me':'them'}" data-key="${th.id}#${i}">
+          ${!me?avatar(th.pid?person(th.pid):PEOPLE.me,{size:36}):''}
+          <div class="msg-b">${body}</div></div>`;
+      }
+      let html=_.call(this,msg,th,i);
+      const text=msg.text||'';
+      if(msg.type||!text||msg.who==='sys')return html;
+      const key=(th.id+'#'+i);
+      const btn=`<button class="tr-btn" type="button" data-tr="${key}">${t('chat.translate')}</button><div class="tr-box" data-trbox="${key}" hidden></div>`;
+      if(html.includes('amen-react'))html=html.replace('</span></div>\n  </div>', '</span>'+btn+'</div></div>');
+      if(!html.includes('data-tr='))html=html.replace('</div>\n  </div>', btn+'</div></div>');
+      if(!html.includes('data-tr='))html=html.replace('</div></div>', btn+'</div></div>');
+      return html;
+    };
+  }
+  if(typeof pgChat==='function'){
+    const _=pgChat,_b=bindChat;
+    pgChat=function(m){
+      let html=_.call(this,m);
+      html=html.replace('<span>照片（演示）</span>','<span>'+t('chat.photo')+'</span>');
+      if(!html.includes('data-panel="filevid"')){
+        html=html.replace(
+          '<button data-panel="voice">',
+          `<button data-panel="filevid">${ai('play',26)}<span>${t('chat.video')}</span></button>
+      <button data-panel="voice">`);
+      }
+      html+=`<input type="file" accept="image/*" id="chatImgPick" hidden>
+             <input type="file" accept="video/*" id="chatVidPick" hidden>
+             <div class="voice-hud" id="voiceHud" hidden>
+               <div class="vh-wave">${Array.from({length:18}).map(()=>'<i></i>').join('')}</div>
+               <b>${t('chat.hold')}</b>
+             </div>`;
+      return html;
+    };
+    bindChat=function(sc,m){
+      _b(sc,m);
+      const tid=m[1];
+      const th=typeof threadOf==='function'?threadOf(tid):null;
+      if(th&&th.kind==='ai')return;
+      $$('[data-tr]',sc).forEach(b=>b.onclick=ev=>{
+        ev.stopPropagation();
+        const box=sc.querySelector('[data-trbox="'+b.dataset.tr+'"]');
+        if(!box)return;
+        if(box.hidden){
+          const idx=+b.dataset.tr.split('#')[1];
+          const thread=threadOf(tid);const msgs=threadMessages(thread)||[];
+          const msg=msgs[idx];
+          box.hidden=false;
+          box.innerHTML=`<small>${t('chat.trDemo')}</small><p>${esc(demoTranslate(msg&&msg.text||''))}</p>`;
+          b.textContent=t('chat.hideTr');
+        }else{box.hidden=true;b.textContent=t('chat.translate')}
+      });
+      const imgPick=$('#chatImgPick',sc),vidPick=$('#chatVidPick',sc);
+      $$('[data-panel]',sc).forEach(b=>{
+        if(b.dataset.panel==='fileimg'||b.dataset.panel==='photo')b.onclick=()=>{const p=$('#ciPanel',sc);if(p)p.hidden=true;imgPick&&imgPick.click()};
+        if(b.dataset.panel==='filevid')b.onclick=()=>{const p=$('#ciPanel',sc);if(p)p.hidden=true;vidPick&&vidPick.click()};
+      });
+      const readFile=(input,kind)=>{
+        if(!input)return;
+        input.onchange=()=>{
+          const f=input.files&&input.files[0];if(!f)return;
+          const url=URL.createObjectURL(f);
+          pushMsg(tid,{who:'me',type:kind,src:url,name:f.name,time:'刚刚'});
+          input.value='';route2();
+        };
+      };
+      readFile(imgPick,'image');readFile(vidPick,'video');
+
+      /* replace original hold-to-talk listeners, then use Web Speech or demo waveform */
+      let vr=$('[data-voice-rec]',sc);
+      if(vr&&vr.parentNode){const n=vr.cloneNode(true);vr.parentNode.replaceChild(n,vr);vr=n}
+      const hud=$('#voiceHud',sc);const tx=$('#ciText',sc);
+      const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      let rec=null,listening=false,vstart=0;
+      const startRec=e=>{
+        e.preventDefault();
+        vstart=Date.now();
+        if(hud){hud.hidden=false;hud.querySelector('b').textContent=t('chat.hold')}
+        vr&&vr.classList.add('rec');
+        if(!SR)return;
+        try{
+          rec=new SR();
+          rec.lang=(LANGS7.find(x=>x.id===normLang(APP.lang))||{}).bcp||'zh-CN';
+          rec.interimResults=true;rec.continuous=true;
+          rec.onresult=ev=>{
+            let s='';for(let i=0;i<ev.results.length;i++)s+=ev.results[i][0].transcript;
+            if(tx)tx.value=s;
+          };
+          rec.start();listening=true;
+        }catch(err){}
+      };
+      const stopRec=()=>{
+        if(!vr||!vr.classList.contains('rec'))return;
+        vr.classList.remove('rec');
+        if(hud)hud.hidden=true;
+        if(rec&&listening){try{rec.stop()}catch(e){}listening=false;rec=null;return}
+        const d=Math.max(1,Math.round((Date.now()-vstart)/1000));
+        pushMsg(tid,{who:'me',type:'voice',dur:Math.min(d,60),time:'刚刚'});
+        route2();
+        if(!SR)toast('此浏览器暂不支持语音识别，已发送演示语音');
+      };
+      if(vr){
+        vr.addEventListener('touchstart',startRec,{passive:false});
+        vr.addEventListener('touchend',stopRec);
+        vr.addEventListener('mousedown',startRec);
+        vr.addEventListener('mouseup',stopRec);
+        vr.addEventListener('mouseleave',()=>{if(vr.classList.contains('rec'))stopRec()});
+      }
+    };
+  }
+})();
+
+/* routes registered before a-main's route() */
+if(typeof defRoute==='function'){
+  defRoute(/^\/me\/grace-ways$/,{tab:'me',render:pgGraceWays});
+  defRoute(/^\/parish\/cert$/,{tab:'parish',render:pgPastorCert,bind:bindPastorCert});
+  defRoute(/^\/parish\/(p\d+)\/leader-apply$/,{tab:'parish',render:pgLeaderApply,bind:bindLeaderApply});
+}
+
+function v5AfterRoute(hit,parts,q){
+  const sc=document.querySelector('.pg.show .pg-scroll')||document.querySelector('.pg-scroll');
+  if(!sc)return;
+  if(parts[0]==='giving'&&parts[1]==='org'&&typeof bindOrgV5==='function')bindOrgV5(sc);
+  /* orgCat reset when leaving shop? keep */
+}
+
+/* seed demo state */
+APP.gracePrayed=APP.gracePrayed||{};
+APP.pastorCerts=APP.pastorCerts||[];
+APP.leaderApps=APP.leaderApps||[];
+APP.lang=normLang(APP.lang||'zh');
+
 /* 首次进入列表页短暂显示骨架屏（演示） */
 const SKL_SEEN=new Set();
 function skeletonOnce(hit){
@@ -7165,8 +8163,10 @@ function afterRoute(hit,parts,q){
   const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=sec==='food'?'#1C140D':sec==='giving'?'#F8F0E6':'#F6F0E4';
   try{fixAiLinks(document)}catch(e){}
   skeletonOnce(hit);
+  try{if(typeof v5AfterRoute==='function')v5AfterRoute(hit,parts,q)}catch(e){console.warn('v5',e)}
 }
 window.addEventListener('hashchange',route);
+try{if(typeof applyLang==='function')applyLang()}catch(e){}
 route();
 
 </script>

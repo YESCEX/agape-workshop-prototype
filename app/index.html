@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" href="data:,"><meta name="theme-color" content="#F6F0E4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22bg%22%20cx%3D%2250%25%22%20cy%3D%2238%25%22%20r%3D%2270%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235A4028%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232A1B10%22%2F%3E%3C%2FradialGradient%3E%20%3ClinearGradient%20id%3D%22gd%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%226%22%20x2%3D%220%22%20y2%3D%2242%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F6E3AE%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23D8B45E%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23A8802F%22%2F%3E%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2222.4%22%20fill%3D%22url%28%23bg%29%22%20stroke%3D%22url%28%23gd%29%22%20stroke-width%3D%221.4%22%2F%3E%20%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2219.2%22%20fill%3D%22none%22%20stroke%3D%22%23E6C478%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%22.6%22%2F%3E%20%3Cpath%20d%3D%22M24%209.5v29%22%20stroke%3D%22url%28%23gd%29%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M15.5%2018h17%22%20stroke%3D%22url%28%23gd%29%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M24%2036.5c-3.2-2.6-8.6-6.1-8.6-10.6%200-2.3%201.7-4%203.9-4%201.9%200%203.4%201%204.7%202.7%201.3-1.7%202.8-2.7%204.7-2.7%202.2%200%203.9%201.7%203.9%204%200%204.5-5.4%208-8.6%2010.6z%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gd%29%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="img/brand-180.png"><meta name="theme-color" content="#F6F0E4">
 <meta name="format-detection" content="telephone=no">
 <title>圣爱工坊 Agape Workshop · 手机 App 版演示</title>
 <style>@font-face{font-family:'Cormorant Garamond';src:url('../fonts/CormorantGaramond.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
@@ -1564,6 +1565,235 @@ body.sec-food .seg.dark-seg,body.sec-food .seg{background:rgba(230,196,120,.1)}
 .mf ::selection,.bb ::selection{background:rgba(214,174,86,.5);color:#2E2419}
 .pf-bg.has-pic,.rs-bg.has-pic{position:absolute;inset:0}
 .hr-bg,.rs-bg{z-index:0}
+
+/* =====================================================================
+   圣爱工坊 App v4（t19u）
+   - 左上角平台 logo + 圣爱工坊 字标
+   - 分板块配色：奉献 淡鼠尾草绿；牧区 玫瑰陶土；团契 / 我的 米金（略有区别）；灵粮 深色
+   - 代祷「蒙应允」弹幕；圣经封面；灵粮动画；图片卡片文字可读性
+   全站不用蓝色。
+   ===================================================================== */
+
+/* ---------- 左上角品牌 ---------- */
+.navbar.brand-nav{grid-template-columns:auto 1fr auto;padding-left:14px;padding-right:8px;min-height:calc(var(--nav) + var(--sat) + 4px)}
+.brand-lockup{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-lockup svg{display:block;flex:none;filter:drop-shadow(0 2px 4px rgba(42,27,16,.25))}
+.brand-lockup .bl-t{display:flex;flex-direction:column;line-height:1.05}
+.brand-lockup .bl-t b{font-family:var(--serif);font-size:19px;letter-spacing:.14em;color:var(--nave);font-weight:700}
+.brand-lockup .bl-t small{font-family:var(--serif-en);font-size:9px;letter-spacing:.26em;color:#A8802F;margin-top:3px}
+.brand-sec{text-align:right;padding-right:6px}
+.brand-sec span{font-size:12px;letter-spacing:.2em;color:var(--muted);opacity:.0;transition:opacity .25s}
+.pg.is-root .navbar.small .brand-sec span{opacity:.9}
+body.sec-food .brand-lockup .bl-t b{color:#F1D79A}
+body.sec-food .brand-lockup .bl-t small{color:#C2A04E}
+/* 子页面：返回键旁放小 logo */
+.navbar .nb-l .brand-mini{display:inline-flex;margin-left:2px}
+
+/* ---------- 圣爱果图标 ---------- */
+.sag-ico{display:inline-block;vertical-align:-.18em;border-radius:3px;margin:0 2px 0 1px;object-fit:contain}
+
+/* ---------- 奉献：淡鼠尾草绿 + 橄榄 / 古金 ---------- */
+body.sec-giving{
+  --paper:#F1F4E9;        /* 淡鼠尾草 / 薄荷奶油 */
+  --paper2:#E5EBDA;
+  --card:#FBFCF6;
+  --card2:#F4F7EC;
+  --accent:#4F6237;       /* 橄榄绿 */
+  --accent-2:#6B7F4A;
+  --accent-soft:rgba(94,115,64,.12);
+  --tint:79,98,55;
+  --nave:#3F4F2C;
+  --line:rgba(79,98,55,.16);--line2:rgba(79,98,55,.26);
+}
+body.a-app:has(> #stage .pg.show){}
+body.sec-giving .large-title h1,body.sec-giving .shelf-h h2,body.sec-giving .org-head h2{color:#3F4F2C}
+body.sec-giving .chip.on,body.sec-giving .seg a.on{background:linear-gradient(135deg,#6B7F4A,#46582F);border-color:transparent;color:#FBF7E6}
+body.sec-giving .seg button.on{color:#3F4F2C}
+body.sec-giving .btn.nave{background:linear-gradient(135deg,#667A46,#3E4D2A);color:#FBF7E6}
+body.sec-giving .add-btn{background:linear-gradient(135deg,#C2A04E,#9C7C30);color:#2A1F0C}
+body.sec-giving .ratio-tag{background:rgba(79,98,55,.1);color:#3F4F2C}
+body.sec-giving .tb[data-tab="giving"].on{color:#46582F}
+body.sec-giving .brand-lockup .bl-t b{color:#3F4F2C}
+
+/* ---------- 牧区：玫瑰陶土 + 暖石色 ---------- */
+body.sec-parish{
+  --paper:#F8EFEA;        /* 暖石色偏玫瑰 */
+  --paper2:#F0E1DA;
+  --card:#FFFBF8;
+  --card2:#FBF3EF;
+  --accent:#8E4A45;       /* 玫瑰陶土 */
+  --accent-2:#A9635A;
+  --accent-soft:rgba(142,74,69,.10);
+  --tint:120,70,62;
+  --nave:#6E3A36;
+  --line:rgba(142,74,69,.15);--line2:rgba(142,74,69,.26);
+}
+body.sec-parish .brand-lockup .bl-t b{color:#6E3A36}
+body.sec-parish .chip.on{background:linear-gradient(135deg,#A9635A,#7E3F3B);border-color:transparent;color:#FFF4EC}
+body.sec-parish .seg button.on{color:#7E3F3B}
+body.sec-parish .btn.nave{background:linear-gradient(135deg,#A05A52,#743834)}
+body.sec-parish .tb[data-tab="parish"].on{color:#8E4A45}
+
+/* ---------- 我的：米金略偏暖象牙白 ---------- */
+body.sec-me{--paper:#F8F3E8;--paper2:#F1E9D8}
+
+/* ---------- 图片卡片文字可读性：加深渐变压暗 + 文字阴影 ---------- */
+.sh-bible:after,.sh-live:after,.sh-lib:after,.live-hero:after,.hero-read:after,.fixed-hero:after,.ledger-hero:after,.vault-hero:after,
+.sp-hero:after,.org-hero:after,.pd-cover:after,.course-hero:after,.replay-player:after,.today-card:after,.pers-hero:after,.apply-banner:after{
+  background:linear-gradient(180deg,rgba(30,18,8,.42) 0%,rgba(30,18,8,.30) 30%,rgba(28,16,7,.62) 62%,rgba(24,14,6,.88) 100%);
+}
+.today-card:after{background:linear-gradient(90deg,rgba(26,15,6,.86) 0%,rgba(26,15,6,.70) 48%,rgba(26,15,6,.30) 100%),linear-gradient(180deg,rgba(26,15,6,.35),rgba(26,15,6,.55))}
+.today-card .tc-title{color:#FFF8E8;text-shadow:0 2px 10px rgba(12,7,2,.85),0 0 2px rgba(12,7,2,.9);font-weight:600}
+.today-card .tc-sub{color:#FBEFD6;text-shadow:0 1px 6px rgba(12,7,2,.9)}
+.today-card .tc-eyebrow{color:#F3D68C;text-shadow:0 1px 5px rgba(12,7,2,.9)}
+.today-card .tc-streak{background:rgba(20,12,5,.45);color:#FBE9BC}
+.today-card .wd{color:#FBEFD6;border-color:rgba(243,214,140,.6);background:rgba(20,12,5,.28)}
+.today-card .pic-bg{object-position:78% center!important}
+.hero-read .hr-verse,.hero-read .hr-ref,.hero-read .hr-eyebrow,.pers-hero h2,.pers-hero p,
+.sh-bible>b,.sh-bible>.ln,.sh-bible>small,.sh-live>b,.sh-live>small,.sh-lib>b,.sh-lib>small{text-shadow:0 1px 8px rgba(12,7,2,.85),0 0 2px rgba(12,7,2,.7)}
+
+/* ---------- 代祷「蒙应允」弹幕 ---------- */
+.ans-danmaku{position:relative;overflow:hidden;border-radius:20px;margin:12px 16px 4px;padding:10px 0 12px;color:#FBEFD6;
+  background:#241810;box-shadow:0 10px 26px rgba(36,24,16,.28),inset 0 0 0 1px rgba(230,196,120,.35);isolation:isolate}
+.ans-danmaku.in-fellow{margin:14px 16px 6px}
+.ans-danmaku.in-wall{margin:10px 16px 12px}
+.dm-bg{position:absolute;inset:0;z-index:-2}
+.dm-bg .pic-bg{filter:brightness(.42) saturate(.9)}
+.dm-rays{position:absolute;inset:-40% -20%;z-index:-1;pointer-events:none;
+  background:conic-gradient(from 200deg at 78% 20%,transparent 0 8deg,rgba(246,220,150,.22) 10deg,transparent 14deg 22deg,rgba(246,220,150,.16) 25deg,transparent 30deg 40deg,rgba(246,220,150,.2) 44deg,transparent 48deg);
+  animation:dmRays 18s linear infinite;mix-blend-mode:screen}
+@keyframes dmRays{to{transform:rotate(360deg)}}
+.dm-parts{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.dm-p{position:absolute;left:var(--x);bottom:-8px;width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(circle,#FFF3CC 0%,#E6C478 45%,rgba(230,196,120,0) 72%);box-shadow:0 0 8px rgba(240,210,130,.8);
+  animation:dmFloat var(--t) linear infinite;animation-delay:calc(-1 * var(--d));opacity:0}
+@keyframes dmFloat{0%{transform:translateY(0) translateX(0);opacity:0}15%{opacity:.95}80%{opacity:.5}100%{transform:translateY(-150px) translateX(14px);opacity:0}}
+.dm-head{position:relative;z-index:1;display:flex;align-items:center;gap:8px;padding:0 14px 8px}
+.dm-head b{font-size:15px;letter-spacing:.08em;color:#F6E3AE;text-shadow:0 0 12px rgba(230,196,120,.55)}
+.dm-cross{margin-left:auto;color:#E6C478;font-size:16px;text-shadow:0 0 10px rgba(230,196,120,.8);animation:dmCross 3.2s ease-in-out infinite}
+@keyframes dmCross{50%{opacity:.55;text-shadow:0 0 18px rgba(246,220,150,1)}}
+.dm-live{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;letter-spacing:.1em;padding:2px 7px;border-radius:10px;background:rgba(142,52,50,.75);color:#FFF1E4}
+.dm-live i{width:6px;height:6px;border-radius:50%;background:#FFD9A0;animation:dmBlink 1.4s ease-in-out infinite}
+@keyframes dmBlink{50%{opacity:.25}}
+.dm-row{position:relative;z-index:1;overflow:hidden;padding:4px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.dm-track{display:flex;gap:10px;width:max-content;will-change:transform;animation:dmScroll 34s linear infinite}
+.dm-row.r2 .dm-track{animation-duration:42s;animation-direction:reverse}
+.dm-row:hover .dm-track,.ans-danmaku:active .dm-track{animation-play-state:paused}
+@keyframes dmScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.dm-pill{display:inline-flex;align-items:center;gap:7px;flex:none;padding:6px 12px 6px 9px;border-radius:18px;white-space:nowrap;
+  background:rgba(58,40,24,.62);border:1px solid rgba(230,196,120,.38);color:#FBEFD6;font-size:12.5px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.dm-pill.answered{border-color:rgba(246,220,150,.7);box-shadow:0 0 14px rgba(230,196,120,.28),0 2px 10px rgba(0,0,0,.25)}
+.dm-tag{font-size:10.5px;padding:1px 6px;border-radius:8px;letter-spacing:.06em}
+.dm-pill.answered .dm-tag{background:linear-gradient(135deg,#F1D79A,#C2A04E);color:#2A1F0C;font-weight:600}
+.dm-pill.done .dm-tag{background:rgba(230,196,120,.18);color:#F6E3AE;border:1px solid rgba(230,196,120,.4)}
+.dm-txt b{font-weight:600;color:#FFF6E0}
+.dm-n{display:inline-flex;align-items:center;gap:2px;color:#E6C478;font-size:11.5px}
+.dm-candle{position:relative;width:6px;height:12px;border-radius:3px 3px 2px 2px;background:linear-gradient(180deg,#FFF6D8,#F1D79A);flex:none}
+.dm-candle:before{content:"";position:absolute;left:50%;top:-7px;width:6px;height:9px;margin-left:-3px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;
+  background:radial-gradient(circle at 50% 70%,#FFFBEA 0%,#F6D27A 45%,#E39A3A 80%,rgba(227,154,58,0) 100%);transform-origin:50% 100%;animation:dmFlicker 1.1s ease-in-out infinite alternate}
+@keyframes dmFlicker{0%{transform:scale(1) rotate(-3deg);opacity:.9}50%{transform:scale(1.12,.92) rotate(3deg);opacity:1}100%{transform:scale(.94,1.1) rotate(-2deg);opacity:.85}}
+
+/* ---------- 圣经阅读页的「圣经 / HOLY BIBLE」 ---------- */
+.mf-brand{display:flex;flex-direction:column;align-items:center;line-height:1;margin:0 2px 0 4px;padding:0 8px;border-left:1px solid rgba(168,128,47,.35)}
+.mf-brand b{font-family:var(--serif);font-size:15px;letter-spacing:.18em;color:#6B4C2E}
+.mf-brand small{font-family:var(--serif-en);font-size:8px;letter-spacing:.22em;color:#A8802F;margin-top:2px}
+.mf[data-paper="night"] .mf-brand b{color:#F1D79A}
+.mf-bible-name{display:flex;flex-direction:column;align-items:center;margin-bottom:10px;line-height:1}
+.mf-bible-name b{font-size:30px;letter-spacing:.3em;padding-left:.3em;color:#7A5A22}
+.mf-bible-name small{font-family:var(--serif-en);font-size:11px;letter-spacing:.42em;padding-left:.42em;color:#A8802F;margin-top:6px}
+.mf[data-paper="night"] .mf-bible-name b{color:#F1D79A}
+
+/* ---------- 圣经封面 ---------- */
+.bible-cover{position:absolute;inset:0;z-index:40;overflow:hidden;background:#1C120A;display:grid;place-items:center;cursor:pointer;
+  transform-origin:left center;transition:transform 1.05s cubic-bezier(.6,.05,.25,1),opacity .9s ease;perspective:1200px}
+.mf{position:absolute}
+.bible-cover .bc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.bible-cover .bc-shade{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 30%,rgba(20,12,5,.1),rgba(20,12,5,.72) 80%),linear-gradient(90deg,rgba(10,6,2,.55),transparent 18%)}
+.bible-cover .bc-rays{position:absolute;inset:-30%;background:conic-gradient(from 180deg at 50% 28%,transparent 0 10deg,rgba(255,232,170,.18) 13deg,transparent 17deg 30deg,rgba(255,232,170,.14) 34deg,transparent 38deg);
+  animation:dmRays 26s linear infinite;mix-blend-mode:screen}
+.bible-cover .bc-txt{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;color:#F8E7B8;text-align:center;margin-top:-34vh;
+  text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.bible-cover .bc-txt small{font-family:var(--serif-en);letter-spacing:.5em;padding-left:.5em;font-size:14px;color:#E6C478}
+.bible-cover .bc-txt b{font-size:64px;letter-spacing:.28em;padding-left:.28em;margin-top:8px;background:linear-gradient(180deg,#FFF8E4,#F1D89A 40%,#C89B3C 75%,#F6E3AE);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(230,196,120,.45))}
+.bible-cover .bc-txt i{display:block;width:120px;height:1px;margin:14px 0 10px;background:linear-gradient(90deg,transparent,#E6C478,transparent)}
+.bible-cover .bc-txt span{font-family:var(--serif);font-size:14px;letter-spacing:.2em;color:#F3E3B4}
+.bible-cover .bc-hint{position:absolute;bottom:9%;left:0;right:0;text-align:center;color:#F3E3B4;font-size:12px;letter-spacing:.3em;opacity:.85;animation:bcHint 2s ease-in-out infinite}
+@keyframes bcHint{50%{opacity:.4}}
+.bible-cover.open{transform:rotateY(-105deg);opacity:.0}
+
+/* ---------- 音乐播放状态 ---------- */
+.is-playing{position:relative}
+#bbMusic.is-playing,#mfMusic.is-playing,[data-hrmusic].is-playing,.bb-chip.is-playing{box-shadow:0 0 0 1px rgba(230,196,120,.7),0 0 14px rgba(230,196,120,.45)}
+.music-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px;margin-left:4px}
+.music-eq i{width:2px;background:currentColor;border-radius:1px;animation:eq 1s ease-in-out infinite}
+.music-eq i:nth-child(2){animation-delay:.2s}.music-eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+
+@media (prefers-reduced-motion:reduce){
+  .dm-track,.dm-rays,.dm-p,.dm-candle:before,.dm-live i,.dm-cross,.bible-cover .bc-rays,.music-eq i{animation:none!important}
+  .dm-row{overflow-x:auto}
+  .bible-cover{transition:none}
+}
+
+/* 圣经阅读页顶栏是深色：品牌字样用香槟金 */
+.mf-bar .mf-brand{border-left-color:rgba(230,196,120,.4);flex:none}
+.mf-bar .mf-brand b{color:#F3DFAE;font-size:17px;text-shadow:0 0 10px rgba(230,196,120,.45)}
+.mf-bar .mf-brand small{color:#D9B867;font-size:8.5px}
+.mf-bar .mf-chap{min-width:0}
+.navbar .nb-l .brand-mini{display:inline-flex;align-items:center;margin-left:-2px}
+.navbar .nb-l .brand-mini svg{display:block}
+
+/* 音乐按钮：播放中显示律动的均衡条 */
+.music-on #bbMusic.on::after,.music-on #mfMusic.on::after,.music-on [data-hrmusic].on::after,.music-on #bbMusic2.on::after{
+  content:"";position:absolute;right:4px;bottom:4px;width:10px;height:10px;border-radius:2px;
+  background:
+    linear-gradient(#E6C478,#E6C478) 0 100%/2px 40% no-repeat,
+    linear-gradient(#F6E3AE,#F6E3AE) 4px 100%/2px 80% no-repeat,
+    linear-gradient(#E6C478,#E6C478) 8px 100%/2px 55% no-repeat;
+  animation:eqPulse 1s ease-in-out infinite alternate;pointer-events:none}
+#mfMusic,#bbMusic2{position:relative}
+@keyframes eqPulse{from{filter:brightness(.85)}to{filter:brightness(1.25)}}
+.music-on [data-hrmusic].on svg{animation:musicSpin 6s linear infinite}
+@keyframes musicSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.music-on #bbMusic.on::after,.music-on #mfMusic.on::after,.music-on [data-hrmusic].on::after,.music-on [data-hrmusic].on svg{animation:none}}
+#bbMusic,.hr-music{position:relative}
+
+/* ---------- 灵粮动画 ---------- */
+.food-fx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.fx-rays{position:absolute;left:50%;top:-60%;width:140%;height:200%;margin-left:-70%;
+  background:repeating-conic-gradient(from 0deg at 70% 10%,rgba(255,228,160,0) 0deg 7deg,rgba(255,228,160,.16) 9deg 12deg,rgba(255,228,160,0) 14deg 24deg);
+  mix-blend-mode:screen;animation:fxRays 22s ease-in-out infinite alternate;transform-origin:70% 10%}
+@keyframes fxRays{from{transform:rotate(-6deg);opacity:.6}to{transform:rotate(8deg);opacity:1}}
+.fx-dust i{position:absolute;left:var(--x);bottom:-6%;width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(circle,#FFF6D6 0%,rgba(240,206,126,.8) 40%,rgba(240,206,126,0) 75%);
+  animation:fxDust var(--t) linear infinite;animation-delay:calc(-1 * var(--d));opacity:0}
+@keyframes fxDust{0%{transform:translate(0,0);opacity:0}12%{opacity:.9}85%{opacity:.45}100%{transform:translate(var(--dx),-120%);opacity:0}}
+.fx-glow{position:absolute;inset:0;background:radial-gradient(60% 45% at 72% 8%,rgba(255,224,150,.22),transparent 70%);animation:fxGlow 5s ease-in-out infinite}
+@keyframes fxGlow{50%{opacity:.55}}
+.hero-read{position:relative}
+.fx-cross{position:absolute;right:18px;top:54px;z-index:1;font-size:26px;color:#F6E3AE;text-shadow:0 0 8px rgba(246,220,150,.9),0 0 22px rgba(230,196,120,.6);animation:fxCross 3.6s ease-in-out infinite}
+@keyframes fxCross{50%{text-shadow:0 0 16px rgba(255,236,180,1),0 0 40px rgba(230,196,120,.8);opacity:.8}}
+.reveal-verse{animation:verseReveal 2.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes verseReveal{from{opacity:0;filter:blur(6px);transform:translateY(8px);clip-path:inset(0 100% 0 0)}to{opacity:1;filter:blur(0);transform:none;clip-path:inset(0 0 0 0)}}
+.fx-in{animation:fxIn .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--fxd,0s)}
+@keyframes fxIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.bb-hero.fx-host{position:relative;overflow:hidden}
+.bb-hero.fx-host>div:not(.food-fx){position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.fx-rays,.fx-dust i,.fx-glow,.fx-cross,.reveal-verse,.fx-in{animation:none!important}}
+
+/* 圣经大厅顶部：暖色彩窗（鸽子与光芒）画面 + 暗角 */
+.bb .bb-hero.fx-host{background:linear-gradient(180deg,rgba(22,13,6,.35) 0%,rgba(22,13,6,.25) 40%,rgba(24,15,8,.92) 100%),url('img/stained-dove.webp') center 30%/cover no-repeat}
+.bb .bb-hero.fx-host{padding-top:300px;background-position:center 0;background-size:100% auto;background-repeat:no-repeat;
+  background-image:linear-gradient(180deg,rgba(22,13,6,.30) 0%,rgba(22,13,6,.12) 45%,rgba(24,15,8,.85) 80%,rgba(24,15,8,1) 100%),url('img/stained-dove.webp')}
+.bb .bb-hero.fx-host .bb-title{font-size:clamp(72px,22vw,120px)}
+.parish-hero{position:relative;margin:10px 16px 4px;height:150px;border-radius:20px;overflow:hidden;color:#FFF4EC;box-shadow:0 10px 26px rgba(80,40,36,.22)}
+.parish-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,18,14,.78),rgba(40,18,14,.35) 60%,rgba(40,18,14,.1))}
+.phero-b{position:absolute;left:18px;bottom:16px;z-index:1;display:flex;flex-direction:column;gap:3px;text-shadow:0 1px 8px rgba(20,8,4,.8)}
+.phero-b small{font-family:var(--serif-en);letter-spacing:.26em;font-size:10px;color:#F1CDBE}
+.phero-b b{font-size:22px;letter-spacing:.08em}
+.phero-b span{font-size:12px;color:#F6E2D8}
 </style></head>
 <body class="a-app">
 <div id="stage"></div>
@@ -1599,10 +1829,10 @@ function asked(id){return `<a class="ask-dot" href="#/me/confirm?qid=${id}" titl
 /* ===== 可替换配置：术语 & 恩典比例（Eddie 给出统一名称后只需改这里） ===== */
 const TERMS = {
   credit:'恩典',                 // 单位名称，例：100 恩典
-  creditFull:'恩典（待释放 VC）', // 首次出现 / 重要位置使用的完整写法
-  creditEn:'Grace · Pending VC',
-  vc:'待释放 VC',
-  chainVc:'链上 VC',          // 钱包与代祷合约中的链上数字货币
+  creditFull:'恩典（待释放 圣爱果）', // 首次出现 / 重要位置使用的完整写法
+  creditEn:'Grace · Pending 圣爱果',
+  vc:'待释放 圣爱果',
+  chainVc:'链上 圣爱果',          // 钱包与代祷合约中的链上数字货币
   layman:'平信徒',               // 普通用户统一称呼
   shopGrace:'购物得恩典',
   giveGrace:'奉献得恩典',
@@ -1611,14 +1841,14 @@ const TERMS = {
   treasury:'恩典金库',
   ledger:'我的恩典账本',
   voucher:'圣爱恩典凭证卡',
-  disclaimer:'恩典为待释放 VC，暂不可兑现、不可转让，不代表投资收益，平台不作任何增值承诺。',
+  disclaimer:'恩典为待释放 圣爱果，暂不可兑现、不可转让，不代表投资收益，平台不作任何增值承诺。',
 };
 const RATES = {
   shop:1,            // 购物：每 1 美元得 1 恩典（100 美元 → 100 恩典）
   fixed:5,           // 固定奉献：每 1 美元得 5 恩典（100 美元 → 500 恩典）
   specialDefault:2,  // 专项奉献默认比例；各项目可在 MERCY[].ratio 单独设定
 };
-const T = s => String(s).replace(/\{CV\}/g,TERMS.chainVc).replace(/\{CF\}/g,TERMS.creditFull).replace(/\{C\}/g,TERMS.credit).replace(/\{VC\}/g,TERMS.vc).replace(/\{L\}/g,TERMS.layman)
+const T = s => String(s).replace(/\{CV\}/g,TERMS.chainVc).replace(/\{CF\}/g,TERMS.creditFull).replace(/\{C\}/g,TERMS.credit).replace(/\{圣爱果\}/g,TERMS.vc).replace(/\{L\}/g,TERMS.layman)
   .replace(/\{TREAS\}/g,TERMS.treasury).replace(/\{SP\}/g,TERMS.special).replace(/\{FX\}/g,TERMS.fixed).replace(/\{SHOPG\}/g,TERMS.shopGrace).replace(/\{GIVEG\}/g,TERMS.giveGrace).replace(/\{LEDGER\}/g,TERMS.ledger).replace(/\{VOUCHER\}/g,TERMS.voucher).replace(/\{DISC\}/g,TERMS.disclaimer);
 const cr = n => `${Math.round(n).toLocaleString('en-US')} ${TERMS.credit}`;
 const P = (lon,lat)=>[ (lon+180)/360*1000, (75-lat)/360*1000 ];
@@ -1709,7 +1939,7 @@ const MODES = [
     flow:['产地节点发起预付申请','当地长老会电子联署','管家节点投票/平台风控复核','发放无息预付款','收成交货抵扣 · 资金回流'],
     fields:['合作社名称（产地节点）','申请用途（如春季肥料）','申请金额与交货计划','长老会联署人（至少 3 位）'],
     cta:'提交预付申请'},
-  {id:3,name:'{C}影响力账户',sub:'{VC} 记录账户',en:'Grace Credit Impact Account',ico:'growth',
+  {id:3,name:'{C}影响力账户',sub:'{圣爱果} 记录账户',en:'Grace Credit Impact Account',ico:'growth',
     who:'所有购物与奉献的{L}',
     how:'{L}购物与奉献所得的{CF}按来源（购物 / {SP} / {FX}）记录在您名下，作为您参与圣约流通的足迹。',
     effect:'{C}为待释放状态：暂不可兑现、不可转让、不代表投资收益，平台不作任何增值承诺。未来是否及如何释放，将在主体注册与合规评估完成后另行公布。',
@@ -1893,7 +2123,7 @@ const CONFIRM_QS = [
     opts:['名录 + 主页 + 预约（文字/语音/视频都演示）','先做名录和文字代祷，不做音视频','只要能指定牧师认领，不做预约','还不确定']},
   {id:'q5',tag:'商业方案',q:'发起和承接的商业口径，演示里可切换 A / B / C。团队更倾向哪一种？（不做推荐，请自行勾选）',
     opts:['A 全免费','B 代祷免费，可自愿奉献','C 广场免费，牧师一对一可附带建议奉献','组合或另定','暂不决定']},
-  {id:'q6',tag:'恩典接口',q:'是否用「恩典（待释放 VC）」奖励代祷或发布请求？调研将其列为高风险接口。',
+  {id:'q6',tag:'恩典接口',q:'是否用「恩典（待释放 圣爱果）」奖励代祷或发布请求？调研将其列为高风险接口。',
     opts:['明确不做','可以讨论，但 v1 不上','希望设计一种合规的记事方式（不兑奖）','还不确定']},
   {id:'q7',tag:'危机转介',q:'检测到自杀、自残等内容时：不公开，立即出示 IASP 国际转介目录，并提示拨打当地紧急电话。v1 是否先只做自动提示，暂不设人工值班？',
     opts:['先做自动提示 + 转介链接','必须同时有人工值班才上线','按上线国家和地区再定','还不确定']},
@@ -1915,23 +2145,23 @@ const CONFIRM_QS = [
     opts:['文字会话为主，音视频后做','文字、语音、视频都要有','先做预约和事后文字代祷，不做实时会话','还不确定']},
   {id:'q16',tag:'免费名额',q:'免费发起的代祷，人数上限是否按 7 人处理（满员后关闭认领、代祷和留言）？',
     opts:['同意：免费也是最多 7 人','免费发起不限人数，只限制 7 天间隔','名额要另定','还不确定']},
-  {id:'q17',tag:'VC 档位',q:'支付 {CV} 发起的三档（1 / 10 / 100）及名额（7 人 / 21 人 / 不限），数额和档位是否按此确定？',
+  {id:'q17',tag:'圣爱果 档位',q:'支付 {CV} 发起的三档（1 / 10 / 100）及名额（7 人 / 21 人 / 不限），数额和档位是否按此确定？',
     opts:['按 1、10、100 和 7 / 21 / 不限来做','档位或名额要改','只要间隔限制，不要名额','还不确定']},
-  {id:'q18',tag:'VC 来源',q:'发起代祷所用的{CV}，是否就是购物或奉献得到的恩典？',
+  {id:'q18',tag:'圣爱果 来源',q:'发起代祷所用的{CV}，是否就是购物或奉献得到的恩典？',
     opts:['是，直接使用账本里的{CV}','另设只能用于发起的额度，与购物/奉献恩典分开','还不确定']},
   {id:'q19',tag:'牧师是否适用',q:'这套 7 天间隔与支付{CV}名额规则，是否同样适用于「寻求牧师代祷」的请求？',
     opts:['同样适用','只用于平信徒互祷，寻求牧师的请求另定','牧师一对一预约不受名额限制','还不确定']},
   {id:'q20',tag:'是否退还',q:'支付{CV}发起后，若请求被撤回、无人代祷或未满员，是否退还已支付的{CV}？',
     opts:['不退还','撤回且尚未有人参与则退还','按规则部分退还','还不确定']},
-  {id:'q21',tag:'风险提示',risk:1,q:'风险提示：代祷人完成代祷后获得链上 VC，可能引起宗教争议（被视为「为钱祷告」），并可能触及越南《信仰宗教法》禁止借宗教牟利的规定。是否继续按此机制设计？',
-    opts:['继续，但先请律师 / 合规评估','改为感谢性质的非链上记念，不发链上 VC','暂缓此机制','还不确定']},
-  {id:'q22',tag:'钱包方案',q:'VC 钱包提供「内置钱包」和「外部钱包」两种（参照 WoahFun），放在个人中心里。是否两种都做进第一版？',
+  {id:'q21',tag:'风险提示',risk:1,q:'风险提示：代祷人完成代祷后获得链上 圣爱果，可能引起宗教争议（被视为「为钱祷告」），并可能触及越南《信仰宗教法》禁止借宗教牟利的规定。是否继续按此机制设计？',
+    opts:['继续，但先请律师 / 合规评估','改为感谢性质的非链上记念，不发链上 圣爱果','暂缓此机制','还不确定']},
+  {id:'q22',tag:'钱包方案',q:'圣爱果 钱包提供「内置钱包」和「外部钱包」两种（参照 WoahFun），放在个人中心里。是否两种都做进第一版？',
     opts:['两种都做','先做内置钱包','先做外部钱包连接','还不确定']},
-  {id:'q23',tag:'恩典与链上 VC',q:'{CF}与钱包里的{CV}是什么关系？是否可以释放上链，按什么比例？',
-    opts:['是同一种，恩典到期释放为链上 VC','两种分开，不能互换','可按固定比例兑换（比例待定）','还不确定']},
-  {id:'q24',tag:'链与代币',q:'链上 VC 的网络、代币标准和小数位，是否沿用 WoahFun 的 VC（BNB Smart Chain，BEP-20，6 位小数）？',
-    opts:['沿用 WoahFun 的 VC','另发圣爱工坊自己的代币','还不确定']},
-  {id:'q25',tag:'100 VC 分法',q:'100 {CV} 档不限人数时，托管金额如何分给代祷人？',
+  {id:'q23',tag:'恩典与链上 圣爱果',q:'{CF}与钱包里的{CV}是什么关系？是否可以释放上链，按什么比例？',
+    opts:['是同一种，恩典到期释放为链上 圣爱果','两种分开，不能互换','可按固定比例兑换（比例待定）','还不确定']},
+  {id:'q24',tag:'链与代币',q:'链上 圣爱果 的网络、代币标准和小数位，是否沿用 WoahFun 的 圣爱果（BNB Smart Chain，BEP-20，6 位小数）？',
+    opts:['沿用 WoahFun 的 圣爱果','另发圣爱工坊自己的代币','还不确定']},
+  {id:'q25',tag:'100 圣爱果 分法',q:'100 {CV} 档不限人数时，托管金额如何分给代祷人？',
     opts:['到期时按期限内完成代祷的人数平分','前 N 人平分（N 待定）','每人固定份额，分完为止','还不确定']},
   {id:'q26',tag:'代祷成功判定',q:'什么算「代祷成功」，合约才发放？',
     opts:['完成引导式代祷并点「阿们」（演示默认）','点「我已代祷」打卡','发起人确认','达到一定祷告时长','还不确定']},
@@ -2493,7 +2723,7 @@ function bbTopbar(back){
   </div>`;
 }
 function bbCredit(){
-  return `<div class="bb-credit">经文来源与许可：中文和合本（简体，1919）、King James Version、World English Bible、越南文 Cadman 译本（1934）均为公有领域（KJV 在英国境内为皇家版权）。文本取自 bible-api.com（数据源自 seven1m/open-bibles 公有领域圣经库），demo 已把这 6 章内联，断网也能阅读；「在线校验」按钮会实时从 bible-api.com 读取并比对。背景音乐由浏览器 Web Audio 现场合成，没有使用任何音频文件。朗读使用浏览器 / 系统自带语音。${asked('q33')}</div>`;
+  return `<div class="bb-credit">经文来源与许可：中文和合本（简体，1919）、King James Version、World English Bible、越南文 Cadman 译本（1934）均为公有领域（KJV 在英国境内为皇家版权）。文本取自 bible-api.com（数据源自 seven1m/open-bibles 公有领域圣经库），demo 已把这 6 章内联，断网也能阅读；「在线校验」按钮会实时从 bible-api.com 读取并比对。背景音乐是平台离线合成的内置音频循环（无第三方素材、不涉及版权）；只有在内置音频无法播放时，才改用浏览器 Web Audio 合成。朗读使用浏览器 / 系统自带语音。${asked('q33')}</div>`;
 }
 
 /* ---------- 圣经大厅 ---------- */
@@ -2535,7 +2765,7 @@ function pgBibleHome(){
     <div class="bb-sec">
       <div class="bb-h"><h2>音乐与朗读</h2><span class="en">Music · Voice</span></div>
       <div class="bb-panel" style="font-size:13.5px;line-height:1.9;color:var(--bb-soft)">
-        <div>♪ 四种氛围音乐按书卷自动切换：<b style="color:var(--bb-ink)">创世 · 宏大</b>（管风琴与钟声）、<b style="color:var(--bb-ink)">诗篇 · 安宁</b>（和声垫与竖琴拨弦）、<b style="color:var(--bb-ink)">福音 · 温暖</b>、<b style="color:var(--bb-ink)">书信 · 恩典</b>。全部由浏览器现场合成，默认关闭，点开才播放。${asked('q35')}</div>
+        <div>♪ 四种氛围音乐按书卷自动切换：<b style="color:var(--bb-ink)">创世 · 宏大</b>（管风琴与钟声）、<b style="color:var(--bb-ink)">诗篇 · 安宁</b>（和声垫与竖琴拨弦）、<b style="color:var(--bb-ink)">福音 · 温暖</b>、<b style="color:var(--bb-ink)">书信 · 恩典</b>。均为平台离线合成的内置音频循环，默认关闭，点开才播放。${asked('q35')}</div>
         <div>${ai('speaker',16)} 语音朗读按所选译本自动挑选对应语言的音色，可暂停、调速、换音色。${asked('q34')}</div>
       </div>
     </div>
@@ -2622,7 +2852,7 @@ function bbDock(c){
         <label>沉浸主题</label><div style="display:flex;gap:6px;flex-wrap:wrap">${BB_THEMES.map(([k,n])=>`<button class="bb-chip ${BB.theme===k?'on':''}" data-bbtheme="${k}">${n}</button>`).join('')}</div>
       </div>
       <div class="bb-warn" id="bbVoiceWarn" hidden></div>
-      <div class="bb-note">背景音乐：Web Audio 现场合成（${mood.desc}），无音频文件、不涉及版权。朗读：浏览器 Web Speech API，使用设备自带音色。</div>
+      <div class="bb-note">背景音乐：平台内置音频循环（${mood.desc}），不涉及版权。朗读：浏览器 Web Speech API，使用设备自带音色。</div>
     </div>
   </div>`;
 }
@@ -2753,7 +2983,7 @@ function bbSyncDock(){
 }
 function bbToggleMusic(mood){
   if(BibleMusic.enabled){BibleMusic.stop();toast('背景音乐已关闭')}
-  else{if(!BibleMusic.start(mood)){toast('此浏览器不支持 Web Audio');return}BibleMusic.setVolume(BB.musicVol);toast('♪ 背景音乐：'+BibleMusic.profiles[mood].name+'（现场合成）')}
+  else{if(!BibleMusic.start(mood)){toast('此浏览器不支持音频播放');return}BibleMusic.setVolume(BB.musicVol);toast('♪ 背景音乐：'+BibleMusic.profiles[mood].name+'（现场合成）')}
   bbSyncDock();
 }
 function bbStartRead(from){
@@ -2806,9 +3036,9 @@ function bindBible(a,b,id,q){
 }
 function bbRerender(){const {q}=parse();q.keep=1;const h=location.hash.split('?')[0];history.replaceState(null,'',h+'?'+new URLSearchParams(q));route()}
 
-/* ===== VC 链上只读数据（真实链，不发交易、不触碰私钥） ===== */
+/* ===== 圣爱果 链上只读数据（真实链，不发交易、不触碰私钥） ===== */
 const VC_ONCHAIN = {
-  name:'V-Critical', symbol:'VC', decimals:6, chain:'BNB Smart Chain', chainId:56, standard:'BEP-20',
+  name:'V-Critical', symbol:'圣爱果', decimals:6, chain:'BNB Smart Chain', chainId:56, standard:'BEP-20',
   address:'0x050ea889771e0cbc6ff01bfc68cfba16ef491f22',
   referral:'0x10C8bc6D4d885D2c33A51e9C68376d8402273F61',
   site:'https://v-critical.com',
@@ -2974,8 +3204,8 @@ function onchainCard(compact){
     err&&!s?`<div class="oc-error"><b>暂时读不到链上数据</b><p>${err}</p><p class="small muted">请稍后点「刷新」，或直接打开 BscScan。本页不会写入链，也不会索要私钥。</p><button class="btn sm gold" data-oc="refresh">重试</button></div>`:
     renderOcStats(s,compact);
   return `<div class="card pad oc-card" id="ocCard">
-    <div class="wc-head"><div><div class="small gold">VC 链上实时数据 ${LIVE_FLAG}</div>
-      <h3 style="font-size:22px;margin:2px 0">V-Critical（VC）</h3></div>
+    <div class="wc-head"><div><div class="small gold">圣爱果（VC）链上实时数据 ${LIVE_FLAG}</div>
+      <h3 style="font-size:22px;margin:2px 0">圣爱果 · V-Critical（VC）</h3></div>
       <button class="btn sm ghost" data-oc="refresh">刷新</button></div>
     ${ocLegend()}
     ${body}
@@ -3004,7 +3234,7 @@ function renderOcLogs(){
   const status=onchainCache.logsStatus;
   if(!L) return `<div class="oc-logs"><h4>最近 Transfer 事件</h4><p class="small muted">${status||'准备检索最近转账…'}</p></div>`;
   const list=L.items.length?`<div class="wtx-list">${L.items.map(t=>`<div class="wtx">
-      <div><b>${fmtUnits(t.amount,dec)} VC</b>
+      <div><b>${fmtUnits(t.amount,dec)} 圣爱果</b>
         <div class="small muted"><span class="mono">${shortAddr(t.from)}</span> → <span class="mono">${shortAddr(t.to)}</span></div>
         <div class="small muted">区块 ${t.block.toLocaleString()} · <a href="https://bscscan.com/tx/${t.hash}" target="_blank" rel="noopener" class="mono">${shortAddr(t.hash)}</a></div></div>
     </div>`).join('')}</div>`:`<p class="muted">${status||'未发现转账。'}</p>`;
@@ -3016,7 +3246,7 @@ function ocLookupBox(prefill){
   const L=onchainCache.lookup;
   const result=L?`<div class="oc-lookup-result">
       <div class="small gold">${LIVE_FLAG} 只读余额</div>
-      <div class="wm-bal">${fmtUnits(L.raw,L.decimals)} <small>VC</small></div>
+      <div class="wm-bal">${fmtUnits(L.raw,L.decimals)} <small>圣爱果</small></div>
       <div class="mono small">${L.addr}</div>
       <p class="small muted">${fmtVN(L.at)} · <a href="https://bscscan.com/token/${VC_ONCHAIN.address}?a=${L.addr}" target="_blank" rel="noopener">在 BscScan 查看该地址</a></p>
     </div>`:'';
@@ -3034,8 +3264,8 @@ function ocLookupBox(prefill){
 
 function pgWalletOnchain(){
   const q=(typeof parse==='function'&&parse().q)||{};
-  return pageHead('<a href="#/me/wallet">VC 链上钱包</a> / 链上数据','On-chain VC','V-Critical 链上数据','Read-only · BNB Smart Chain',
-    'Eddie 已确认：圣爱工坊使用的就是 WoahFun 的链上 VC，也就是 v-critical.com 上的 V-Critical。本页只读展示，不发交易。')+
+  return pageHead('<a href="#/me/wallet">圣爱果（VC）链上钱包</a> / 链上数据','On-chain 圣爱果（VC）','V-Critical 链上数据','Read-only · BNB Smart Chain',
+    'Eddie 已确认：圣爱工坊使用的就是 WoahFun 的链上 圣爱果，也就是 v-critical.com 上的 V-Critical。本页只读展示，不发交易。')+
   `<section class="sec tight pray-sec"><div class="wrap pray-narrow">
     ${meSubnav('wallet')}
     ${onchainCard()}
@@ -3043,16 +3273,16 @@ function pgWalletOnchain(){
   </div></section>`;
 }
 
-/* 覆盖钱包页里原先「代币是否同一」的待确认表述（Eddie 已确认是同一枚 VC；恩典与链上 VC 的兑换关系仍待确认） */
+/* 覆盖钱包页里原先「代币是否同一」的待确认表述（Eddie 已确认是同一枚 圣爱果；恩典与链上 圣爱果 的兑换关系仍待确认） */
 function walletFactsBox(){
   const C=VC_ONCHAIN;
   return `<div class="chain-facts">
     <div><span>网络</span><b>${C.chain} · chain ${C.chainId}</b></div>
-    <div><span>代币</span><b>V-Critical（VC）· ${C.standard} · ${C.decimals} 位小数</b></div>
+    <div><span>代币</span><b>圣爱果 · V-Critical（VC）· ${C.standard} · ${C.decimals} 位小数</b></div>
     <div><span>合约</span><b class="mono">${shortAddr(C.address)}</b></div>
-    <div><span>与 WoahFun / v-critical.com</span><b>Eddie 已确认：使用同一枚链上 VC</b></div>
-    <div><span>{CF}与链上 VC 的兑换关系</span><b>待确认 ${asked('q23')}</b></div>
-    <p class="small muted">合约地址来自 v-critical.com 前端与 WoahFun 源码。上方内置 / 外部钱包的余额和地址仍是${DEMO_FLAG}，真实数据见「VC 链上实时数据」。 <a href="#/me/wallet/onchain">打开链上数据页</a></p>
+    <div><span>与 WoahFun / v-critical.com</span><b>Eddie 已确认：使用同一枚链上 圣爱果</b></div>
+    <div><span>{CF}与链上 圣爱果 的兑换关系</span><b>待确认 ${asked('q23')}</b></div>
+    <p class="small muted">合约地址来自 v-critical.com 前端与 WoahFun 源码。上方内置 / 外部钱包的余额和地址仍是${DEMO_FLAG}，真实数据见「圣爱果（VC）链上实时数据」。 <a href="#/me/wallet/onchain">打开链上数据页</a></p>
   </div>`;
 }
 
@@ -3351,7 +3581,7 @@ function mfEndHtml(c){
     </div>
     <div class="mf-live" id="mfLiveNote"></div>
     <button class="mf-livebtn" id="mfLiveBtn">↻ 在线校验：从 bible-api.com 实时读取本章</button>
-    <div class="mf-credit">经文来源：中文和合本（1919）、KJV、WEB、越南文 Cadman（1934），均为公有领域。背景音乐为浏览器现场合成；朗读使用设备自带语音。</div>
+    <div class="mf-credit">经文来源：中文和合本（1919）、KJV、WEB、越南文 Cadman（1934），均为公有领域。背景音乐为平台内置音频循环；朗读使用设备自带语音。</div>
   </div>`;
 }
 
@@ -3678,7 +3908,9 @@ Object.assign(TERMS,{
   pastor:'牧师',
   certifiedPastor:'认证牧师',
   demoFlag:'演示，未上链',
-  vcWallet:'VC 钱包',
+  vcWallet:'圣爱果钱包',      //圣爱果 = 链上 V-Critical (圣爱果)；钱包 / 链上页注明「圣爱果（VC）」
+  sag:'圣爱果',
+  sagFull:'圣爱果（VC）',
   partnerFlag:'同工机构（演示，尚未签约）',
 });
 /* 恩典比例（沿用第一版规则） */
@@ -3686,23 +3918,53 @@ const APP_RATES={
   shop:1,     // 购物：100 美元 → 100 恩典
   special:2,  // 专项奉献默认：100 美元 → 200 恩典（各项目可单独设定）
   fixed:5,    // 固定奉献：100 美元 → 500 恩典
-  daily:1,    // 每日个人祷告：1 恩典（待释放 VC）
+  daily:1,    // 每日个人祷告：1 恩典（待释放圣爱果）
 };
 /* 演示汇率：越南盾 → 美元（仅用于演示折算，非实时汇率） */
 const VND_PER_USD=25500;
 /* 代祷墙发布规则（Eddie t17u 已确定，取代旧 A/B/C 方案） */
 const WALL_TIERS=[
   {id:'free', cost:0,   cap:7,    name:'免费发布',   note:'每 7 天可免费发布一次'},
-  {id:'vc1',  cost:1,   cap:7,    name:'1 VC',      note:'不受时间限制'},
-  {id:'vc10', cost:10,  cap:21,   name:'10 VC',     note:'不受时间限制'},
-  {id:'vc100',cost:100, cap:null, name:'100 VC',    note:'不受时间限制 · 不限人数'},
+  {id:'vc1',  cost:1,   cap:7,    name:'1圣爱果',      note:'不受时间限制'},
+  {id:'vc10', cost:10,  cap:21,   name:'10圣爱果',     note:'不受时间限制'},
+  {id:'vc100',cost:100, cap:null, name:'100圣爱果',    note:'不受时间限制 · 不限人数'},
 ];
 const WALL_TIER=id=>WALL_TIERS.find(t=>t.id===id)||WALL_TIERS[0];
 const FREE_GAP_MS=7*24*60*60*1000;
 
+/* v4（t19u）：圣爱果改称「圣爱果」。共享术语表里的写法一并改掉（只在 App 版生效） */
+Object.assign(TERMS,{
+  creditFull:'恩典（待释放圣爱果）',
+  creditEn:'Grace · Pending 圣爱果',
+  vc:'待释放圣爱果',
+  chainVc:'链上圣爱果',
+  disclaimer:'恩典为待释放圣爱果，暂不可兑现、不可转让，不代表投资收益，平台不作任何增值承诺。',
+});
+/* 圣爱果图标：取自 v-critical.com 的 V-Critical 代币 logo（Eddie 提供的 WoahFun 源码 assets/vc.png 与官网一致），改成金色 */
+const sagIco=(size=16,cls='')=>`<img class="sag-ico ${cls}" src="img/sag-logo.webp" width="${size}" height="${Math.round(size*80/72)}" alt="圣爱果" decoding="async">`;
+
+/* ===== App v4（t19u）：平台 logo（v1 原型的金色十字架徽章，底色由橄榄绿改为深乌木，十字架下加心形）+ 字标 ===== */
+const BRAND_LOGO_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" > <defs> <radialGradient id="agBg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#5A4028"/><stop offset="1" stop-color="#2A1B10"/></radialGradient> <linearGradient id="agGd" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="42"><stop offset="0" stop-color="#F6E3AE"/><stop offset=".5" stop-color="#D8B45E"/><stop offset="1" stop-color="#A8802F"/></linearGradient> </defs> <circle cx="24" cy="24" r="22.4" fill="url(#agBg)" stroke="url(#agGd)" stroke-width="1.4"/> <circle cx="24" cy="24" r="19.2" fill="none" stroke="#E6C478" stroke-opacity=".45" stroke-width=".6"/> <path d="M24 9.5v29" stroke="url(#agGd)" stroke-width="3" stroke-linecap="round"/> <path d="M15.5 18h17" stroke="url(#agGd)" stroke-width="3" stroke-linecap="round"/> <path d="M24 36.5c-3.2-2.6-8.6-6.1-8.6-10.6 0-2.3 1.7-4 3.9-4 1.9 0 3.4 1 4.7 2.7 1.3-1.7 2.8-2.7 4.7-2.7 2.2 0 3.9 1.7 3.9 4 0 4.5-5.4 8-8.6 10.6z" fill="none" stroke="url(#agGd)" stroke-width="1.5" stroke-linejoin="round"/> </svg>';
+function brandLogo(size=34){return BRAND_LOGO_SVG.replace('<svg ','<svg width="'+size+'" height="'+size+'" aria-hidden="true" ')}
+/* 根页面（底部五格）的左上角：平台 logo + 圣爱工坊 字标，取代原来的板块大标题 */
+const _navbarV3=navbar;
+navbar=function(o={}){
+  if(o.large&&!o.back){
+    const right=o.right||'';
+    return `<header class="navbar brand-nav ${o.transparent?'transparent':''} ${o.cls||''}">
+      <div class="brand-lockup">${brandLogo(34)}<div class="bl-t"><b>圣爱工坊</b><small>AGAPE WORKSHOP</small></div></div>
+      <div class="nb-c brand-sec"><span>${o.title||''}</span></div>
+      <div class="nb-r">${right}</div>
+    </header>`;
+  }
+  const html=_navbarV3(o);
+  if(o.back) return html.replace('<div class="nb-l"><button class="icon-btn back" data-back aria-label="返回">'+ai('back',22,2)+'</button></div>','<div class="nb-l"><button class="icon-btn back" data-back aria-label="返回">'+ai('back',22,2)+'</button><span class="brand-mini">'+brandLogo(24)+'</span></div>');
+  return html;
+};
+
 /* ===== App v3（t18u）：示例图片。所有示例图由 AI 生成，统一暖色、自然光、摄影 / 绘画风格；人物均为通用示意形象，不代表真实员工。
    文件随构建复制到 output/img/*.webp，按需懒加载。 ===== */
-const IMG_KEYS=new Set(['artisan-cl','artisan-kho','artisan-mai','artisan-ro','artisan-ttx','av-ai','av-chen','av-he','av-lin','av-lin2','av-liu','av-me','av-nguyen','av-support','av-wang','av-xu','av-zhao','av-zhou','bible-creation','bible-epistle','bible-gospel','bible-psalm','course-c1','course-c2','course-c3','course-c4','fixed-hero','food-hero','grp-g1','grp-g2','lib-l1','lib-l2','lib-l3','lib-l4','lib-l5','live-hero','map-world','org-cl','org-kho','org-mai','org-ro','org-ttx','parish-p1','parish-p2','parish-p3','parish-p4','parish-p5','parish-p6','pers-hero','prod-kho','prod-kho4','prod-kho5','prod-mai1','prod-mai2','prod-mai3','prod-mai4','prod-p1','prod-p10','prod-p11','prod-p12','prod-p2','prod-p3','prod-p4','prod-p5','prod-p6','prod-p7','prod-p8','prod-p9','prod-ro1','prod-ro2','prod-ro3','prod-ro4','prod-ro5','prod-ttx1','prod-ttx2','prod-ttx3','prod-ttx4','prod-ttx5','prod-ttx6','prod-ttx7','prod-ttx8','prod-ttx9','rp-rp1','rp-rp2','rp-rp3','rp-rp4','sp-m1','sp-m2','sp-m3','sp-m4','sp-m5','sp-m6','vault-1','vault-2','vault-3','vault-4','vault-5']);
+const IMG_KEYS=new Set(['pers-shepherd','bible-book','stained-dove','cross-sage','parish-church','jesus-blessing','dove-gold','artisan-cl','artisan-kho','artisan-mai','artisan-ro','artisan-ttx','av-ai','av-chen','av-he','av-lin','av-lin2','av-liu','av-me','av-nguyen','av-support','av-wang','av-xu','av-zhao','av-zhou','bible-creation','bible-epistle','bible-gospel','bible-psalm','course-c1','course-c2','course-c3','course-c4','fixed-hero','food-hero','grp-g1','grp-g2','lib-l1','lib-l2','lib-l3','lib-l4','lib-l5','live-hero','map-world','org-cl','org-kho','org-mai','org-ro','org-ttx','parish-p1','parish-p2','parish-p3','parish-p4','parish-p5','parish-p6','pers-hero','prod-kho','prod-kho4','prod-kho5','prod-mai1','prod-mai2','prod-mai3','prod-mai4','prod-p1','prod-p10','prod-p11','prod-p12','prod-p2','prod-p3','prod-p4','prod-p5','prod-p6','prod-p7','prod-p8','prod-p9','prod-ro1','prod-ro2','prod-ro3','prod-ro4','prod-ro5','prod-ttx1','prod-ttx2','prod-ttx3','prod-ttx4','prod-ttx5','prod-ttx6','prod-ttx7','prod-ttx8','prod-ttx9','rp-rp1','rp-rp2','rp-rp3','rp-rp4','sp-m1','sp-m2','sp-m3','sp-m4','sp-m5','sp-m6','vault-1','vault-2','vault-3','vault-4','vault-5']);
 const IMG_ALIAS={'prod-kho1':'prod-kho','prod-kho2':'prod-kho','prod-kho3':'prod-kho','grp-p1':'parish-p1','grp-p2':'parish-p2','grp-p3':'parish-p3','grp-p4':'parish-p4','grp-p5':'parish-p5','grp-p6':'parish-p6'};
 function imgKey(k){k=IMG_ALIAS[k]||k;return IMG_KEYS.has(k)?k:null}
 function imgUrl(k){k=imgKey(k);return k?`img/${k}.webp`:''}
@@ -3723,7 +3985,7 @@ const APP=(()=>{let s={};try{s=JSON.parse(localStorage.getItem(APP_KEY)||'{}')||
     role:'layman',                 // layman | pastor | admin
     geo:{country:'all',city:'all'},
     lang:'zh',
-    grace:0,                       // 恩典（待释放 VC）余额：演示
+    grace:0,                       // 恩典（待释放圣爱果）余额：演示
     ledger:[],                     // 恩典明细
     checkins:[],                   // 个人祷告打卡日期 YYYY-MM-DD
     journal:[],
@@ -4398,7 +4660,7 @@ function slotHtml(p){
   const pct=Math.min(100,n/c*100);
   return `<div class="slot ${n>=c?'full':''}"><div class="slot-bar"><i style="width:${pct}%"></i></div><span>${Math.min(n,c)}/${c} 人在代祷${n>=c?' · 名额已满':''}</span></div>`;
 }
-function tierTag(p){const t=WALL_TIER(p.tier);return t.cost?`<span class="tier-tag paid">${t.cost} VC</span>`:`<span class="tier-tag">免费</span>`}
+function tierTag(p){const t=WALL_TIER(p.tier);return t.cost?`<span class="tier-tag paid">${sagIco(13)}${t.cost} 圣爱果</span>`:`<span class="tier-tag">免费</span>`}
 function freeCooldownLeft(){if(!APP.lastFreeAt)return 0;return Math.max(0,APP.lastFreeAt+FREE_GAP_MS-appNow())}
 function cdText(ms){const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return `${d} 天 ${h} 小时 ${m} 分`}
 function authorOf(p){
@@ -4423,7 +4685,7 @@ function prayerTodayCard(){
     <div class="tc-glow" aria-hidden="true"></div>
     <div class="tc-top"><span class="tc-eyebrow">今日祷告 · DAILY PRAYER</span><span class="tc-streak">${ai('flame',15)} 连续 ${st} 天</span></div>
     <div class="tc-title serif">${done?'今天已完成祷告':'今天，与神安静片刻'}</div>
-    <div class="tc-sub">${done?'愿你今天的祷告，成为明天继续亲近神的力量。':'每日完成一次个人祷告，记 1 枚恩典（待释放 VC）'}</div>
+    <div class="tc-sub">${done?'愿你今天的祷告，成为明天继续亲近神的力量。':`每日完成一次个人祷告，记 1 枚恩典${sagIco(13)}（待释放圣爱果）`}</div>
     <div class="wd-row">${weekDots()}</div>
     <span class="tc-btn">${done?'查看祷告日历':ai('pray',17)+' 开始今日祷告'}</span>
   </a>`;
@@ -4506,7 +4768,7 @@ function wallCard(p){
       <div class="wc-prayers">${(p.prayers||[]).slice(0,4).map(x=>avatar(person(x.pid),{size:24})).join('')}${(p.prayers||[]).length?'<small>等在代祷</small>':''}</div>
       <button class="btn sm ${prayed?'outline':full?'ghost':'gold'} pray-btn" data-pray="${p.id}">${prayed?'已为 TA 祷告 ✓':full?'已满 · 仍可阿们':ai('pray',16)+' 为 TA 祷告'}</button>
     </div>
-    ${t.cost?`<div class="wc-escrow">${ai('lock',13)} VC 代祷合约托管 ${t.cost} VC · ${DEMO_FLAG}</div>`:''}
+    ${t.cost?`<div class="wc-escrow">${sagIco(14)} 圣爱果代祷合约托管 ${t.cost} 圣爱果 · ${DEMO_FLAG}</div>`:''}
   </article>`;
 }
 function pgWall(m,q){
@@ -4516,7 +4778,7 @@ function pgWall(m,q){
   ${fellowSeg('wall')}
   <div class="wall-rule">
     <div class="wr-i">${ai('clock',18)}</div>
-    <div class="wr-b">${left>0?`<b>免费发布冷却中</b><span>还需 ${cdText(left)} · 付费 VC 发布不受时间限制</span>`:`<b>现在可以免费发布</b><span>免费发布每 7 天一次，最多 7 人代祷</span>`}</div>
+    <div class="wr-b">${left>0?`<b>免费发布冷却中</b><span>还需 ${cdText(left)} · 付费圣爱果发布不受时间限制</span>`:`<b>现在可以免费发布</b><span>免费发布每 7 天一次，最多 7 人代祷</span>`}</div>
     <a class="btn sm outline" href="#/fellow/compose">发布</a>
   </div>
   <div class="chips">
@@ -4546,8 +4808,8 @@ function pgWallDetail(m){
       ${slotHtml(p)}
     </article>
     ${t.cost?`<a class="escrow-card" href="#/fellow/contract/${p.id}">
-      <div class="ec-h"><span>${ai('lock',16)} VC 代祷合约</span>${DEMO_FLAG}</div>
-      <div class="ec-b"><b>${t.cost} VC</b><span>发起人已存入合约托管 · 代祷完成后按规则发放给代祷的肢体（感谢与记念）</span></div>
+      <div class="ec-h"><span>${ai('lock',16)} 圣爱果代祷合约</span>${DEMO_FLAG}</div>
+      <div class="ec-b"><b>${t.cost} 圣爱果</b><span>发起人已存入合约托管 · 代祷完成后按规则发放给代祷的肢体（感谢与记念）</span></div>
       <div class="ec-f">查看合约流程 ${ai('chev',14)}</div></a>`:''}
     <div class="sec-h" style="padding-left:4px;padding-right:4px"><h2>代祷的肢体</h2><span class="muted small">${wallCount(p)} 人</span></div>
     <div class="pray-people">
@@ -4586,7 +4848,7 @@ function pgCompose(){
       <div class="list">${PRAYER_VIS.map(v=>`<button class="li" data-vis="${v.id}"><div class="li-b"><div class="li-t"><b>${v.name}</b></div><div class="li-s">${v.desc}</div></div>${COMPOSE.vis===v.id?`<span class="tick">${ai('check',20,2)}</span>`:''}</button>`).join('')}</div>
       <div class="cmp-tips">
         <p>${ai('clock',15)} 免费发布：每 7 天一次，最多 7 人代祷。${left>0?`<b>冷却中，还需 ${cdText(left)}</b>`:'<b>现在可免费发布</b>'}</p>
-        <p>${ai('lock',15)} 用 VC 发布（1 / 10 / 100 VC）不受时间限制，名额分别为 7 人 / 21 人 / 不限。VC 存入「VC 代祷合约」托管。</p>
+        <p>${ai('lock',15)} 用圣爱果发布（1 / 10 / 100圣爱果）不受时间限制，名额分别为 7 人 / 21 人 / 不限。圣爱果存入「圣爱果代祷合约」托管。</p>
         <p class="muted">请勿填写他人隐私、电话或住址。涉及自伤或危险的内容不会公开，会引导至求助资源。</p>
       </div>
     </div>
@@ -4610,8 +4872,8 @@ function tierOption(t){
   const cap=t.cap==null?'':` · 最多 ${t.cap} 人代祷`;
   return `<button class="tier-opt ${COMPOSE.tier===t.id?'on':''} ${locked?'locked':''}" data-tier="${t.id}">
     <span class="to-radio"></span>
-    <span class="to-b"><b>${t.cost?`扣取 ${t.cost} VC 发布`:'免费发布'}</b><small>${locked?`冷却中 · 还需 ${cdText(left)}`:t.note}${cap}</small></span>
-    ${t.cost?`<span class="to-cost">${t.cost}<i>VC</i></span>`:''}
+    <span class="to-b"><b>${t.cost?`扣取 ${t.cost} 圣爱果发布`:'免费发布'}</b><small>${locked?`冷却中 · 还需 ${cdText(left)}`:t.note}${cap}</small></span>
+    ${t.cost?`<span class="to-cost">${sagIco(18)}${t.cost}<i>圣爱果</i></span>`:''}
   </button>`;
 }
 function openTierSheet(){
@@ -4620,13 +4882,13 @@ function openTierSheet(){
   const bal=APP.wallet.bal[APP.wallet.payWith]||0;
   const el=openSheet(`
     <div class="tier-list">${WALL_TIERS.map(tierOption).join('')}</div>
-    <div class="tier-wallet"><span>付款钱包</span><b>${APP.wallet.payWith==='external'?'外部钱包':'内置钱包'} · ${fmtNum(bal)} VC ${DEMO_FLAG}</b></div>
-    <p class="small muted" style="margin:8px 2px 12px">付费发布的 VC 先存入「VC 代祷合约」托管；代祷完成后按规则发放给完成代祷的肢体，作为感谢与记念。是否退还、如何分配，见需求确认清单。${asked('q20')}</p>
+    <div class="tier-wallet"><span>付款钱包</span><b>${APP.wallet.payWith==='external'?'外部钱包':'内置钱包'} · ${fmtNum(bal)} 圣爱果 ${DEMO_FLAG}</b></div>
+    <p class="small muted" style="margin:8px 2px 12px">付费发布的圣爱果先存入「圣爱果代祷合约」托管；代祷完成后按规则发放给完成代祷的肢体，作为感谢与记念。是否退还、如何分配，见需求确认清单。${asked('q20')}</p>
     ${left>0?`<button class="text-link" data-skip7>演示：模拟 7 天后</button>`:''}
     <button class="btn gold block" data-publish>确认发布</button>`,{title:'选择发布方式'});
   el.addEventListener('click',e=>{
     const o=e.target.closest('[data-tier]');
-    if(o){if(o.classList.contains('locked')){toast('免费发布冷却中，可选择 VC 发布');return}COMPOSE.tier=o.dataset.tier;$$('[data-tier]',el).forEach(x=>x.classList.toggle('on',x===o));return}
+    if(o){if(o.classList.contains('locked')){toast('免费发布冷却中，可选择圣爱果发布');return}COMPOSE.tier=o.dataset.tier;$$('[data-tier]',el).forEach(x=>x.classList.toggle('on',x===o));return}
     if(e.target.closest('[data-skip7]')){APP.demoOffset+=FREE_GAP_MS;appSave();closeSheet(el);setTimeout(openTierSheet,340);return}
     if(e.target.closest('[data-publish]')){publishPost(el)}
   });
@@ -4635,14 +4897,14 @@ function publishPost(sheetEl){
   const t=WALL_TIER(COMPOSE.tier);
   const k=APP.wallet.payWith;
   if(t.cost>0&&(APP.wallet.bal[k]||0)<t.cost){toast('钱包余额不足（演示）');return}
-  if(t.cost>0){APP.wallet.bal[k]-=t.cost;APP.wallet.tx.unshift({type:'escrow',amt:-t.cost,text:`发布代祷 · 存入 VC 代祷合约 ${t.cost} VC`,time:'刚刚'})}
+  if(t.cost>0){APP.wallet.bal[k]-=t.cost;APP.wallet.tx.unshift({type:'escrow',amt:-t.cost,text:`发布代祷 · 存入圣爱果代祷合约 ${t.cost} 圣爱果`,time:'刚刚'})}
   else APP.lastFreeAt=appNow();
   const id='u'+Date.now().toString(36);
   APP.wallPosts.unshift({id,mine:1,pid:'me',cat:COMPOSE.cat,vis:COMPOSE.vis,title:COMPOSE.title.trim()||COMPOSE.text.trim().slice(0,18),text:COMPOSE.text.trim(),time:'刚刚',tier:t.id,count:0,prayers:[],comments:[]});
   appSave();haptic(12);
   COMPOSE.title='';COMPOSE.text='';COMPOSE.tier=null;
   closeSheet(sheetEl);
-  toast(t.cost?`已发布 · ${t.cost} VC 已存入合约托管（演示，未上链）`:'已免费发布 · 7 天后可再次免费发布');
+  toast(t.cost?`已发布 · ${t.cost} 圣爱果已存入合约托管（演示，未上链）`:'已免费发布 · 7 天后可再次免费发布');
   NAV.goingBack=true;
   setTimeout(()=>{location.hash='#/fellow/wall'},200);
 }
@@ -4722,31 +4984,31 @@ function openAmenSheet(p){
   });
 }
 
-/* ---------- VC 代祷合约 ---------- */
+/* ---------- 圣爱果代祷合约 ---------- */
 function pgContractApp(m){
   const p=wallPost(m[1])||wallPosts().find(x=>WALL_TIER(x.tier).cost>0);
   const t=WALL_TIER(p.tier);
   const n=wallCount(p);
   const steps=[
-    ['发起人存入','发起人将 '+t.cost+' VC 存入 VC 代祷合约托管',true],
+    ['发起人存入','发起人将 '+t.cost+' 圣爱果存入圣爱果代祷合约托管',true],
     ['合约锁定','合约锁定托管金额，等待肢体代祷',true],
     ['肢体代祷',`${n} 位肢体已完成代祷`,n>0],
     ['发放',t.cap==null?'不限人数档的分配方式待确认':'按完成代祷的肢体人数分配（待确认）',false],
   ];
-  return `${navbar({title:'VC 代祷合约',back:1})}
+  return `${navbar({title:'圣爱果代祷合约',back:1})}
   <div class="pad">
     ${demoNote('演示，未上链 · 合约流程示意')}
     <div class="card pad16 escrow-hero">
       <div class="small gold">托管金额</div>
-      <div class="eh-amt serif">${t.cost} <small>VC</small></div>
+      <div class="eh-amt serif">${sagIco(30,'lg')}${t.cost} <small>圣爱果</small></div>
       <div class="small muted">对应代祷：${esc(p.title)}</div>
     </div>
     <div class="timeline">${steps.map(([a,b,ok],i)=>`<div class="tl-i ${ok?'ok':''}"><i>${ok?'✓':i+1}</i><div><b>${a}</b><span>${b}</span></div></div>`).join('')}</div>
     <div class="card pad16" style="margin-top:14px">
       <h3 style="font-size:16px">规则（待确认部分已标注）</h3>
       <ul class="rule-ul">
-        <li>1 VC：最多 7 人代祷；10 VC：最多 21 人；100 VC：不限人数。</li>
-        <li>100 VC 档如何分配 ${asked('q25')}</li>
+        <li>1圣爱果：最多 7 人代祷；10圣爱果：最多 21 人；100圣爱果：不限人数。</li>
+        <li>100圣爱果档如何分配 ${asked('q25')}</li>
         <li>什么算「代祷成功」 ${asked('q26')}</li>
         <li>平台是否抽成 ${asked('q27')}</li>
         <li>代祷完成后的发放以「感谢与记念」表述，避免被理解为「为钱祷告」。${asked('q21')}</li>
@@ -5106,17 +5368,17 @@ function pgPersonal(m){
       <div class="pers-glow" aria-hidden="true"></div>
       <div class="pers-streak"><span class="serif">${st}</span><small>连续天数</small></div>
       <div class="wd-row light">${weekDots()}</div>
-      <p class="pers-sub">${done?'今天已完成祷告 · 已记 1 枚恩典（待释放 VC）':'每日完成一次个人祷告，记 1 枚恩典（待释放 VC）'}</p>
+      <p class="pers-sub">${done?`今天已完成祷告 · 已记 1 枚恩典${sagIco(13)}（待释放圣爱果）`:`每日完成一次个人祷告，记 1 枚恩典${sagIco(13)}（待释放圣爱果）`}</p>
     </div>
     <div class="seg dark-seg">${[['free','自由祷告'],['acts','ACTS'],['lords','主祷文'],['journal','祷告日记']].map(([k,n])=>`<a role="tab" class="${mode===k?'on':''}" href="#/personal/${k}">${n}</a>`).join('')}</div>
     <div class="pers-body">${mode==='acts'?actsHtml():mode==='lords'?lordsHtml():mode==='journal'?journalHtml():freeHtml()}</div>
     <div class="card pad16 cal-card">${monthCalendar()}</div>
-    <p class="small muted center" style="padding:10px 24px 20px">恩典为待释放 VC，暂不可兑现、不可转让。同一天重复完成不重复计算。</p>
+    <p class="small muted center" style="padding:10px 24px 20px">恩典为待释放圣爱果，暂不可兑现、不可转让。同一天重复完成不重复计算。</p>
   </div>`;
 }
 function finishBtn(){
   const done=checkedToday();
-  return `<button class="btn gold block" data-checkin ${done?'disabled':''}>${done?'今日已完成 ✓':'完成今日祷告 · +1 恩典'}</button>`;
+  return `<button class="btn gold block" data-checkin ${done?'disabled':''}>${done?'今日已完成 ✓':`完成今日祷告 · +1 恩典 ${sagIco(15)}`}</button>`;
 }
 function freeHtml(){
   const dv=bbDaily();
@@ -5614,7 +5876,7 @@ function pgGiving(m,q){
       <div class="prod-grid">${partner.map(productCard).join('')}</div>
       <div class="shelf-h"><h2>示例产地商品</h2><span class="small muted">旧版 demo 示例</span></div>
       <div class="prod-grid">${sample.map(productCard).join('')}</div>
-      <p class="small muted center" style="padding:8px 24px">演示汇率：1 美元 ≈ ${VND_PER_USD.toLocaleString('en-US')} 越南盾（仅用于演示折算，非实时汇率）。购物每 1 美元记 ${APP_RATES.shop} 恩典（待释放 VC）。图片均为示意图。</p>`;
+      <p class="small muted center" style="padding:8px 24px">演示汇率：1 美元 ≈ ${VND_PER_USD.toLocaleString('en-US')} 越南盾（仅用于演示折算，非实时汇率）。购物每 1 美元记 ${APP_RATES.shop} 恩典（待释放圣爱果）。图片均为示意图。</p>`;
   }
   return `${navbar({title:TERMS.giving,large:true,right:`${geoButton()}${cartBtn()}`})}
   <div class="seg-sticky">${seg([['mall',TERMS.mall],['special',TERMS.special],['fixed',TERMS.fixed]],tab,'data-gt')}</div>
@@ -5646,7 +5908,7 @@ function fixedHtml(){
     <div class="card pad16">
       <div class="amt-grid">${[50,100,200,500].map(a=>`<button class="amt ${FIXED.amt===a?'on':''}" data-amt="${a}">$${a}</button>`).join('')}</div>
       <label class="fld"><span>其他金额（美元）</span><input id="fxAmt" type="number" min="1" value="${FIXED.amt}"></label>
-      <div class="grace-calc"><span>可得</span><b class="serif">${fmtNum(g)} <small>恩典（待释放 VC）</small></b></div>
+      <div class="grace-calc"><span>可得</span><b class="serif">${fmtNum(g)} <small>恩典（待释放圣爱果）</small></b></div>
       <button class="btn gold block" data-fx-give>确认${TERMS.fixed}（演示）</button>
     </div>
     <p class="small muted" style="margin-top:10px">固定奉献规则：任意金额 × 5，或按每 100 美元一组计算，仍待确认。${asked('q9')} ${DEMO_FLAG}</p>
@@ -5664,7 +5926,7 @@ function bindFixed(sc){
 function openDoneSheet(title,usd,g){
   openSheet(`<div class="done-box"><div class="done-orb">${ai('check',34,2)}</div><h3 class="serif">${title}</h3>
     <div class="done-amt">${money(usd)} → <b>${fmtNum(g)} 恩典</b></div>
-    <p class="small muted">恩典（待释放 VC）暂不可兑现、不可转让。${DEMO_FLAG}</p></div>
+    <p class="small muted">恩典（待释放圣爱果）暂不可兑现、不可转让。${DEMO_FLAG}</p></div>
     <div class="sheet-btns"><button class="btn ghost" data-sheet-close>关闭</button><a class="btn gold" href="#/giving/ledger" data-sheet-close>查看恩典账本</a></div>`);
 }
 
@@ -5682,7 +5944,7 @@ function pgSpecialDetail(m){
     <p>${esc(x.desc)}</p>
     <div class="card pad16">
       <div class="amt-grid">${[50,100,200].map(a=>`<button class="amt ${SP.amt===a?'on':''}" data-spamt="${a}">$${a}</button>`).join('')}</div>
-      <div class="grace-calc"><span>可得</span><b class="serif">${fmtNum(graceOf(SP.amt,x.ratio))} <small>恩典（待释放 VC）</small></b></div>
+      <div class="grace-calc"><span>可得</span><b class="serif">${fmtNum(graceOf(SP.amt,x.ratio))} <small>恩典（待释放圣爱果）</small></b></div>
       <button class="btn gold block" data-sp-give>参与${TERMS.special}（演示）</button>
     </div>
     <div class="group-h" style="padding-left:2px">联署（示例）</div>
@@ -5710,7 +5972,7 @@ function pgOrg(m){
     ${imgUrl('artisan-'+o.id)?`<figure class="artisan-fig has-pic">${imgLayer('artisan-'+o.id)}<span class="illus">示意图</span><figcaption>工匠手艺示意 · 图中人物为通用示意形象，并非该机构员工</figcaption></figure>`:''}
     <div class="card pad16" style="margin-top:12px"><h3 style="font-size:16px">工艺与产品</h3><p style="margin:6px 0 0">${esc(o.craft)}</p><p class="small muted" style="margin:6px 0 0">${esc(o.cert)}</p></div>
     <div class="card pad16 why" style="margin-top:12px"><h3 style="font-size:16px">为什么在这里购买算奉献</h3>
-      <p style="margin:6px 0 0">在${TERMS.mall}购买${TERMS.partnerOrg}的产品，是按公平价格购买真实的手工艺与农产品。平台把这笔购买记为你的恩典（待释放 VC），每 1 美元记 ${APP_RATES.shop} 恩典，作为你支持产地工匠与社区的足迹。</p>
+      <p style="margin:6px 0 0">在${TERMS.mall}购买${TERMS.partnerOrg}的产品，是按公平价格购买真实的手工艺与农产品。平台把这笔购买记为你的恩典（待释放圣爱果），每 1 美元记 ${APP_RATES.shop} 恩典，作为你支持产地工匠与社区的足迹。</p>
       <p class="small muted" style="margin:6px 0 0">该机构是世俗背景的社会企业 / 公平贸易机构时，我们以其工艺、品质与就业贡献来介绍，不将其改写为教会事工。合作条款以正式签约文件为准。</p></div>
   </div>
   <div class="shelf-h"><h2>产品</h2></div>
@@ -5749,7 +6011,7 @@ function cartRows(){
 function openCartSheet(){
   const total=cartTotalUsd();const g=graceOf(total,APP_RATES.shop);
   const el=openSheet(`<div class="cart-list">${cartItems().length?cartRows():'<p class="muted center" style="padding:30px 0">购物车是空的</p>'}</div>
-    ${cartItems().length?`<div class="cart-sum"><div><span>合计</span><b>${money(total)}</b></div><div><span>可得恩典（待释放 VC）</span><b class="gold">${g} 恩典</b></div></div>
+    ${cartItems().length?`<div class="cart-sum"><div><span>合计</span><b>${money(total)}</b></div><div><span>可得恩典（待释放圣爱果）</span><b class="gold">${g} 恩典</b></div></div>
     <button class="btn gold block" data-checkout>去结算</button>`:''}`,{title:'购物车'});
   el.addEventListener('click',e=>{
     const q=e.target.closest('[data-qty]');
@@ -5764,7 +6026,7 @@ function openCheckoutSheet(){
       <button class="li" data-addr><div class="li-b"><div class="li-t"><b>收货信息</b></div><div class="li-s">示例 · 陈恩慈 · 澳大利亚 悉尼（示例地址）</div></div><span class="chev">${ai('chev',16)}</span></button>
       <div class="li"><div class="li-b"><div class="li-t"><b>支付方式</b></div><div class="li-s">演示：不产生真实扣款</div></div></div>
     </div>
-    <div class="grace-calc"><span>本次可得</span><b class="serif">${g} <small>恩典（待释放 VC）</small></b></div>
+    <div class="grace-calc"><span>本次可得</span><b class="serif">${g} <small>恩典（待释放圣爱果）</small></b></div>
     <p class="small muted">${TERMS.disclaimer} ${DEMO_FLAG}</p>
     <button class="btn gold block" data-pay>确认支付（演示）</button>`,{title:'结算'});
   el.addEventListener('click',e=>{
@@ -5786,7 +6048,7 @@ function pgLedgerApp(){
   const rows=[...(APP.ledger||[]).map(e=>({t:e.t,g:e.g,date:e.date,src:e.src})),...(S.entries||[]).map(e=>({t:T(e.title),g:e.credit,date:e.date,src:e.src}))];
   const srcName={shop:'购物',special:'专项奉献',fixed:'固定奉献',personal:'个人祷告'};
   return `${navbar({title:TERMS.ledger,back:1})}
-  <div class="pad"><div class="ledger-hero has-pic">${imgLayer('vault-3',{shade:'deep'})}<span>恩典余额（待释放 VC）</span><b class="serif">${fmtNum(totalGrace())}</b><small>${DEMO_FLAG}</small></div></div>
+  <div class="pad"><div class="ledger-hero has-pic">${imgLayer('vault-3',{shade:'deep'})}<span>恩典余额（待释放圣爱果）</span><b class="serif">${fmtNum(totalGrace())}</b><small>${DEMO_FLAG}</small></div></div>
   <div class="list">${rows.map(r=>`<div class="li"><div class="sq-ico ${r.src==='personal'?'wine':r.src==='fixed'?'gold':'nave'}">${ai(r.src==='personal'?'pray':r.src==='shop'?'cart':'heart',20)}</div><div class="li-b"><div class="li-t"><b>${esc(r.t)}</b></div><div class="li-s">${srcName[r.src]||''} · ${r.date}</div></div><b class="gold">+${fmtNum(r.g)}</b></div>`).join('')}</div>
   <p class="small muted" style="padding:0 20px">${TERMS.disclaimer}</p>`;
 }
@@ -5804,7 +6066,7 @@ function pgVaultsApp(m){
   <div class="list">${MODES.map(v=>`<a class="li" href="#/giving/vaults/${v.id}"><div class="sq-ico gold img-sq">${imgLayer('vault-'+v.id)}</div><div class="li-b"><div class="li-t"><b>${T(v.name)}</b></div><div class="li-s">${esc(v.sub)}</div></div><span class="spill wait">即将开放</span></a>`).join('')}</div>`;
 }
 
-/* ===== 我的：个人主页 · 角色切换 · VC 钱包 · 恩典 · 我的代祷与打卡 · 我的牧区 · 设置 · 需求确认清单 ===== */
+/* ===== 我的：个人主页 · 角色切换 · 圣爱果钱包 · 恩典 · 我的代祷与打卡 · 我的牧区 · 设置 · 需求确认清单 ===== */
 const ROLE_NAME={layman:'平信徒',pastor:'牧师',admin:'平台审核'};
 function roleHead(){
   const r=APP.role;
@@ -5823,7 +6085,7 @@ function pgMe(){
   ${roleHead()}
   <div class="pad me-stats">
     <a class="ms" href="#/giving/ledger"><b>${fmtNum(totalGrace())}</b><span>恩典</span></a>
-    <a class="ms" href="#/me/wallet"><b>${fmtNum(w.bal.builtin+w.bal.external)}</b><span>VC（演示）</span></a>
+    <a class="ms" href="#/me/wallet"><b>${fmtNum(w.bal.builtin+w.bal.external)}</b><span>${sagIco(13)}圣爱果（演示）</span></a>
     <a class="ms" href="#/personal"><b>${streak}</b><span>连续祷告天数</span></a>
   </div>
   <div class="group-h">资产</div>
@@ -5866,7 +6128,7 @@ function pgMyPrayers(){
   <div class="pad"><a class="streak-mini" href="#/personal"><span class="sm-i">${ai('flame',26)}</span><div><b>连续祷告 ${streak} 天</b><small>每日个人祷告得 1 恩典 · 今天${checkedToday()?'已':'未'}打卡</small></div>${ai('chev',16)}</a></div>
   ${seg([['mine','我发布的'],['prayed','我代祷的']],'mine','data-myt',true)}
   <div id="myBody"><div class="list">${mine.length?mine.map(p=>`<a class="li" href="#/fellow/wall/${p.id}"><div class="li-b"><div class="li-t"><b>${esc(p.title)}</b></div><div class="li-s">${tierTag(p)} · ${slotHtml(p)}</div></div><span class="chev">${ai('chev',16)}</span></a>`).join(''):'<p class="muted center" style="padding:26px">你还没有发布代祷</p>'}</div></div>
-  <p class="small muted" style="padding:0 20px">代祷的回应是感谢与记念，不按代祷次数发放 VC。</p>`;
+  <p class="small muted" style="padding:0 20px">代祷的回应是感谢与记念，不按代祷次数发放圣爱果。</p>`;
 }
 function bindMyPrayers(sc){
   $$('[data-myt]',sc).forEach(b=>b.onclick=()=>{
@@ -5894,7 +6156,7 @@ function pgWalletApp(m,q){
         <div class="list" style="margin:10px 0">${['WalletConnect','MetaMask','Trust Wallet'].map(p=>`<button class="li" data-provider="${p}"><div class="li-b"><div class="li-t"><b>${p}</b></div></div><span class="chev">${ai('chev',16)}</span></button>`).join('')}</div></div>`)
     :`<div class="wallet-card">
         <div class="wc-top"><span>${tab==='builtin'?'内置钱包':'外部钱包 · '+esc(w.external.provider||'')}</span><span class="demo-flag">${DEMO_FLAG.replace(/<[^>]+>/g,'')}</span></div>
-        <div class="wc-bal serif">${fmtNum(bal)} <small>VC</small></div>
+        <div class="wc-bal serif">${sagIco(34,'lg')}${fmtNum(bal)} <small>圣爱果</small></div>
         <button class="wc-addr" data-copy="${walletAddr(tab)}">${shortAddr(walletAddr(tab))} ${ai('copy',14)}</button>
         <div class="wc-acts"><button data-wact="receive">${ai('down',20)}<span>收款</span></button><button data-wact="send">${ai('send',20)}<span>转账</span></button><button data-wact="history">${ai('list',20)}<span>记录</span></button>${tab==='builtin'?'<button data-wact="backup">'+ai('lock',20)+'<span>助记词</span></button>':''}</div>
       </div>`}
@@ -5902,7 +6164,7 @@ function pgWalletApp(m,q){
   <div class="group-h">链上数据</div>
   <div class="pad"><div id="ocCard"></div><a class="btn outline block" href="#/me/wallet/onchain" style="margin-top:10px">查看链上实时数据与钱包查询</a></div>
   <div class="group-h">钱包记录（演示）</div>
-  <div class="list">${(w.tx.length?w.tx:[]).concat([{t:'演示余额入账（内置钱包）',v:'+120 VC',d:'示例'},{t:'演示余额入账（外部钱包）',v:'+65 VC',d:'示例'}]).map(x=>{x={t:x.t||x.text,v:x.v||(`${x.amt>0?'+':''}${x.amt} VC`),d:x.d||x.time||''};return `<div class="li"><div class="sq-ico umber">${ai('wallet',20)}</div><div class="li-b"><div class="li-t"><b>${esc(x.t)}</b></div><div class="li-s">${esc(x.d)}</div></div><b>${esc(x.v)}</b></div>`}).join('')}</div>
+  <div class="list">${(w.tx.length?w.tx:[]).concat([{t:'演示余额入账（内置钱包）',v:'+120圣爱果',d:'示例'},{t:'演示余额入账（外部钱包）',v:'+65圣爱果',d:'示例'}]).map(x=>{x={t:x.t||x.text,v:x.v||(`${x.amt>0?'+':''}${x.amt} 圣爱果`),d:x.d||x.time||''};return `<div class="li"><div class="sq-ico umber">${ai('wallet',20)}</div><div class="li-b"><div class="li-t"><b>${esc(x.t)}</b></div><div class="li-s">${esc(x.d)}</div></div><b>${esc(x.v)}</b></div>`}).join('')}</div>
   <p class="small muted" style="padding:0 20px">钱包余额与记录均为演示数据；标有「链上实时」的数据来自 BSC 公开节点实时读取。${asked('q22')}</p>`;
 }
 function bindWalletApp(sc,m){
@@ -5912,8 +6174,8 @@ function bindWalletApp(sc,m){
   $$('[data-copy]',sc).forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy);toast('已复制地址（演示）')});
   $$('[data-wact]',sc).forEach(b=>b.onclick=()=>{
     const a=b.dataset.wact;const addr=walletAddr(walletTab);
-    if(a==='receive')openSheet(`<div class="center"><div class="qr-box" style="margin:6px auto 10px">${qr(addr,170)}</div><p class="small" style="word-break:break-all">${addr}</p><p class="small muted">仅接收 BSC（BEP-20）网络的 VC。${DEMO_FLAG}</p></div>`,{title:'收款'});
-    else if(a==='send'){const el=openSheet(`<label class="fld"><span>收款地址</span><input placeholder="0x…"></label><label class="fld"><span>数量（VC）</span><input type="number" placeholder="0"></label><p class="small muted">演示：不会发出真实交易。</p><button class="btn gold block" data-send-ok>确认转账（演示）</button>`,{title:'转账'});
+    if(a==='receive')openSheet(`<div class="center"><div class="qr-box" style="margin:6px auto 10px">${qr(addr,170)}</div><p class="small" style="word-break:break-all">${addr}</p><p class="small muted">仅接收 BSC（BEP-20）网络的圣爱果。${DEMO_FLAG}</p></div>`,{title:'收款'});
+    else if(a==='send'){const el=openSheet(`<label class="fld"><span>收款地址</span><input placeholder="0x…"></label><label class="fld"><span>数量（圣爱果）</span><input type="number" placeholder="0"></label><p class="small muted">演示：不会发出真实交易。</p><button class="btn gold block" data-send-ok>确认转账（演示）</button>`,{title:'转账'});
       el.addEventListener('click',e=>{if(e.target.closest('[data-send-ok]')){closeSheet(el);toast('演示：未发出真实交易')}})}
     else if(a==='backup')openSheet(`<p class="small muted">演示助记词（非真实）：</p><div class="mnemonic">${['grace','olive','cedar','lantern','mercy','bread','river','stone','dawn','lamb','vine','peace'].map((x,i)=>`<span><i>${i+1}</i>${x}</span>`).join('')}</div><p class="small muted">请离线抄写并妥善保管，切勿截图或发送给他人。</p>`,{title:'助记词备份'});
     else toast('钱包记录见下方列表');
@@ -5949,9 +6211,9 @@ const APP_CONFIRM_QS=[
   {id:'n2',tag:'称呼 · 人与人',q:'底部第一个导航（聊天、通讯录、代祷墙），是否称为「团契」？还是「相交」「交通」等其他说法？'},
   {id:'n3',tag:'称呼 · 内容',q:'中间凸起的圣经与资料导航，是否称为「灵粮」？'},
   {id:'n4',tag:'称呼 · 购物',q:'购物与捐献的导航，是否称为「奉献」，其中商城称「恩典市集」？'},
-  {id:'w1',tag:'代祷墙规则',q:'免费发布每 7 天一次、最多 7 人代祷；支付 1 / 10 / 100 VC 不受时间限制，分别最多 7 人 / 21 人 / 不限。是否按此确定？'},
-  {id:'w2',tag:'个人祷告奖励',q:'每日个人祷告打卡得 1 恩典（待释放 VC），每天一次。是否按此确定？恩典能否转换为链上 VC？'},
-  {id:'w3',tag:'VC 代祷合约',q:'发布人把 VC 存入「VC 代祷合约」，代祷成功后发放给代祷人。成功如何判定、如何分配、平台是否抽成、是否退还？'},
+  {id:'w1',tag:'代祷墙规则',q:'免费发布每 7 天一次、最多 7 人代祷；支付 1 / 10 / 100圣爱果不受时间限制，分别最多 7 人 / 21 人 / 不限。是否按此确定？'},
+  {id:'w2',tag:'个人祷告奖励',q:'每日个人祷告打卡得 1 恩典（待释放圣爱果），每天一次。是否按此确定？恩典能否转换为链上圣爱果？'},
+  {id:'w3',tag:'圣爱果代祷合约',q:'发布人把圣爱果存入「圣爱果代祷合约」，代祷成功后发放给代祷人。成功如何判定、如何分配、平台是否抽成、是否退还？'},
   {id:'p1',tag:'牧区',q:'开设牧区由平台审核；加入牧区由牧师审核。牧师认证由谁审核、审核标准是什么？'},
   {id:'o1',tag:'同工机构',q:'首批同工机构是否从越南的 Mai、Reaching Out、K\'Ho 咖啡、青春之家开始接触？Craft Link 是否列入第二批？'},
 ];
@@ -5975,6 +6237,259 @@ function openConfirmQ(id){
   const el=openSheet(`<p>${T(x.q)}</p><label class="fld"><span>你的意见（保存在本机演示）</span><textarea id="cqText" rows="3">${esc(APP.confirm[x.id]||'')}</textarea></label><button class="btn gold block" data-cq-ok>保存</button>`,{title:`${x.id.toUpperCase()} · ${x.tag}`});
   el.addEventListener('click',e=>{if(e.target.closest('[data-cq-ok]')){APP.confirm[x.id]=$('#cqText',el).value.trim();appSave();closeSheet(el);route2()}});
 }
+
+/* ===== App v4（t19u）：背景音乐改为音频文件（<audio>），解决手机上 Web Audio 没声音的问题 =====
+   四种氛围音频由 tools/render_music.py 离线合成（与原 Web Audio 的和弦 / 钟声 / 拨弦参数一致），无版权问题。
+   - 在用户点击的同一时刻调用 audio.play()，手机浏览器才允许出声
+   - 首次触摸时用一段静音音频解锁 <audio>
+   - 播放状态可见（按钮律动）；被拦截时给出提示
+   覆盖共享文件里的 BibleMusic / bbToggleMusic（只在 App 版生效，不改共享源文件）。 */
+const AgapeAudio=(()=>{
+  const tracks={};
+  let cur=null,mood=null,enabled=false,volume=0.8,unlocked=false,listeners=[];
+  const SILENT='audio/silence.mp3';
+  function el(m){
+    if(!tracks[m]){
+      const a=new Audio();a.src=`audio/${m}.mp3`;a.loop=true;a.preload='none';a.playsInline=true;a.setAttribute('playsinline','');
+      a.volume=volume;tracks[m]=a;
+      a.addEventListener('playing',notify);a.addEventListener('pause',notify);a.addEventListener('error',notify);
+    }
+    return tracks[m];
+  }
+  function notify(){listeners.forEach(f=>{try{f()}catch(e){}});syncUI()}
+  function unlock(){
+    if(unlocked)return;unlocked=true;
+    try{const s=new Audio(SILENT);s.volume=0.01;const p=s.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
+    // 同时唤醒 Web Audio（旧模块若被用到）
+    try{const C=window.AudioContext||window.webkitAudioContext;if(C){const c=new C();const b=c.createBuffer(1,1,22050);const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);c.resume&&c.resume();setTimeout(()=>{try{c.close()}catch(e){}},800)}}catch(e){}
+  }
+  ['touchend','pointerup','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
+  function start(m){
+    m=m&&['creation','psalm','gospel','epistle'].includes(m)?m:'psalm';
+    unlock();
+    if(cur&&mood!==m){try{cur.pause()}catch(e){}}
+    mood=m;cur=el(m);enabled=true;
+    cur.volume=volume;
+    let p;
+    try{p=cur.play()}catch(e){p=Promise.reject(e)}
+    if(p&&p.then)p.then(()=>{notify()}).catch(err=>{
+      enabled=false;notify();
+      const msg=(err&&err.name==='NotAllowedError')?'手机暂时不允许播放声音，请再点一次音乐按钮':'音乐文件加载失败，请检查网络后再试';
+      try{toast(msg)}catch(e){}
+    });
+    notify();
+    return true;
+  }
+  function stop(){enabled=false;if(cur){try{cur.pause()}catch(e){}}notify()}
+  function setMood(m){if(!m||m===mood)return;if(!enabled){mood=m;return}start(m)}
+  function setVolume(v){volume=Math.max(0,Math.min(1,v));Object.values(tracks).forEach(a=>{a.volume=volume})}
+  function playing(){return !!(enabled&&cur&&!cur.paused)}
+  function syncUI(){
+    const on=playing();
+    document.querySelectorAll('#bbMusic,#bbMusic2,#mfMusic,[data-hrmusic]').forEach(b=>{
+      b.classList.toggle('on',enabled);b.classList.toggle('is-playing',on);
+    });
+    const m2=document.querySelector('#mfMusic');if(m2)m2.textContent=enabled?'♪ 关闭背景音乐':'♪ 开启背景音乐';
+    const m3=document.querySelector('#bbMusic2');if(m3)m3.textContent=enabled?'♪ 音乐开':'♪ 开启音乐';
+    document.body.classList.toggle('music-on',on);
+  }
+  return {start,stop,setMood,setVolume,playing,syncUI,unlock,get enabled(){return enabled},get mood(){return mood},onChange(f){listeners.push(f)}};
+})();
+/* 覆盖共享的 BibleMusic 接口 */
+(()=>{
+  try{
+    Object.defineProperty(BibleMusic,'enabled',{get(){return AgapeAudio.enabled}});
+    Object.defineProperty(BibleMusic,'mood',{get(){return AgapeAudio.mood}});
+  }catch(e){}
+  BibleMusic.start=m=>AgapeAudio.start(m);
+  BibleMusic.stop=()=>AgapeAudio.stop();
+  BibleMusic.setMood=m=>AgapeAudio.setMood(m);
+  BibleMusic.setVolume=v=>AgapeAudio.setVolume(Math.min(1,v*1.4));
+  BibleMusic.supported=()=>typeof Audio!=='undefined';
+})();
+bbToggleMusic=function(mood){
+  if(AgapeAudio.enabled){AgapeAudio.stop();toast('背景音乐已关闭')}
+  else{AgapeAudio.start(mood);toast('♪ 背景音乐：'+BibleMusic.profiles[mood in BibleMusic.profiles?mood:'psalm'].name)}
+  try{bbSyncDock()}catch(e){}
+  AgapeAudio.syncUI();
+};
+/* 语音朗读：在第一次触摸时用一个音量为 0 的空语句解锁 speechSynthesis（部分安卓浏览器要求在手势内首次调用） */
+(()=>{
+  let ttsUnlocked=false;
+  const unlockTTS=()=>{
+    if(ttsUnlocked||!('speechSynthesis' in window))return;ttsUnlocked=true;
+    try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.rate=2;speechSynthesis.speak(u)}catch(e){}
+  };
+  ['touchend','pointerup','click'].forEach(ev=>document.addEventListener(ev,unlockTTS,{capture:true,passive:true}));
+})();
+
+/* ===== App v4（t19u）：代祷「蒙应允」弹幕 · 圣经阅读页的「圣经 / HOLY BIBLE」字样 · 基督教图像元素 · 灵粮动画 ===== */
+
+/* ---------- 代祷蒙应允 / 代祷完成 弹幕数据（演示） ---------- */
+const ANSWERED_FEED=[
+  {id:'w6',kind:'answered',who:'示例 · 周姊妹',text:'母亲复查结果平安',ago:'3 天前',n:6},
+  {id:'w2',kind:'done',who:'示例牧者 王以琳',text:'为待产的林姊妹一家代祷',ago:'2 小时前',n:12},
+  {id:'w4',kind:'answered',who:'示例 · 何弟兄',text:'孩子退烧了，感谢主',ago:'昨天',n:9},
+  {id:'w1',kind:'done',who:'示例 · 林弟兄',text:'求主医治妻子的肺病',ago:'5 小时前',n:5},
+  {id:'w3',kind:'answered',who:'示例 · 许姊妹',text:'找到了新工作',ago:'2 天前',n:7},
+  {id:'w5',kind:'done',who:'示例 · 悉尼恩典堂牧区',text:'小组一起为宣教士代祷',ago:'8 小时前',n:21},
+  {id:'w6',kind:'answered',who:'示例 · 赵弟兄',text:'父亲手术顺利',ago:'4 天前',n:15},
+  {id:'w2',kind:'done',who:'示例 · 刘姊妹',text:'为考试中的学生代祷',ago:'1 天前',n:8},
+];
+function ansPill(it){
+  const label=it.kind==='answered'?'祷告蒙应允':'代祷完成';
+  return `<a class="dm-pill ${it.kind}" href="#/fellow/wall/${it.id}" aria-label="${label}：${esc(it.who)} ${esc(it.text)}">
+    <i class="dm-candle" aria-hidden="true"></i>
+    <span class="dm-tag">${label}</span>
+    <span class="dm-txt"><b>${esc(it.who)}</b> · ${esc(it.text)}</span>
+    <span class="dm-n">${ai('pray',12)} ${it.n}</span>
+  </a>`;
+}
+function answeredDanmaku(cls=''){
+  const a=ANSWERED_FEED.filter((_,i)=>i%2===0), b=ANSWERED_FEED.filter((_,i)=>i%2===1);
+  const row=(arr,k)=>`<div class="dm-row r${k}"><div class="dm-track">${arr.map(ansPill).join('')}${arr.map(ansPill).join('')}</div></div>`;
+  const parts=Array.from({length:14}).map((_,i)=>`<i class="dm-p" style="--x:${(i*37)%100}%;--d:${(i*0.7)%5}s;--s:${3+(i%4)}px;--t:${6+(i%5)}s"></i>`).join('');
+  return `<section class="ans-danmaku ${cls}" aria-label="最新祷告蒙应允与代祷完成">
+    <div class="dm-bg" aria-hidden="true">${imgLayer('dove-gold',{shade:'deep',pos:'70% center'})}</div>
+    <div class="dm-rays" aria-hidden="true"></div>
+    <div class="dm-parts" aria-hidden="true">${parts}</div>
+    <div class="dm-head"><span class="dm-live"><i></i>实时</span><b class="serif">祷告蒙应允 · 代祷完成</b><span class="dm-cross" aria-hidden="true">✝</span></div>
+    ${row(a,1)}${row(b,2)}
+  </section>`;
+}
+/* 团契首页：放在今日祷告卡下方 */
+(()=>{
+  const _pgFellow=pgFellow;
+  pgFellow=function(m,q){
+    let html=_pgFellow(m,q);
+    const anchor='<div class="list conv-list"';
+    if(html.includes(anchor)) html=html.replace(anchor,answeredDanmaku('in-fellow')+anchor);
+    else html+=answeredDanmaku('in-fellow');
+    return html;
+  };
+  const _pgWall=pgWall;
+  pgWall=function(m,q){
+    let html=_pgWall(m,q);
+    const anchor='<div class="wall-rule">';
+    if(html.includes(anchor)) html=html.replace(anchor,answeredDanmaku('in-wall')+anchor);
+    return html;
+  };
+})();
+
+/* ---------- 团契今日祷告卡 / 个人祷告：换成「耶稣 · 好牧人」画面 ---------- */
+(()=>{
+  const swap=(html)=>html.replace(/(<a class="today-card[^"]*"[^>]*>\s*)<img class="pic-bg([^"]*)" src="img\/pers-hero\.webp"/,'$1<img class="pic-bg$2" src="img/pers-shepherd.webp"');
+  const _p1=pgFellow; pgFellow=function(m,q){return swap(_p1(m,q))};
+  if(typeof pgPersonal==='function'){const _pp=pgPersonal;pgPersonal=function(m,q){return _pp(m,q).replace('src="img/pers-hero.webp"','src="img/pers-shepherd.webp"')}}
+})();
+
+/* ---------- 圣经阅读页：「圣经 / HOLY BIBLE」 ---------- */
+(()=>{
+  const _wrap=mBibleReadWrap;
+  mBibleReadWrap=function(html,id,q){
+    let out=_wrap(html,id,q);
+    const mb=out.indexOf('class="mf-bar"');
+    if(mb>=0){const sp=out.indexOf('<span class="sp"></span>',mb);if(sp>=0)out=out.slice(0,sp)+'<span class="mf-brand" aria-label="圣经 Holy Bible"><b>圣经</b><small>HOLY BIBLE</small></span>'+out.slice(sp)}
+    if(!bibleCoverShown&&out.includes('id="mf"')){
+      out=out.replace('<div class="mf-stage" id="mfStage">',bibleCoverHtml()+'<div class="mf-stage" id="mfStage">');
+    }
+    return out;
+  };
+  const _title=mfTitleHtml;
+  mfTitleHtml=function(c){
+    return _title(c).replace('<div class="mf-arch" aria-hidden="true">',`<div class="mf-bible-name"><b class="bb-cal">圣经</b><small>HOLY BIBLE</small></div><div class="mf-arch" aria-hidden="true">`);
+  };
+  // 书的封面：进入阅读时先出现一页合上的圣经封面（每次会话一次），点一下或稍等自动翻开
+})();
+
+/* ---------- 圣经封面（皮面烫金十字架） ---------- */
+function bibleCoverHtml(){
+  return `<div class="bible-cover" id="bibleCover" role="button" aria-label="翻开圣经">
+    <img class="bc-img" src="img/bible-book.webp" alt="" aria-hidden="true">
+    <div class="bc-shade" aria-hidden="true"></div>
+    <div class="bc-rays" aria-hidden="true"></div>
+    <div class="bc-txt"><small>HOLY BIBLE</small><b class="bb-cal">圣经</b><i></i><span>愿你的话作我脚前的灯</span></div>
+    <div class="bc-hint">轻触翻开</div>
+  </div>`;
+}
+let bibleCoverShown=false;
+
+/* 封面交互：点一下翻开；4.2 秒后自动翻开；减少动态效果时直接不显示 */
+document.addEventListener('click',e=>{
+  const c=e.target.closest&&e.target.closest('#bibleCover');
+  if(c){bibleCoverShown=true;c.classList.add('open');setTimeout(()=>c.remove(),1100)}
+},true);
+const _v4obs=new MutationObserver(()=>{
+  const c=document.getElementById('bibleCover');
+  if(c&&!c.dataset.armed){c.dataset.armed='1';bibleCoverShown=true;
+    if(reduced()){c.remove();return}
+    setTimeout(()=>{if(document.body.contains(c)&&!c.classList.contains('open')){c.classList.add('open');setTimeout(()=>c.remove(),1100)}},4200);
+  }
+});
+_v4obs.observe(document.getElementById('stage')||document.body,{childList:true,subtree:true});
+
+/* ---------- 圣爱果图标：恩典账本、奉献页恩典计算、链上数据卡 ---------- */
+(()=>{
+  const addIcon=(html,needle,size=14)=>{
+    const i=html.indexOf(needle);if(i<0)return html;
+    return html.slice(0,i+needle.length)+sagIco(size)+html.slice(i+needle.length);
+  };
+  if(typeof pgLedgerApp==='function'){const _l=pgLedgerApp;pgLedgerApp=function(m,q){return addIcon(_l(m,q),'<span>恩典余额（待释放圣爱果）</span>',16)}}
+  if(typeof onchainCard==='function'){
+    const _oc=onchainCard;
+    onchainCard=function(...a){
+      let h=_oc(...a);
+      h=h.replace('<div class="wc-head"><div><div class="small gold">圣爱果（VC）链上实时数据','<div class="wc-head"><div class="sag-head">'+sagIco(40,'lg')+'<div><div class="small gold">圣爱果（VC）链上实时数据');
+      if(h.includes('sag-head')) h=h.replace('</h3></div>\n      <button','</h3></div></div>\n      <button');
+      return h;
+    };
+  }
+})();
+
+/* ---------- 灵粮：动画特效（光柱、漂浮光尘、烛光摇曳、发光十字架、经文逐字显现） ---------- */
+(()=>{
+  const dust=(n)=>Array.from({length:n}).map((_,i)=>`<i style="--x:${(i*29+7)%100}%;--d:${((i*1.3)%7).toFixed(1)}s;--s:${2+(i%4)}px;--t:${7+(i%6)}s;--dx:${((i%5)-2)*10}px"></i>`).join('');
+  const fx=()=>`<div class="food-fx" aria-hidden="true"><div class="fx-rays"></div><div class="fx-dust">${dust(18)}</div><div class="fx-glow"></div></div>`;
+  const _food=pgFood;
+  pgFood=function(m,q){
+    let h=_food(m,q);
+    h=h.replace('<div class="hr-bg" aria-hidden="true">',fx()+'<div class="hr-bg" aria-hidden="true">');
+    h=h.replace('<p class="hr-verse serif">','<span class="fx-cross" aria-hidden="true">✝</span><p class="hr-verse serif reveal-verse">');
+    return h;
+  };
+  if(typeof pgBibleHome==='function'){
+    const _bh=pgBibleHome;
+    pgBibleHome=function(...a){
+      let h=_bh(...a);
+      h=h.replace('<div class="bb-hero">','<div class="bb-hero fx-host">'+fx());
+      return h;
+    };
+  }
+})();
+/* 书架卡片依次浮现 */
+(()=>{
+  const arm=()=>{
+    if(reduced())return;
+    document.querySelectorAll('body.sec-food .shelf .sh-bible, body.sec-food .shelf .sh-live, body.sec-food .shelf .sh-course, body.sec-food .shelf .sh-lib').forEach((el,i)=>{
+      if(el.dataset.fxin)return;el.dataset.fxin='1';
+      el.style.setProperty('--fxd',(0.08*(i%8)).toFixed(2)+'s');el.classList.add('fx-in');
+    });
+  };
+  new MutationObserver(arm).observe(document.getElementById('stage')||document.body,{childList:true,subtree:true});
+})();
+
+/* ---------- 牧区：顶部加一条教堂（十字架）横幅 ---------- */
+(()=>{
+  const _ph=pgParishHome;
+  pgParishHome=function(m,q){
+    let h=_ph(m,q);
+    const banner=`<div class="parish-hero has-pic">${imgLayer('parish-church',{shade:'deep',pos:'center 45%'})}
+      <div class="phero-b"><small>PARISH · 以基督为中心</small><b class="serif">在主里彼此相顾</b><span>认证牧师牧养 · 小组相交 · 一起代祷</span></div></div>`;
+    const anchor='<div class="pad"><div class="search-box">';
+    if(h.includes(anchor)) h=h.replace(anchor,banner+anchor);
+    return h;
+  };
+})();
 
 /* 首次进入列表页短暂显示骨架屏（演示） */
 const SKL_SEEN=new Set();

@@ -1393,6 +1393,22 @@ body.sheet-lock .pg-scroll{overflow:hidden}
 .pg .fab.fab-fixed{left:18px;right:auto}
 #toast{bottom:calc(var(--tab) + var(--sab) + 96px)}
 body.book-open #toast,.pg.immersive ~ #toast{}
+
+/* ---------- 点击区域 ≥ 44px ---------- */
+.seg button,.seg a{min-height:44px}
+.chip{min-height:40px}
+.btn.sm{min-height:40px}
+.geo-btn{height:40px}
+.vt button{min-height:38px}
+.chat-notice{min-height:44px}
+.add-btn{width:40px;height:40px}
+.role-chip{min-height:38px}
+.shelf-h a{min-height:40px}
+.vt button{min-height:44px;padding:0 12px}
+.shelf-h a{min-height:44px;padding:0 4px}
+.role-chip{min-height:40px}
+.skl-overlay{position:absolute;inset:0;z-index:26;background:var(--paper);padding-top:calc(var(--nav) + var(--sat) + 60px);transition:opacity .26s}
+.skl-overlay.out{opacity:0;pointer-events:none}
 </style></head>
 <body class="a-app">
 <div id="stage"></div>
@@ -3768,6 +3784,8 @@ function syncLargeTitle(sc){
 function bindCommon(sc){
   $$('[data-back]',sc).forEach(b=>b.onclick=e=>{e.preventDefault();back(b.dataset.back||null)});
   bindSwipeRows(sc);
+  const ptrHost=$('[data-ptr]',sc);
+  if(ptrHost)sc.dataset.ptr='1';
   bindPullRefresh(sc);
 }
 function bindSwipeRows(sc){
@@ -3888,7 +3906,8 @@ function openSheet(html,{title='',cls='',onClose}={}){
   layer.appendChild(el);
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('open')));
   document.body.classList.add('sheet-lock');
-  el.addEventListener('click',e=>{if(e.target.closest('[data-sheet-close]'))closeSheet(el)});
+  const openedAt=Date.now();
+  el.addEventListener('click',e=>{const c=e.target.closest('[data-sheet-close]');if(!c)return;if(c.classList.contains('sheet-bd')&&Date.now()-openedAt<450)return;closeSheet(el)});
   // 下滑关闭
   const pn=$('.sheet-pn',el);let sy=0,dy=0,drag=false;
   pn.addEventListener('touchstart',e=>{if(pn.scrollTop>0&&!e.target.closest('.sheet-grab,.sheet-hd'))return;sy=e.touches[0].clientY;drag=true;dy=0;pn.style.transition='none'},{passive:true});
@@ -5778,6 +5797,19 @@ function openConfirmQ(id){
   el.addEventListener('click',e=>{if(e.target.closest('[data-cq-ok]')){APP.confirm[x.id]=$('#cqText',el).value.trim();appSave();closeSheet(el);route2()}});
 }
 
+/* 首次进入列表页短暂显示骨架屏（演示） */
+const SKL_SEEN=new Set();
+function skeletonOnce(hit){
+  if(!hit||!hit.r.root||q_keep())return;
+  const path=NAV.cur&&NAV.cur.path;if(!path||SKL_SEEN.has(path)||reduced())return;
+  SKL_SEEN.add(path);
+  const sc=$('.pg-scroll',NAV.cur.el);if(!sc)return;
+  const ov=document.createElement('div');ov.className='skl-overlay';ov.innerHTML=skeleton(6);
+  NAV.cur.el.appendChild(ov);
+  setTimeout(()=>{ov.classList.add('out');setTimeout(()=>ov.remove(),260)},520);
+}
+function q_keep(){return !!parse().q.keep}
+
 /* ===== 路由注册与启动 ===== */
 if(typeof mBibleReadWrap==='function'){
   const _pgBibleRead=pgBibleRead;
@@ -5840,8 +5872,10 @@ function afterRoute(hit,parts,q){
   document.body.classList.toggle('book-open',parts[0]==='bible'&&parts[1]==='read');
   document.body.classList.toggle('dark-page',!!(hit&&hit.r.dark));
   try{fixAiLinks(document)}catch(e){}
+  skeletonOnce(hit);
 }
 window.addEventListener('hashchange',route);
 route();
+
 </script>
 </body></html>

@@ -624,6 +624,113 @@ button.fam-node:hover{background:var(--gold-pale)}
   .topbar .select-pill:has([data-lang]){display:none}
   .tb-title h1{font-size:17px}
 }
+
+/* ===== 牧区后台 v2：牧区生态（米金 / 赤陶 / 鼠尾草，无蓝色） ===== */
+.eco-flow{display:flex;align-items:stretch;gap:6px;margin-top:4px}
+.eco-flow .ef{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.eco-flow .ef img{width:100%;height:64px;object-fit:cover}
+.eco-flow .ef b{padding:8px 10px 0;font-family:var(--serif);color:var(--umber2)}
+.eco-flow .ef small{padding:0 10px 9px;color:var(--muted);font-size:11.5px}
+.eco-flow .ef.p{border-color:rgba(79,98,55,.3);background:linear-gradient(160deg,#FBFCF6,#F1F4E9)}
+.eco-flow>i{display:grid;place-items:center;color:var(--gold-deep)}
+.eco-hero{position:relative;display:flex;align-items:flex-end;min-height:150px;border-radius:18px;overflow:hidden;color:#FBF1DC;box-shadow:var(--shadow)}
+.eco-hero.big{min-height:210px}
+.eco-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eco-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,18,8,.82),rgba(30,18,8,.35) 65%,rgba(30,18,8,.1))}
+.eco-hero>div{position:relative;z-index:1;padding:18px 22px;max-width:720px}
+.eco-hero h2{font-size:22px;color:#FBF1DC;margin:6px 0}
+.eco-hero p{margin:0;font-size:13px;line-height:1.65;color:#F0DFBC}
+.eco-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.eco-vc,.eco-dp{padding:16px 18px}
+.eco-vc-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.eco-vc h3,.eco-dp h3{font-size:16px;margin:8px 0 6px;color:var(--umber2);line-height:1.45}
+.eco-ab{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);margin:6px 0}
+.eco-ab>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.eco-ab small{font-size:11px;color:var(--muted)}.eco-ab b{font-size:13.5px}.eco-ab span{font-size:12px;color:var(--ink2)}
+.eco-ab>i{color:var(--gold-deep)}
+.eco-log{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.eco-h4{font-size:14px;margin:18px 0 6px;color:var(--umber2)}
+.eco-bg{margin:0;padding:10px 12px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:13px;line-height:1.6}
+.eco-sk-head{display:flex;gap:14px;align-items:center}
+.eco-sk-head img{width:120px;height:84px;object-fit:cover;border-radius:12px}
+.eco-sk-head h3{font-size:19px;margin:6px 0 2px}
+.eco-info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.eco-info>div{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.eco-info small{font-size:11.5px;color:var(--muted)}.eco-info b{font-size:13px}
+.eco-match{margin:4px 0 12px}
+.eco-mrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--gold-pale);border:1px solid rgba(194,160,78,.35)}
+.eco-prog{display:flex;gap:4px;margin-bottom:3px}
+.eco-prog i{width:26px;height:6px;border-radius:3px;background:#E9DFC9}
+.eco-prog i.d{background:var(--olive)}.eco-prog i.c{background:var(--gold)}
+.eco-ft{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.eco-ft>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.eco-ft img{width:100%;height:90px;object-fit:cover;border-radius:12px}
+.eco-ft small{font-size:11.5px;color:var(--muted)}
+.eco-ft>i{color:var(--gold-deep)}
+.eco-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.eco-steps .es{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:5px}
+.eco-steps .es.c{border-color:var(--gold);box-shadow:0 0 0 2px rgba(194,160,78,.18)}
+.eco-steps .es.d{background:linear-gradient(160deg,#FBFCF6,#F1F4E9);border-color:rgba(79,98,55,.3)}
+.eco-steps b{font-size:13px;color:var(--umber2)}
+.eco-steps span{font-size:12px;color:var(--muted2);padding-left:14px;position:relative}
+.eco-steps span::before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:50%;background:#E0D2B0}
+.eco-steps span.d{color:var(--ink2)}.eco-steps span.d::before{background:var(--olive)}
+.eco-steps span.c{color:var(--terra);font-weight:600}.eco-steps span.c::before{background:var(--gold)}
+.eco-sheet{padding:14px 16px;border-radius:12px;background:#FCF6F2;border:1px dashed rgba(142,74,69,.4)}
+.eco-sheet.locked{display:flex;gap:12px;align-items:flex-start;color:var(--terra)}
+.eco-sheet.locked p{margin:4px 0 0}
+.eco-sheet .es-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.eco-sheet .es-row:last-of-type{border-bottom:0}
+.eco-sheet .es-row span{color:var(--muted)}.eco-sheet .es-row em{font-style:normal;color:var(--muted2);display:inline-flex;align-items:center;gap:4px}
+.eco-letter{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:start}
+.eco-letter img{width:100%;border-radius:12px}
+.eco-letter .serif{font-size:14px;line-height:1.85;background:#FFFBF2;border:1px solid rgba(194,160,78,.35);border-radius:12px;padding:12px 16px}
+.eco-letter p{margin:0 0 8px}
+.eco-ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin-top:4px}
+.eco-ms{padding:16px 18px}
+.eco-ms-h{display:flex;gap:12px;align-items:flex-start}
+.eco-ms-h img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-soft)}
+.eco-ms-h h3{font-size:16px;margin:2px 0 6px}
+.eco-perm{display:flex;flex-direction:column;gap:5px;margin:12px 0}
+.eco-perm span{display:flex;gap:6px;align-items:flex-start;font-size:12.5px}
+.eco-perm span.y{color:var(--sage)}.eco-perm span.n{color:var(--terra)}
+.eco-perm svg{flex:none;margin-top:2px}
+.eco-ms-s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.eco-ms-s div{text-align:center;padding:8px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
+.eco-ms-s b{display:block;font-family:var(--serif);font-size:20px;color:var(--umber2)}
+.eco-ms-s small{font-size:11px;color:var(--muted)}
+.eco-dp-st{display:flex;gap:4px;margin:10px 0}
+.eco-dp-st span{flex:1;display:flex;align-items:center;justify-content:center;gap:3px;font-size:11.5px;padding:5px 2px;border-radius:8px;background:#F3EBDD;color:var(--muted)}
+.eco-dp-st span.d{background:var(--sage-pale);color:var(--sage)}.eco-dp-st span.c{background:var(--gold);color:#2E2014;font-weight:600}
+.eco-ruling{padding:10px 12px;border-radius:10px;background:var(--gold-pale);border:1px solid rgba(194,160,78,.35)}
+.eco-ruling b{display:flex;align-items:center;gap:5px;font-size:13px;color:#7A5A22}.eco-ruling p{margin:4px 0 0;font-size:13px;line-height:1.6}
+.eco-rules p{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-size:13px;line-height:1.6}
+.eco-rules p:last-child{margin:0}
+.eco-rules i{flex:none;font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#E6C478,#C2A04E);color:#2E2014;font-weight:700;font-size:12px}
+.eco-rules b{display:block;color:var(--umber2)}
+.eco-cap td,.eco-cap th{white-space:nowrap}
+.eco-map{display:flex;flex-direction:column;align-items:center;gap:4px}
+.eco-map>i{color:var(--gold-deep)}
+.eco-map .em{width:100%;text-align:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.eco-map .em small{font-size:11px;color:var(--muted)}
+.eco-map .em.out{background:#F3EBDD;color:var(--ink2)}
+.eco-map .em.msn{background:var(--gold-pale);border-color:rgba(194,160,78,.4);color:#7A5A22;font-weight:600}
+.eco-map .em.gov{background:#FCF6F2;border-color:rgba(142,74,69,.3);color:var(--terra);font-weight:600}
+.eco-map .em-row{display:flex;align-items:center;gap:6px;width:100%;margin-top:8px}
+.eco-map .em.ps{flex:1;background:var(--card);color:var(--umber2);font-weight:600}
+.eco-map .em-tr{display:flex;flex-direction:column;align-items:center;color:var(--gold-deep);font-size:11px;font-weight:400}
+.eco-locked{opacity:.75;border:1px dashed rgba(142,74,69,.35)!important;color:var(--terra)!important}
+.eco-fee .ef-k{padding:12px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.eco-fee .ef-k small{font-size:12px;color:var(--muted)}
+.eco-fee .ef-k b{font-family:var(--serif);font-size:19px;color:var(--umber2)}
+.eco-fee .ef-k span{font-size:11.5px;color:var(--muted)}
+@media (max-width:900px){
+  .eco-flow{flex-wrap:wrap}.eco-flow .ef{flex:1 1 40%}.eco-flow>i{display:none}
+  .eco-info{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eco-steps{grid-template-columns:1fr}
+  .eco-letter{grid-template-columns:1fr}
+  .eco-cards,.eco-ms-grid{grid-template-columns:1fr}
+}
 </style></head>
 <body class="adm">
 <div id="root"></div>
@@ -1289,7 +1396,7 @@ VIEWS.dash=function(){
   const inc=monthIncome();
   const evs=inParish(DB.events).filter(e=>e.date>=today());
   const lg=leaderGroup();
-  const greet={admin:'平台管理员',senior:'主任牧师',pastor:'牧师',leader:'组长'}[r.id];
+  const greet={admin:'平台管理员',senior:'主任牧师',pastor:'区牧',leader:'组长',assistant:'牧师助理',missionary:'宣教士',pioneer:'拓荒同工'}[r.id]||r.name;
 
   const months=DB.monthly.slice(-6);
   const incomeSeries=[
@@ -2825,11 +2932,11 @@ VIEWS.settings=function(){
       <div class="card mt16">
         <div class="card-h"><h2><span class="orn"></span>组织架构</h2></div>
         <div class="card-b"><div class="org-chart">
-          <div class="oc-node plat">${ic('seal',18)}<b>平台</b><small>审核牧师认证</small></div>
+          <div class="oc-node plat">${ic('seal',18)}<b>平台</b><small>审核牧师认证 · 牧区争议仲裁</small></div>
           <div class="oc-line"></div>
           <div class="oc-node head">${ic('church',18)}<b>主任牧师</b><small>牧区的管理者</small></div>
           <div class="oc-line"></div>
-          <div class="oc-row"><div class="oc-node">${ic('people',18)}<b>牧师</b><small>审核组长申请</small></div><div class="oc-node">${ic('people',18)}<b>牧师</b><small>牧养 · 关怀</small></div></div>
+          <div class="oc-row"><div class="oc-node">${ic('people',18)}<b>区牧 / 助理牧师</b><small>按片区 / 年龄层带小组 · 审核组长</small></div><div class="oc-node">${ic('people',18)}<b>牧师助理</b><small>可兼任组长 · 跟进新落户</small></div></div>
           <div class="oc-line"></div>
           <div class="oc-row">${inParish(DB.groups).map(g=>`<div class="oc-node grp">${ic('group',16)}<b>${esc(g.name)}</b><small>组长：${esc(memberName(g.leaderId))}</small></div>`).join('')}</div>
           <div class="oc-line"></div>
@@ -2883,6 +2990,598 @@ document.addEventListener('click',e=>{
   if(lp){if(lp.dataset.langPick!=='zh')toast(`${lp.textContent}：后台多语言即将接入，当前为简体中文（演示）`);return}
   if(t.closest('[data-reset]')){confirmBox({title:'重置演示数据',text:'确定把后台的所有演示数据恢复为初始状态吗？',ok:'重置',danger:true,onOk:()=>{resetDB();route();toast('演示数据已重置')}})}
 });
+
+/* =====================================================================
+   牧区后台 v2（t30u / t31u）：牧区生态
+   · 角色：区牧 / 助理牧师、牧师助理（可兼组长）、正式差派宣教士、基层拓荒同工（非注册标签）
+   · 慕道友派发（获客 → 孵化 → 派发 → 交接陪同 → 已落户）
+   · 跨区探访报备 / 授权 / 交还牧养权
+   · 转会三步 + 异常跳转拦截（交接单只给两个牧区的牧师看，敏感字段需本人同意）
+   · 牧区争议（平台先行仲裁）· 宣教统计（仅内部，不挂恩典或金钱）
+   · 牧区服务管理费（平台向牧区收取的费用，统一名称）
+   ===================================================================== */
+
+/* ---------- 角色 ---------- */
+ROLES.pastor.name='区牧 / 助理牧师';
+ROLES.pastor.desc='按片区或年龄层带领小组：审核组长申请、代祷、课程辅导、跨区探访';
+ROLES.leader.desc='带领「晨更小组」：本组点名与本组会友（组长可由牧师助理兼任）';
+Object.assign(ROLES,{
+  assistant :{id:'assistant', name:'牧师助理（兼组长）',person:'示例 · 许姊妹',avatar:'av-xu',parishId:'p1',groupId:'sg2',desc:'协助区牧：带领「青年小组」，跟进新落户的慕道友'},
+  missionary:{id:'missionary',name:'正式差派宣教士',person:'示例 · 宣教士 苏约书亚',avatar:'av-msn',parishId:null,msId:'ms1',desc:'引流板块：可跨多区、可申请拓荒预算；不负责牧养'},
+  pioneer   :{id:'pioneer',   name:'基层拓荒同工',  person:'示例 · 拓荒同工 黎氏恩',avatar:'av-pio',parishId:null,msId:'ms2',desc:'非注册标签：只在指定空白区域引流，信徒挂靠邻近注册牧师'},
+});
+const ECO_NEW_ROLES=['assistant','missionary','pioneer'];
+const ECO_BASE={assistant:{dash:'view',parish:'view',members:'view',groups:'view',events:'view',prayers:'view',media:'view',notice:'edit'},missionary:{dash:'view'},pioneer:{dash:'view'}};
+Object.keys(PERMS).forEach(mod=>ECO_NEW_ROLES.forEach(r=>{PERMS[mod][r]=(ECO_BASE[r]||{})[mod]||'none'}));
+Object.assign(PERMS,{
+  eco_seek:    {admin:'view',senior:'edit',pastor:'edit',leader:'view',assistant:'edit',missionary:'edit',pioneer:'edit'},
+  eco_visit:   {admin:'view',senior:'edit',pastor:'edit',leader:'none',assistant:'none',missionary:'none',pioneer:'none'},
+  eco_transfer:{admin:'view',senior:'edit',pastor:'edit',leader:'none',assistant:'none',missionary:'none',pioneer:'none'},
+  eco_msn:     {admin:'edit',senior:'view',pastor:'view',leader:'none',assistant:'none',missionary:'edit',pioneer:'edit'},
+  eco_kpi:     {admin:'view',senior:'view',pastor:'view',leader:'none',assistant:'none',missionary:'view',pioneer:'view'},
+  eco_dispute: {admin:'edit',senior:'edit',pastor:'view',leader:'none',assistant:'none',missionary:'view',pioneer:'view'},
+  eco_rules:   {admin:'edit',senior:'view',pastor:'view',leader:'view',assistant:'view',missionary:'view',pioneer:'view'},
+});
+Object.assign(ICONS,{
+  route:'<circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.6"/>',
+  scale:'<path d="M12 3v18M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+  visit:'<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M12 10v5M9.5 12.5h5"/>',
+});
+MENU.splice(2,0,{group:'牧区生态',items:[
+  {id:'eco_seek',label:'慕道友派发',icon:'route'},{id:'eco_visit',label:'探访授权',icon:'visit'},{id:'eco_transfer',label:'转会审批',icon:'switch'},
+  {id:'eco_msn',label:'宣教士',icon:'globe'},{id:'eco_kpi',label:'宣教统计（内部）',icon:'report'},{id:'eco_dispute',label:'牧区争议',icon:'scale'},{id:'eco_rules',label:'会籍与边界规则',icon:'lock'}]});
+MENU.forEach(g=>g.items.forEach(i=>{MOD_LABEL[i.id]=i.label;MOD_GROUP[i.id]=g.group}));
+const isMsnRole=()=>DB.session&&(DB.session.role==='missionary'||DB.session.role==='pioneer');
+const myMs=()=>isMsnRole()?ROLES[DB.session.role].msId:null;
+const isPastorRole=()=>DB.session&&['senior','pastor'].includes(DB.session.role);
+
+/* ---------- 第 7 个牧区（胡志明市，与 App 一致） ---------- */
+if(!DB.parishes.some(p=>p.id==='p7')){
+  DB.parishes.push({id:'p7',labelPos:'below',name:'示例 · 胡志明市恩泉堂牧区',short:'胡志明市恩泉堂',country:'越南',city:'胡志明市',cover:'parish-church',
+    address:'District 1, Ho Chi Minh City（示例）',lon:106.70,lat:10.78,founded:'2022',phone:'',email:'',
+    intro:'胡志明市华人与越南肢体一起聚会，第一郡主堂；第七郡家庭聚会点由宣教士引流、本牧区牧养。',vision:'在南方的城市里，彼此相顾。',
+    pastors:[{pid:'tran',name:'示例牧者 陈以诺',avatar:'av-tran',title:'主任牧师',since:'2022',cert:'已认证'}],
+    gatherings:[{id:'gt71',title:'主日崇拜',when:'每周日 10:00',place:'第一郡主堂',lang:'普通话 / 越南语'},{id:'gt72',title:'第七郡家庭聚会',when:'每周四 19:30',place:'富美兴聚会点',lang:'普通话 / 越南语'}],
+    stats:{giving:3800,prayers:420}});
+  save();
+}
+
+/* ---------- 生态数据（单独保存，不影响原有后台数据） ---------- */
+const ECO_KEY='sag_admin_eco_v1';
+function ecoSeed(){return JSON.parse(JSON.stringify({v:1,feeRate:5,
+  missionaries:[
+    {id:'ms1',type:'formal',name:'示例 · 宣教士 苏约书亚',avatar:'av-msn',sending:'示例 · 新加坡河畔福音堂',areas:['胡志明市','平阳省','邦美蜀'],since:'2024-06',anchor:'',reach:[22,31,28,40,18],dec:9,sites:2},
+    {id:'ms2',type:'local',name:'示例 · 拓荒同工 黎氏恩',avatar:'av-pio',sending:'—（非注册）',areas:['胡志明市 第七郡（富美兴、新丰）'],since:'2025-09',anchor:'p7',reach:[8,12,15,17,12],dec:3,sites:1},
+    {id:'ms3',type:'formal',name:'示例 · 宣教士 何以马内利',avatar:'av-chen',sending:'示例 · 悉尼恩典堂',areas:['悉尼','墨尔本'],since:'2023-02',anchor:'',reach:[10,14,9,16,11],dec:4,sites:0},
+  ],
+  budgets:[
+    {id:'bg1',ms:'ms1',title:'第七郡家庭聚会点 · 半年场地租金',use:'场地',amt:3600,date:'2026-12-02',status:'pending'},
+    {id:'bg2',ms:'ms1',title:'平阳工业区 · 福音单张与圣经',use:'物资',amt:800,date:'2026-11-12',status:'approved'},
+    {id:'bg3',ms:'ms3',title:'悉尼西区 · 英语角场地',use:'场地',amt:1200,date:'2026-11-26',status:'pending'},
+  ],
+  seekers:[
+    {id:'sk1',name:'示例 · Ethan 刘',ms:'ms3',to:'p1',crowd:'大学生',area:'悉尼 Ultimo',by:'人群特征',group:'sg2',status:'new',acc:0,follow:'',consent:true,date:'2026-12-04',bg:'英语角认识，已决志，希望加入青年小组；周五晚上有空。',log:['12/04 宣教士派发，等待牧师确认交接']},
+    {id:'sk2',name:'示例 · 王阿姨',ms:'ms3',to:'p1',crowd:'长者',area:'悉尼 Chatswood',by:'常住地址',group:'sg3',status:'accompany',acc:1,follow:'示例 · 许姊妹（牧师助理）',consent:true,date:'2026-11-20',bg:'社区英语班认识，独居，想找姊妹们一起祷告。',log:['11/20 派发','11/21 林恩慈牧师确认交接','11/26 宣教士陪同第 1 次聚会']},
+    {id:'sk3',name:'示例 · Grace 林',ms:'ms3',to:'p1',crowd:'职场青年',area:'悉尼 CBD',by:'常住地址',group:'sg2',status:'settled',acc:2,follow:'示例 · 许姊妹（牧师助理）',consent:true,date:'2026-10-28',bg:'职场午餐查经认识。',log:['10/28 派发','10/29 确认交接','11/01、11/08 宣教士陪同 2 次聚会','11/10 编入青年小组，宣教士退出牧养']},
+    {id:'sk4',name:'示例 · 张先生',ms:'ms3',to:'p1',crowd:'职场',area:'悉尼 Hurstville',by:'常住地址',group:'',status:'returned',acc:0,consent:false,hasParish:'悉尼某华人教会（固定聚会）',date:'2026-11-30',bg:'交谈中得知已有固定聚会教会。',log:['11/30 发现已有固定聚会牧区，已引导回原教会，不做派发']},
+    {id:'sk5',name:'示例 · Minh',ms:'ms1',to:'p7',crowd:'大学生',area:'胡志明市 第七郡',by:'人群特征',group:'',groupName:'第七郡青年小组',status:'new',acc:0,follow:'',consent:true,date:'2026-12-05',bg:'英语角认识，已决志，想加入青年小组。',log:['12/05 派发给陈以诺牧师']},
+    {id:'sk6',name:'示例 · 阿成',ms:'ms2',to:'p7',crowd:'职场青年',area:'胡志明市 第七郡',by:'常住地址',group:'',groupName:'职场团契',status:'accompany',acc:1,follow:'',consent:true,date:'2026-11-18',bg:'已决志，周四晚上有空。',log:['11/18 派发（挂靠邻近注册牧师 陈以诺）','11/19 确认交接','11/27 陪同第 1 次聚会']},
+    {id:'sk7',name:'示例 · 阿兰',ms:'ms2',to:'p7',crowd:'年轻妈妈',area:'胡志明市 第七郡',by:'常住地址',group:'',groupName:'职场团契',status:'settled',acc:2,follow:'',consent:true,date:'2026-10-10',bg:'',log:['10/10 派发','10/24 已落户']},
+  ],
+  visits:[
+    {id:'vs1',home:'p1',homePastor:'示例牧者 林恩慈',member:'示例 · 陈恩慈',reqParish:'p2',reqBy:'示例牧者 赵守望',place:'多伦多总医院（示例）',reason:'出差期间住院，家人请求探访',status:'pending',days:14,scope:'',date:'2026-12-05',log:['12/05 赵守望牧师报备，等待授权']},
+    {id:'vs2',home:'p4',homePastor:'示例牧者 阮文恩',member:'示例 · 阮姊妹',reqParish:'p1',reqBy:'示例牧者 林恩慈',place:'悉尼 Royal Prince Alfred 医院（示例）',reason:'来悉尼治疗，邦美蜀教会请求就近关怀',status:'authorized',days:21,scope:'探访、祷告、陪伴',date:'2026-11-28',log:['11/28 林恩慈牧师报备','11/28 阮文恩牧师授权：临时关怀 21 天']},
+    {id:'vs3',home:'p2',homePastor:'示例牧者 赵守望',member:'示例 · 何姊妹',reqParish:'p1',reqBy:'示例牧者 王以琳',place:'悉尼（示例）',reason:'探亲期间生病',status:'returned',days:14,scope:'探访、祷告',date:'2026-09-12',log:['09/12 报备','09/12 授权 14 天','09/14 探访','09/20 已交还牧养权，附探访小结']},
+  ],
+  transfers:[
+    {id:'tr1',dir:'out',member:'示例 · 陈弟兄',from:'p1',to:'p7',reason:'地理迁移：工作调到胡志明市',k:1,consent:{baptism:true,service:true,care:false},sheet:{baptism:'2024-04 受洗 · 悉尼恩典堂',service:'青年小组 · 音控',care:'（本人未授权）'},date:'2026-12-01',log:['12/01 向原牧师提出申请','12/02 原牧师面谈中']},
+    {id:'tr2',dir:'in',member:'示例 · 何姊妹',from:'p2',to:'p1',reason:'搬家到悉尼',k:3,consent:{baptism:true,service:true,care:true},sheet:{baptism:'2019-12 受洗 · 多伦多恩典',service:'关怀探访小组同工 3 年',care:'母亲刚过世，近期需要关怀与陪伴'},date:'2026-11-22',log:['11/22 申请','11/24 赵守望牧师确认并出具推荐信','11/26 档案已按本人同意同步']},
+    {id:'tr3',dir:'abn',member:'示例 · 郑弟兄',from:'p6',to:'p1',reason:'未打招呼，已连续 3 周来本牧区主日',k:0,status:'verify',consent:{baptism:false,service:false,care:false},sheet:{},date:'2026-11-29',log:['11/29 新牧区发现：TA 的正式会籍仍在墨尔本姊妹祷告牧区','接纳前须先联系原牧师核实']},
+    {id:'tr4',dir:'in',member:'示例 · 黄弟兄',from:'p3',to:'p1',reason:'生命阶段变化：毕业工作',k:5,consent:{baptism:true,service:true,care:false},sheet:{baptism:'2020-05 受洗',service:'学生团契司琴',care:'（本人未授权）'},date:'2026-08-10',log:['08/10 申请','08/12 推荐信','08/13 档案同步','08/16 面谈','08/18 编入青年小组']},
+  ],
+  disputes:[
+    {id:'dp1',type:'拉羊投诉',parties:['p1','p2'],title:'会友反映收到其他牧区同工私信，邀请离开本牧区',by:'会友（匿名，来自 App 举报）',stage:0,date:'2026-12-04',ruling:'',log:['12/04 平台受理']},
+    {id:'dp2',type:'地域接壤',parties:['p1','p6'],title:'「澳洲线上青年小组」覆盖范围重叠，两边都在邀请同一批青年',by:'示例牧者 林恩慈',stage:1,date:'2026-11-25',ruling:'',log:['11/25 受理','11/27 双方陈述中']},
+    {id:'dp3',type:'慕道友归属',parties:['p7','p3'],title:'慕道友 Minh 同时被恩泉堂与新加坡线上小组联系',by:'宣教士 苏约书亚',stage:2,date:'2026-11-15',ruling:'按常住地址归属恩泉堂；新加坡线上小组可作为只读资源，不再主动联系。',log:['11/15 受理','11/17 双方陈述','11/20 平台裁定']},
+    {id:'dp4',type:'转会争议',parties:['p3','p1'],title:'原牧区认为转会前未充分沟通',by:'示例牧者 王以琳',stage:3,date:'2026-08-11',ruling:'补做原牧区面谈与祝福后完成转会；双方确认。',log:['08/11 受理','08/12 陈述','08/14 裁定','08/18 结案']},
+  ],
+  cross:[
+    {name:'示例 · 何姊妹',parish:'p2',avatar:'av-he'},{name:'示例 · 阮姊妹',parish:'p4',avatar:'av-nguyen'},{name:'示例 · 郑弟兄',parish:'p6',avatar:'av-chen'},
+    {name:'示例 · 许姊妹',parish:'p1',avatar:'av-xu'},{name:'示例 · 黄伯（慕道友）',parish:null,avatar:'av-liu'},{name:'示例 · 阿成',parish:'p7',avatar:'av-zhou'},
+  ],
+}))}
+let ECO=(()=>{try{const d=JSON.parse(localStorage.getItem(ECO_KEY)||'null');if(d&&d.v===1)return d}catch(e){}return ecoSeed()})();
+function ecoSave(){try{localStorage.setItem(ECO_KEY,JSON.stringify(ECO))}catch(e){}}
+const _resetDB=resetDB;resetDB=function(){_resetDB();ECO=ecoSeed();ecoSave()};
+const pShort=id=>{const p=parishById(id);return p?esc(p.short):'—'};
+const msById=id=>ECO.missionaries.find(m=>m.id===id);
+const msTypeTag=t=>t==='formal'?'<span class="tag">正式差派宣教士</span>':'<span class="tag terra">基层拓荒同工 · 非注册</span>';
+const ecoNow=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()}`};
+const SK_ST={new:['待牧师确认交接','terra'],accepted:['已确认 · 安排首聚',''],accompany:['交接陪同中','umber'],settled:['已落户','sage'],returned:['已引导回原牧区','outline']};
+
+/* ---------- 慕道友派发 ---------- */
+const SK_UI={tab:'all'};
+VIEWS.eco_seek=function(){
+  const ms=myMs();
+  let list=ms?ECO.seekers.filter(s=>s.ms===ms):ECO.seekers.filter(s=>s.to===DB.parishId);
+  if(DB.session.role==='admin')list=ECO.seekers;
+  const cnt=k=>list.filter(s=>s.status===k).length;
+  const tabs=[['all','全部',list.length],['new','待确认',cnt('new')],['accompany','陪同中',cnt('accompany')+cnt('accepted')],['settled','已落户',cnt('settled')],['returned','已引导回原牧区',cnt('returned')]];
+  const rows=list.filter(s=>SK_UI.tab==='all'||s.status===SK_UI.tab||(SK_UI.tab==='accompany'&&s.status==='accepted'));
+  return `
+  <div class="banner">${ic('route')} <span><b>宣教士是引流板块，不负责牧养。</b>宣教士「获客 → 孵化 → 派发」，交接给牧师后，陪同慕道友参加前 1–2 次聚会，之后由牧区牧养。慕道友已有固定聚会牧区的，引导回原牧区，不做派发。</span></div>
+  <div class="eco-flow">${[['获客','宣教士','eco-mission'],['孵化','宣教士','eco-seeker'],['派发','按地址 / 人群匹配','eco-handover'],['交接陪同','前 1–2 次聚会','eco-seeker'],['已落户','牧区牧养','parish-p1']].map(([n,s,img],i)=>`<div class="ef ${i>=3?'p':''}"><img src="${IMG(img)}" alt=""><b>${n}</b><small>${s}</small></div>${i<4?`<i>${ic('chev',16)}</i>`:''}`).join('')}</div>
+  <div class="between wrap" style="margin:14px 0 12px">
+    <div class="tabs" style="margin:0">${tabs.map(([k,l,n])=>`<button class="${SK_UI.tab===k?'on':''}" data-sk-tab="${k}">${l}${n?`<span class="cnt">${n}</span>`:''}</button>`).join('')}</div>
+    ${ms?`<button class="btn primary" data-sk-new>${ic('plus',15)} 新建派发</button>`:''}
+  </div>
+  <div class="card"><div class="table-wrap"><table class="tbl resp">
+    <thead><tr><th>慕道友</th><th>常住 / 人群</th><th>宣教士</th><th>匹配方式</th><th>${ms?'目标牧区 / 小组':'拟编入小组'}</th><th>状态</th><th></th></tr></thead>
+    <tbody>${rows.map(s=>{const m=msById(s.ms);const st=SK_ST[s.status];const g=s.group?groupById(s.group):null;
+      return `<tr class="click" data-sk="${s.id}"><td data-l="慕道友"><b>${esc(s.name)}</b><div class="xs muted">${esc(s.date)}</div></td>
+        <td data-l="常住 / 人群">${esc(s.area)}<div class="xs muted">${esc(s.crowd)}</div></td>
+        <td data-l="宣教士"><div class="flex"><img class="av sm" src="${IMG(m.avatar)}" alt=""><span class="small">${esc(m.name.replace('示例 · ',''))}</span></div></td>
+        <td data-l="匹配方式">${s.status==='returned'?'—':esc(s.by)}</td>
+        <td data-l="小组">${ms?pShort(s.to)+' · ':''}${esc(g?g.name:(s.groupName||'—'))}</td>
+        <td data-l="状态"><span class="tag ${st[1]}">${st[0]}</span>${s.status==='accompany'?`<div class="xs muted">陪同 ${s.acc}/2</div>`:''}</td>
+        <td class="r"><button class="btn xs">${ic('chev',14)}</button></td></tr>`}).join('')||`<tr><td colspan="7"><div class="empty">暂无记录</div></td></tr>`}</tbody></table></div></div>
+  <p class="xs muted mt12">派发信息只同步慕道友本人同意交接的内容。演示，未上链。</p>`;
+};
+function skDrawer(id){
+  const s=ECO.seekers.find(x=>x.id===id);const m=msById(s.ms);const ed=canEdit('eco_seek');
+  const pastorSide=ed&&!isMsnRole()&&DB.session.role!=='leader';
+  const gs=inParish(DB.groups,s.to);
+  let acts='';
+  if(s.status==='new'&&pastorSide&&isPastorRole())acts=`<button class="btn gold" data-sk-do="accept">${ic('check',15)} 确认交接</button><button class="btn" data-sk-do="back">退回宣教士</button>`;
+  if(s.status==='new'&&pastorSide&&!isPastorRole())acts=`<span class="muted small">交接需由牧师确认；牧师助理可在确认后跟进。</span>`;
+  if(s.status==='accepted'||s.status==='accompany'){
+    acts=`<button class="btn" data-sk-do="acc">${ic('people',15)} 记录陪同第 ${Math.min(2,s.acc+1)} 次聚会</button>`;
+    if(pastorSide&&s.acc>=1)acts+=`<select class="input" style="width:auto" data-sk-group>${(gs.length?gs.map(g=>`<option value="${g.id}" ${g.id===s.group?'selected':''}>${esc(g.name)}</option>`):[`<option>${esc(s.groupName||'新朋友小组')}</option>`]).join('')}</select><button class="btn sage" data-sk-do="settle">${ic('check',15)} 编入小组 · 完成落户</button>`;
+    if(pastorSide&&!s.follow)acts+=`<button class="btn ghost" data-sk-do="follow">指定跟进人</button>`;
+  }
+  drawer({title:'慕道友 · '+esc(s.name.replace('示例 · ','')),size:'wide',body:`
+    <div class="eco-sk-head"><img src="${IMG('eco-seeker')}" alt=""><div><span class="tag ${SK_ST[s.status][1]}">${SK_ST[s.status][0]}</span><h3>${esc(s.name)}</h3><p class="small muted">${esc(s.area)} · ${esc(s.crowd)} · 派发到 ${pShort(s.to)}</p></div></div>
+    <div class="info-grid eco-info">
+      <div><small>宣教士</small><b>${esc(m.name)}</b>${msTypeTag(m.type)}</div>
+      <div><small>匹配方式</small><b>${s.status==='returned'?'不派发':'按'+esc(s.by)}</b></div>
+      <div><small>跟进人</small><b>${esc(s.follow||'未指定')}</b></div>
+      <div><small>陪同聚会</small><b>${s.acc} / 2 次</b></div>
+    </div>
+    ${s.hasParish?`<div class="banner terra mt12">${ic('lock')} <span>已有固定聚会：${esc(s.hasParish)}。按边界规则，主动引导 TA 回原牧区，不做派发、不计入落户。</span></div>`:''}
+    <h4 class="eco-h4">背景同步</h4>
+    ${s.consent?`<p class="eco-bg">${esc(s.bg||'—')}</p><p class="xs muted">${ic('check',12)} 慕道友本人已同意交接以上信息。</p>`:`<p class="muted small">${ic('lock',13)} 本人未同意交接背景信息。</p>`}
+    <h4 class="eco-h4">记录</h4><ul class="eco-log">${s.log.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <p class="xs muted">落户后宣教士退出牧养，后续由牧区牧师与小组负责。</p>`,
+    footer:acts?`<div class="btn-row" data-sk-id="${s.id}">${acts}</div>`:''});
+}
+function skNewModal(){
+  const ms=msById(myMs());const local=ms.type==='local';
+  const AREAS=local?[['第七郡 · 富美兴','p7'],['第七郡 · 新丰','p7']]:[['胡志明市 第七郡','p7'],['胡志明市 第一郡','p7'],['邦美蜀','p4'],['悉尼','p1'],['墨尔本','p6'],['多伦多','p2']];
+  const w=modal({title:'新建派发',body:`
+    ${local?`<div class="banner terra">${ic('lock')} <span>基层拓荒同工：只能在指定空白区域（第七郡）引流；信徒必须挂到邻近注册牧师「示例牧者 陈以诺（恩泉堂）」名下。</span></div>`:`<div class="banner">${ic('globe')} <span>正式差派宣教士：可跨区派发到合适的注册牧区。</span></div>`}
+    <div class="form-grid">
+      <div class="field"><label>慕道友称呼 <span class="req">*</span></label><input class="input" name="name" placeholder="例如：阿明"></div>
+      <div class="field"><label>人群特征</label><select class="input" name="crowd"><option>大学生</option><option>职场青年</option><option>长者</option><option>年轻妈妈</option><option>方言群体</option></select></div>
+      <div class="field"><label>常住区域</label><select class="input" name="area">${AREAS.map(([a,p])=>`<option value="${a}|${p}">${a}</option>`).join('')}</select></div>
+      <div class="field"><label>匹配方式</label><select class="input" name="by"><option>常住地址</option><option>人群特征</option></select></div>
+      <div class="field full"><label>交接背景</label><textarea class="input" name="bg" rows="3" placeholder="信仰背景、关心的事、适合的聚会时间"></textarea></div>
+    </div>
+    <div class="eco-match" data-sk-match></div>
+    <label class="check"><input type="checkbox" name="hasParish"> TA 已有固定聚会的教会 / 牧区</label><br>
+    <label class="check mt8"><input type="checkbox" name="consent"> 慕道友本人同意把以上信息交给目标牧师 <span class="req">*</span></label><br>
+    <label class="check mt8"><input type="checkbox" name="acc" checked> 我会陪同 TA 参加前 1–2 次聚会</label>`,
+    footer:`<button class="btn" data-close-overlay>取消</button><button class="btn primary" data-sk-create>派发并通知牧师</button>`});
+  const upd=()=>{const f=formData(w);const [a,pid]=f.area.split('|');const p=parishById(pid);
+    $('[data-sk-match]',w).innerHTML=`<div class="eco-mrow"><img class="av" src="${IMG(p.pastors[0].avatar)}" alt=""><div class="grow"><b>${esc(p.short)} · ${esc(p.pastors[0].name)}</b><div class="xs muted">${local?'邻近注册牧师 · ':''}按${esc(f.by)}匹配：${esc(a)} · ${esc(f.crowd)}</div></div><span class="tag sage">推荐 ${local?96:pid==='p7'?94:88}</span></div>`};
+  upd();$$('select',w).forEach(s=>s.onchange=upd);
+  $('[data-sk-create]',w).onclick=()=>{const f=formData(w);
+    if(!f.name){toast('请填写称呼');return}
+    const [a,pid]=f.area.split('|');
+    if(f.hasParish){ECO.seekers.unshift({id:uid('sk'),name:'示例 · '+f.name,ms:ms.id,to:pid,crowd:f.crowd,area:a,by:f.by,group:'',status:'returned',acc:0,consent:false,hasParish:'已有固定聚会教会',date:today(),bg:'',log:[ecoNow()+' 已有固定聚会，引导回原牧区，不做派发']});ecoSave();closeOverlay();route();toast('已记录：引导回原牧区（不派发）');return}
+    if(!f.consent){toast('需要慕道友本人同意交接信息');return}
+    const g=inParish(DB.groups,pid)[0];
+    ECO.seekers.unshift({id:uid('sk'),name:'示例 · '+f.name,ms:ms.id,to:pid,crowd:f.crowd,area:a,by:f.by,group:g?g.id:'',groupName:g?'':'新朋友小组',status:'new',acc:0,follow:'',consent:true,date:today(),bg:f.bg,log:[ecoNow()+' 派发给 '+parishById(pid).pastors[0].name+'，等待确认交接']});
+    ecoSave();closeOverlay();route();toast('已派发，等待牧师确认交接（演示）');
+  };
+}
+
+/* ---------- 探访授权 ---------- */
+const VS_ST={pending:['等待授权','terra'],authorized:['已授权 · 临时关怀','sage'],declined:['已婉拒','umber'],visited:['已探访 · 待交还',''],returned:['已交还牧养权','outline']};
+const VS_UI={tab:'in'};
+VIEWS.eco_visit=function(){
+  const pid=DB.parishId;const adm=DB.session.role==='admin';
+  const inc=ECO.visits.filter(v=>v.home===pid),out=ECO.visits.filter(v=>v.reqParish===pid);
+  const tabs=[['in','请求探访本牧区会友',inc.filter(v=>v.status==='pending').length],['out','本牧区发起的报备',out.filter(v=>v.status==='authorized'||v.status==='visited').length],...(adm?[['all','全平台记录',0]]:[])];
+  if(!tabs.some(t=>t[0]===VS_UI.tab))VS_UI.tab='in';
+  const list=VS_UI.tab==='in'?inc:VS_UI.tab==='out'?out:ECO.visits;
+  return `
+  <div class="eco-hero"><img src="${IMG('eco-visit')}" alt=""><div><h2>先报备，再探访</h2><p>A 牧区的会友在 B 区需要探访时：B 区牧师先向 A 区牧师报备 → 获授权后做临时关怀 → 事后交还牧养权。探访不主持圣礼、不邀请转会。</p></div></div>
+  <div class="between wrap" style="margin:16px 0 12px">
+    <div class="tabs" style="margin:0">${tabs.map(([k,l,n])=>`<button class="${VS_UI.tab===k?'on':''}" data-vs-tab="${k}">${l}${n?`<span class="cnt">${n}</span>`:''}</button>`).join('')}</div>
+    ${canEdit('eco_visit')?`<button class="btn primary" data-vs-new>${ic('plus',15)} 新建探访报备</button>`:''}
+  </div>
+  <div class="eco-cards">${list.map(v=>{const st=VS_ST[v.status];
+    let act='';const ed=canEdit('eco_visit');
+    if(ed&&v.home===pid&&v.status==='pending')act=`<button class="btn sm sage" data-vs-do="auth" data-id="${v.id}">${ic('check',14)} 授权</button><button class="btn sm" data-vs-do="decline" data-id="${v.id}">婉拒</button>`;
+    if(ed&&v.reqParish===pid&&v.status==='authorized')act=`<button class="btn sm" data-vs-do="visit" data-id="${v.id}">记录探访</button>`;
+    if(ed&&v.reqParish===pid&&v.status==='visited')act=`<button class="btn sm gold" data-vs-do="return" data-id="${v.id}">交还牧养权</button>`;
+    if(ed&&v.reqParish===pid&&v.status==='pending')act=`<span class="xs muted">等待 ${esc(v.homePastor)} 授权</span>`;
+    return `<div class="card eco-vc"><div class="eco-vc-h"><span class="tag ${st[1]}">${st[0]}</span><span class="xs muted">${esc(v.date)}</span></div>
+      <h3>${esc(v.member)}</h3>
+      <div class="eco-ab"><div><small>A 区（会籍所在）</small><b>${pShort(v.home)}</b><span>${esc(v.homePastor)}</span></div><i>${ic('chev',16)}</i><div><small>B 区（探访方）</small><b>${pShort(v.reqParish)}</b><span>${esc(v.reqBy)}</span></div></div>
+      <p class="small">${ic('pin',13)} ${esc(v.place)} · ${esc(v.reason)}</p>
+      ${v.scope?`<p class="xs muted">授权范围：${esc(v.scope)} · ${v.days} 天</p>`:''}
+      <ul class="eco-log">${v.log.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      ${act?`<div class="btn-row mt8">${act}</div>`:''}</div>`}).join('')||`<div class="card pad empty">暂无记录</div>`}</div>`;
+};
+function vsAuthModal(v){
+  const w=modal({title:'授权探访 · '+esc(v.member),size:'narrow',body:`
+    <p class="small" style="margin-top:0">${esc(v.reqBy)}（${pShort(v.reqParish)}）请求探访本牧区会友 ${esc(v.member)}：${esc(v.place)}，${esc(v.reason)}。</p>
+    <div class="field"><label>授权范围</label>
+      <label class="check"><input type="checkbox" name="s1" checked> 探访与祷告</label><label class="check"><input type="checkbox" name="s2" checked> 陪伴与生活关怀</label>
+      <label class="check"><input type="checkbox" name="s3" disabled> 圣礼（洗礼、圣餐）· 不在临时关怀范围</label></div>
+    <div class="field"><label>期限</label><select class="input" name="days"><option value="7">7 天</option><option value="14" selected>14 天</option><option value="30">30 天</option></select></div>
+    <p class="xs muted">到期或探访结束后，对方牧师需交还牧养权并附探访小结。</p>`,
+    footer:`<button class="btn" data-close-overlay>取消</button><button class="btn sage" data-vs-auth-ok>授权</button>`});
+  $('[data-vs-auth-ok]',w).onclick=()=>{const f=formData(w);v.status='authorized';v.days=+f.days;v.scope=[f.s1?'探访、祷告':'',f.s2?'陪伴与生活关怀':''].filter(Boolean).join('、');
+    v.log.push(`${ecoNow()} ${role().person}授权：临时关怀 ${v.days} 天`);ecoSave();logAction('授权跨区探访：'+v.member);closeOverlay();route();toast('已授权（演示）')};
+}
+function vsNewModal(){
+  const others=ECO.cross.filter(c=>c.parish&&c.parish!==DB.parishId);
+  const w=modal({title:'新建探访报备',body:`
+    <div class="banner terra">${ic('info')} <span>探访其他牧区的会友前，必须先向 TA 的牧区牧师报备，获授权后才能介入。</span></div>
+    <div class="form-grid">
+      <div class="field full"><label>会友</label><select class="input" name="who">${others.map((c,i)=>`<option value="${i}">${esc(c.name)} · 会籍：${pShort(c.parish)}</option>`).join('')}</select></div>
+      <div class="field"><label>地点</label><input class="input" name="place" value="悉尼（示例）"></div>
+      <div class="field"><label>原因</label><input class="input" name="reason" value="住院，家人请求就近探访"></div>
+    </div>`,footer:`<button class="btn" data-close-overlay>取消</button><button class="btn primary" data-vs-send>发送报备</button>`});
+  $('[data-vs-send]',w).onclick=()=>{const f=formData(w);const c=others[+f.who];const hp=parishById(c.parish);
+    ECO.visits.unshift({id:uid('vs'),home:c.parish,homePastor:hp.pastors[0].name,member:c.name,reqParish:DB.parishId,reqBy:role().person,place:f.place,reason:f.reason,status:'pending',days:0,scope:'',date:today(),log:[`${ecoNow()} ${role().person}报备，等待 ${hp.pastors[0].name} 授权`]});
+    ecoSave();VS_UI.tab='out';closeOverlay();route();toast('报备已发送（演示）')};
+}
+
+/* ---------- 转会审批 ---------- */
+const TR_UI={tab:'out'};
+const TR_STEPS=[[1,'信徒提出申请'],[1,'原牧师确认：不是逃避矛盾 / 纪律问题'],[1,'出具《转会推荐信 / 牧养交接单》'],[2,'按本人同意的范围同步属灵档案'],[3,'新牧师面谈欢迎'],[3,'编入新牧区小组 · 正式落户']];
+const TR_FIELDS=[['baptism','受洗情况'],['service','服事经历'],['care','特殊关怀需求']];
+function trCanSeeSheet(tr){return isPastorRole()&&(tr.from===DB.parishId||tr.to===DB.parishId)}
+VIEWS.eco_transfer=function(){
+  const pid=DB.parishId;const adm=DB.session.role==='admin';
+  const mine=adm?ECO.transfers:ECO.transfers.filter(t=>t.from===pid||t.to===pid);
+  const sets={out:mine.filter(t=>t.dir==='out'&&t.k<5),in:mine.filter(t=>t.dir==='in'&&t.k<5),abn:mine.filter(t=>t.dir==='abn'),done:mine.filter(t=>t.k>=5&&t.dir!=='abn')};
+  const tabs=[['out','转出'],['in','转入'],['abn','异常跳转'],['done','已完成']];
+  const list=sets[TR_UI.tab];
+  return `
+  <div class="eco-hero"><img src="${IMG('eco-transfer')}" alt=""><div><h2>转会三步走</h2><p>① 原牧区报备与祝福（解除绑定）→ ② 档案与状态迁移 → ③ 新牧区接纳与落户。交接单只有两个牧区的牧师能看到，受洗、服事、关怀需求只在信徒本人同意后出现。</p></div></div>
+  ${adm?`<div class="banner mt16">${ic('eye')} <span>平台管理员只看流程状态；交接单内容只有原牧区与新牧区的牧师能看到。</span></div>`:''}
+  <div class="tabs mt16">${tabs.map(([k,l])=>`<button class="${TR_UI.tab===k?'on':''}" data-tr-tab="${k}">${l}${sets[k].length?`<span class="cnt">${sets[k].length}</span>`:''}</button>`).join('')}</div>
+  ${TR_UI.tab==='abn'?`<div class="banner terra">${ic('info')} <span><b>异常跳转拦截：</b>信徒没有打招呼就来新牧区聚会。新牧区牧师在接纳前，有义务联系原牧师核实；若是因人际冲突赌气离开，通常建议先回原牧区沟通和解。</span></div>`:''}
+  <div class="card"><div class="table-wrap"><table class="tbl resp">
+    <thead><tr><th>信徒</th><th>原牧区 → 新牧区</th><th>原因</th><th>进度</th><th>本人同意</th><th></th></tr></thead>
+    <tbody>${list.map(t=>{const ph=t.dir==='abn'?0:t.k<3?1:t.k<4?2:3;
+      return `<tr class="click" data-tr="${t.id}"><td data-l="信徒"><b>${esc(t.member)}</b><div class="xs muted">${esc(t.date)}</div></td>
+      <td data-l="牧区">${pShort(t.from)} ${ic('chev',12)} ${pShort(t.to)}</td><td data-l="原因" class="small">${esc(t.reason)}</td>
+      <td data-l="进度">${t.dir==='abn'?`<span class="tag terra">${t.status==='reconcile'?'建议先和解':'核实中'}</span>`:t.k>=5?'<span class="tag sage">已完成</span>':`<div class="eco-prog">${[1,2,3].map(i=>`<i class="${i<ph?'d':i===ph?'c':''}"></i>`).join('')}</div><div class="xs muted">第 ${ph} / 3 步 · ${esc(TR_STEPS[Math.min(5,t.k)][1])}</div>`}</td>
+      <td data-l="本人同意">${t.dir==='abn'?'—':TR_FIELDS.map(([k,n])=>`<span class="tag ${t.consent[k]?'sage':'outline'}" style="margin:1px">${n}</span>`).join('')}</td>
+      <td class="r"><button class="btn xs">${ic('chev',14)}</button></td></tr>`}).join('')||`<tr><td colspan="6"><div class="empty">暂无记录</div></td></tr>`}</tbody></table></div></div>`;
+};
+function trDrawer(id){
+  const t=ECO.transfers.find(x=>x.id===id);const ed=canEdit('eco_transfer');const pid=DB.parishId;
+  const see=trCanSeeSheet(t);
+  let acts='';
+  if(t.dir==='abn'){
+    if(ed&&t.to===pid&&t.status==='verify')acts=`<button class="btn primary" data-tr-do="verify">${ic('phone',15)} 联系原牧师核实</button>`;
+  }else if(ed&&t.k<5){
+    if(t.from===pid&&t.k<3)acts=`<button class="btn gold" data-tr-do="next">${ic('check',15)} ${['确认申请','确认：非逃避矛盾 / 纪律问题','出具推荐信并同步档案'][t.k]}</button>`;
+    if(t.to===pid&&t.k>=3)acts=t.k===3?`<button class="btn gold" data-tr-do="next">${ic('people',15)} 完成面谈欢迎</button>`:`<select class="input" style="width:auto" data-tr-group>${inParish(DB.groups).map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select><button class="btn sage" data-tr-do="next">${ic('check',15)} 编入小组 · 完成转会</button>`;
+    if(t.from===pid&&t.k>=3)acts=`<span class="muted small">已交给新牧区，等待对方面谈与编组</span>`;
+    if(t.to===pid&&t.k<3)acts=`<span class="muted small">等待原牧区报备与祝福</span>`;
+  }
+  const steps=t.dir==='abn'?'':`<div class="eco-steps">${[1,2,3].map(ph=>{const its=TR_STEPS.map((x,i)=>[x,i]).filter(([x])=>x[0]===ph);
+      const st=its.every(([x,i])=>i<=t.k)?'d':its.some(([x,i])=>i===t.k+1)?'c':'';
+      return `<div class="es ${st}"><b>${ph} · ${['','原牧区报备与祝福','档案与状态迁移','新牧区接纳与落户'][ph]}</b>${its.map(([x,i])=>`<span class="${i<=t.k?'d':i===t.k+1?'c':''}">${esc(x[1])}</span>`).join('')}</div>`}).join('')}</div>`;
+  const sheet=t.dir==='abn'?'':see?`<div class="eco-sheet"><div class="between"><b>${ic('lock',14)} 牧养交接单</b><span class="tag terra">仅 ${pShort(t.from)} 与 ${pShort(t.to)} 的牧师可见</span></div>
+      ${t.k>=3||t.from===pid?TR_FIELDS.map(([k,n])=>`<div class="es-row"><span>${n}</span>${t.consent[k]?`<b>${esc(t.sheet[k]||'—')}</b>`:`<em>${ic('lock',12)} 本人未同意，不转交</em>`}</div>`).join(''):`<p class="muted small">原牧区同步档案后才会显示。</p>`}
+      ${t.k>=2?`<button class="btn sm mt8" data-tr-letter="${t.id}">${ic('doc',14)} 查看转会推荐信</button>`:''}</div>`
+    :`<div class="eco-sheet locked">${ic('lock',18)}<div><b>交接单不可见</b><p class="small muted">只有原牧区与新牧区的牧师能看到交接单。你当前的身份是「${role().name}」${DB.session.role==='admin'?'，平台只看流程状态':''}。</p></div></div>`;
+  drawer({title:'转会 · '+esc(t.member),size:'wide',body:`
+    <div class="eco-ft"><div><img src="${IMG(parishById(t.from).cover)}" alt=""><b>${pShort(t.from)}</b><small>原牧区</small></div><i>${ic('chev',22)}</i><div><img src="${IMG(parishById(t.to).cover)}" alt=""><b>${pShort(t.to)}</b><small>新牧区</small></div></div>
+    <p class="small"><b>原因：</b>${esc(t.reason)}</p>
+    ${t.dir==='abn'?`<div class="banner terra">${ic('info')} <span>TA 的正式会籍仍在「${pShort(t.from)}」。接纳前须先联系原牧师核实；在核实之前，可以欢迎 TA 参加公开聚会，但不编组、不建立正式会籍。</span></div>`:''}
+    ${t.status==='reconcile'?`<div class="banner">${ic('heart')} <span>核实结果：因人际冲突离开。已建议 TA 先回原牧区沟通和解，再决定是否转会。</span></div>`:''}
+    ${steps}${sheet}
+    <h4 class="eco-h4">记录</h4><ul class="eco-log">${t.log.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,
+    footer:acts?`<div class="btn-row" data-tr-id="${t.id}">${acts}</div>`:''});
+}
+function trLetter(t){
+  modal({title:'转会推荐信 / 牧养交接单',body:`<div class="eco-letter"><img src="${IMG('eco-transfer')}" alt="">
+    <div class="serif"><p>${esc(parishById(t.to).pastors[0].name)} 牧师：主内平安。</p>
+    <p>${esc(t.member)}在${pShort(t.from)}忠心聚会。现因「${esc(t.reason)}」申请转到贵牧区。我们已与 TA 面谈，确认不是逃避矛盾或纪律问题，为 TA 祝福，并托付给您。</p>
+    <p style="text-align:right">${esc(parishById(t.from).pastors[0].name)} · ${pShort(t.from)}<br>${esc(t.date)}（示例）</p></div></div>
+    <p class="xs muted">${ic('lock',12)} 推荐信与交接单只有两位牧师可见；附页只包含信徒本人同意的字段。</p>`});
+}
+function trVerifyModal(t){
+  const w=modal({title:'联系原牧师核实 · '+esc(t.member),size:'narrow',body:`
+    <p class="small" style="margin-top:0">已联系「${pShort(t.from)}」的牧师。核实结果：</p>
+    <label class="check"><input type="radio" name="r" value="move" checked> 搬家 / 工作变动：改走正式转会流程（原牧区先祝福）</label><br>
+    <label class="check mt8"><input type="radio" name="r" value="conflict"> 人际冲突：建议先回原牧区沟通和解</label><br>
+    <label class="check mt8"><input type="radio" name="r" value="dispute"> 双方有分歧：提交平台「牧区争议」</label>`,
+    footer:`<button class="btn" data-close-overlay>取消</button><button class="btn primary" data-tr-v-ok>记录结果</button>`});
+  $('[data-tr-v-ok]',w).onclick=()=>{const r=formData(w).r;
+    if(r==='move'){t.dir='in';t.k=0;t.status='';t.reason='地理迁移（核实后转入正式流程）';t.consent={baptism:true,service:true,care:false};t.sheet={baptism:'2022-06 受洗',service:'姊妹祷告会同工',care:'（本人未授权）'};t.log.push(ecoNow()+' 核实：搬家，转入正式转会流程，等待原牧区祝福');TR_UI.tab='in'}
+    if(r==='conflict'){t.status='reconcile';t.log.push(ecoNow()+' 核实：人际冲突，建议先回原牧区沟通和解')}
+    if(r==='dispute'){t.log.push(ecoNow()+' 提交平台「牧区争议」');ECO.disputes.unshift({id:uid('dp'),type:'转会争议',parties:[t.from,t.to],title:`${t.member} 异常跳转，双方看法不一`,by:role().person,stage:0,date:today(),ruling:'',log:[ecoNow()+' 平台受理']})}
+    ecoSave();logAction('异常跳转核实：'+t.member);closeAllOverlays();route();toast('已记录核实结果');
+  };
+}
+
+/* ---------- 宣教士 ---------- */
+VIEWS.eco_msn=function(){
+  const ms=myMs();const adm=DB.session.role==='admin';
+  const list=ms?ECO.missionaries.filter(m=>m.id===ms):ECO.missionaries;
+  const buds=ms?ECO.budgets.filter(b=>b.ms===ms):ECO.budgets;
+  const BST={pending:['平台审核中','terra'],approved:['已批准 · 按用途核销','sage'],rejected:['未通过','umber']};
+  return `
+  <div class="banner">${ic('globe')} <span><b>宣教士 = 引流板块。</b>不单独建大板块，用「类型」标签区分，直接映射到权限（RBAC）：<b>正式差派宣教士</b>可跨多区、可申请大额拓荒预算；<b>基层拓荒同工 / 非注册牧师</b>只在指定空白区域引流，引来的信徒必须挂到邻近注册牧师名下巩固。</span></div>
+  <div class="eco-ms-grid">${list.map(m=>{const sk=ECO.seekers.filter(s=>s.ms===m.id);
+    const perms=m.type==='formal'?[['y','跨多个牧区、跨地域布道'],['y','申请大额拓荒预算'],['y','派发给任一合适的注册牧区'],['n','牧养、圣礼（落户后退出）']]
+      :[['y','指定空白区域引流：'+m.areas.join('、')],['y','挂靠邻近注册牧师：'+(parishById(m.anchor)?parishById(m.anchor).pastors[0].name:'—')],['n','跨区布道（系统拦截）'],['n','大额拓荒预算'],['n','牧养、圣礼']];
+    return `<div class="card eco-ms"><div class="eco-ms-h"><img src="${IMG(m.avatar)}" alt=""><div class="grow"><h3>${esc(m.name)}</h3>${msTypeTag(m.type)}<div class="xs muted mt8">差派：${esc(m.sending)} · 自 ${esc(m.since)}</div></div>
+      ${adm?`<button class="btn sm ghost" data-ms-type="${m.id}">${ic('edit',14)} 类型标签</button>`:''}</div>
+      <div class="eco-perm">${perms.map(([k,x])=>`<span class="${k}">${k==='y'?ic('check',13):ic('close',13)} ${esc(x)}</span>`).join('')}</div>
+      <div class="eco-ms-s"><div><b>${sk.filter(s=>s.status!=='returned').length}</b><small>已派发</small></div><div><b>${sk.filter(s=>s.status==='settled').length}</b><small>已落户</small></div><div><b>${sk.filter(s=>s.status==='returned').length}</b><small>引导回原牧区</small></div></div>
+      <p class="xs muted" style="margin:8px 0 0">${ic('lock',12)} 以上为内部统计，不与恩典或金钱挂钩。</p></div>`}).join('')}</div>
+  <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>拓荒预算</h2>${ms&&msById(ms).type==='formal'?`<button class="btn sm primary" data-bg-new>${ic('plus',14)} 申请拓荒预算</button>`:ms?'<span class="tag terra">基层拓荒同工不能申请大额预算</span>':''}</div>
+    <div class="card-b"><p class="xs muted" style="margin:0 0 10px">预算是事工经费（场地、物资、交通），由平台审核、按用途核销；不是个人奖励，也不和慕道友人数挂钩。演示，不产生真实交易。</p>
+    <div class="table-wrap"><table class="tbl resp"><thead><tr><th>项目</th><th>宣教士</th><th>用途</th><th class="r">金额</th><th>状态</th><th></th></tr></thead>
+      <tbody>${buds.map(b=>`<tr><td data-l="项目"><b>${esc(b.title)}</b><div class="xs muted">${esc(b.date)}</div></td><td data-l="宣教士" class="small">${esc(msById(b.ms).name.replace('示例 · ',''))}</td><td data-l="用途">${esc(b.use)}</td><td data-l="金额" class="r">${sag(b.amt)}</td>
+        <td data-l="状态"><span class="tag ${BST[b.status][1]}">${BST[b.status][0]}</span></td>
+        <td class="r">${adm&&b.status==='pending'?`<button class="btn xs sage" data-bg-do="approved" data-id="${b.id}">批准</button> <button class="btn xs" data-bg-do="rejected" data-id="${b.id}">婉拒</button>`:''}</td></tr>`).join('')||`<tr><td colspan="6"><div class="empty">暂无预算申请</div></td></tr>`}</tbody></table></div></div></div>`;
+};
+
+/* ---------- 宣教统计（内部） ---------- */
+VIEWS.eco_kpi=function(){
+  const ms=myMs();const list=ms?ECO.missionaries.filter(m=>m.id===ms):ECO.missionaries;
+  const row=m=>{const sk=ECO.seekers.filter(s=>s.ms===m.id);const reach=m.reach.reduce((a,b)=>a+b,0);const disp=sk.filter(s=>s.status!=='returned').length;const set=sk.filter(s=>s.status==='settled').length;
+    return {m,reach,dec:m.dec,sites:m.sites,disp,set,ret:sk.filter(s=>s.status==='returned').length,rate:disp?Math.round(set/disp*100):0}};
+  const rows=list.map(row);
+  const tot=k=>rows.reduce((a,b)=>a+b[k],0);
+  return `
+  <div class="banner money">${ic('lock')} <span><b>仅内部统计。</b>宣教士的触达、决志、新堂点只给平台、差派教会和宣教士本人参考；不与恩典、圣爱果或任何金钱奖励挂钩，不在 App 公开展示，不做排行榜。</span></div>
+  <div class="grid g4 kpis4">
+    <div class="kpi"><div class="k-top"><span>触达人数</span><span class="k-ico">${ic('people')}</span></div><div class="k-val">${tot('reach')}</div><div class="k-sub">近 5 个月</div></div>
+    <div class="kpi"><div class="k-top"><span>初信决志</span><span class="k-ico">${ic('heart')}</span></div><div class="k-val">${tot('dec')}</div><div class="k-sub">宣教士登记</div></div>
+    <div class="kpi"><div class="k-top"><span>新堂点</span><span class="k-ico">${ic('church')}</span></div><div class="k-val">${tot('sites')}</div><div class="k-sub">牧区雏形</div></div>
+    <div class="kpi"><div class="k-top"><span>派发后落户</span><span class="k-ico">${ic('check')}</span></div><div class="k-val">${tot('set')}<small>/ ${tot('disp')}</small></div><div class="k-sub">交给牧区牧养</div></div>
+  </div>
+  <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>每月触达</h2>${legend(list.map((m,i)=>({name:m.name.replace('示例 · ',''),color:CHART_COLORS[i]})))}</div>
+    <div class="card-b">${chartCombo({labels:['8 月','9 月','10 月','11 月','12 月'],series:list.map((m,i)=>({name:m.name.replace('示例 · ',''),values:m.reach,color:CHART_COLORS[i],type:'line'})),height:230,unit:' 人'})}</div></div>
+  <div class="card mt16"><div class="table-wrap"><table class="tbl resp"><thead><tr><th>宣教士</th><th>类型</th><th class="r">触达</th><th class="r">决志</th><th class="r">新堂点</th><th class="r">派发</th><th class="r">已落户</th><th class="r">引导回原牧区</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr><td data-l="宣教士"><div class="flex"><img class="av sm" src="${IMG(r.m.avatar)}" alt="">${esc(r.m.name.replace('示例 · ',''))}</div></td><td data-l="类型">${msTypeTag(r.m.type)}</td>
+      <td class="r" data-l="触达">${r.reach}</td><td class="r" data-l="决志">${r.dec}</td><td class="r" data-l="新堂点">${r.sites}</td><td class="r" data-l="派发">${r.disp}</td><td class="r" data-l="已落户">${r.set}</td><td class="r" data-l="引导回原牧区">${r.ret}</td></tr>`).join('')}</tbody></table></div></div>
+  <p class="xs muted mt12">「引导回原牧区」也是好的结果：慕道友已有固定聚会的教会时，宣教士主动引导回去，不计入派发。</p>`;
+};
+
+/* ---------- 牧区争议 ---------- */
+const DP_STAGES=['受理','双方陈述','平台裁定','结案'];
+const DP_UI={tab:'open'};
+VIEWS.eco_dispute=function(){
+  const adm=DB.session.role==='admin';const pid=DB.parishId;
+  const scope=adm?ECO.disputes:isMsnRole()?ECO.disputes.filter(d=>d.by.includes(ROLES[DB.session.role].person.replace('示例 · ',''))||d.type==='慕道友归属'):ECO.disputes.filter(d=>d.parties.includes(pid));
+  const open=scope.filter(d=>d.stage<3),closed=scope.filter(d=>d.stage>=3);
+  const list=DP_UI.tab==='open'?open:closed;
+  return `
+  <div class="eco-hero"><img src="${IMG('eco-handover')}" alt=""><div><h2>牧区争议 · 平台先行仲裁</h2><p>牧区之间的碰撞（拉羊投诉、地域接壤、慕道友归属、转会分歧）先由平台处理：受理 → 双方陈述 → 平台裁定 → 结案。相当于「教会总治理层 / 联席会议」的线上版本。</p></div></div>
+  <div class="between wrap" style="margin:16px 0 12px">
+    <div class="tabs" style="margin:0"><button class="${DP_UI.tab==='open'?'on':''}" data-dp-tab="open">处理中${open.length?`<span class="cnt">${open.length}</span>`:''}</button><button class="${DP_UI.tab==='closed'?'on':''}" data-dp-tab="closed">已结案</button></div>
+    ${canEdit('eco_dispute')&&!adm?`<button class="btn primary" data-dp-new>${ic('plus',15)} 提交争议</button>`:''}
+  </div>
+  <div class="eco-cards">${list.map(d=>`<div class="card eco-dp">
+    <div class="eco-vc-h"><span class="tag ${d.type==='拉羊投诉'?'wine':d.type==='转会争议'?'terra':''}">${esc(d.type)}</span><span class="xs muted">${esc(d.date)} · ${esc(d.by)}</span></div>
+    <h3>${esc(d.title)}</h3>
+    <p class="small muted">${d.parties.map(pShort).join(' ⇄ ')}</p>
+    <div class="eco-dp-st">${DP_STAGES.map((s,i)=>`<span class="${i<d.stage?'d':i===d.stage?'c':''}">${i<d.stage?ic('check',11):''}${s}</span>`).join('')}</div>
+    ${d.ruling?`<div class="eco-ruling"><b>${ic('scale',14)} 平台裁定</b><p>${esc(d.ruling)}</p></div>`:''}
+    ${adm&&d.stage<3?`<div class="btn-row mt8">${d.stage<1?`<button class="btn sm" data-dp-do="next" data-id="${d.id}">请双方陈述</button>`:d.stage<2?`<button class="btn sm gold" data-dp-do="rule" data-id="${d.id}">${ic('scale',14)} 写裁定</button>`:`<button class="btn sm sage" data-dp-do="close" data-id="${d.id}">结案</button>`}</div>`:''}
+  </div>`).join('')||`<div class="card pad empty">暂无争议</div>`}</div>`;
+};
+function dpRuleModal(d){
+  const opts=d.type==='拉羊投诉'?['提醒涉事牧区：不得私信或邀请其他牧区的正式会员；再次发生将暂停其邀请功能','经核实为信徒主动咨询，不构成拉羊；提醒双方按转会流程处理']
+    :d.type==='地域接壤'?['以小组成员的常住地址划分；跨区的线上小组只做只读资源','两牧区联合举办，成员正式会籍各自不变']
+    :['按常住地址归属就近牧区','补做原牧区面谈与祝福后再完成转会'];
+  const w=modal({title:'平台裁定 · '+esc(d.type),body:`<p class="small" style="margin-top:0">${esc(d.title)}</p>
+    ${opts.map((o,i)=>`<label class="check" style="display:flex;margin:8px 0"><input type="radio" name="o" value="${i}" ${i===0?'checked':''}> ${esc(o)}</label>`).join('')}
+    <div class="field mt12"><label>补充说明</label><textarea class="input" name="note" rows="2"></textarea></div>`,
+    footer:`<button class="btn" data-close-overlay>取消</button><button class="btn primary" data-dp-rule-ok>发布裁定</button>`});
+  $('[data-dp-rule-ok]',w).onclick=()=>{const f=formData(w);d.ruling=opts[+f.o]+(f.note?'。'+f.note:'');d.stage=2;d.log.push(ecoNow()+' 平台裁定');ecoSave();logAction('牧区争议裁定：'+d.title);closeOverlay();route();toast('已发布裁定')};
+}
+function dpNewModal(){
+  const w=modal({title:'提交牧区争议',body:`<div class="form-grid">
+    <div class="field"><label>类型</label><select class="input" name="type"><option>拉羊投诉</option><option>地域接壤</option><option>慕道友归属</option><option>转会争议</option></select></div>
+    <div class="field"><label>对方牧区</label><select class="input" name="other">${DB.parishes.filter(p=>p.id!==DB.parishId).map(p=>`<option value="${p.id}">${esc(p.short)}</option>`).join('')}</select></div>
+    <div class="field full"><label>事情经过</label><textarea class="input" name="title" rows="3" placeholder="简单描述"></textarea></div></div>
+    <p class="xs muted">提交后由平台受理；双方陈述期间请不要私下联系对方牧区的会友。</p>`,
+    footer:`<button class="btn" data-close-overlay>取消</button><button class="btn primary" data-dp-create>提交</button>`});
+  $('[data-dp-create]',w).onclick=()=>{const f=formData(w);ECO.disputes.unshift({id:uid('dp'),type:f.type,parties:[DB.parishId,f.other],title:f.title||'（未填写）',by:role().person,stage:0,date:today(),ruling:'',log:[ecoNow()+' 平台受理']});ecoSave();closeOverlay();route();toast('已提交平台')};
+}
+
+/* ---------- 会籍与边界规则 ---------- */
+const RULE_UI={q:''};
+VIEWS.eco_rules=function(){
+  const caps=[
+    ['讲道、圣礼、深度牧养','y','y','p','p','n','n'],
+    ['跨牧区 / 跨地域服事','n','n','n','n','y','n'],
+    ['引流与派发慕道友','n','n','n','n','y','p'],
+    ['申请大额拓荒预算','n','n','n','n','y','n'],
+    ['授权其他牧区探访本区会友','y','y','n','n','n','n'],
+    ['审批转会、出具推荐信','y','y','n','n','n','n'],
+    ['查看牧养交接单（两区牧师）','y','y','n','n','n','n'],
+    ['私信 / 邀请其他牧区的正式会员','n','n','n','n','n','n'],
+    ['裁定牧区争议','n','n','n','n','n','n'],
+  ];
+  const q=RULE_UI.q.trim();
+  const ppl=ECO.cross.filter(c=>!q||c.name.includes(q));
+  return `
+  <div class="grid cols-2-1">
+    <div>
+      <div class="card"><div class="card-h"><h2><span class="orn"></span>六条规则（2026-12 确定）</h2></div><div class="card-b eco-rules">
+        <p><i>1</i><span><b>牧区服务管理费</b>平台向牧区收取的费用统一叫这个名字，在「奉献与收银台」和透明报告里单列。</span></p>
+        <p><i>2</i><span><b>主任牧师 → 区牧 / 助理牧师 → 小组</b>大牧区下设区牧或助理牧师，按片区或年龄层带领小组；组长可以由牧师助理兼任。宣教士是引流板块，不做牧养。</span></p>
+        <p><i>3</i><span><b>一人一会籍</b>正式会籍只能属一个牧区；可以观看其他牧区的直播、资料库、代祷墙；其他牧区的牧师不能私信拉人。</span></p>
+        <p><i>4</i><span><b>转会需本人同意</b>交接单只有两个牧区的牧师能看到；受洗、服事、关怀需求只在本人同意后出现。</span></p>
+        <p><i>5</i><span><b>宣教 KPI 只做内部统计</b>不挂恩典、不挂钱、不做排行。</span></p>
+        <p><i>6</i><span><b>碰撞先由平台仲裁</b>后台「牧区争议」统一处理。</span></p>
+      </div></div>
+      <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>角色权限（RBAC）</h2></div>
+        <div class="table-wrap"><table class="tbl perm eco-cap"><thead><tr><th>能力</th><th class="c">主任牧师</th><th class="c">区牧 / 助理牧师</th><th class="c">牧师助理</th><th class="c">组长</th><th class="c">正式差派宣教士</th><th class="c">基层拓荒同工</th></tr></thead>
+          <tbody>${caps.map(([n,...v])=>`<tr><td>${n}</td>${v.map(x=>`<td class="c"><span class="${x==='y'?'yes':x==='p'?'part':'no'}">${x==='y'?'可以':x==='p'?'部分':'不可'}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+        <div class="card-b"><p class="xs muted" style="margin:0">「部分」：牧师助理 / 组长做小组内的关怀与跟进，不主持圣礼；基层拓荒同工只在指定空白区域引流。争议由平台管理员裁定。</p></div></div>
+    </div>
+    <div>
+      <div class="card"><div class="card-h"><h2><span class="orn"></span>生态全景</h2></div><div class="card-b eco-map">
+        <div class="em out">外部未信人群</div><i>${ic('chevdown',16)}</i>
+        <div class="em msn">${ic('globe',15)} 宣教士（流动层）<small>布道 · 植堂 · 引流交接</small></div><i>${ic('chevdown',16)}</i>
+        <div class="em gov">${ic('scale',15)} 平台（碰撞仲裁）
+          <div class="em-row"><div class="em ps">牧区 A<small>驻点牧师 · 小组 · 信徒</small></div><span class="em-tr">${ic('switch',16)}<small>转会</small></span><div class="em ps">牧区 B<small>驻点牧师 · 小组 · 信徒</small></div></div></div>
+      </div></div>
+      <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>跨牧区查找</h2></div><div class="card-b">
+        <label class="search">${ic('search')}<input placeholder="姓名" value="${esc(RULE_UI.q)}" data-rule-q></label>
+        <div class="mt12">${ppl.map((c,i)=>{const own=c.parish===DB.parishId;const none=!c.parish;
+          return `<div class="li"><img class="av" src="${IMG(c.avatar)}" alt=""><div class="li-b"><div class="li-t">${esc(c.name)}</div><div class="li-s">${none?'暂无正式会籍':'正式会籍：'+pShort(c.parish)}</div></div>
+          ${own?'<span class="tag sage">本牧区</span>':none?`<span class="tag">可联系 · 先问是否已有教会</span>`:`<button class="btn xs ghost eco-locked" data-rule-lock="${i}">${ic('lock',12)} 私信</button><button class="btn xs ghost eco-locked" data-rule-lock="${i}">${ic('lock',12)} 邀请</button>`}</div>`}).join('')}</div>
+        <p class="xs muted">其他牧区的正式会员：私信与邀请都被系统锁定；需要关怀时走「探访授权」。</p></div></div>
+    </div>
+  </div>`;
+};
+
+/* ---------- 牧区服务管理费（奉献与收银台 · 透明报告） ---------- */
+function feeRate(){return +ECO.feeRate||0}
+const _moneyView=VIEWS.money;
+function feeCardHtml(){
+  const adm=DB.session.role==='admin';const rate=feeRate();
+  const months=DB.monthly.slice(-5);
+  const curM=months[months.length-1]||{offering:0,event:0,book:0};
+  const base=Math.max(0,curM.offering+curM.event+curM.book);
+  const card=`<div class="card mt16 eco-fee"><div class="card-h"><h2><span class="orn"></span>牧区服务管理费</h2><span class="tag">平台向牧区收取 · 费率待定（演示 ${rate}%）</span></div>
+    <div class="card-b">
+      <div class="grid g4">
+        <div class="ef-k"><small>本月计费基数</small><b>${sag(base)}</b><span>本月牧区流水（奉献 + 活动 + 书籍）</span></div>
+        <div class="ef-k"><small>费率</small><b>${rate}%</b><span>演示数字，待确定</span></div>
+        <div class="ef-k"><small>本月牧区服务管理费</small><b>${sag(Math.round(base*rate/100))}</b><span>12 月 · 待结算</span></div>
+        <div class="ef-k"><small>结算</small><b>每月 5 日</b><span>演示，不产生真实交易</span></div>
+      </div>
+      ${adm?`<div class="flex mt12"><label class="small">调整演示费率</label><input class="input" type="number" min="0" max="30" step="0.5" style="width:100px" value="${rate}" data-fee-rate><span class="small">%</span><button class="btn sm primary" data-fee-save>保存</button></div>`:`<p class="xs muted mt12">${ic('eye',12)} 费率由平台设置；牧区可在这里核对每月账单。</p>`}
+      <div class="table-wrap mt12"><table class="tbl resp"><thead><tr><th>月份</th><th class="r">计费基数</th><th class="r">费率</th><th class="r">牧区服务管理费</th><th>状态</th></tr></thead>
+        <tbody>${months.map(m=>{const b=m.offering+m.event+m.book;return `<tr><td data-l="月份">${esc(m.m)}</td><td class="r" data-l="基数">${fmt(b)}</td><td class="r" data-l="费率">${rate}%</td><td class="r" data-l="费用">${sag(Math.round(b*rate/100))}</td><td data-l="状态"><span class="tag ${m.m>='2026-12'?'terra':'sage'}">${m.m>='2026-12'?'待结算':'已结算（演示）'}</span></td></tr>`}).join('')}</tbody></table></div>
+      <p class="xs muted" style="margin:10px 0 0">名称统一为「牧区服务管理费」，在透明报告「资金去向」中单独列出。演示，未上链。</p>
+    </div></div>`;
+  return card;
+}
+const _moneyAfter=AFTER.money;
+AFTER.money=function(rt){
+  if(_moneyAfter)_moneyAfter(rt);
+  const v=document.getElementById('view');
+  if(v&&!v.querySelector('.eco-fee'))v.insertAdjacentHTML('beforeend',feeCardHtml());
+};
+if(typeof reportData==='function'){
+  const _rd=reportData;
+  reportData=function(month){
+    const d=_rd(month);const rate=feeRate();
+    if(rate>0&&!d.spend.some(s=>s.label.startsWith('牧区服务管理费'))){
+      const v=Math.round(d.total*rate/100);
+      d.spend.push({label:'牧区服务管理费（平台）',value:v,pct:rate,color:'#8A6A3A'});d.balance-=v;
+    }
+    return d;
+  };
+}
+
+/* ---------- 宣教士的仪表盘 ---------- */
+const _dashView=VIEWS.dash;
+VIEWS.dash=function(rt){
+  if(!isMsnRole())return _dashView(rt);
+  const m=msById(myMs());const sk=ECO.seekers.filter(s=>s.ms===m.id);
+  return `<div class="eco-hero big"><img src="${IMG('eco-mission')}" alt=""><div><span class="tag">${m.type==='formal'?'正式差派宣教士':'基层拓荒同工 · 非注册'}</span><h2>${esc(m.name)}</h2><p>宣教士是引流板块，不负责牧养。服事区域：${esc(m.areas.join('、'))}${m.anchor?' · 挂靠：'+esc(parishById(m.anchor).pastors[0].name):''}</p></div></div>
+  <div class="grid g4 kpis4 mt16">
+    <div class="kpi"><div class="k-top"><span>派发中</span><span class="k-ico">${ic('route')}</span></div><div class="k-val">${sk.filter(s=>s.status==='new'||s.status==='accepted').length}</div><div class="k-sub">等待牧师确认</div></div>
+    <div class="kpi"><div class="k-top"><span>陪同中</span><span class="k-ico">${ic('people')}</span></div><div class="k-val">${sk.filter(s=>s.status==='accompany').length}</div><div class="k-sub">前 1–2 次聚会</div></div>
+    <div class="kpi"><div class="k-top"><span>已落户</span><span class="k-ico">${ic('check')}</span></div><div class="k-val">${sk.filter(s=>s.status==='settled').length}</div><div class="k-sub">交给牧区牧养</div></div>
+    <div class="kpi"><div class="k-top"><span>引导回原牧区</span><span class="k-ico">${ic('heart')}</span></div><div class="k-val">${sk.filter(s=>s.status==='returned').length}</div><div class="k-sub">已有固定聚会</div></div>
+  </div>
+  <div class="btn-row mt16"><button class="btn primary" data-go="eco_seek">${ic('route',15)} 慕道友派发</button><button class="btn" data-go="eco_msn">${ic('globe',15)} 我的宣教士资料</button><button class="btn" data-go="eco_kpi">${ic('report',15)} 内部统计</button></div>
+  <p class="xs muted mt12">${ic('lock',12)} 统计只做内部参考，不与恩典或金钱挂钩。</p>`;
+};
+
+/* ---------- 菜单角标 ---------- */
+const _badge=badgeFor;
+badgeFor=function(id){
+  if(id==='eco_seek')return (myMs()?0:ECO.seekers.filter(s=>s.to===DB.parishId&&s.status==='new').length);
+  if(id==='eco_visit')return ECO.visits.filter(v=>v.home===DB.parishId&&v.status==='pending').length;
+  if(id==='eco_transfer')return ECO.transfers.filter(t=>(t.to===DB.parishId&&t.dir==='abn'&&t.status==='verify')||(t.from===DB.parishId&&t.dir==='out'&&t.k<3)||(t.to===DB.parishId&&t.dir==='in'&&t.k>=3&&t.k<5)).length;
+  if(id==='eco_dispute')return DB.session&&DB.session.role==='admin'?ECO.disputes.filter(d=>d.stage<3).length:0;
+  if(id==='eco_msn')return DB.session&&DB.session.role==='admin'?ECO.budgets.filter(b=>b.status==='pending').length:0;
+  return _badge(id);
+};
+
+/* ---------- 交互 ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const skt=t.closest('[data-sk-tab]');if(skt){SK_UI.tab=skt.dataset.skTab;route();return}
+  const sk=t.closest('[data-sk]');if(sk){skDrawer(sk.dataset.sk);return}
+  if(t.closest('[data-sk-new]')){skNewModal();return}
+  const skd=t.closest('[data-sk-do]');if(skd){
+    const id=skd.closest('[data-sk-id]').dataset.skId;const s=ECO.seekers.find(x=>x.id===id);const a=skd.dataset.skDo;
+    if(a==='accept'){s.status='accepted';s.log.push(`${ecoNow()} ${role().person}确认交接`)}
+    if(a==='back'){s.status='returned';s.log.push(`${ecoNow()} 退回宣教士：不适合本牧区（附说明）`)}
+    if(a==='acc'){s.acc=Math.min(2,s.acc+1);s.status='accompany';s.log.push(`${ecoNow()} 宣教士陪同第 ${s.acc} 次聚会`)}
+    if(a==='follow'){s.follow='示例 · 许姊妹（牧师助理）';s.log.push(`${ecoNow()} 指定跟进人：许姊妹（牧师助理）`)}
+    if(a==='settle'){const sel=$('[data-sk-group]');const g=sel?groupById(sel.value):null;if(g)s.group=g.id;s.status='settled';s.log.push(`${ecoNow()} 编入${g?g.name:(s.groupName||'小组')}，正式落户；宣教士退出牧养`)}
+    ecoSave();logAction('慕道友派发：'+s.name);closeAllOverlays();route();skDrawer(id);toast('已更新（演示）');return}
+  const vt=t.closest('[data-vs-tab]');if(vt){VS_UI.tab=vt.dataset.vsTab;route();return}
+  if(t.closest('[data-vs-new]')){vsNewModal();return}
+  const vd=t.closest('[data-vs-do]');if(vd){const v=ECO.visits.find(x=>x.id===vd.dataset.id);const a=vd.dataset.vsDo;
+    if(a==='auth'){vsAuthModal(v);return}
+    if(a==='decline'){v.status='declined';v.log.push(`${ecoNow()} 婉拒：本牧区牧师会亲自探访`)}
+    if(a==='visit'){v.status='visited';v.log.push(`${ecoNow()} 已探访并一同祷告（示例）`)}
+    if(a==='return'){v.status='returned';v.log.push(`${ecoNow()} 已交还牧养权给 ${v.homePastor}，附探访小结`)}
+    ecoSave();logAction('跨区探访：'+v.member);route();toast(v.log[v.log.length-1]);return}
+  const trt=t.closest('[data-tr-tab]');if(trt){TR_UI.tab=trt.dataset.trTab;route();return}
+  const tr=t.closest('[data-tr]');if(tr){trDrawer(tr.dataset.tr);return}
+  const trl=t.closest('[data-tr-letter]');if(trl){trLetter(ECO.transfers.find(x=>x.id===trl.dataset.trLetter));return}
+  const trd=t.closest('[data-tr-do]');if(trd){
+    const id=trd.closest('[data-tr-id]').dataset.trId;const x=ECO.transfers.find(y=>y.id===id);
+    if(trd.dataset.trDo==='verify'){trVerifyModal(x);return}
+    x.k=Math.min(5,x.k+1);
+    if(x.k===5){const sel=$('[data-tr-group]');const g=sel?groupById(sel.value):null;x.log.push(`${ecoNow()} 编入${g?g.name:'小组'}，正式完成转会`)}
+    else x.log.push(`${ecoNow()} ${TR_STEPS[x.k][1]}`);
+    ecoSave();logAction('转会：'+x.member);closeAllOverlays();route();trDrawer(id);toast(TR_STEPS[x.k][1]+'（演示）');return}
+  const bd=t.closest('[data-bg-do]');if(bd){const b=ECO.budgets.find(x=>x.id===bd.dataset.id);b.status=bd.dataset.bgDo;ecoSave();logAction('拓荒预算：'+b.title);route();toast(b.status==='approved'?'已批准（按用途核销）':'已婉拒');return}
+  if(t.closest('[data-bg-new]')){
+    const w=modal({title:'申请拓荒预算',size:'narrow',body:`<div class="field"><label>项目</label><input class="input" name="title" value="第七郡新丰聚会点 · 场地"></div>
+      <div class="field"><label>用途</label><select class="input" name="use"><option>场地</option><option>物资</option><option>交通</option></select></div>
+      <div class="field"><label>金额（圣爱果，演示）</label><input class="input" type="number" name="amt" value="1200"></div>
+      <p class="xs muted">预算是事工经费，按用途核销；不是个人奖励。</p>`,footer:`<button class="btn" data-close-overlay>取消</button><button class="btn primary" data-bg-ok>提交平台审核</button>`});
+    $('[data-bg-ok]',w).onclick=()=>{const f=formData(w);ECO.budgets.unshift({id:uid('bg'),ms:myMs(),title:f.title,use:f.use,amt:+f.amt||0,date:today(),status:'pending'});ecoSave();closeOverlay();route();toast('已提交平台审核')};return}
+  const mt=t.closest('[data-ms-type]');if(mt){const m=msById(mt.dataset.msType);
+    const w=modal({title:'类型标签 · '+esc(m.name),size:'narrow',body:`<label class="check" style="display:flex;margin:6px 0"><input type="radio" name="ty" value="formal" ${m.type==='formal'?'checked':''}> 正式差派宣教士（可跨多区、可申请大额拓荒预算）</label>
+      <label class="check" style="display:flex;margin:6px 0"><input type="radio" name="ty" value="local" ${m.type==='local'?'checked':''}> 基层拓荒同工 / 非注册牧师（仅限指定空白区域，信徒挂靠邻近注册牧师）</label>
+      <p class="xs muted">标签直接决定权限，无需另建板块。</p>`,footer:`<button class="btn" data-close-overlay>取消</button><button class="btn primary" data-ms-ok>保存</button>`});
+    $('[data-ms-ok]',w).onclick=()=>{m.type=formData(w).ty;if(m.type==='local'&&!m.anchor)m.anchor='p7';ecoSave();logAction('宣教士类型标签：'+m.name);closeOverlay();route();toast('已更新类型标签')};return}
+  const dpt=t.closest('[data-dp-tab]');if(dpt){DP_UI.tab=dpt.dataset.dpTab;route();return}
+  if(t.closest('[data-dp-new]')){dpNewModal();return}
+  const dpd=t.closest('[data-dp-do]');if(dpd){const d=ECO.disputes.find(x=>x.id===dpd.dataset.id);const a=dpd.dataset.dpDo;
+    if(a==='rule'){dpRuleModal(d);return}
+    if(a==='next'){d.stage=1;d.log.push(ecoNow()+' 请双方陈述')}
+    if(a==='close'){d.stage=3;d.log.push(ecoNow()+' 结案')}
+    ecoSave();logAction('牧区争议：'+d.title);route();toast('已更新');return}
+  const rl=t.closest('[data-rule-lock]');if(rl){const c=ECO.cross[+rl.dataset.ruleLock];
+    modal({title:'防拉羊规则',size:'narrow',body:`<p style="margin-top:0;line-height:1.7">${esc(c.name)} 的正式会籍在「${pShort(c.parish)}」。其他牧区的牧师不能主动私信 TA，也不能邀请 TA 加入你的牧区。</p>
+      <p class="small muted">如果 TA 在你的地区需要关怀，请走「探访授权」：先向 TA 的牧师报备，获授权后临时关怀，事后交还牧养权。</p>`,
+      footer:`<button class="btn" data-close-overlay>知道了</button>${canEdit('eco_visit')?`<button class="btn primary" data-go="eco_visit" data-close-x>去探访授权</button>`:''}`});return}
+  if(t.closest('[data-fee-save]')){const v=+$('[data-fee-rate]').value;ECO.feeRate=Math.max(0,Math.min(30,v||0));ecoSave();logAction('调整牧区服务管理费演示费率：'+ECO.feeRate+'%');route();toast('已保存演示费率');return}
+});
+document.addEventListener('input',e=>{const q=e.target.closest('[data-rule-q]');if(q){RULE_UI.q=q.value;const pos=q.selectionStart;route();const n=$('[data-rule-q]');if(n){n.focus();n.setSelectionRange(pos,pos)}}});
+const _tbHtml=topbarHtml;
+topbarHtml=function(cur){let h=_tbHtml(cur);if(isMsnRole())h=h.replace(/<span class="select-pill hide-sm" title="所属牧区">[\s\S]*?<\/span>/,`<span class="select-pill hide-sm">${ic('globe',15)} ${DB.session.role==='pioneer'?'指定空白区域 · 第七郡':'跨区 · 引流板块'}</span>`);return h};
 
 /* ===== 牧区后台 · 外壳布局与路由 ===== */
 

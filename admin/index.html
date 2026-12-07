@@ -731,6 +731,61 @@ button.fam-node:hover{background:var(--gold-pale)}
   .eco-letter{grid-template-columns:1fr}
   .eco-cards,.eco-ms-grid{grid-template-columns:1fr}
 }
+
+/* ===== 牧区后台 v3：同工 · 节点协作 ===== */
+.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}
+.v3-thumb{border-radius:10px;object-fit:cover;flex:none;background:#EADFC6}
+.v3-prog{height:8px;border-radius:999px;background:#EFE5CF;margin:10px 0 5px;overflow:hidden}
+.v3-prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#C99A3A,#E6C478 60%,#D9A23A)}
+.v3-pl{color:#6E5526}
+.v3-props{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.v3-prop{cursor:pointer;overflow:hidden;transition:transform .15s,box-shadow .15s}.v3-prop:hover{transform:translateY(-2px)}
+.v3-pimg{position:relative;aspect-ratio:16/8;overflow:hidden}.v3-pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.v3-ps{position:absolute;right:10px;top:10px;font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(42,27,16,.75);color:#F3DFA8}
+.v3-eye{font-family:var(--serif-en,Georgia),serif;letter-spacing:.14em;color:#A5843A;text-transform:uppercase}
+.v3-prop h3{font-size:18px;margin:4px 0 4px}
+.v3-hero{position:relative;overflow:hidden;min-height:220px;display:flex;align-items:flex-end;color:#FBF1DC}
+.v3-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v3-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,18,8,.05),rgba(28,18,8,.78))}
+.v3-hero-b{position:relative;z-index:1;padding:16px 18px}.v3-hero-b h2{font-size:24px;margin:4px 0;color:#FBF1DC}
+.v3-use{display:grid;grid-template-columns:8em 1fr auto;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.v3-use i{height:8px;border-radius:999px;background:#EFE5CF;overflow:hidden}.v3-use i em{display:block;height:100%;background:linear-gradient(90deg,#B8913F,#E6C478)}
+.v3-flow{list-style:none;margin:0;padding:0}
+.v3-flow li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:13px;color:var(--muted)}
+.v3-flow li i{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;background:#F1E8D4;color:#8A7A5A}
+.v3-flow li.ok{color:var(--umber2,#3E2C1C)}.v3-flow li.ok i{background:#5E7A3A;color:#F6F0E4}
+.v3-tree{display:flex;flex-direction:column}
+.v3-lv{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FFFCF5}
+.v3-lv b{display:block}.v3-lv small{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+.v3-lv .k-ico,.v3-tgi .k-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--gold-pale);color:#8A6A2A;flex:none}
+.v3-lv.terra .k-ico{background:var(--terra-pale);color:var(--terra)}.v3-lv.l1{margin-left:18px}.v3-lv.l2{margin-left:36px}.v3-lv.l3{margin-left:54px;border-style:dashed}
+.v3-arr{display:flex;justify-content:center;color:#B8A27A;height:20px;align-items:center}
+.v3-tgi{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}.v3-tgi small{display:block;font-size:12px;color:var(--muted);line-height:1.55;margin-top:3px}
+.v3-imgpick{display:flex;gap:10px}.v3-imgpick label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;cursor:pointer}
+.v3-imgpick img{width:110px;height:70px;object-fit:cover;border-radius:10px;border:2px solid transparent}.v3-imgpick input{display:none}.v3-imgpick input:checked+img{border-color:#C2A04E}
+.v3-label{display:flex;flex-direction:column;gap:12px}
+.v3-lbl{border:1.5px dashed #6E5526;border-radius:8px;padding:12px 14px;background:#FFFEF9;font-size:12.5px}
+.v3-lbl-h{display:flex;justify-content:space-between;border-bottom:1px solid #2A1B10;padding-bottom:6px;margin-bottom:6px}.v3-lbl-h b{font-size:16px}
+.v3-lbl-r{display:grid;grid-template-columns:3em 1fr;gap:6px;padding:4px 0}.v3-lbl-r small{color:var(--muted)}
+.v3-bar{font-size:28px;letter-spacing:-2px;line-height:1;color:#2A1B10;margin-top:6px;overflow:hidden;white-space:nowrap}
+.v3-lbl code{font-size:12px;letter-spacing:.08em}
+.v3-ck{width:18px;height:18px;accent-color:#5E7A3A}
+tr.v3-done td{color:#5E7A3A}tr.v3-done b{text-decoration:line-through;text-decoration-color:rgba(94,122,58,.45)}
+.v3-scanimg{width:100%;border-radius:12px;aspect-ratio:16/9;object-fit:cover}
+.v3-chips{display:flex;flex-wrap:wrap;gap:4px}.v3-chips span{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted2,#A3978A)}
+.v3-chips span.on{background:#EEF2E2;border-color:#D3DDBA;color:#45592A}
+.v3-regs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.v3-op{display:block;font-size:12.5px;padding:2px 0}.v3-op b{color:var(--umber2,#3E2C1C)}
+.v3-opedit{padding:10px 0;border-bottom:1px dashed var(--line)}
+.v3-ints{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.v3-int{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;background:#FFFCF5}.v3-int small{font-size:11px;color:var(--muted)}
+.v3-od .li{padding:8px 0}
+.v3-msgs{display:flex;flex-direction:column;gap:8px}
+.v3-msg{max-width:88%;padding:8px 12px;border-radius:12px;background:#F6EDD6}.v3-msg.p{align-self:flex-end;background:#EEF2E2}
+.v3-msg small{font-size:11px;color:var(--muted)}.v3-msg p{margin:2px 0 0;font-size:13px;line-height:1.6}
+.v3-cap th.c{font-size:12px;white-space:normal;min-width:62px}
+.v3-tgem{background:linear-gradient(135deg,#FBF1DA,#F4E7CB)!important;border-color:#E2C77F!important}
+.v3-dashnd .grid{margin:0}
 </style></head>
 <body class="adm">
 <div id="root"></div>
@@ -738,7 +793,253 @@ button.fam-node:hover{background:var(--gold-pale)}
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="printRoot"></div>
 <template id="brandLogo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" > <defs> <radialGradient id="bg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#5A4028"/><stop offset="1" stop-color="#2A1B10"/></radialGradient> <linearGradient id="gd" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="42"><stop offset="0" stop-color="#F6E3AE"/><stop offset=".5" stop-color="#D8B45E"/><stop offset="1" stop-color="#A8802F"/></linearGradient> </defs> <circle cx="24" cy="24" r="22.4" fill="url(#bg)" stroke="url(#gd)" stroke-width="1.4"/> <circle cx="24" cy="24" r="19.2" fill="none" stroke="#E6C478" stroke-opacity=".45" stroke-width=".6"/> <path d="M24 9.5v29" stroke="url(#gd)" stroke-width="3" stroke-linecap="round"/> <path d="M15.5 18h17" stroke="url(#gd)" stroke-width="3" stroke-linecap="round"/> <path d="M24 36.5c-3.2-2.6-8.6-6.1-8.6-10.6 0-2.3 1.7-4 3.9-4 1.9 0 3.4 1 4.7 2.7 1.3-1.7 2.8-2.7 4.7-2.7 2.2 0 3.9 1.7 3.9 4 0 4.5-5.4 8-8.6 10.6z" fill="none" stroke="url(#gd)" stroke-width="1.5" stroke-linejoin="round"/> </svg></template>
-<script>/* =====================================================================
+<script>const COMMERCE_SEED={"version": 1, "note": "圣爱工坊 · 恩典市集 订单 / 物流 / 客服 共享演示数据。同工机构管理端（/partner/）与手机 App（/app/）构建时都内嵌本文件；运行时两边读写同一个 localStorage 键 sag_commerce_v1（同一站点同源，所以 App 下的单会出现在机构端）。所有金额、单号、物流均为演示。", "sagPerUsd": 10, "vndPerUsd": 25500, "platformFeePct": 8, "regions": [{"id": "vn", "name": "越南全境", "short": "越南", "countries": ["vn"]}, {"id": "sea", "name": "东南亚（越南以外）", "short": "东南亚", "countries": ["th", "sg", "my", "ph", "kh", "la", "id"]}, {"id": "cn", "name": "中国大陆", "short": "中国大陆", "countries": ["cn"]}, {"id": "hmt", "name": "港澳台", "short": "港澳台", "countries": ["hk", "mo", "tw"]}, {"id": "na", "name": "北美", "short": "北美", "countries": ["us", "ca"]}, {"id": "eu", "name": "欧盟", "short": "欧盟", "countries": ["de", "fr", "nl", "it", "es"]}, {"id": "anz", "name": "澳新", "short": "澳新", "countries": ["au", "nz"]}], "countries": [{"id": "vn", "name": "越南", "region": "vn"}, {"id": "th", "name": "泰国", "region": "sea"}, {"id": "sg", "name": "新加坡", "region": "sea"}, {"id": "my", "name": "马来西亚", "region": "sea"}, {"id": "ph", "name": "菲律宾", "region": "sea"}, {"id": "kh", "name": "柬埔寨", "region": "sea"}, {"id": "la", "name": "老挝", "region": "sea"}, {"id": "id", "name": "印度尼西亚", "region": "sea"}, {"id": "cn", "name": "中国大陆", "region": "cn"}, {"id": "hk", "name": "中国香港", "region": "hmt"}, {"id": "mo", "name": "中国澳门", "region": "hmt"}, {"id": "tw", "name": "中国台湾", "region": "hmt"}, {"id": "us", "name": "美国", "region": "na"}, {"id": "ca", "name": "加拿大", "region": "na"}, {"id": "de", "name": "德国", "region": "eu"}, {"id": "fr", "name": "法国", "region": "eu"}, {"id": "nl", "name": "荷兰", "region": "eu"}, {"id": "it", "name": "意大利", "region": "eu"}, {"id": "es", "name": "西班牙", "region": "eu"}, {"id": "au", "name": "澳大利亚", "region": "anz"}, {"id": "nz", "name": "新西兰", "region": "anz"}], "carriers": [{"id": "ghn", "name": "GHN", "full": "Giao Hàng Nhanh", "group": "越南境内", "regions": ["vn"], "kind": "express", "flag": "接口演示，尚未对接"}, {"id": "ghtk", "name": "GHTK", "full": "Giao Hàng Tiết Kiệm", "group": "越南境内", "regions": ["vn"], "kind": "express", "flag": "接口演示，尚未对接"}, {"id": "viettel", "name": "Viettel Post", "full": "Viettel Post", "group": "越南境内", "regions": ["vn"], "kind": "express", "flag": "接口演示，尚未对接"}, {"id": "vnpost", "name": "VNPost", "full": "Vietnam Post", "group": "越南境内", "regions": ["vn"], "kind": "post", "flag": "接口演示，尚未对接"}, {"id": "jnt", "name": "J&T Express VN", "full": "J&T Express Vietnam", "group": "越南境内", "regions": ["vn"], "kind": "express", "flag": "接口演示，尚未对接"}, {"id": "dhl", "name": "DHL Express", "full": "DHL Express", "group": "国际快递", "regions": ["sea", "cn", "hmt", "na", "eu", "anz"], "kind": "express", "flag": "接口演示，尚未对接"}, {"id": "fedex", "name": "FedEx", "full": "FedEx International", "group": "国际快递", "regions": ["sea", "cn", "hmt", "na", "eu", "anz"], "kind": "express", "flag": "接口演示，尚未对接"}, {"id": "ups", "name": "UPS", "full": "UPS Worldwide", "group": "国际快递", "regions": ["sea", "cn", "hmt", "na", "eu", "anz"], "kind": "express", "flag": "接口演示，尚未对接"}, {"id": "ems", "name": "EMS", "full": "EMS 国际特快专递", "group": "国际邮政", "regions": ["sea", "cn", "hmt", "na", "eu", "anz"], "kind": "post", "flag": "接口演示，尚未对接"}, {"id": "sf", "name": "顺丰国际", "full": "SF Express International", "group": "国际快递", "regions": ["sea", "cn", "hmt", "na", "eu", "anz"], "kind": "express", "flag": "接口演示，尚未对接"}, {"id": "cainiao", "name": "菜鸟国际", "full": "Cainiao International", "group": "国际专线", "regions": ["sea", "cn", "hmt", "na", "eu", "anz"], "kind": "line", "flag": "接口演示，尚未对接"}, {"id": "pickup", "name": "到牧区自提", "full": "到就近牧区 / 机构门店自提", "group": "自提", "regions": ["vn", "sea", "cn", "hmt", "na", "eu", "anz"], "kind": "pickup", "flag": "演示"}], "pickupPoints": [{"id": "pk-p1", "region": "anz", "name": "示例 · 悉尼恩典堂牧区 接待处", "addr": "12 Mary St, Sydney NSW（示例）"}, {"id": "pk-vn1", "region": "vn", "name": "示例 · 西贡恩典牧区 接待处", "addr": "Quận 3, TP. Hồ Chí Minh（示例）"}, {"id": "pk-vn2", "region": "vn", "name": "示例 · 大叻晨光牧区 接待处", "addr": "Đà Lạt, Lâm Đồng（示例）"}, {"id": "pk-sea", "region": "sea", "name": "示例 · 新加坡恩典团契牧区", "addr": "Singapore（示例）"}, {"id": "pk-cn", "region": "cn", "name": "示例 · 上海恩典团契牧区", "addr": "上海市（示例）"}, {"id": "pk-hmt", "region": "hmt", "name": "示例 · 香港恩典团契牧区", "addr": "九龙（示例）"}, {"id": "pk-na", "region": "na", "name": "示例 · 多伦多恩典华人团契牧区", "addr": "Toronto（示例）"}, {"id": "pk-eu", "region": "eu", "name": "示例 · 伦敦恩典团契牧区（演示设为欧盟自提点）", "addr": "London（示例）"}], "shops": [{"id": "mai", "name": "Mai Vietnamese Handicrafts", "local": "Mai 越南手工艺", "country": "越南", "city": "胡志明市", "addr": "TP. Hồ Chí Minh, Việt Nam（示例）", "kind": "非营利手工艺机构", "cover": "org-mai", "banner": "partner-packing", "artisan": "artisan-mai", "founded": "约 1990 年", "story": "约 1990 年由社会工作者创办的非营利机构，服务贫困家庭和妇女；以回收纸、纸艺与丝绸制作手工艺品与礼品。", "impact": "为贫困家庭和妇女提供稳定的手工收入，产品出口到世界多地。", "certs": [{"name": "公平贸易认证", "status": "未查到认证信息，不作认证声明"}], "cats": ["手工艺", "礼品", "家居", "纺织"]}, {"id": "ro", "name": "Reaching Out / Hòa Nhập", "local": "Reaching Out（会安）", "country": "越南", "city": "会安", "addr": "103 Nguyễn Thái Học, Hội An", "kind": "残障人士创办的社会企业", "cover": "org-ro", "banner": "artisan-ro", "artisan": "artisan-ro", "founded": "2000 年", "story": "2000 年由残障人士创办，口号 “Gifts that give twice”。员工 70 多人，经营由听障员工服务的静音茶室。", "impact": "为残障工匠提供培训与就业，制作顺化风格茶具、丝绸制品与银饰。", "certs": [{"name": "WFTO 会员", "status": "申请中，不作 WFTO 认证声明"}], "cats": ["家居", "纺织", "礼品", "咖啡与茶"]}, {"id": "kho", "name": "K'Ho Coffee", "local": "K'Ho 咖啡（郎边 · 大叻）", "country": "越南", "city": "大叻", "addr": "Langbiang, Đà Lạt, Lâm Đồng", "kind": "家族合作社", "cover": "org-kho", "banner": "artisan-kho", "artisan": "artisan-kho", "founded": "2012 年", "story": "2012 年创办的家族合作社，位于大叻郎边（Langbiang），种植传承品种阿拉比卡：Typica、Bourbon、Yellow Bourbon，杯测 84–89 分。", "impact": "直接向 K'Ho 族咖啡农家庭收购，帮助农户获得更稳定的收入。", "certs": [{"name": "直接贸易（Direct Trade）", "status": "非 Fairtrade 认证"}], "cats": ["咖啡", "家居"]}, {"id": "ttx", "name": "Nhà của Thời Thanh Xuân", "local": "青春之家（大叻）", "country": "越南", "city": "大叻", "addr": "9 Triệu Việt Vương, Đà Lạt", "kind": "社会企业", "cover": "org-ttx", "banner": "artisan-ttx", "artisan": "artisan-ttx", "founded": "—", "story": "为弱势青年和听障青年提供可持续工作的社会企业，生产精油、手工皂、乌龙茶与手工艺品。", "impact": "帮助听障青年学习手艺、获得稳定工作。", "certs": [{"name": "公平贸易认证", "status": "未查到认证信息，不作认证声明"}], "cats": ["精油与手工皂", "咖啡与茶", "家居", "礼品"]}, {"id": "cl", "name": "Craft Link", "local": "Craft Link（河内）", "country": "越南", "city": "河内", "addr": "Hà Nội, Việt Nam（示例）", "kind": "非营利公平贸易机构", "cover": "org-cl", "banner": "artisan-cl", "artisan": "artisan-cl", "founded": "—", "story": "河内的非营利公平贸易机构，与 63 个工匠团体合作，其中 45% 为少数民族。", "impact": "帮助越南各民族工匠把传统手工艺带给更多人。", "certs": [{"name": "WFTO 保证会员", "status": "续期办理中"}], "cats": ["纺织", "家居", "礼品"]}, {"id": "sample", "name": "示例产地商品", "local": "示例产地（旧版 demo 示例）", "country": "多国", "city": "—", "addr": "—", "kind": "旧版 demo 示例产地", "cover": "prod-p4", "banner": "prod-p3", "artisan": "prod-p5", "founded": "—", "story": "旧版 demo 中的示例产地商品（合作社为示例），不属于已列出的五家同工机构。", "impact": "仅用于演示。", "certs": [], "cats": ["咖啡", "手工艺", "家居", "礼品"], "isSample": true}], "products": [{"id": "mai1", "shopId": "mai", "name": "回收纸盒", "cat": "手工艺", "img": "prod-mai1", "status": "在售", "skus": [{"id": "mai1-s", "name": "小号", "usd": 10.99, "vnd": null, "stock": 46, "weightG": 250, "dims": [18, 12, 6]}, {"id": "mai1-m", "name": "中号", "usd": 24.99, "vnd": null, "stock": 28, "weightG": 480, "dims": [26, 18, 8]}, {"id": "mai1-l", "name": "大号", "usd": 49.99, "vnd": null, "stock": 12, "weightG": 900, "dims": [36, 26, 10]}], "regions": ["vn", "sea", "hmt", "anz", "na"], "shipOverrides": {}, "note": "价格为演示参考"}, {"id": "mai2", "shopId": "mai", "name": "纸艺卷纸圣诞挂饰", "cat": "礼品", "img": "prod-mai2", "status": "在售", "skus": [{"id": "mai2-a", "name": "单枚", "usd": 6.5, "vnd": null, "stock": 120, "weightG": 60, "dims": [12, 8, 3]}, {"id": "mai2-b", "name": "六枚礼盒", "usd": 32, "vnd": null, "stock": 30, "weightG": 380, "dims": [24, 18, 6]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": "价格为演示参考"}, {"id": "mai3", "shopId": "mai", "name": "香薰眼罩", "cat": "家居", "img": "prod-mai3", "status": "在售", "skus": [{"id": "mai3-a", "name": "薰衣草", "usd": 12, "vnd": null, "stock": 54, "weightG": 120, "dims": [22, 10, 3]}, {"id": "mai3-b", "name": "柠檬草", "usd": 12, "vnd": null, "stock": 37, "weightG": 120, "dims": [22, 10, 3]}], "regions": ["vn", "sea", "anz"], "shipOverrides": {}, "note": "价格为演示参考"}, {"id": "mai4", "shopId": "mai", "name": "丝绸瑜伽垫", "cat": "纺织", "img": "prod-mai4", "status": "在售", "skus": [{"id": "mai4-a", "name": "标准 183×61cm", "usd": 68, "vnd": null, "stock": 15, "weightG": 1400, "dims": [65, 14, 14]}], "regions": ["vn", "sea", "anz", "na"], "shipOverrides": {}, "note": "价格为演示参考"}, {"id": "ro1", "shopId": "ro", "name": "顺化风格茶具", "cat": "家居", "img": "prod-ro1", "status": "在售", "skus": [{"id": "ro1-a", "name": "一壶四杯", "usd": 38, "vnd": null, "stock": 22, "weightG": 1600, "dims": [32, 26, 16]}], "regions": ["vn", "sea", "hmt", "anz"], "shipOverrides": {}, "note": "价格以机构公布为准（此处为演示参考）"}, {"id": "ro2", "shopId": "ro", "name": "丝绸寝具与餐具", "cat": "纺织", "img": "prod-ro2", "status": "在售", "skus": [{"id": "ro2-a", "name": "丝绸餐垫（4 件）", "usd": 26, "vnd": null, "stock": 40, "weightG": 350, "dims": [40, 30, 3]}, {"id": "ro2-b", "name": "丝绸枕套（2 件）", "usd": 34, "vnd": null, "stock": 26, "weightG": 300, "dims": [35, 28, 4]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": "价格以机构公布为准（此处为演示参考）"}, {"id": "ro3", "shopId": "ro", "name": "自家银饰", "cat": "礼品", "img": "prod-ro3", "status": "在售", "skus": [{"id": "ro3-a", "name": "十字架吊坠", "usd": 42, "vnd": null, "stock": 18, "weightG": 80, "dims": [10, 8, 3]}, {"id": "ro3-b", "name": "手链", "usd": 36, "vnd": null, "stock": 21, "weightG": 70, "dims": [10, 8, 3]}], "regions": ["vn", "sea", "hmt", "anz", "na"], "shipOverrides": {}, "note": "价格以机构公布为准（此处为演示参考）"}, {"id": "ro4", "shopId": "ro", "name": "静音茶室 · 茶与咖啡", "cat": "咖啡与茶", "img": "prod-ro4", "status": "在售", "skus": [{"id": "ro4-a", "name": "茶", "usd": 2.08, "vnd": 53000, "stock": 200, "weightG": 120, "dims": [15, 10, 6]}, {"id": "ro4-b", "name": "咖啡", "usd": 3.06, "vnd": 78000, "stock": 160, "weightG": 260, "dims": [18, 12, 8]}], "regions": ["vn"], "shipOverrides": {}, "note": "堂食饮品：仅越南境内（演示设定）"}, {"id": "ro5", "shopId": "ro", "name": "静音茶室 · 品鉴套组", "cat": "咖啡与茶", "img": "prod-ro5", "status": "在售", "skus": [{"id": "ro5-a", "name": "套组", "usd": 6.08, "vnd": 155000, "stock": 60, "weightG": 520, "dims": [26, 18, 10]}], "regions": ["vn", "sea", "hmt"], "shipOverrides": {}, "note": ""}, {"id": "kho1", "shopId": "kho", "name": "K'Ho 精品阿拉比卡咖啡豆 250g", "cat": "咖啡", "img": "prod-kho", "status": "在售", "skus": [{"id": "kho1-a", "name": "整豆", "usd": 7.84, "vnd": 200000, "stock": 120, "weightG": 320, "dims": [20, 12, 7]}, {"id": "kho1-b", "name": "中研磨", "usd": 7.84, "vnd": 200000, "stock": 64, "weightG": 320, "dims": [20, 12, 7]}, {"id": "kho1-c", "name": "细研磨（越式滴滤）", "usd": 7.84, "vnd": 200000, "stock": 40, "weightG": 320, "dims": [20, 12, 7]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": ""}, {"id": "kho2", "shopId": "kho", "name": "K'Ho 精品阿拉比卡咖啡豆 500g", "cat": "咖啡", "img": "prod-kho", "status": "在售", "skus": [{"id": "kho2-a", "name": "整豆", "usd": 15.69, "vnd": 400000, "stock": 80, "weightG": 600, "dims": [24, 15, 8]}, {"id": "kho2-b", "name": "中研磨", "usd": 15.69, "vnd": 400000, "stock": 35, "weightG": 600, "dims": [24, 15, 8]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": ""}, {"id": "kho3", "shopId": "kho", "name": "K'Ho 精品阿拉比卡咖啡豆 1kg", "cat": "咖啡", "img": "prod-kho", "status": "在售", "skus": [{"id": "kho3-a", "name": "整豆", "usd": 31.37, "vnd": 800000, "stock": 35, "weightG": 1150, "dims": [30, 20, 10]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na"], "shipOverrides": {}, "note": ""}, {"id": "kho4", "shopId": "kho", "name": "V60 手冲套组", "cat": "咖啡", "img": "prod-kho4", "status": "在售", "skus": [{"id": "kho4-a", "name": "陶瓷", "usd": 15.69, "vnd": 400000, "stock": 24, "weightG": 1250, "dims": [26, 22, 18]}, {"id": "kho4-b", "name": "玻璃", "usd": 17.5, "vnd": null, "stock": 10, "weightG": 1500, "dims": [28, 22, 18]}], "regions": ["vn", "sea", "hmt", "anz"], "shipOverrides": {"anz": ["dhl", "pickup"]}, "note": ""}, {"id": "kho5", "shopId": "kho", "name": "马克杯", "cat": "家居", "img": "prod-kho5", "status": "在售", "skus": [{"id": "kho5-a", "name": "米白", "usd": 11.76, "vnd": 300000, "stock": 40, "weightG": 520, "dims": [14, 12, 12]}, {"id": "kho5-b", "name": "陶土色", "usd": 11.76, "vnd": 300000, "stock": 26, "weightG": 520, "dims": [14, 12, 12]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": ""}, {"id": "ttx1", "shopId": "ttx", "name": "精油 1ml", "cat": "精油与手工皂", "img": "prod-ttx1", "status": "在售", "skus": [{"id": "ttx1-a", "name": "1ml", "usd": 1.37, "vnd": 35000, "stock": 300, "weightG": 40, "dims": [8, 4, 4]}], "regions": ["vn", "sea", "hmt", "anz"], "shipOverrides": {}, "note": ""}, {"id": "ttx2", "shopId": "ttx", "name": "挂式精油 5ml", "cat": "精油与手工皂", "img": "prod-ttx2", "status": "在售", "skus": [{"id": "ttx2-a", "name": "5ml", "usd": 4.71, "vnd": 120000, "stock": 150, "weightG": 90, "dims": [12, 6, 4]}], "regions": ["vn", "sea", "hmt", "anz"], "shipOverrides": {}, "note": ""}, {"id": "ttx3", "shopId": "ttx", "name": "薄荷精油 10ml", "cat": "精油与手工皂", "img": "prod-ttx3", "status": "在售", "skus": [{"id": "ttx3-a", "name": "10ml", "usd": 7.06, "vnd": 180000, "stock": 90, "weightG": 140, "dims": [10, 5, 5]}], "regions": ["vn", "sea", "hmt", "anz"], "shipOverrides": {}, "note": ""}, {"id": "ttx4", "shopId": "ttx", "name": "天竺葵精油 10ml", "cat": "精油与手工皂", "img": "prod-ttx4", "status": "在售", "skus": [{"id": "ttx4-a", "name": "10ml", "usd": 10.59, "vnd": 270000, "stock": 70, "weightG": 140, "dims": [10, 5, 5]}], "regions": ["vn", "sea", "hmt"], "shipOverrides": {}, "note": ""}, {"id": "ttx5", "shopId": "ttx", "name": "香茅精油 500ml", "cat": "精油与手工皂", "img": "prod-ttx5", "status": "在售", "skus": [{"id": "ttx5-a", "name": "500ml", "usd": 33.33, "vnd": 850000, "stock": 25, "weightG": 720, "dims": [22, 8, 8]}], "regions": ["vn", "sea"], "shipOverrides": {}, "note": "大瓶液体：演示设定仅越南与东南亚"}, {"id": "ttx6", "shopId": "ttx", "name": "乌龙茶 100g", "cat": "咖啡与茶", "img": "prod-ttx6", "status": "在售", "skus": [{"id": "ttx6-a", "name": "100g", "usd": 6.86, "vnd": 175000, "stock": 110, "weightG": 180, "dims": [16, 10, 8]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": ""}, {"id": "ttx7", "shopId": "ttx", "name": "松针扫帚", "cat": "家居", "img": "prod-ttx7", "status": "在售", "skus": [{"id": "ttx7-a", "name": "标准", "usd": 3.53, "vnd": 90000, "stock": 48, "weightG": 420, "dims": [80, 18, 8]}], "regions": ["vn"], "shipOverrides": {}, "note": "体积大：演示设定仅越南境内"}, {"id": "ttx8", "shopId": "ttx", "name": "礼盒 “Đông của Thời Thanh Xuân”", "cat": "礼品", "img": "prod-ttx8", "status": "在售", "skus": [{"id": "ttx8-a", "name": "礼盒", "usd": 29.41, "vnd": 750000, "stock": 32, "weightG": 980, "dims": [32, 24, 10]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": ""}, {"id": "ttx9", "shopId": "ttx", "name": "手工皂", "cat": "精油与手工皂", "img": "prod-ttx9", "status": "在售", "skus": [{"id": "ttx9-a", "name": "柠檬草", "usd": 4.2, "vnd": null, "stock": 85, "weightG": 130, "dims": [9, 6, 3]}, {"id": "ttx9-b", "name": "咖啡渣", "usd": 4.2, "vnd": null, "stock": 60, "weightG": 130, "dims": [9, 6, 3]}], "regions": ["vn", "sea", "anz"], "shipOverrides": {}, "note": "价格以机构公布为准（此处为演示参考）"}, {"id": "cl1", "shopId": "cl", "name": "手织围巾与桌旗", "cat": "纺织", "img": "org-cl", "status": "在售", "skus": [{"id": "cl1-a", "name": "围巾", "usd": 28, "vnd": null, "stock": 30, "weightG": 260, "dims": [30, 22, 4]}, {"id": "cl1-b", "name": "桌旗", "usd": 35, "vnd": null, "stock": 18, "weightG": 380, "dims": [32, 24, 4]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": "价格以机构公布为准（此处为演示参考）"}, {"id": "cl2", "shopId": "cl", "name": "手编竹篮", "cat": "家居", "img": "artisan-cl", "status": "在售", "skus": [{"id": "cl2-a", "name": "中号", "usd": 22, "vnd": null, "stock": 24, "weightG": 650, "dims": [34, 34, 20]}], "regions": ["vn", "sea", "anz", "na", "eu"], "shipOverrides": {}, "note": "价格以机构公布为准（此处为演示参考）"}, {"id": "cl3", "shopId": "cl", "name": "公平贸易手工艺礼盒", "cat": "礼品", "img": "artisan-cl", "status": "下架", "skus": [{"id": "cl3-a", "name": "礼盒", "usd": 45, "vnd": null, "stock": 0, "weightG": 1200, "dims": [36, 28, 12]}], "regions": ["vn", "sea", "anz", "na", "eu"], "shipOverrides": {}, "note": "价格以机构公布为准（此处为演示参考）"}, {"id": "p1", "shopId": "sample", "name": "西原晨祷 · 阿拉比卡咖啡豆 250g", "cat": "咖啡", "img": "prod-p1", "status": "在售", "skus": [{"id": "p1-a", "name": "250g", "usd": 18, "vnd": null, "stock": 50, "weightG": 320, "dims": [20, 12, 7]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": "示例"}, {"id": "p2", "shopId": "sample", "name": "罗布斯塔 · 守夜浓醇 250g", "cat": "咖啡", "img": "prod-p2", "status": "在售", "skus": [{"id": "p2-a", "name": "250g", "usd": 15, "vnd": null, "stock": 50, "weightG": 320, "dims": [20, 12, 7]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": "示例"}, {"id": "p3", "shopId": "sample", "name": "手工橄榄木十字架 12cm", "cat": "手工艺", "img": "prod-p3", "status": "在售", "skus": [{"id": "p3-a", "name": "12cm", "usd": 24, "vnd": null, "stock": 40, "weightG": 180, "dims": [14, 8, 3]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": "示例"}, {"id": "p4", "shopId": "sample", "name": "复活节晨祷礼盒", "cat": "礼品", "img": "prod-p4", "status": "在售", "skus": [{"id": "p4-a", "name": "礼盒", "usd": 46, "vnd": null, "stock": 20, "weightG": 1100, "dims": [32, 24, 10]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": "示例"}, {"id": "p5", "shopId": "sample", "name": "苗绣圣经书签（三枚）", "cat": "手工艺", "img": "prod-p5", "status": "在售", "skus": [{"id": "p5-a", "name": "三枚", "usd": 16, "vnd": null, "stock": 60, "weightG": 60, "dims": [20, 8, 1]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": "示例"}, {"id": "p6", "shopId": "sample", "name": "蜡染祷告巾 60×60cm", "cat": "家居", "img": "prod-p6", "status": "在售", "skus": [{"id": "p6-a", "name": "60×60cm", "usd": 32, "vnd": null, "stock": 30, "weightG": 220, "dims": [26, 20, 3]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": "示例"}, {"id": "p7", "shopId": "sample", "name": "香茅乳香 · 灵修香薰 100ml", "cat": "家居", "img": "prod-p7", "status": "在售", "skus": [{"id": "p7-a", "name": "100ml", "usd": 22, "vnd": null, "stock": 30, "weightG": 260, "dims": [12, 6, 6]}], "regions": ["vn", "sea", "hmt", "anz"], "shipOverrides": {}, "note": "示例"}, {"id": "p8", "shopId": "sample", "name": "果木念珠收纳盒", "cat": "家居", "img": "prod-p8", "status": "在售", "skus": [{"id": "p8-a", "name": "1 件", "usd": 28, "vnd": null, "stock": 25, "weightG": 480, "dims": [18, 14, 8]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": "示例"}, {"id": "p9", "shopId": "sample", "name": "康提高地锡兰红茶 100g", "cat": "咖啡与茶", "img": "prod-p9", "status": "在售", "skus": [{"id": "p9-a", "name": "100g", "usd": 14, "vnd": null, "stock": 40, "weightG": 180, "dims": [16, 10, 8]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": "示例"}, {"id": "p10", "shopId": "sample", "name": "冷压乳木果膏 120g", "cat": "家居", "img": "prod-p10", "status": "在售", "skus": [{"id": "p10-a", "name": "120g", "usd": 19, "vnd": null, "stock": 40, "weightG": 220, "dims": [10, 10, 6]}], "regions": ["vn", "sea", "anz", "na", "eu"], "shipOverrides": {}, "note": "示例"}, {"id": "p11", "shopId": "sample", "name": "韦韦特南戈 · 高地咖啡 250g", "cat": "咖啡", "img": "prod-p11", "status": "在售", "skus": [{"id": "p11-a", "name": "250g", "usd": 20, "vnd": null, "stock": 40, "weightG": 320, "dims": [20, 12, 7]}], "regions": ["vn", "sea", "cn", "hmt", "anz", "na", "eu"], "shipOverrides": {}, "note": "示例"}, {"id": "p12", "shopId": "sample", "name": "马达巴乳香香薰蜡烛 180g", "cat": "家居", "img": "prod-p12", "status": "在售", "skus": [{"id": "p12-a", "name": "180g", "usd": 26, "vnd": null, "stock": 30, "weightG": 360, "dims": [10, 10, 10]}], "regions": ["vn", "sea", "anz", "na", "eu"], "shipOverrides": {}, "note": "示例"}], "templates": [{"shopId": "mai", "regionId": "vn", "options": [{"carrierId": "ghn", "enabled": true, "feeType": "flat", "eta": "1–2 个工作日", "flatUsd": 1.2, "freeThresholdUsd": 18}, {"carrierId": "ghtk", "enabled": true, "feeType": "flat", "eta": "2–3 个工作日", "flatUsd": 1.0, "freeThresholdUsd": 25}, {"carrierId": "viettel", "enabled": true, "feeType": "flat", "eta": "1–3 个工作日", "flatUsd": 1.4, "freeThresholdUsd": null}, {"carrierId": "vnpost", "enabled": true, "feeType": "flat", "eta": "2–4 个工作日", "flatUsd": 1.1, "freeThresholdUsd": null}, {"carrierId": "jnt", "enabled": true, "feeType": "flat", "eta": "1–3 个工作日", "flatUsd": 1.3, "freeThresholdUsd": 20}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "1 个工作日内可取", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "mai", "regionId": "sea", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "4–7 个工作日", "firstKgUsd": 9.0, "addKgUsd": 4.0, "freeThresholdUsd": 60}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "7–12 个工作日", "firstKgUsd": 7.0, "addKgUsd": 3.0, "freeThresholdUsd": 80}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 18.0, "addKgUsd": 7.0, "freeThresholdUsd": null}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "mai", "regionId": "cn", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "3–6 个工作日", "firstKgUsd": 8.0, "addKgUsd": 3.0, "freeThresholdUsd": 60}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "7–12 个工作日", "firstKgUsd": 7.0, "addKgUsd": 3.0, "freeThresholdUsd": 80}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 20.0, "addKgUsd": 8.0, "freeThresholdUsd": null}]}, {"shopId": "mai", "regionId": "hmt", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 7.0, "addKgUsd": 3.0, "freeThresholdUsd": 50}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "5–9 个工作日", "firstKgUsd": 6.0, "addKgUsd": 3.0, "freeThresholdUsd": 70}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–3 个工作日", "firstKgUsd": 18.0, "addKgUsd": 7.0, "freeThresholdUsd": null}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "mai", "regionId": "na", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 26.0, "addKgUsd": 9.0, "freeThresholdUsd": null}, {"carrierId": "fedex", "enabled": true, "feeType": "weight", "eta": "3–6 个工作日", "firstKgUsd": 25.0, "addKgUsd": 9.0, "freeThresholdUsd": null}, {"carrierId": "ups", "enabled": true, "feeType": "weight", "eta": "4–6 个工作日", "firstKgUsd": 24.0, "addKgUsd": 8.0, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "10–18 个工作日", "firstKgUsd": 14.0, "addKgUsd": 6.0, "freeThresholdUsd": 120}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "mai", "regionId": "eu", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 27.0, "addKgUsd": 9.0, "freeThresholdUsd": null}, {"carrierId": "ups", "enabled": true, "feeType": "weight", "eta": "4–7 个工作日", "firstKgUsd": 25.0, "addKgUsd": 9.0, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "10–18 个工作日", "firstKgUsd": 15.0, "addKgUsd": 6.0, "freeThresholdUsd": 120}, {"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "5–8 个工作日", "firstKgUsd": 22.0, "addKgUsd": 8.0, "freeThresholdUsd": null}]}, {"shopId": "mai", "regionId": "anz", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 22.0, "addKgUsd": 8.0, "freeThresholdUsd": null}, {"carrierId": "fedex", "enabled": true, "feeType": "weight", "eta": "4–6 个工作日", "firstKgUsd": 21.0, "addKgUsd": 8.0, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "9–16 个工作日", "firstKgUsd": 12.0, "addKgUsd": 5.0, "freeThresholdUsd": 100}, {"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "5–8 个工作日", "firstKgUsd": 18.0, "addKgUsd": 7.0, "freeThresholdUsd": null}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "ro", "regionId": "vn", "options": [{"carrierId": "ghn", "enabled": true, "feeType": "flat", "eta": "1–2 个工作日", "flatUsd": 1.26, "freeThresholdUsd": 18}, {"carrierId": "ghtk", "enabled": true, "feeType": "flat", "eta": "2–3 个工作日", "flatUsd": 1.05, "freeThresholdUsd": 25}, {"carrierId": "viettel", "enabled": true, "feeType": "flat", "eta": "1–3 个工作日", "flatUsd": 1.47, "freeThresholdUsd": null}, {"carrierId": "vnpost", "enabled": true, "feeType": "flat", "eta": "2–4 个工作日", "flatUsd": 1.16, "freeThresholdUsd": null}, {"carrierId": "jnt", "enabled": true, "feeType": "flat", "eta": "1–3 个工作日", "flatUsd": 1.37, "freeThresholdUsd": 20}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "1 个工作日内可取", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "ro", "regionId": "sea", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "4–7 个工作日", "firstKgUsd": 9.45, "addKgUsd": 4.2, "freeThresholdUsd": 60}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "7–12 个工作日", "firstKgUsd": 7.35, "addKgUsd": 3.15, "freeThresholdUsd": 80}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 18.9, "addKgUsd": 7.35, "freeThresholdUsd": null}, {"carrierId": "cainiao", "enabled": true, "feeType": "weight", "eta": "8–15 个工作日", "firstKgUsd": 6.3, "addKgUsd": 3.15, "freeThresholdUsd": 50}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "ro", "regionId": "cn", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "3–6 个工作日", "firstKgUsd": 8.4, "addKgUsd": 3.15, "freeThresholdUsd": 60}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "7–12 个工作日", "firstKgUsd": 7.35, "addKgUsd": 3.15, "freeThresholdUsd": 80}, {"carrierId": "cainiao", "enabled": true, "feeType": "weight", "eta": "7–14 个工作日", "firstKgUsd": 5.25, "addKgUsd": 2.62, "freeThresholdUsd": 50}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 21.0, "addKgUsd": 8.4, "freeThresholdUsd": null}]}, {"shopId": "ro", "regionId": "hmt", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 7.35, "addKgUsd": 3.15, "freeThresholdUsd": 50}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "5–9 个工作日", "firstKgUsd": 6.3, "addKgUsd": 3.15, "freeThresholdUsd": 70}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–3 个工作日", "firstKgUsd": 18.9, "addKgUsd": 7.35, "freeThresholdUsd": null}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "ro", "regionId": "na", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 27.3, "addKgUsd": 9.45, "freeThresholdUsd": null}, {"carrierId": "fedex", "enabled": true, "feeType": "weight", "eta": "3–6 个工作日", "firstKgUsd": 26.25, "addKgUsd": 9.45, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "10–18 个工作日", "firstKgUsd": 14.7, "addKgUsd": 6.3, "freeThresholdUsd": 120}, {"carrierId": "cainiao", "enabled": true, "feeType": "weight", "eta": "12–20 个工作日", "firstKgUsd": 11.55, "addKgUsd": 5.25, "freeThresholdUsd": 100}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "ro", "regionId": "eu", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 28.35, "addKgUsd": 9.45, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "10–18 个工作日", "firstKgUsd": 15.75, "addKgUsd": 6.3, "freeThresholdUsd": 120}, {"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "5–8 个工作日", "firstKgUsd": 23.1, "addKgUsd": 8.4, "freeThresholdUsd": null}]}, {"shopId": "ro", "regionId": "anz", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 23.1, "addKgUsd": 8.4, "freeThresholdUsd": null}, {"carrierId": "fedex", "enabled": true, "feeType": "weight", "eta": "4–6 个工作日", "firstKgUsd": 22.05, "addKgUsd": 8.4, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "9–16 个工作日", "firstKgUsd": 12.6, "addKgUsd": 5.25, "freeThresholdUsd": 100}, {"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "5–8 个工作日", "firstKgUsd": 18.9, "addKgUsd": 7.35, "freeThresholdUsd": null}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "kho", "regionId": "vn", "options": [{"carrierId": "ghn", "enabled": true, "feeType": "flat", "eta": "1–2 个工作日", "flatUsd": 1.14, "freeThresholdUsd": 18}, {"carrierId": "ghtk", "enabled": true, "feeType": "flat", "eta": "2–3 个工作日", "flatUsd": 0.95, "freeThresholdUsd": 25}, {"carrierId": "viettel", "enabled": true, "feeType": "flat", "eta": "1–3 个工作日", "flatUsd": 1.33, "freeThresholdUsd": null}, {"carrierId": "vnpost", "enabled": true, "feeType": "flat", "eta": "2–4 个工作日", "flatUsd": 1.04, "freeThresholdUsd": null}, {"carrierId": "jnt", "enabled": true, "feeType": "flat", "eta": "1–3 个工作日", "flatUsd": 1.23, "freeThresholdUsd": 20}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "1 个工作日内可取", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "kho", "regionId": "sea", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "4–7 个工作日", "firstKgUsd": 8.55, "addKgUsd": 3.8, "freeThresholdUsd": 60}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "7–12 个工作日", "firstKgUsd": 6.65, "addKgUsd": 2.85, "freeThresholdUsd": 80}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 17.1, "addKgUsd": 6.65, "freeThresholdUsd": null}, {"carrierId": "cainiao", "enabled": true, "feeType": "weight", "eta": "8–15 个工作日", "firstKgUsd": 5.7, "addKgUsd": 2.85, "freeThresholdUsd": 50}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "kho", "regionId": "cn", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "3–6 个工作日", "firstKgUsd": 7.6, "addKgUsd": 2.85, "freeThresholdUsd": 60}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "7–12 个工作日", "firstKgUsd": 6.65, "addKgUsd": 2.85, "freeThresholdUsd": 80}, {"carrierId": "cainiao", "enabled": true, "feeType": "weight", "eta": "7–14 个工作日", "firstKgUsd": 4.75, "addKgUsd": 2.38, "freeThresholdUsd": 50}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 19.0, "addKgUsd": 7.6, "freeThresholdUsd": null}]}, {"shopId": "kho", "regionId": "hmt", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 6.65, "addKgUsd": 2.85, "freeThresholdUsd": 50}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "5–9 个工作日", "firstKgUsd": 5.7, "addKgUsd": 2.85, "freeThresholdUsd": 70}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–3 个工作日", "firstKgUsd": 17.1, "addKgUsd": 6.65, "freeThresholdUsd": null}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "kho", "regionId": "na", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 24.7, "addKgUsd": 8.55, "freeThresholdUsd": null}, {"carrierId": "fedex", "enabled": true, "feeType": "weight", "eta": "3–6 个工作日", "firstKgUsd": 23.75, "addKgUsd": 8.55, "freeThresholdUsd": null}, {"carrierId": "ups", "enabled": true, "feeType": "weight", "eta": "4–6 个工作日", "firstKgUsd": 22.8, "addKgUsd": 7.6, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "10–18 个工作日", "firstKgUsd": 13.3, "addKgUsd": 5.7, "freeThresholdUsd": 120}, {"carrierId": "cainiao", "enabled": true, "feeType": "weight", "eta": "12–20 个工作日", "firstKgUsd": 10.45, "addKgUsd": 4.75, "freeThresholdUsd": 100}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "kho", "regionId": "eu", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 25.65, "addKgUsd": 8.55, "freeThresholdUsd": null}, {"carrierId": "ups", "enabled": true, "feeType": "weight", "eta": "4–7 个工作日", "firstKgUsd": 23.75, "addKgUsd": 8.55, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "10–18 个工作日", "firstKgUsd": 14.25, "addKgUsd": 5.7, "freeThresholdUsd": 120}, {"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "5–8 个工作日", "firstKgUsd": 20.9, "addKgUsd": 7.6, "freeThresholdUsd": null}]}, {"shopId": "kho", "regionId": "anz", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 20.9, "addKgUsd": 7.6, "freeThresholdUsd": null}, {"carrierId": "fedex", "enabled": true, "feeType": "weight", "eta": "4–6 个工作日", "firstKgUsd": 19.95, "addKgUsd": 7.6, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "9–16 个工作日", "firstKgUsd": 11.4, "addKgUsd": 4.75, "freeThresholdUsd": 100}, {"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "5–8 个工作日", "firstKgUsd": 17.1, "addKgUsd": 6.65, "freeThresholdUsd": null}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "ttx", "regionId": "vn", "options": [{"carrierId": "ghn", "enabled": true, "feeType": "flat", "eta": "1–2 个工作日", "flatUsd": 1.2, "freeThresholdUsd": 18}, {"carrierId": "ghtk", "enabled": true, "feeType": "flat", "eta": "2–3 个工作日", "flatUsd": 1.0, "freeThresholdUsd": 25}, {"carrierId": "viettel", "enabled": true, "feeType": "flat", "eta": "1–3 个工作日", "flatUsd": 1.4, "freeThresholdUsd": null}, {"carrierId": "jnt", "enabled": true, "feeType": "flat", "eta": "1–3 个工作日", "flatUsd": 1.3, "freeThresholdUsd": 20}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "1 个工作日内可取", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "ttx", "regionId": "sea", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "4–7 个工作日", "firstKgUsd": 9.0, "addKgUsd": 4.0, "freeThresholdUsd": 60}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "7–12 个工作日", "firstKgUsd": 7.0, "addKgUsd": 3.0, "freeThresholdUsd": 80}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 18.0, "addKgUsd": 7.0, "freeThresholdUsd": null}, {"carrierId": "cainiao", "enabled": true, "feeType": "weight", "eta": "8–15 个工作日", "firstKgUsd": 6.0, "addKgUsd": 3.0, "freeThresholdUsd": 50}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "ttx", "regionId": "cn", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "3–6 个工作日", "firstKgUsd": 8.0, "addKgUsd": 3.0, "freeThresholdUsd": 60}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "7–12 个工作日", "firstKgUsd": 7.0, "addKgUsd": 3.0, "freeThresholdUsd": 80}, {"carrierId": "cainiao", "enabled": true, "feeType": "weight", "eta": "7–14 个工作日", "firstKgUsd": 5.0, "addKgUsd": 2.5, "freeThresholdUsd": 50}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 20.0, "addKgUsd": 8.0, "freeThresholdUsd": null}]}, {"shopId": "ttx", "regionId": "hmt", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 7.0, "addKgUsd": 3.0, "freeThresholdUsd": 50}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "5–9 个工作日", "firstKgUsd": 6.0, "addKgUsd": 3.0, "freeThresholdUsd": 70}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–3 个工作日", "firstKgUsd": 18.0, "addKgUsd": 7.0, "freeThresholdUsd": null}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "ttx", "regionId": "na", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 26.0, "addKgUsd": 9.0, "freeThresholdUsd": null}, {"carrierId": "fedex", "enabled": false, "feeType": "weight", "eta": "3–6 个工作日", "firstKgUsd": 25.0, "addKgUsd": 9.0, "freeThresholdUsd": null}, {"carrierId": "ups", "enabled": true, "feeType": "weight", "eta": "4–6 个工作日", "firstKgUsd": 24.0, "addKgUsd": 8.0, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "10–18 个工作日", "firstKgUsd": 14.0, "addKgUsd": 6.0, "freeThresholdUsd": 120}, {"carrierId": "cainiao", "enabled": true, "feeType": "weight", "eta": "12–20 个工作日", "firstKgUsd": 11.0, "addKgUsd": 5.0, "freeThresholdUsd": 100}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "ttx", "regionId": "eu", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 27.0, "addKgUsd": 9.0, "freeThresholdUsd": null}, {"carrierId": "ups", "enabled": true, "feeType": "weight", "eta": "4–7 个工作日", "firstKgUsd": 25.0, "addKgUsd": 9.0, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "10–18 个工作日", "firstKgUsd": 15.0, "addKgUsd": 6.0, "freeThresholdUsd": 120}, {"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "5–8 个工作日", "firstKgUsd": 22.0, "addKgUsd": 8.0, "freeThresholdUsd": null}]}, {"shopId": "ttx", "regionId": "anz", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 22.0, "addKgUsd": 8.0, "freeThresholdUsd": null}, {"carrierId": "fedex", "enabled": false, "feeType": "weight", "eta": "4–6 个工作日", "firstKgUsd": 21.0, "addKgUsd": 8.0, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "9–16 个工作日", "firstKgUsd": 12.0, "addKgUsd": 5.0, "freeThresholdUsd": 100}, {"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "5–8 个工作日", "firstKgUsd": 18.0, "addKgUsd": 7.0, "freeThresholdUsd": null}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "cl", "regionId": "vn", "options": [{"carrierId": "ghn", "enabled": true, "feeType": "flat", "eta": "1–2 个工作日", "flatUsd": 1.32, "freeThresholdUsd": 18}, {"carrierId": "ghtk", "enabled": true, "feeType": "flat", "eta": "2–3 个工作日", "flatUsd": 1.1, "freeThresholdUsd": 25}, {"carrierId": "viettel", "enabled": true, "feeType": "flat", "eta": "1–3 个工作日", "flatUsd": 1.54, "freeThresholdUsd": null}, {"carrierId": "vnpost", "enabled": true, "feeType": "flat", "eta": "2–4 个工作日", "flatUsd": 1.21, "freeThresholdUsd": null}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "1 个工作日内可取", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "cl", "regionId": "sea", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "4–7 个工作日", "firstKgUsd": 9.9, "addKgUsd": 4.4, "freeThresholdUsd": 60}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "7–12 个工作日", "firstKgUsd": 7.7, "addKgUsd": 3.3, "freeThresholdUsd": 80}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 19.8, "addKgUsd": 7.7, "freeThresholdUsd": null}, {"carrierId": "cainiao", "enabled": true, "feeType": "weight", "eta": "8–15 个工作日", "firstKgUsd": 6.6, "addKgUsd": 3.3, "freeThresholdUsd": 50}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "cl", "regionId": "cn", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "3–6 个工作日", "firstKgUsd": 8.8, "addKgUsd": 3.3, "freeThresholdUsd": 60}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "7–12 个工作日", "firstKgUsd": 7.7, "addKgUsd": 3.3, "freeThresholdUsd": 80}, {"carrierId": "cainiao", "enabled": true, "feeType": "weight", "eta": "7–14 个工作日", "firstKgUsd": 5.5, "addKgUsd": 2.75, "freeThresholdUsd": 50}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 22.0, "addKgUsd": 8.8, "freeThresholdUsd": null}]}, {"shopId": "cl", "regionId": "hmt", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 7.7, "addKgUsd": 3.3, "freeThresholdUsd": 50}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "5–9 个工作日", "firstKgUsd": 6.6, "addKgUsd": 3.3, "freeThresholdUsd": 70}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–3 个工作日", "firstKgUsd": 19.8, "addKgUsd": 7.7, "freeThresholdUsd": null}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "cl", "regionId": "na", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 28.6, "addKgUsd": 9.9, "freeThresholdUsd": null}, {"carrierId": "fedex", "enabled": true, "feeType": "weight", "eta": "3–6 个工作日", "firstKgUsd": 27.5, "addKgUsd": 9.9, "freeThresholdUsd": null}, {"carrierId": "ups", "enabled": true, "feeType": "weight", "eta": "4–6 个工作日", "firstKgUsd": 26.4, "addKgUsd": 8.8, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "10–18 个工作日", "firstKgUsd": 15.4, "addKgUsd": 6.6, "freeThresholdUsd": 120}, {"carrierId": "cainiao", "enabled": true, "feeType": "weight", "eta": "12–20 个工作日", "firstKgUsd": 12.1, "addKgUsd": 5.5, "freeThresholdUsd": 100}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "cl", "regionId": "eu", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 29.7, "addKgUsd": 9.9, "freeThresholdUsd": null}, {"carrierId": "ups", "enabled": true, "feeType": "weight", "eta": "4–7 个工作日", "firstKgUsd": 27.5, "addKgUsd": 9.9, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "10–18 个工作日", "firstKgUsd": 16.5, "addKgUsd": 6.6, "freeThresholdUsd": 120}, {"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "5–8 个工作日", "firstKgUsd": 24.2, "addKgUsd": 8.8, "freeThresholdUsd": null}]}, {"shopId": "cl", "regionId": "anz", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 24.2, "addKgUsd": 8.8, "freeThresholdUsd": null}, {"carrierId": "fedex", "enabled": true, "feeType": "weight", "eta": "4–6 个工作日", "firstKgUsd": 23.1, "addKgUsd": 8.8, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "9–16 个工作日", "firstKgUsd": 13.2, "addKgUsd": 5.5, "freeThresholdUsd": 100}, {"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "5–8 个工作日", "firstKgUsd": 19.8, "addKgUsd": 7.7, "freeThresholdUsd": null}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "sample", "regionId": "vn", "options": [{"carrierId": "ghn", "enabled": true, "feeType": "flat", "eta": "1–2 个工作日", "flatUsd": 1.2, "freeThresholdUsd": 18}, {"carrierId": "ghtk", "enabled": true, "feeType": "flat", "eta": "2–3 个工作日", "flatUsd": 1.0, "freeThresholdUsd": 25}, {"carrierId": "viettel", "enabled": true, "feeType": "flat", "eta": "1–3 个工作日", "flatUsd": 1.4, "freeThresholdUsd": null}, {"carrierId": "vnpost", "enabled": true, "feeType": "flat", "eta": "2–4 个工作日", "flatUsd": 1.1, "freeThresholdUsd": null}, {"carrierId": "jnt", "enabled": true, "feeType": "flat", "eta": "1–3 个工作日", "flatUsd": 1.3, "freeThresholdUsd": 20}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "1 个工作日内可取", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "sample", "regionId": "sea", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "4–7 个工作日", "firstKgUsd": 9.0, "addKgUsd": 4.0, "freeThresholdUsd": 60}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "7–12 个工作日", "firstKgUsd": 7.0, "addKgUsd": 3.0, "freeThresholdUsd": 80}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 18.0, "addKgUsd": 7.0, "freeThresholdUsd": null}, {"carrierId": "cainiao", "enabled": true, "feeType": "weight", "eta": "8–15 个工作日", "firstKgUsd": 6.0, "addKgUsd": 3.0, "freeThresholdUsd": 50}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "sample", "regionId": "cn", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "3–6 个工作日", "firstKgUsd": 8.0, "addKgUsd": 3.0, "freeThresholdUsd": 60}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "7–12 个工作日", "firstKgUsd": 7.0, "addKgUsd": 3.0, "freeThresholdUsd": 80}, {"carrierId": "cainiao", "enabled": true, "feeType": "weight", "eta": "7–14 个工作日", "firstKgUsd": 5.0, "addKgUsd": 2.5, "freeThresholdUsd": 50}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 20.0, "addKgUsd": 8.0, "freeThresholdUsd": null}]}, {"shopId": "sample", "regionId": "hmt", "options": [{"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "2–4 个工作日", "firstKgUsd": 7.0, "addKgUsd": 3.0, "freeThresholdUsd": 50}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "5–9 个工作日", "firstKgUsd": 6.0, "addKgUsd": 3.0, "freeThresholdUsd": 70}, {"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "2–3 个工作日", "firstKgUsd": 18.0, "addKgUsd": 7.0, "freeThresholdUsd": null}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "sample", "regionId": "na", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 26.0, "addKgUsd": 9.0, "freeThresholdUsd": null}, {"carrierId": "fedex", "enabled": true, "feeType": "weight", "eta": "3–6 个工作日", "firstKgUsd": 25.0, "addKgUsd": 9.0, "freeThresholdUsd": null}, {"carrierId": "ups", "enabled": true, "feeType": "weight", "eta": "4–6 个工作日", "firstKgUsd": 24.0, "addKgUsd": 8.0, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "10–18 个工作日", "firstKgUsd": 14.0, "addKgUsd": 6.0, "freeThresholdUsd": 120}, {"carrierId": "cainiao", "enabled": true, "feeType": "weight", "eta": "12–20 个工作日", "firstKgUsd": 11.0, "addKgUsd": 5.0, "freeThresholdUsd": 100}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}, {"shopId": "sample", "regionId": "eu", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 27.0, "addKgUsd": 9.0, "freeThresholdUsd": null}, {"carrierId": "ups", "enabled": true, "feeType": "weight", "eta": "4–7 个工作日", "firstKgUsd": 25.0, "addKgUsd": 9.0, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "10–18 个工作日", "firstKgUsd": 15.0, "addKgUsd": 6.0, "freeThresholdUsd": 120}, {"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "5–8 个工作日", "firstKgUsd": 22.0, "addKgUsd": 8.0, "freeThresholdUsd": null}]}, {"shopId": "sample", "regionId": "anz", "options": [{"carrierId": "dhl", "enabled": true, "feeType": "weight", "eta": "3–5 个工作日", "firstKgUsd": 22.0, "addKgUsd": 8.0, "freeThresholdUsd": null}, {"carrierId": "fedex", "enabled": true, "feeType": "weight", "eta": "4–6 个工作日", "firstKgUsd": 21.0, "addKgUsd": 8.0, "freeThresholdUsd": null}, {"carrierId": "ems", "enabled": true, "feeType": "weight", "eta": "9–16 个工作日", "firstKgUsd": 12.0, "addKgUsd": 5.0, "freeThresholdUsd": 100}, {"carrierId": "sf", "enabled": true, "feeType": "weight", "eta": "5–8 个工作日", "firstKgUsd": 18.0, "addKgUsd": 7.0, "freeThresholdUsd": null}, {"carrierId": "pickup", "enabled": true, "feeType": "flat", "eta": "到港后通知自提", "flatUsd": 0.0, "freeThresholdUsd": null}]}], "orders": [{"id": "SAG-261204-0101", "shopId": "kho", "createdAt": "2026-12-04 09:12", "mine": true, "buyer": {"name": "示例 · 陈恩慈", "phone": "+61 4xx xxx 218（示例）", "countryId": "au", "city": "悉尼", "address": "示例地址 12 Mary St, Sydney NSW"}, "regionId": "anz", "courierId": "dhl", "pickupPointId": null, "items": [{"productId": "kho1", "skuId": "kho1-b", "name": "K'Ho 精品阿拉比卡咖啡豆 250g", "skuName": "中研磨", "img": "prod-kho", "qty": 2, "usd": 7.84, "weightG": 320}, {"productId": "kho5", "skuId": "kho5-a", "name": "马克杯", "skuName": "米白", "img": "prod-kho5", "qty": 1, "usd": 11.76, "weightG": 520}], "shippingUsd": 30.0, "status": "review", "trackingNo": "", "payMethod": "演示支付（不产生真实扣款）", "timeline": [{"time": "2026-12-04 09:12", "step": "placed", "actor": "user", "note": "用户在 App 提交订单，选择 DHL Express"}, {"time": "2026-12-04 09:12", "step": "review", "actor": "platform", "note": "进入圣爱工坊平台审核队列，平台客服先接待用户"}], "goodsUsd": 27.44, "totalUsd": 57.44, "weightG": 1160, "grace": "比例待定"}, {"id": "SAG-261204-0102", "shopId": "ttx", "createdAt": "2026-12-04 10:40", "mine": false, "buyer": {"name": "示例 · 林姊妹", "phone": "+65 8xxx xx42（示例）", "countryId": "sg", "city": "新加坡", "address": "示例地址 Orchard Rd"}, "regionId": "sea", "courierId": "sf", "pickupPointId": null, "items": [{"productId": "ttx8", "skuId": "ttx8-a", "name": "礼盒 “Đông của Thời Thanh Xuân”", "skuName": "礼盒", "img": "prod-ttx8", "qty": 1, "usd": 29.41, "weightG": 980}, {"productId": "ttx3", "skuId": "ttx3-a", "name": "薄荷精油 10ml", "skuName": "10ml", "img": "prod-ttx3", "qty": 2, "usd": 7.06, "weightG": 140}], "shippingUsd": 13.0, "status": "review", "trackingNo": "", "timeline": [{"time": "2026-12-04 10:40", "step": "placed", "actor": "user", "note": "用户提交订单，选择 顺丰国际"}], "goodsUsd": 43.53, "totalUsd": 56.53, "weightG": 1260, "payMethod": "演示支付（不产生真实扣款）", "grace": "比例待定"}, {"id": "SAG-261204-0103", "shopId": "ro", "createdAt": "2026-12-04 11:05", "mine": false, "buyer": {"name": "示例 · 黄弟兄", "phone": "+84 9xx xxx 310（示例）", "countryId": "vn", "city": "胡志明市", "address": "示例地址 Quận 1"}, "regionId": "vn", "courierId": "ghn", "pickupPointId": null, "items": [{"productId": "ro5", "skuId": "ro5-a", "name": "静音茶室 · 品鉴套组", "skuName": "套组", "img": "prod-ro5", "qty": 1, "usd": 6.08, "weightG": 520}], "shippingUsd": 1.26, "status": "review", "trackingNo": "", "timeline": [{"time": "2026-12-04 11:05", "step": "placed", "actor": "user", "note": "用户提交订单，选择 GHN"}], "goodsUsd": 6.08, "totalUsd": 7.34, "weightG": 520, "payMethod": "演示支付（不产生真实扣款）", "grace": "比例待定"}, {"id": "SAG-261203-0091", "shopId": "mai", "createdAt": "2026-12-03 15:20", "mine": false, "buyer": {"name": "示例 · Grace L.", "phone": "+1 4xx xxx 7721（示例）", "countryId": "us", "city": "洛杉矶", "address": "示例地址 Los Angeles, CA"}, "regionId": "na", "courierId": "fedex", "pickupPointId": null, "items": [{"productId": "mai2", "skuId": "mai2-b", "name": "纸艺卷纸圣诞挂饰", "skuName": "六枚礼盒", "img": "prod-mai2", "qty": 1, "usd": 32, "weightG": 380}, {"productId": "mai1", "skuId": "mai1-m", "name": "回收纸盒", "skuName": "中号", "img": "prod-mai1", "qty": 1, "usd": 24.99, "weightG": 480}], "shippingUsd": 25.0, "status": "accept", "trackingNo": "", "platformNote": "已核对库存与可售地区，收货地址完整。", "timeline": [{"time": "2026-12-03 15:20", "step": "placed", "actor": "user", "note": "用户提交订单，选择 FedEx"}, {"time": "2026-12-03 16:02", "step": "review", "actor": "platform", "note": "平台客服审核通过：库存充足、北美可售"}, {"time": "2026-12-03 16:05", "step": "dispatch", "actor": "platform", "note": "已转单给同工机构 Mai 越南手工艺，等待机构接单"}], "goodsUsd": 56.99, "totalUsd": 81.99, "weightG": 860, "payMethod": "演示支付（不产生真实扣款）", "grace": "比例待定"}, {"id": "SAG-261203-0092", "shopId": "kho", "createdAt": "2026-12-03 19:48", "mine": true, "buyer": {"name": "示例 · 陈恩慈", "phone": "+61 4xx xxx 218（示例）", "countryId": "au", "city": "悉尼", "address": "到牧区自提：示例 · 悉尼恩典堂牧区 接待处"}, "regionId": "anz", "courierId": "pickup", "pickupPointId": "pk-p1", "items": [{"productId": "kho2", "skuId": "kho2-a", "name": "K'Ho 精品阿拉比卡咖啡豆 500g", "skuName": "整豆", "img": "prod-kho", "qty": 1, "usd": 15.69, "weightG": 600}], "shippingUsd": 0, "status": "accept", "trackingNo": "", "timeline": [{"time": "2026-12-03 19:48", "step": "placed", "actor": "user", "note": "用户提交订单，选择 到牧区自提"}, {"time": "2026-12-03 20:30", "step": "review", "actor": "platform", "note": "平台审核通过"}, {"time": "2026-12-03 20:31", "step": "dispatch", "actor": "platform", "note": "已转单给 K'Ho 咖啡"}], "goodsUsd": 15.69, "totalUsd": 15.69, "weightG": 600, "payMethod": "演示支付（不产生真实扣款）", "grace": "比例待定"}, {"id": "SAG-261202-0081", "shopId": "ro", "createdAt": "2026-12-02 08:33", "mine": false, "buyer": {"name": "示例 · 周姊妹", "phone": "+86 13x xxxx 5520（示例）", "countryId": "cn", "city": "上海", "address": "示例地址 上海市徐汇区"}, "regionId": "cn", "courierId": "sf", "pickupPointId": null, "items": [{"productId": "ro2", "skuId": "ro2-a", "name": "丝绸寝具与餐具", "skuName": "丝绸餐垫（4 件）", "img": "prod-ro2", "qty": 2, "usd": 26, "weightG": 350}], "shippingUsd": 8.4, "status": "toship", "trackingNo": "", "timeline": [{"time": "2026-12-02 08:33", "step": "placed", "actor": "user", "note": "用户提交订单，选择 顺丰国际"}, {"time": "2026-12-02 09:10", "step": "review", "actor": "platform", "note": "平台审核通过"}, {"time": "2026-12-02 09:12", "step": "dispatch", "actor": "platform", "note": "已转单给 Reaching Out"}, {"time": "2026-12-02 10:05", "step": "accept", "actor": "partner", "note": "机构已接单，准备包装"}], "goodsUsd": 52, "totalUsd": 60.4, "weightG": 700, "payMethod": "演示支付（不产生真实扣款）", "grace": "比例待定"}, {"id": "SAG-261202-0082", "shopId": "kho", "createdAt": "2026-12-02 14:12", "mine": false, "buyer": {"name": "示例 · 何弟兄", "phone": "+852 9xxx 4410（示例）", "countryId": "hk", "city": "九龙", "address": "示例地址 九龙塘"}, "regionId": "hmt", "courierId": "sf", "pickupPointId": null, "items": [{"productId": "kho3", "skuId": "kho3-a", "name": "K'Ho 精品阿拉比卡咖啡豆 1kg", "skuName": "整豆", "img": "prod-kho", "qty": 1, "usd": 31.37, "weightG": 1150}, {"productId": "kho4", "skuId": "kho4-a", "name": "V60 手冲套组", "skuName": "陶瓷", "img": "prod-kho4", "qty": 1, "usd": 15.69, "weightG": 1250}], "shippingUsd": 13.3, "status": "toship", "trackingNo": "", "timeline": [{"time": "2026-12-02 14:12", "step": "placed", "actor": "user", "note": "用户提交订单，选择 顺丰国际"}, {"time": "2026-12-02 15:00", "step": "review", "actor": "platform", "note": "平台审核通过"}, {"time": "2026-12-02 15:02", "step": "dispatch", "actor": "platform", "note": "已转单给 K'Ho 咖啡"}, {"time": "2026-12-02 16:40", "step": "accept", "actor": "partner", "note": "机构已接单"}], "goodsUsd": 47.06, "totalUsd": 60.36, "weightG": 2400, "payMethod": "演示支付（不产生真实扣款）", "grace": "比例待定"}, {"id": "SAG-261201-0071", "shopId": "ttx", "createdAt": "2026-12-01 10:22", "mine": true, "buyer": {"name": "示例 · 陈恩慈", "phone": "+61 4xx xxx 218（示例）", "countryId": "au", "city": "悉尼", "address": "示例地址 12 Mary St, Sydney NSW"}, "regionId": "anz", "courierId": "ems", "pickupPointId": null, "items": [{"productId": "ttx6", "skuId": "ttx6-a", "name": "乌龙茶 100g", "skuName": "100g", "img": "prod-ttx6", "qty": 2, "usd": 6.86, "weightG": 180}], "shippingUsd": 12.0, "status": "shipped", "trackingNo": "EV284417395VN", "carrierBooked": "manual", "timeline": [{"time": "2026-12-01 10:22", "step": "placed", "actor": "user", "note": "用户提交订单，选择 EMS"}, {"time": "2026-12-01 11:00", "step": "review", "actor": "platform", "note": "平台审核通过"}, {"time": "2026-12-01 11:03", "step": "dispatch", "actor": "platform", "note": "已转单给 青春之家"}, {"time": "2026-12-01 13:15", "step": "accept", "actor": "partner", "note": "机构已接单"}, {"time": "2026-12-02 09:30", "step": "shipped", "actor": "partner", "note": "机构已交寄 EMS，运单号 EV284417395VN"}], "tracking": [{"time": "2026-12-04 06:10", "place": "悉尼 国际邮件处理中心", "text": "到达目的地，等待清关"}, {"time": "2026-12-03 21:40", "place": "新加坡 转运中心", "text": "离开转运中心，发往澳大利亚"}, {"time": "2026-12-02 18:05", "place": "胡志明市 国际邮件互换局", "text": "出口处理完成"}, {"time": "2026-12-02 09:30", "place": "大叻 邮局", "text": "已揽收"}], "goodsUsd": 13.72, "totalUsd": 25.72, "weightG": 360, "payMethod": "演示支付（不产生真实扣款）", "grace": "比例待定"}, {"id": "SAG-261130-0061", "shopId": "mai", "createdAt": "2026-11-30 12:08", "mine": false, "buyer": {"name": "示例 · Anna K.", "phone": "+49 1xx xxxx 230（示例）", "countryId": "de", "city": "柏林", "address": "示例地址 Berlin"}, "regionId": "eu", "courierId": "dhl", "pickupPointId": null, "items": [{"productId": "mai2", "skuId": "mai2-a", "name": "纸艺卷纸圣诞挂饰", "skuName": "单枚", "img": "prod-mai2", "qty": 6, "usd": 6.5, "weightG": 60}], "shippingUsd": 18.0, "status": "shipped", "trackingNo": "DHL7730192845", "carrierBooked": "api", "timeline": [{"time": "2026-11-30 12:08", "step": "placed", "actor": "user", "note": "用户提交订单，选择 DHL Express"}, {"time": "2026-11-30 13:20", "step": "review", "actor": "platform", "note": "平台审核通过"}, {"time": "2026-11-30 13:22", "step": "dispatch", "actor": "platform", "note": "已转单给 Mai 越南手工艺"}, {"time": "2026-11-30 15:00", "step": "accept", "actor": "partner", "note": "机构已接单"}, {"time": "2026-12-01 10:10", "step": "shipped", "actor": "partner", "note": "一键下单 DHL Express（接口演示），运单号 DHL7730192845"}], "tracking": [{"time": "2026-12-04 08:22", "place": "莱比锡 DHL 枢纽", "text": "已完成清关，转运至柏林"}, {"time": "2026-12-02 23:15", "place": "香港 DHL 枢纽", "text": "离开转运中心"}, {"time": "2026-12-01 10:10", "place": "胡志明市", "text": "DHL 已揽收"}], "goodsUsd": 39.0, "totalUsd": 57.0, "weightG": 360, "payMethod": "演示支付（不产生真实扣款）", "grace": "比例待定"}, {"id": "SAG-261128-0051", "shopId": "kho", "createdAt": "2026-11-28 09:00", "mine": true, "buyer": {"name": "示例 · 陈恩慈", "phone": "+84 9xx xxx 218（示例）", "countryId": "vn", "city": "大叻", "address": "示例地址 Đà Lạt"}, "regionId": "vn", "courierId": "ghtk", "pickupPointId": null, "items": [{"productId": "kho1", "skuId": "kho1-a", "name": "K'Ho 精品阿拉比卡咖啡豆 250g", "skuName": "整豆", "img": "prod-kho", "qty": 1, "usd": 7.84, "weightG": 320}], "shippingUsd": 0.95, "status": "delivered", "trackingNo": "GHTK884120377", "timeline": [{"time": "2026-11-28 09:00", "step": "placed", "actor": "user", "note": "用户提交订单，选择 GHTK"}, {"time": "2026-11-28 09:40", "step": "review", "actor": "platform", "note": "平台审核通过"}, {"time": "2026-11-28 09:42", "step": "dispatch", "actor": "platform", "note": "已转单给 K'Ho 咖啡"}, {"time": "2026-11-28 10:30", "step": "accept", "actor": "partner", "note": "机构已接单"}, {"time": "2026-11-28 16:20", "step": "shipped", "actor": "partner", "note": "GHTK 已揽收，运单号 GHTK884120377"}, {"time": "2026-11-29 11:05", "step": "delivered", "actor": "courier", "note": "已签收（本人签收）"}], "tracking": [{"time": "2026-11-29 11:05", "place": "大叻", "text": "已签收"}, {"time": "2026-11-29 08:10", "place": "大叻 派送站", "text": "派送中"}, {"time": "2026-11-28 16:20", "place": "大叻", "text": "已揽收"}], "goodsUsd": 7.84, "totalUsd": 8.79, "weightG": 320, "payMethod": "演示支付（不产生真实扣款）", "grace": "比例待定"}, {"id": "SAG-261126-0041", "shopId": "ro", "createdAt": "2026-11-26 17:45", "mine": false, "buyer": {"name": "示例 · 许姊妹", "phone": "+60 1x xxx 8820（示例）", "countryId": "my", "city": "吉隆坡", "address": "示例地址 Kuala Lumpur"}, "regionId": "sea", "courierId": "ems", "pickupPointId": null, "items": [{"productId": "ro3", "skuId": "ro3-a", "name": "自家银饰", "skuName": "十字架吊坠", "img": "prod-ro3", "qty": 1, "usd": 42, "weightG": 80}], "shippingUsd": 7.35, "status": "delivered", "trackingNo": "EV119283746VN", "timeline": [{"time": "2026-11-26 17:45", "step": "placed", "actor": "user", "note": "用户提交订单，选择 EMS"}, {"time": "2026-11-26 18:30", "step": "review", "actor": "platform", "note": "平台审核通过"}, {"time": "2026-11-26 18:31", "step": "dispatch", "actor": "platform", "note": "已转单给 Reaching Out"}, {"time": "2026-11-27 09:00", "step": "accept", "actor": "partner", "note": "机构已接单"}, {"time": "2026-11-27 15:10", "step": "shipped", "actor": "partner", "note": "EMS 已揽收"}, {"time": "2026-12-02 14:22", "step": "delivered", "actor": "courier", "note": "已签收"}], "tracking": [{"time": "2026-12-02 14:22", "place": "吉隆坡", "text": "已签收"}, {"time": "2026-12-01 10:00", "place": "吉隆坡 国际邮件处理中心", "text": "清关完成"}, {"time": "2026-11-27 15:10", "place": "会安 邮局", "text": "已揽收"}], "goodsUsd": 42, "totalUsd": 49.35, "weightG": 80, "payMethod": "演示支付（不产生真实扣款）", "grace": "比例待定"}, {"id": "SAG-261125-0031", "shopId": "ttx", "createdAt": "2026-11-25 11:30", "mine": true, "buyer": {"name": "示例 · 陈恩慈", "phone": "+61 4xx xxx 218（示例）", "countryId": "au", "city": "悉尼", "address": "示例地址 12 Mary St, Sydney NSW"}, "regionId": "anz", "courierId": "dhl", "pickupPointId": null, "items": [{"productId": "ttx2", "skuId": "ttx2-a", "name": "挂式精油 5ml", "skuName": "5ml", "img": "prod-ttx2", "qty": 3, "usd": 4.71, "weightG": 90}], "shippingUsd": 22.0, "status": "after", "trackingNo": "DHL5510283746", "timeline": [{"time": "2026-11-25 11:30", "step": "placed", "actor": "user", "note": "用户提交订单，选择 DHL Express"}, {"time": "2026-11-25 12:10", "step": "review", "actor": "platform", "note": "平台审核通过"}, {"time": "2026-11-25 12:12", "step": "dispatch", "actor": "platform", "note": "已转单给 青春之家"}, {"time": "2026-11-25 14:00", "step": "accept", "actor": "partner", "note": "机构已接单"}, {"time": "2026-11-26 10:00", "step": "shipped", "actor": "partner", "note": "DHL 已揽收"}, {"time": "2026-11-30 16:40", "step": "delivered", "actor": "courier", "note": "已签收"}, {"time": "2026-12-02 09:15", "step": "after", "actor": "user", "note": "用户反馈：1 瓶挂式精油瓶盖渗漏，申请售后"}], "tracking": [{"time": "2026-11-30 16:40", "place": "悉尼", "text": "已签收"}, {"time": "2026-11-26 10:00", "place": "大叻", "text": "DHL 已揽收"}], "goodsUsd": 14.13, "totalUsd": 36.13, "weightG": 270, "payMethod": "演示支付（不产生真实扣款）", "grace": "比例待定"}, {"id": "SAG-261124-0021", "shopId": "kho", "createdAt": "2026-11-24 20:05", "mine": false, "buyer": {"name": "示例 · David M.", "phone": "+1 6xx xxx 9012（示例）", "countryId": "ca", "city": "多伦多", "address": "示例地址 Toronto, ON"}, "regionId": "na", "courierId": "ups", "pickupPointId": null, "items": [{"productId": "kho2", "skuId": "kho2-b", "name": "K'Ho 精品阿拉比卡咖啡豆 500g", "skuName": "中研磨", "img": "prod-kho", "qty": 2, "usd": 15.69, "weightG": 600}], "shippingUsd": 32.3, "status": "after", "trackingNo": "1Z999DEMO0021", "timeline": [{"time": "2026-11-24 20:05", "step": "placed", "actor": "user", "note": "用户提交订单，选择 UPS"}, {"time": "2026-11-24 21:00", "step": "review", "actor": "platform", "note": "平台审核通过"}, {"time": "2026-11-24 21:01", "step": "dispatch", "actor": "platform", "note": "已转单给 K'Ho 咖啡"}, {"time": "2026-11-25 09:20", "step": "accept", "actor": "partner", "note": "机构已接单"}, {"time": "2026-11-25 17:00", "step": "shipped", "actor": "partner", "note": "UPS 已揽收"}, {"time": "2026-12-03 10:30", "step": "after", "actor": "platform", "note": "包裹在目的国派送异常，用户申请退款，平台介入"}], "goodsUsd": 31.38, "totalUsd": 63.68, "weightG": 1200, "payMethod": "演示支付（不产生真实扣款）", "grace": "比例待定"}, {"id": "SAG-261204-0104", "shopId": "cl", "createdAt": "2026-12-04 08:02", "mine": false, "buyer": {"name": "示例 · 苏姊妹", "phone": "+64 2x xxx 7731（示例）", "countryId": "nz", "city": "奥克兰", "address": "示例地址 Auckland"}, "regionId": "anz", "courierId": "fedex", "pickupPointId": null, "items": [{"productId": "cl1", "skuId": "cl1-a", "name": "手织围巾与桌旗", "skuName": "围巾", "img": "org-cl", "qty": 1, "usd": 28, "weightG": 260}], "shippingUsd": 23.1, "status": "review", "trackingNo": "", "timeline": [{"time": "2026-12-04 08:02", "step": "placed", "actor": "user", "note": "用户提交订单，选择 FedEx"}], "goodsUsd": 28, "totalUsd": 51.1, "weightG": 260, "payMethod": "演示支付（不产生真实扣款）", "grace": "比例待定"}, {"id": "SAG-261201-0072", "shopId": "mai", "createdAt": "2026-12-01 16:50", "mine": false, "buyer": {"name": "示例 · 阮氏兰", "phone": "+84 9xx xxx 6612（示例）", "countryId": "vn", "city": "岘港", "address": "示例地址 Đà Nẵng"}, "regionId": "vn", "courierId": "viettel", "pickupPointId": null, "items": [{"productId": "mai3", "skuId": "mai3-a", "name": "香薰眼罩", "skuName": "薰衣草", "img": "prod-mai3", "qty": 2, "usd": 12, "weightG": 120}], "shippingUsd": 1.4, "status": "delivered", "trackingNo": "VTP550192834", "timeline": [{"time": "2026-12-01 16:50", "step": "placed", "actor": "user", "note": "用户提交订单，选择 Viettel Post"}, {"time": "2026-12-01 17:30", "step": "review", "actor": "platform", "note": "平台审核通过"}, {"time": "2026-12-01 17:31", "step": "dispatch", "actor": "platform", "note": "已转单给 Mai 越南手工艺"}, {"time": "2026-12-01 18:10", "step": "accept", "actor": "partner", "note": "机构已接单"}, {"time": "2026-12-02 08:40", "step": "shipped", "actor": "partner", "note": "Viettel Post 已揽收"}, {"time": "2026-12-03 15:30", "step": "delivered", "actor": "courier", "note": "已签收"}], "goodsUsd": 24, "totalUsd": 25.4, "weightG": 240, "payMethod": "演示支付（不产生真实扣款）", "grace": "比例待定"}], "sla": {"review": 4, "accept": 12, "ship": 48}, "tickets": [{"id": "CS-1204-01", "orderId": "SAG-261204-0101", "shopId": "kho", "buyer": "示例 · 陈恩慈", "buyerLang": "zh", "subject": "想确认咖啡豆烘焙日期与能否改为自提", "status": "处理中", "priority": "普通", "assignee": "平台客服 小恩（示例）", "createdAt": "2026-12-04 09:30", "mine": true, "msgs": [{"time": "2026-12-04 09:30", "from": "user", "to": "platform", "text": "平安！请问这批咖啡豆是什么时候烘焙的？如果改成到悉尼恩典堂自提，可以吗？"}, {"time": "2026-12-04 09:42", "from": "platform", "to": "user", "text": "平安，感谢您的询问。我先帮您向 K'Ho 咖啡确认烘焙日期和自提安排，稍后回复您。"}, {"time": "2026-12-04 09:45", "from": "platform", "to": "partner", "text": "转同工机构：订单 SAG-261204-0101，用户询问烘焙日期，并希望改为「到牧区自提」。请确认。"}, {"time": "2026-12-04 10:20", "from": "partner", "to": "platform", "text": "这批豆子是 11 月 28 日烘焙的。可以改自提，包裹会送到悉尼恩典堂牧区接待处。"}]}, {"id": "CS-1203-02", "orderId": "SAG-261203-0091", "shopId": "mai", "buyer": "示例 · Grace L.", "buyerLang": "en", "subject": "Can I add a gift note?", "status": "待平台回复", "priority": "普通", "assignee": "平台客服 小恩（示例）", "createdAt": "2026-12-03 21:10", "mine": false, "msgs": [{"time": "2026-12-03 21:10", "from": "user", "to": "platform", "text": "Hi, could you include a handwritten gift note: 'Merry Christmas, may God bless you'?", "tr": "你好，可以附一张手写礼品卡吗？写「圣诞快乐，愿上帝祝福你」。"}, {"time": "2026-12-03 21:30", "from": "platform", "to": "partner", "text": "转同工机构：用户希望附手写礼品卡，内容见上。请确认是否可以。"}]}, {"id": "CS-1202-03", "orderId": "SAG-261201-0071", "shopId": "ttx", "buyer": "示例 · 陈恩慈", "buyerLang": "zh", "subject": "物流一直停在新加坡转运中心", "status": "处理中", "priority": "紧急", "assignee": "平台客服 小信（示例）", "createdAt": "2026-12-03 22:00", "mine": true, "msgs": [{"time": "2026-12-03 22:00", "from": "user", "to": "platform", "text": "我的乌龙茶物流显示在新加坡停了一天，是不是出问题了？"}, {"time": "2026-12-03 22:15", "from": "platform", "to": "user", "text": "我们已查询：包裹目前在新加坡转运中心等待航班，属于正常中转。我们会持续跟进，有更新第一时间告诉您。"}]}, {"id": "CS-1202-04", "orderId": "SAG-261125-0031", "shopId": "ttx", "buyer": "示例 · 陈恩慈", "buyerLang": "zh", "subject": "挂式精油瓶盖渗漏", "status": "已转售后", "priority": "紧急", "assignee": "平台客服 小信（示例）", "createdAt": "2026-12-02 09:10", "mine": true, "msgs": [{"time": "2026-12-02 09:10", "from": "user", "to": "platform", "text": "收到的 3 瓶挂式精油里有 1 瓶瓶盖渗漏，盒子也湿了。"}, {"time": "2026-12-02 09:20", "from": "platform", "to": "user", "text": "非常抱歉给您带来不便。请拍一张照片给我们，我们会为您申请补发或退款。"}, {"time": "2026-12-02 09:40", "from": "platform", "to": "partner", "text": "转同工机构：订单 SAG-261125-0031 有 1 瓶渗漏，请查看包装方式并给出处理意见。"}, {"time": "2026-12-02 11:00", "from": "partner", "to": "platform", "text": "很抱歉。建议补发 1 瓶并加强瓶口密封，运费由我们承担。"}]}, {"id": "CS-1128-05", "orderId": "SAG-261128-0051", "shopId": "kho", "buyer": "示例 · 陈恩慈", "buyerLang": "zh", "subject": "收到的咖啡很好喝，想了解产地", "status": "已解决", "priority": "普通", "assignee": "平台客服 小恩（示例）", "createdAt": "2026-11-29 19:00", "mine": true, "msgs": [{"time": "2026-11-29 19:00", "from": "user", "to": "platform", "text": "咖啡很香，请问是哪里种的？"}, {"time": "2026-11-29 19:30", "from": "platform", "to": "user", "text": "感谢您的支持！这批阿拉比卡来自大叻郎边（Langbiang）的 K'Ho 族家庭合作社。愿您每次喝咖啡时都被记念。"}]}], "quickReplies": ["平安，感谢您的询问，我马上为您核实。", "我们已将您的问题转给同工机构，会尽快回复您。", "您的包裹已发出，运单号如下，可在「我的订单」查看物流。", "非常抱歉给您带来不便，我们会为您申请补发或退款。", "感谢您的支持，愿主赐福于您和家人。"], "aftersales": [{"id": "AS-1202-01", "orderId": "SAG-261125-0031", "shopId": "ttx", "type": "补发", "reason": "商品破损（瓶盖渗漏）", "amountUsd": 4.71, "status": "平台仲裁中", "createdAt": "2026-12-02 09:15", "buyer": "示例 · 陈恩慈", "desc": "3 瓶挂式精油中 1 瓶瓶盖渗漏，外盒浸湿。", "partnerReply": "同意补发 1 瓶，运费由机构承担。", "platformNote": "建议：补发并记录包装改进；无需退货。", "log": [{"time": "2026-12-02 09:15", "who": "用户", "text": "提交售后申请（补发）"}, {"time": "2026-12-02 11:00", "who": "同工机构", "text": "同意补发 1 瓶"}, {"time": "2026-12-02 14:00", "who": "平台", "text": "进入平台仲裁：确认责任与费用承担"}]}, {"id": "AS-1203-02", "orderId": "SAG-261124-0021", "shopId": "kho", "type": "退款", "reason": "物流异常（目的国派送失败）", "amountUsd": 63.64, "status": "待机构处理", "createdAt": "2026-12-03 10:30", "buyer": "示例 · David M.", "desc": "包裹多次派送失败，用户申请全额退款。", "partnerReply": "", "platformNote": "", "log": [{"time": "2026-12-03 10:30", "who": "用户", "text": "提交售后申请（退款）"}, {"time": "2026-12-03 10:35", "who": "平台", "text": "平台客服受理，转同工机构处理"}]}, {"id": "AS-1129-03", "orderId": "SAG-261126-0041", "shopId": "ro", "type": "退货退款", "reason": "与描述不符", "amountUsd": 42, "status": "已完成", "createdAt": "2026-11-29 15:00", "buyer": "示例 · 许姊妹", "desc": "吊坠颜色与页面图片有差异。", "partnerReply": "同意退货退款。", "platformNote": "平台裁定：机构承担退货运费，已退款（演示）。", "log": [{"time": "2026-11-29 15:00", "who": "用户", "text": "提交售后申请（退货退款）"}, {"time": "2026-11-30 09:00", "who": "同工机构", "text": "同意退货退款"}, {"time": "2026-12-01 10:00", "who": "平台", "text": "平台裁定完成，退款（演示）"}]}], "settlements": [{"id": "ST-2026-11-kho", "shopId": "kho", "period": "2026 年 11 月", "orders": 38, "grossUsd": 812.4, "shippingUsd": 96.2, "feePct": 8, "refundUsd": 12.0, "status": "已结算", "paidAt": "2026-12-03", "feeUsd": 64.99, "payoutUsd": 831.61}, {"id": "ST-2026-11-mai", "shopId": "mai", "period": "2026 年 11 月", "orders": 21, "grossUsd": 530.1, "shippingUsd": 74.5, "feePct": 8, "refundUsd": 0, "status": "已结算", "paidAt": "2026-12-03", "feeUsd": 42.41, "payoutUsd": 562.19}, {"id": "ST-2026-11-ro", "shopId": "ro", "period": "2026 年 11 月", "orders": 17, "grossUsd": 402.8, "shippingUsd": 51.3, "feePct": 8, "refundUsd": 42.0, "status": "已结算", "paidAt": "2026-12-03", "feeUsd": 32.22, "payoutUsd": 379.88}, {"id": "ST-2026-11-ttx", "shopId": "ttx", "period": "2026 年 11 月", "orders": 26, "grossUsd": 366.9, "shippingUsd": 60.1, "feePct": 8, "refundUsd": 4.71, "status": "已结算", "paidAt": "2026-12-03", "feeUsd": 29.35, "payoutUsd": 392.94}, {"id": "ST-2026-11-cl", "shopId": "cl", "period": "2026 年 11 月", "orders": 6, "grossUsd": 168.0, "shippingUsd": 40.0, "feePct": 8, "refundUsd": 0, "status": "已结算", "paidAt": "2026-12-03", "feeUsd": 13.44, "payoutUsd": 194.56}, {"id": "ST-2026-12-kho", "shopId": "kho", "period": "2026 年 12 月（截至 12/4）", "orders": 9, "grossUsd": 214.6, "shippingUsd": 48.3, "feePct": 8, "refundUsd": 0, "status": "待结算", "paidAt": "", "feeUsd": 17.17, "payoutUsd": 245.73}, {"id": "ST-2026-12-mai", "shopId": "mai", "period": "2026 年 12 月（截至 12/4）", "orders": 5, "grossUsd": 142.2, "shippingUsd": 30.1, "feePct": 8, "refundUsd": 0, "status": "待结算", "paidAt": "", "feeUsd": 11.38, "payoutUsd": 160.92}, {"id": "ST-2026-12-ro", "shopId": "ro", "period": "2026 年 12 月（截至 12/4）", "orders": 4, "grossUsd": 96.4, "shippingUsd": 14.2, "feePct": 8, "refundUsd": 0, "status": "待结算", "paidAt": "", "feeUsd": 7.71, "payoutUsd": 102.89}, {"id": "ST-2026-12-ttx", "shopId": "ttx", "period": "2026 年 12 月（截至 12/4）", "orders": 6, "grossUsd": 88.3, "shippingUsd": 36.0, "feePct": 8, "refundUsd": 0, "status": "待结算", "paidAt": "", "feeUsd": 7.06, "payoutUsd": 117.24}, {"id": "ST-2026-12-cl", "shopId": "cl", "period": "2026 年 12 月（截至 12/4）", "orders": 1, "grossUsd": 28.0, "shippingUsd": 23.1, "feePct": 8, "refundUsd": 0, "status": "待结算", "paidAt": "", "feeUsd": 2.24, "payoutUsd": 48.86}], "integrations": [{"carrierId": "ghn", "status": "演示", "features": ["电子面单", "运费试算", "轨迹查询"], "calls30d": 412}, {"carrierId": "ghtk", "status": "演示", "features": ["电子面单", "轨迹查询"], "calls30d": 268}, {"carrierId": "viettel", "status": "演示", "features": ["电子面单", "轨迹查询"], "calls30d": 131}, {"carrierId": "vnpost", "status": "演示", "features": ["轨迹查询"], "calls30d": 64}, {"carrierId": "jnt", "status": "演示", "features": ["电子面单", "轨迹查询"], "calls30d": 97}, {"carrierId": "dhl", "status": "演示", "features": ["电子面单", "运费试算", "轨迹查询", "清关信息"], "calls30d": 356}, {"carrierId": "fedex", "status": "演示", "features": ["电子面单", "轨迹查询"], "calls30d": 188}, {"carrierId": "ups", "status": "演示", "features": ["电子面单", "轨迹查询"], "calls30d": 75}, {"carrierId": "ems", "status": "演示", "features": ["轨迹查询"], "calls30d": 203}, {"carrierId": "sf", "status": "演示", "features": ["电子面单", "运费试算", "轨迹查询"], "calls30d": 241}, {"carrierId": "cainiao", "status": "演示", "features": ["轨迹查询"], "calls30d": 58}, {"carrierId": "pickup", "status": "平台内部", "features": ["自提点管理", "取货码"], "calls30d": 22}], "staff": [{"id": "s1", "shopId": "kho", "name": "示例 · 机构管理员", "role": "owner", "email": "owner@example.org（示例）", "status": "启用", "last": "2026-12-04 09:00"}, {"id": "s2", "shopId": "kho", "name": "示例 · 发货同事", "role": "staff", "email": "ship@example.org（示例）", "status": "启用", "last": "2026-12-04 08:10"}, {"id": "s3", "shopId": "kho", "name": "示例 · 客服同事", "role": "cs", "email": "cs@example.org（示例）", "status": "启用", "last": "2026-12-03 17:40"}, {"id": "s4", "shopId": "mai", "name": "示例 · Mai 管理员", "role": "owner", "email": "mai@example.org（示例）", "status": "启用", "last": "2026-12-03 15:00"}, {"id": "s5", "shopId": "ttx", "name": "示例 · 青春之家 管理员", "role": "owner", "email": "ttx@example.org（示例）", "status": "启用", "last": "2026-12-02 11:00"}, {"id": "s6", "shopId": "ro", "name": "示例 · Reaching Out 管理员", "role": "owner", "email": "ro@example.org（示例）", "status": "启用", "last": "2026-12-02 10:00"}, {"id": "s7", "shopId": "cl", "name": "示例 · Craft Link 管理员", "role": "owner", "email": "cl@example.org（示例）", "status": "邀请中", "last": "—"}], "log": []};
+/* =====================================================================
+   圣爱工坊 · 共享电商逻辑（同工机构管理端 /partner/ 与手机 App /app/ 共用）
+   数据：构建时内嵌 ../shared/commerce-demo.json → 常量 COMMERCE_SEED
+   运行时：两边读写同一个 localStorage 键 sag_commerce_v1（同源），App 下单 → 机构端可见。
+   ===================================================================== */
+const COMMERCE_KEY='sag_commerce_v1';
+const CM_VERSION=COMMERCE_SEED.version;
+const CM_ORDER_FLOW=[
+  {id:'review',  label:'待平台审核', short:'平台审核', actor:'platform', desc:'用户下单后，由圣爱工坊平台客服先接待、核对订单'},
+  {id:'accept',  label:'待接单',     short:'转给机构', actor:'platform', desc:'平台审核通过，已转单给同工机构，等待机构接单'},
+  {id:'toship',  label:'待发货',     short:'机构接单', actor:'partner',  desc:'同工机构已接单，准备包装发货'},
+  {id:'shipped', label:'已发货',     short:'已发货',   actor:'partner',  desc:'同工机构已交寄快递，物流运输中'},
+  {id:'delivered',label:'已签收',    short:'已签收',   actor:'courier',  desc:'买家已签收或已到牧区自提'},
+  {id:'after',   label:'售后',       short:'售后',     actor:'platform', desc:'退货 / 退款 / 补发，平台可仲裁'},
+];
+const CM_STATUS=Object.fromEntries(CM_ORDER_FLOW.map(s=>[s.id,s]));
+const CM_STEP_LABEL={placed:'用户下单',review:'平台审核',dispatch:'转给同工机构',accept:'机构接单',shipped:'已发货',delivered:'已签收',after:'售后'};
+const cmClone=o=>JSON.parse(JSON.stringify(o));
+
+function cmSeed(){
+  const s=cmClone(COMMERCE_SEED);
+  s.version=CM_VERSION;s.seq=200;
+  return s;
+}
+function cmLoad(){
+  try{const raw=localStorage.getItem(COMMERCE_KEY);if(raw){const d=JSON.parse(raw);if(d&&d.version===CM_VERSION)return d}}catch(e){}
+  return cmSeed();
+}
+function cmSave(db){try{localStorage.setItem(COMMERCE_KEY,JSON.stringify(db))}catch(e){}}
+
+/* ---------- 查询 ---------- */
+const cmRegion=id=>COMMERCE_SEED.regions.find(r=>r.id===id);
+const cmRegionName=id=>{const r=cmRegion(id);return r?r.name:id};
+const cmRegionShort=id=>{const r=cmRegion(id);return r?r.short:id};
+const cmCountry=id=>COMMERCE_SEED.countries.find(c=>c.id===id);
+const cmCountryName=id=>{const c=cmCountry(id);return c?c.name:id};
+const cmRegionOfCountry=cid=>{const c=cmCountry(cid);return c?c.region:null};
+const cmCarrier=id=>COMMERCE_SEED.carriers.find(c=>c.id===id);
+const cmCarrierName=id=>{const c=cmCarrier(id);return c?c.name:id};
+const cmShop=(db,id)=>db.shops.find(s=>s.id===id);
+const cmProduct=(db,id)=>db.products.find(p=>p.id===id);
+function cmSku(db,pid,sid){const p=cmProduct(db,pid);if(!p)return null;return p.skus.find(s=>s.id===sid)||p.skus[0]}
+const cmUsd=n=>'$'+(Math.round((+n||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const cmSag=usd=>usd==null?null:+((+usd)*COMMERCE_SEED.sagPerUsd).toFixed(1);
+const cmOrder=  (db,id)=>db.orders.find(o=>o.id===id);
+
+function cmSellable(p,regionId){return !!p&&p.status==='在售'&&(p.regions||[]).includes(regionId)}
+
+/* 计费重量：实重与体积重（长×宽×高 / 5000）取大 */
+function cmChargeableG(weightG,dims){
+  let vol=0;if(dims&&dims.length===3)vol=dims[0]*dims[1]*dims[2]/5000*1000;
+  return Math.max(weightG||0,vol||0);
+}
+/* 某个运费规则在给定重量 / 商品金额下的运费 */
+function cmFeeOfOption(op,chargeG,goodsUsd){
+  if(!op)return null;
+  let fee=0;
+  if(op.feeType==='weight'){
+    const kg=Math.max(1,Math.ceil((chargeG||0)/1000));
+    fee=(op.firstKgUsd||0)+Math.max(0,kg-1)*(op.addKgUsd||0);
+  }else fee=op.flatUsd||0;
+  const free=op.freeThresholdUsd!=null&&goodsUsd>=op.freeThresholdUsd;
+  return {fee:free?0:+fee.toFixed(2),free,raw:+fee.toFixed(2)};
+}
+/* 某店铺 + 地区 的运费模板里启用的快递（可按商品的配送方式覆盖过滤） */
+function cmTemplateOptions(db,shopId,regionId,productIds){
+  const t=db.templates.find(x=>x.shopId===shopId&&x.regionId===regionId);
+  if(!t)return [];
+  let opts=t.options.filter(o=>o.enabled);
+  (productIds||[]).forEach(pid=>{
+    const p=cmProduct(db,pid);
+    const ov=p&&p.shipOverrides&&p.shipOverrides[regionId];
+    if(ov&&ov.length)opts=opts.filter(o=>ov.includes(o.carrierId));
+  });
+  return opts;
+}
+/* 结账：按店铺分组，返回每组可用快递与运费
+   lines: [{productId, skuId, qty}] ; regionId
+   → [{shopId, lines:[...含 sellable], goodsUsd, weightG, sellableAll, options:[{carrierId,fee,eta,free}]}] */
+function cmQuote(db,lines,regionId){
+  const groups={};
+  lines.forEach(l=>{
+    const p=cmProduct(db,l.productId);const shopId=p?p.shopId:'sample';
+    (groups[shopId]=groups[shopId]||[]).push(l);
+  });
+  return Object.keys(groups).map(shopId=>{
+    const ls=groups[shopId].map(l=>{
+      const p=cmProduct(db,l.productId);const s=cmSku(db,l.productId,l.skuId);
+      return Object.assign({},l,{product:p,sku:s,sellable:cmSellable(p,regionId)});
+    });
+    const ok=ls.filter(x=>x.sellable);
+    const goodsUsd=+ok.reduce((a,x)=>a+((x.sku&&x.sku.usd)||0)*x.qty,0).toFixed(2);
+    const weightG=ok.reduce((a,x)=>a+cmChargeableG((x.sku&&x.sku.weightG)||0,x.sku&&x.sku.dims)*x.qty,0);
+    const options=ok.length?cmTemplateOptions(db,shopId,regionId,ok.map(x=>x.productId)).map(o=>{
+      const f=cmFeeOfOption(o,weightG,goodsUsd);
+      return {carrierId:o.carrierId,fee:f.fee,free:f.free,raw:f.raw,eta:o.eta};
+    }):[];
+    return {shopId,lines:ls,goodsUsd,weightG,sellableAll:ls.every(x=>x.sellable),hasSellable:ok.length>0,options};
+  });
+}
+
+/* ---------- 订单号 ---------- */
+function cmNextOrderId(db){
+  db.seq=(db.seq||200)+1;
+  return 'SAG-261204-'+String(db.seq).padStart(4,'0');
+}
+function cmTrackingNo(carrierId){
+  const pre={ghn:'GHN',ghtk:'GHTK',viettel:'VTP',vnpost:'VNP',jnt:'JNT',dhl:'DHL',fedex:'FDX',ups:'1Z',ems:'EV',sf:'SF',cainiao:'CN',pickup:'PK'}[carrierId]||'TRK';
+  let n='';for(let i=0;i<9;i++)n+=Math.floor(Math.random()*10);
+  return pre+n+(carrierId==='ems'?'VN':'');
+}
+
+/* =====================================================================
+   圣爱工坊 · 牧区节点协作（购物奉献 × 线下牧区分发）共享数据与逻辑
+   手机 App（/app/ v8）与牧区后台（/admin/ v3）共用，同源 localStorage 键 sag_nodes_v1：
+   App 里信徒「参与本堂会拼单」、执事「节点核销」→ 后台立即可见，反之亦然。
+   产地牧区提案 → 消费牧区认领 / 信徒拼单 → 满额整箱集货（B2B）→ 本地执事分发点（主日核销、退换取件、教会恩典角）
+   全部为示例数据：产地节点「演示，尚未签约」；恩典比例「演示比例，待定」；演示，未上链。
+   ===================================================================== */
+const NODE_KEY='sag_nodes_v1';
+const ND_VERSION=3;
+const ND_GRACE_PCT=30;          // 文档写 30% 恩典金；界面一律显示「演示比例，待定」
+const NODE_SEED={
+  nodes:[
+    {id:'o-bmt',type:'origin',parishId:'p4',name:'邦美蜀西原教会',full:'示例 · 邦美蜀西原教会 · 产地牧区节点',city:'邦美蜀',country:'越南',lon:108.05,lat:12.67,
+      lead:'示例牧者 阮文恩',leadRole:'主任牧师 · 兼牧区管理员',addr:'Buôn Ma Thuột, Đắk Lắk（示例）',signed:false,certified:true},
+    {id:'o-dalat',type:'origin',parishId:null,name:'郎边 K\'Ho 织布姊妹小组',full:'示例 · 大叻郎边 K\'Ho 织布姊妹小组 · 产地牧区节点',city:'大叻',country:'越南',lon:108.44,lat:11.94,
+      lead:'示例 · H\'Liên 姊妹',leadRole:'牧区管理员',addr:'Lạc Dương, Lâm Đồng（示例）',signed:false,certified:true},
+    {id:'s-syd',type:'steward',parishId:'p1',name:'悉尼恩典堂',full:'示例 · 悉尼恩典堂 · 认领与恩典兑换点',city:'悉尼',country:'澳大利亚',lon:151.21,lat:-33.87,
+      lead:'示例 · 许姊妹',leadRole:'牧区执事（组长兼任）',addr:'12 Mary St, Sydney NSW（示例）',hours:'主日 12:00–13:30 · 交谊厅',corner:true,certified:true},
+    {id:'s-tor',type:'steward',parishId:'p2',name:'多伦多恩典华人团契',full:'示例 · 多伦多恩典华人团契 · 认领与恩典兑换点',city:'多伦多',country:'加拿大',lon:-79.38,lat:43.65,
+      lead:'示例 · 何姊妹',leadRole:'牧区执事',addr:'88 Dundas St E, Toronto（示例）',hours:'主日 13:00–14:00 · 副堂',corner:true,certified:true},
+    {id:'s-la',type:'steward',parishId:null,name:'洛杉矶恩约华人教会',full:'示例 · 洛杉矶恩约华人教会 · 认领与恩典兑换点',city:'洛杉矶',country:'美国',lon:-118.24,lat:34.05,
+      lead:'示例 · 郑弟兄',leadRole:'牧区执事',addr:'Alhambra, CA（示例）',hours:'主日 12:30–13:30 · 交谊厅',corner:true,certified:true},
+    {id:'s-sgp',type:'steward',parishId:'p3',name:'新加坡河畔福音堂',full:'示例 · 新加坡河畔福音堂 · 认领与恩典兑换点',city:'新加坡',country:'新加坡',lon:103.83,lat:1.29,
+      lead:'示例 · 黄姊妹',leadRole:'牧区执事',addr:'River Valley Rd, Singapore（示例）',hours:'主日 11:30–12:30 · 一楼',corner:false,certified:true},
+    {id:'s-mel',type:'steward',parishId:'p6',name:'墨尔本姊妹祷告牧区',full:'示例 · 墨尔本姊妹祷告牧区 · 兑换点（认证中）',city:'墨尔本',country:'澳大利亚',lon:144.96,lat:-37.81,
+      lead:'示例 · 周姊妹',leadRole:'执事申请中',addr:'200 Collins St, Melbourne（示例）',hours:'认证通过后开放',corner:false,certified:false},
+  ],
+  proposals:[
+    {id:'np1',origin:'o-bmt',title:'2026 春季西原埃德族教会精品咖啡',en:'Spring 2026 Ê Đê Church Highland Coffee',img:'node-coffee-batch',
+      eyebrow:'CERTIFIED CHURCH CO-OP',coop:'西原邦美蜀咖啡合作社',coopEn:'Buôn Ma Thuột Highland Coffee Co-op',
+      story:'由邦美蜀西原教会 23 户埃德族（Ê Đê）信徒家庭组成，海拔 500–800 米火山红土种植阿拉比卡与罗布斯塔。整批认领后由合作社一次烘焙、分装、整箱发出。',
+      members:86,unit:'包',unitFull:'包（250g 烘焙豆）',total:800,weight:'200 kg',perUnit:10,target:8000,
+      purpose:'春季有机咖啡肥采购 · 两名神学生学费',use:[['有机咖啡肥',3600],['两名神学生学费',2800],['烘焙与包装',1000],['整箱国际运费分摊',600]],
+      deadline:'2027-01-10',status:'claiming',boxPlan:'满额后约 8 箱 × 25 kg，按认领节点分箱',cert:'牧区认证 · 示例：阮文恩 牧师',audit:'财务审计 2026Q3'},
+    {id:'np2',origin:'o-dalat',title:'郎边 K\'Ho 族手织圣经书套',en:'K\'Ho Handwoven Bible Covers',img:'node-weave',
+      eyebrow:'CERTIFIED CHURCH CO-OP',coop:'郎边 K\'Ho 织布姊妹小组',coopEn:'Langbiang K\'Ho Weavers',
+      story:'K\'Ho 族姊妹用传统背带织机手织锦缎，再缝成圣经书套。每一件花纹都不同。',
+      members:31,unit:'件',unitFull:'件（标准本圣经书套）',total:300,weight:'约 75 kg',perUnit:40,target:12000,
+      purpose:'织布姊妹冬季收入 · 主日学教材',use:[['织布姊妹工钱',7200],['主日学教材',2800],['包装与运费分摊',2000]],
+      deadline:'2026-11-20',status:'shipped',boxPlan:'已分 8 箱发往 3 个节点',cert:'牧区认证 · 示例：H\'Liên 姊妹',audit:'财务审计 2026Q3'},
+    {id:'np3',origin:'o-bmt',title:'西原高地咖啡花季野生蜂蜜',en:'Highland Coffee-Blossom Honey',img:'node-honey',
+      eyebrow:'CERTIFIED CHURCH CO-OP',coop:'西原邦美蜀咖啡合作社',coopEn:'Buôn Ma Thuột Highland Coffee Co-op',
+      story:'咖啡花开的三周里，教会养蜂家庭采下的野生蜂蜜。玻璃罐装，需整箱防震运输。',
+      members:12,unit:'罐',unitFull:'罐（500g）',total:400,weight:'约 260 kg（含罐）',perUnit:15,target:6000,
+      purpose:'养蜂家庭收入 · 教会屋顶修缮',use:[['养蜂家庭收购',3300],['教会屋顶修缮',1800],['防震包装与运费分摊',900]],
+      deadline:'2027-02-15',status:'claiming',boxPlan:'满额后约 12 箱（防震）',cert:'牧区认证 · 示例：阮文恩 牧师',audit:'财务审计 2026Q3'},
+  ],
+  claims:[
+    {id:'cl1',prop:'np1',node:'s-syd',qty:200,status:'approved',by:'示例 · 许姊妹（牧区执事）',date:'2026-11-28',courier:'dhl'},
+    {id:'cl2',prop:'np1',node:'s-tor',qty:160,status:'approved',by:'示例 · 何姊妹（牧区执事）',date:'2026-11-30',courier:'ups'},
+    {id:'cl3',prop:'np1',node:'s-la',qty:100,status:'approved',by:'示例 · 郑弟兄（牧区执事）',date:'2026-12-02',courier:'fedex'},
+    {id:'cl4',prop:'np1',node:'s-sgp',qty:60,status:'approved',by:'示例牧者 王以琳（主任牧师）',date:'2026-12-04',courier:'dhl'},
+    {id:'cl5',prop:'np2',node:'s-syd',qty:120,status:'received',by:'示例 · 许姊妹（牧区执事）',date:'2026-10-21',courier:'dhl'},
+    {id:'cl6',prop:'np2',node:'s-tor',qty:100,status:'received',by:'示例 · 何姊妹（牧区执事）',date:'2026-10-25',courier:'ups'},
+    {id:'cl7',prop:'np2',node:'s-sgp',qty:80,status:'shipped',by:'示例 · 黄姊妹（牧区执事）',date:'2026-11-02',courier:'dhl'},
+    {id:'cl8',prop:'np3',node:'s-syd',qty:80,status:'approved',by:'示例 · 许姊妹（牧区执事）',date:'2026-12-03',courier:'dhl'},
+    {id:'cl9',prop:'np3',node:'s-la',qty:40,status:'pending',by:'示例 · 郑弟兄（牧区执事）',date:'2026-12-06',courier:'fedex'},
+  ],
+  joins:[
+    {id:'j1',prop:'np1',node:'s-syd',who:'me',name:'示例 · 陈恩慈',qty:4,status:'paid',code:'NODE-SYD-0418',date:'2026-12-01'},
+    {id:'j2',prop:'np1',node:'s-syd',who:'lin',name:'示例 · 林弟兄',qty:6,status:'paid',code:'NODE-SYD-0422',date:'2026-12-01'},
+    {id:'j3',prop:'np1',node:'s-syd',who:'xu',name:'示例 · 许姊妹',qty:10,status:'paid',code:'NODE-SYD-0431',date:'2026-12-02'},
+    {id:'j4',prop:'np1',node:'s-syd',who:'wa',name:'示例 · 王阿姨',qty:2,status:'paid',code:'NODE-SYD-0440',date:'2026-12-03'},
+    {id:'j5',prop:'np2',node:'s-syd',who:'me',name:'示例 · 陈恩慈',qty:2,status:'paid',code:'NODE-SYD-0307',date:'2026-10-22'},
+    {id:'j6',prop:'np2',node:'s-syd',who:'lin',name:'示例 · 林弟兄',qty:1,status:'picked',code:'NODE-SYD-0311',date:'2026-10-22',pickedAt:'2026-12-06 12:14'},
+    {id:'j7',prop:'np2',node:'s-syd',who:'zhou',name:'示例 · 周姊妹',qty:3,status:'paid',code:'NODE-SYD-0315',date:'2026-10-23'},
+    {id:'j8',prop:'np2',node:'s-syd',who:'wa',name:'示例 · 王阿姨',qty:1,status:'paid',code:'NODE-SYD-0319',date:'2026-10-24'},
+    {id:'j9',prop:'np2',node:'s-syd',who:'ethan',name:'示例 · Ethan 刘',qty:1,status:'picked',code:'NODE-SYD-0322',date:'2026-10-24',pickedAt:'2026-12-06 12:20'},
+    {id:'j10',prop:'np2',node:'s-syd',who:'xu',name:'示例 · 许姊妹',qty:2,status:'picked',code:'NODE-SYD-0326',date:'2026-10-25',pickedAt:'2026-12-06 12:02'},
+    {id:'j11',prop:'np3',node:'s-syd',who:'zhou',name:'示例 · 周姊妹',qty:2,status:'paid',code:'NODE-SYD-0450',date:'2026-12-04'},
+  ],
+  boxes:[
+    {id:'bx1',prop:'np2',node:'s-syd',n:3,kg:54,courier:'dhl',tracking:'DHL4820117735',status:'received',eta:'2026-12-03',log:['11/24 产地整箱打包 3 箱','11/25 DHL 上门揽收（邦美蜀 → 胡志明市）','11/28 清关完成','12/03 许姊妹签收（悉尼恩典堂）']},
+    {id:'bx2',prop:'np2',node:'s-tor',n:3,kg:45,courier:'ups',tracking:'1Z88E14A0391',status:'received',eta:'2026-12-04',log:['11/24 产地整箱打包 3 箱','11/26 UPS 上门揽收','12/04 何姊妹签收（多伦多）']},
+    {id:'bx3',prop:'np2',node:'s-sgp',n:2,kg:36,courier:'dhl',tracking:'DHL4820117902',status:'transit',eta:'2026-12-09',log:['11/24 产地整箱打包 2 箱','11/27 DHL 上门揽收','12/02 新加坡清关中']},
+  ],
+  corner:{
+    's-syd':{items:[
+      {id:'ci1',name:'主日挂耳咖啡（西原）',grace:5,stock:46,img:'node-coffee-batch'},
+      {id:'ci2',name:'蜂蜡香薰蜡烛',grace:30,stock:12,img:'node-corner'},
+      {id:'ci3',name:'K\'Ho 手织圣经书套',grace:60,stock:6,img:'node-weave'},
+      {id:'ci4',name:'橄榄木小十字架',grace:20,stock:18,img:'node-corner'},
+      {id:'ci5',name:'灵修笔记本（亚麻封面）',grace:25,stock:0,img:'node-corner'}],
+     log:[
+      {time:'2026-12-06 12:31',who:'示例 · 周姊妹',item:'主日挂耳咖啡（西原）',qty:2,grace:10,by:'示例 · 许姊妹'},
+      {time:'2026-12-06 12:26',who:'示例 · Ethan 刘',item:'橄榄木小十字架',qty:1,grace:20,by:'示例 · 许姊妹'},
+      {time:'2026-11-29 12:40',who:'示例 · 林弟兄',item:'蜂蜡香薰蜡烛',qty:1,grace:30,by:'示例 · 许姊妹'}]},
+    's-tor':{items:[{id:'ct1',name:'主日挂耳咖啡（西原）',grace:5,stock:30,img:'node-coffee-batch'},{id:'ct2',name:'K\'Ho 手织圣经书套',grace:60,stock:4,img:'node-weave'}],log:[]},
+    's-la':{items:[{id:'cla1',name:'主日挂耳咖啡（西原）',grace:5,stock:20,img:'node-coffee-batch'}],log:[]},
+  },
+  returns:[
+    {id:'rt1',kind:'寄往宣教地',node:'s-syd',title:'儿童主日学教材 2 箱 → 邦美蜀西原教会',courier:'dhl',status:'待上门揽收',date:'2026-12-05',note:'由悉尼恩典堂统一联络国际物流上门取件'},
+    {id:'rt2',kind:'本地退换',node:'s-syd',title:'示例 · 陈恩慈：书套花色与图片不符',courier:'',status:'已用恩典角现货换货',date:'2026-12-06',note:'本地处理，不寄回产地'},
+    {id:'rt3',kind:'本地退换',node:'s-tor',title:'示例 · 何姊妹：一件书套缝线脱开',courier:'',status:'待执事处理',date:'2026-12-06',note:'先在本堂登记，满 5 件再随下一批整箱退回产地修补'},
+  ],
+  apps:[
+    {id:'ap1',kind:'管理员',who:'示例牧者 阮文恩',from:'主任牧师',parish:'p4',status:'approved',date:'2026-10-02',note:'产地牧区节点：上架认领提案、整箱发货'},
+    {id:'ap2',kind:'执事',who:'示例 · 许姊妹',from:'组长/助理牧师',parish:'p1',status:'approved',date:'2026-10-12',note:'悉尼恩典堂分发点：整箱签收、主日核销、恩典角'},
+    {id:'ap3',kind:'管理员',who:'示例牧者 王以琳',from:'主任牧师',parish:'p3',status:'pending',date:'2026-12-04',note:'新加坡河畔福音堂想作为东南亚中转与认领节点'},
+    {id:'ap4',kind:'执事',who:'示例 · 周姊妹',from:'组长/助理牧师',parish:'p6',status:'pending',date:'2026-12-05',note:'墨尔本兑换点：需完成执事培训与地址核实'},
+    {id:'ap5',kind:'主任牧师',who:'示例 · 林弟兄',from:'组长/助理牧师',parish:'p1',status:'pending',date:'2026-12-06',note:'申请开设新牧区「悉尼西区恩典家」',metrics:{members:36,grace:1280,years:4}},
+  ],
+  log:[],
+};
+const ND_STATUS={claiming:'认领中',full:'已满额 · 待集货',shipping:'整箱运输中',shipped:'已发运 · 分发中',done:'已完成'};
+const ND_CLAIM_ST={pending:'待产地确认',approved:'已确认',shipped:'整箱运输中',received:'已签收 · 分发中'};
+const ndClone=o=>JSON.parse(JSON.stringify(o));
+function ndSeed(){const s=ndClone(NODE_SEED);s.version=ND_VERSION;s.seq=500;return s}
+function ndLoad(){try{const r=localStorage.getItem(NODE_KEY);if(r){const d=JSON.parse(r);if(d&&d.version===ND_VERSION)return d}}catch(e){}return ndSeed()}
+function ndSave(db){try{localStorage.setItem(NODE_KEY,JSON.stringify(db))}catch(e){}}
+const ndNode=(db,id)=>db.nodes.find(n=>n.id===id);
+const ndProp=(db,id)=>db.proposals.find(p=>p.id===id);
+const ndNodeOfParish=(db,pid)=>db.nodes.find(n=>n.parishId===pid&&n.type==='steward');
+function ndClaimed(db,pid){return db.claims.filter(c=>c.prop===pid&&c.status!=='pending'&&c.status!=='declined').reduce((a,c)=>a+c.qty,0)}
+function ndPending(db,pid){return db.claims.filter(c=>c.prop===pid&&c.status==='pending').reduce((a,c)=>a+c.qty,0)}
+function ndNodeCount(db,pid){return new Set(db.claims.filter(c=>c.prop===pid&&c.status!=='pending'&&c.status!=='declined').map(c=>c.node)).size}
+function ndPct(db,pid){const p=ndProp(db,pid);return p?Math.min(100,Math.round(ndClaimed(db,pid)/p.total*100)):0}
+function ndJoined(db,pid,node){return db.joins.filter(j=>j.prop===pid&&j.node===node).reduce((a,j)=>a+j.qty,0)}
+function ndClaimOf(db,pid,node){return db.claims.find(c=>c.prop===pid&&c.node===node&&c.status!=='declined')}
+function ndNextCode(db,node){db.seq=(db.seq||500)+1;return 'NODE-'+String(node||'x').replace(/^s-/,'').toUpperCase()+'-'+String(db.seq).padStart(4,'0')}
+function ndLog(db,who,what){db.log.unshift({time:new Date().toISOString().slice(0,16).replace('T',' '),who,what});db.log=db.log.slice(0,60)}
+/* 演示二维码：按字符串生成稳定的点阵（不是真实可扫码的 QR，仅示意） */
+function ndQR(str,size=148,fg='#2A1B10'){
+  let h=2166136261;for(const ch of String(str)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}
+  const N=25,c=size/N;let r='';const rnd=()=>{h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;h>>>=0;return h%100};
+  const finder=(x,y)=>`<rect x="${x*c}" y="${y*c}" width="${7*c}" height="${7*c}" fill="${fg}"/><rect x="${(x+1)*c}" y="${(y+1)*c}" width="${5*c}" height="${5*c}" fill="#FBF6EA"/><rect x="${(x+2)*c}" y="${(y+2)*c}" width="${3*c}" height="${3*c}" fill="${fg}"/>`;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    if((x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9))continue;
+    if(rnd()<46)r+=`<rect x="${(x*c).toFixed(2)}" y="${(y*c).toFixed(2)}" width="${c.toFixed(2)}" height="${c.toFixed(2)}"/>`;
+  }
+  return `<svg class="nd-qr" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="演示领取码"><rect width="${size}" height="${size}" fill="#FBF6EA"/><g fill="${fg}">${r}</g>${finder(0,0)}${finder(N-7,0)}${finder(0,N-7)}</svg>`;
+}
+
+/* =====================================================================
    牧区后台 · 演示数据（人物、牧区均为示例；同工机构沿用 App 的公开可查资料，演示，尚未签约）
    牧区 / 牧师 / 小组 / 同工机构 的编号与手机 App（app/src/a-data.js、a-v5.js）一致，方便对照。
    ===================================================================== */
@@ -1082,7 +1383,7 @@ function seedDB(){
 /* =====================================================================
    牧区后台 · 核心：状态（localStorage）、路由、权限、通用 UI（弹窗 / 抽屉 / 提示）、图标、图表
    ===================================================================== */
-const STORE_KEY='sag_admin_v1';
+const STORE_KEY='sag_admin_v3';
 let DB=loadDB();
 function loadDB(){
   try{const raw=localStorage.getItem(STORE_KEY);if(raw){const d=JSON.parse(raw);if(d&&d.version===DATA_VERSION)return d}}catch(e){}
@@ -3047,7 +3348,7 @@ if(!DB.parishes.some(p=>p.id==='p7')){
 }
 
 /* ---------- 生态数据（单独保存，不影响原有后台数据） ---------- */
-const ECO_KEY='sag_admin_eco_v1';
+const ECO_KEY='sag_admin_eco_v3';
 function ecoSeed(){return JSON.parse(JSON.stringify({v:1,feeRate:5,
   missionaries:[
     {id:'ms1',type:'formal',name:'示例 · 宣教士 苏约书亚',avatar:'av-msn',sending:'示例 · 新加坡河畔福音堂',areas:['胡志明市','平阳省','邦美蜀'],since:'2024-06',anchor:'',reach:[22,31,28,40,18],dec:9,sites:2},
@@ -3582,6 +3883,508 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{const q=e.target.closest('[data-rule-q]');if(q){RULE_UI.q=q.value;const pos=q.selectionStart;route();const n=$('[data-rule-q]');if(n){n.focus();n.setSelectionRange(pos,pos)}}});
 const _tbHtml=topbarHtml;
 topbarHtml=function(cur){let h=_tbHtml(cur);if(isMsnRole())h=h.replace(/<span class="select-pill hide-sm" title="所属牧区">[\s\S]*?<\/span>/,`<span class="select-pill hide-sm">${ic('globe',15)} ${DB.session.role==='pioneer'?'指定空白区域 · 第七郡':'跨区 · 引流板块'}</span>`);return h};
+
+/* =====================================================================
+   牧区后台 v3（t32u）
+   一、角色精简：主任牧师（牧养与运营）→ 组长/助理牧师 → 注册宣教士 → 宣教士 · 非正式（标签）
+   二、同工机构管理端并入牧区后台：牧区管理员（原机构管理员，主任牧师可申请）、牧区执事（原店员 / 发货，组长可申请）、
+       平台运营与客服（客服 + 平台运营合并）
+   三、牧区节点协作：圣物认领提案 · 节点认领 · 整箱发运 · 主日分发核销 · 教会恩典角 · 退换与寄往宣教地
+   四、保留零售（同工机构现货）：商品与可售地区 · 运费模板与快递接口 · 订单（平台先接待再转单）· 售后 · 结算
+   共享数据：sag_nodes_v1（节点，与 App v8 同源共享）、sag_commerce_v1（零售，与 App 结账共享）
+   ===================================================================== */
+let NDB=ndLoad();const ndr=()=>(NDB=ndLoad());const ndw=()=>ndSave(NDB);
+let CDB=cmLoad();const cmr=()=>(CDB=cmLoad());const cmw=()=>cmSave(CDB);
+
+/* ---------- 一、角色 ---------- */
+(function(){
+  const R={
+    senior:Object.assign({},ROLES.senior,{name:'主任牧师',desc:'牧区负责人 · 牧养与运营：牧区资料、会友、小组、财务；可申请成为牧区管理员'}),
+    leader:Object.assign({},ROLES.leader,{name:'组长/助理牧师',desc:'协助主任牧师带领「晨更小组」；可申请执事，或按人数与恩典累积申请新牧区的主任牧师'}),
+    missionary:Object.assign({},ROLES.missionary,{name:'注册宣教士',desc:'引流板块：可跨区、可申请拓荒预算；KPI 只做内部统计'}),
+    pioneer:Object.assign({},ROLES.pioneer,{name:'宣教士 · 非正式',person:'示例 · 宣教士 黎氏恩',desc:'「非正式」只是标签：只在指定区域引流，引导认证为注册宣教士'}),
+    steward:{id:'steward',name:'牧区管理员',person:'示例牧者 阮文恩',avatar:'av-nguyen',parishId:'p4',node:'o-bmt',desc:'同工 · 主任牧师申请：上架认领提案、整箱发货、零售商品与运费模板'},
+    deacon:{id:'deacon',name:'牧区执事',person:'示例 · 许姊妹',avatar:'av-xu',parishId:'p1',node:'s-syd',desc:'同工 · 组长申请：接单打单、整箱签收、主日分发核销、恩典角兑换'},
+    admin:Object.assign({},ROLES.admin,{name:'平台运营与客服',person:'平台运营与客服（示例）',desc:'客服与平台运营合并：牧师认证、订单先行接待与转单、售后与牧区争议仲裁'}),
+  };
+  Object.keys(ROLES).forEach(k=>delete ROLES[k]);Object.assign(ROLES,R);
+})();
+if(DB.session&&!ROLES[DB.session.role]){DB.session={role:'leader'};save()}
+const V3_GROUP={steward:'同工',deacon:'同工',admin:'平台',senior:'牧养',leader:'牧养',missionary:'引流',pioneer:'引流'};
+const isTg=()=>DB.session&&['steward','deacon'].includes(DB.session.role);
+const myNode=()=>{const r=role();return r&&r.node?r.node:(DB.session&&DB.session.role==='senior'?'s-syd':null)};
+
+/* 组长/助理牧师 = 原「牧师」与「组长」合并：取原牧师的牧养权限（不含财务），保留本组范围 */
+const PERM_MAP={leader:{dash:'view',parish:'view',members:'edit',groups:'edit',audit:'none',money:'none',events:'edit',prayers:'edit',courses:'edit',media:'edit',shops:'none',report:'view',notice:'edit',settings:'view',
+  eco_seek:'edit',eco_visit:'none',eco_transfer:'none',eco_msn:'none',eco_kpi:'none',eco_dispute:'none',eco_rules:'view'}};
+const TG_BASE={dash:'view',parish:'view',notice:'view',eco_rules:'view'};
+Object.keys(PERMS).forEach(mod=>{
+  if(PERM_MAP.leader[mod]!=null)PERMS[mod].leader=PERM_MAP.leader[mod];
+  PERMS[mod].steward=TG_BASE[mod]||'none';PERMS[mod].deacon=TG_BASE[mod]||'none';
+  delete PERMS[mod].pastor;delete PERMS[mod].assistant;
+});
+PERMS.shops={admin:'none',senior:'none',leader:'none',missionary:'none',pioneer:'none',steward:'none',deacon:'none'};
+PERMS.money.steward='view';PERMS.report.steward='view';PERMS.report.deacon='view';
+const P3=(admin,senior,leader,missionary,pioneer,steward,deacon)=>({admin,senior,leader,missionary,pioneer,steward,deacon});
+Object.assign(PERMS,{
+  tg_team:   P3('edit','edit','view','none','none','view','view'),
+  nd_props:  P3('edit','view','view','none','none','edit','view'),
+  nd_claims: P3('view','edit','view','none','none','edit','edit'),
+  nd_boxes:  P3('view','view','none','none','none','edit','edit'),
+  nd_dist:   P3('view','view','view','none','none','none','edit'),
+  nd_corner: P3('view','view','none','none','none','none','edit'),
+  nd_returns:P3('view','view','none','none','none','view','edit'),
+  cm_goods:  P3('edit','none','none','none','none','edit','view'),
+  cm_ship:   P3('edit','none','none','none','none','edit','view'),
+  cm_orders: P3('edit','view','none','none','none','edit','edit'),
+  cm_after:  P3('edit','none','none','none','none','edit','edit'),
+  cm_settle: P3('edit','view','none','none','none','view','none'),
+  cm_cs:     P3('edit','none','none','none','none','none','none'),
+});
+Object.assign(ICONS,{
+  box:'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+  truck:'<path d="M2 6h11v10H2zM13 9h4l3 3v4h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+  scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 4 8 4.5 7 8 12 8zM12 8s1.5-4 4-3.5S17 8 12 8z"/>',
+  hands:'<path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 15a1.5 1.5 0 0 1 2.4-1.8L7 14.5"/>',
+  headset:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-3"/>',
+  undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+  tagi:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.6"/>',
+});
+
+/* ---------- 菜单：同工 · 购物奉献 ---------- */
+(function(){
+  const i=MENU.findIndex(g=>g.group==='同工');if(i>=0)MENU.splice(i,1);
+  const j=MENU.findIndex(g=>g.group==='沟通与系统');
+  MENU.splice(j<0?MENU.length:j,0,
+    {group:'同工 · 节点协作',items:[{id:'tg_team',label:'同工与申请',icon:'hands'},{id:'nd_props',label:'圣物认领提案',icon:'tagi'},{id:'nd_claims',label:'节点认领与拼单',icon:'church'},
+      {id:'nd_boxes',label:'整箱发运',icon:'truck'},{id:'nd_dist',label:'主日分发核销',icon:'scan'},{id:'nd_corner',label:'教会恩典角',icon:'gift'},{id:'nd_returns',label:'退换 · 寄往宣教地',icon:'undo'}]},
+    {group:'同工 · 零售（保留）',items:[{id:'cm_goods',label:'商品与可售地区',icon:'shop'},{id:'cm_ship',label:'运费模板与快递接口',icon:'box'},{id:'cm_orders',label:'零售订单',icon:'doc'},
+      {id:'cm_after',label:'售后',icon:'refresh'},{id:'cm_settle',label:'结算 · 牧区服务管理费',icon:'coin'}]});
+  const pg=MENU.find(g=>g.group==='平台');if(pg)pg.items.push({id:'cm_cs',label:'客服工单',icon:'headset'});
+  MENU.forEach(g=>g.items.forEach(x=>{MOD_LABEL[x.id]=x.label;MOD_GROUP[x.id]=g.group}));
+})();
+
+/* ---------- 王以琳：只在新加坡河畔福音堂（主任牧师），与 App 一致 ---------- */
+(function(){
+  const W='示例牧者 王以琳',L='示例牧者 林恩慈';
+  DB.parishes.forEach(p=>{if(p.id!=='p3')p.pastors=(p.pastors||[]).filter(x=>x.pid!=='wang');});
+  const p5=parishById('p5');if(p5&&p5.pastors[0])p5.pastors[0].title='主任牧师';
+  const p1=parishById('p1');if(p1&&p1.pastors.length<2)p1.pastors.push({pid:'xu',name:'示例 · 许姊妹',avatar:'av-xu',title:'组长/助理牧师 · 兼牧区执事',since:'2021',cert:'同工'});
+  Object.keys(DB).forEach(k=>{const a=DB[k];if(!Array.isArray(a)||k==='parishes')return;
+    a.forEach((it,ix)=>{if(it&&typeof it==='object'&&it.parishId&&it.parishId!=='p3'){const s=JSON.stringify(it);if(s.includes(W))a[ix]=JSON.parse(s.split(W).join(L))}});});
+  (DB.groups||[]).forEach(g=>{if(g.pastorId==='wang'&&g.parishId!=='p3')g.pastorId='lin2'});
+  if(typeof ECO!=='undefined'){(ECO.visits||[]).forEach(v=>{if(String(v.reqBy).includes('王以琳'))v.reqParish='p3'});
+    (ECO.seekers||[]).forEach(s=>{if(s.follow)s.follow=s.follow.replace('（牧师助理）','（组长/助理牧师）')});
+    (ECO.missionaries||[]).forEach(m=>{if(m.type==='local'){m.name='示例 · 宣教士 黎氏恩';m.sending='—（非正式标签）'}});}
+  save();
+})();
+
+/* ---------- 文案统一 ---------- */
+const V3_REPL=[['区牧 / 助理牧师','组长/助理牧师'],['区牧 · 助理牧师','组长/助理牧师'],['牧师助理（兼组长）','组长/助理牧师'],['组长（兼牧师助理）','组长/助理牧师'],['（牧师助理）','（组长/助理牧师）'],
+  ['组长可由牧师助理兼任','组长与助理牧师已合并为一个角色'],['基层拓荒同工 · 非注册','宣教士 · 非正式'],['基层拓荒同工','宣教士（非正式）'],['拓荒同工 黎氏恩','宣教士 黎氏恩'],['拓荒同工','宣教士（非正式）'],
+  ['正式差派宣教士','注册宣教士'],['同工机构管理端','牧区后台 · 同工'],['机构管理员','牧区管理员'],['平台管理员','平台运营与客服'],['变现','运营']];
+function v3Fix(h){if(typeof h!=='string')return h;for(const [a,b] of V3_REPL)if(h.indexOf(a)>=0)h=h.split(a).join(b);return h}
+const _v3modal=modal;modal=function(o){if(o){o.body=v3Fix(o.body);o.title=v3Fix(o.title);o.footer=v3Fix(o.footer||'')}return _v3modal(o)};
+const _v3drawer=drawer;drawer=function(o){if(o){o.body=v3Fix(o.body);o.title=v3Fix(o.title);o.footer=v3Fix(o.footer||'')}return _v3drawer(o)};
+if(typeof msTypeTag==='function'){}
+const v3Tag=(t,c='')=>`<span class="tag ${c}">${t}</span>`;
+const v3Thumb=(k,s=44)=>`<img class="v3-thumb" src="${IMG(k)}" alt="" style="width:${s}px;height:${s}px">`;
+const ndProgHtml=p=>{const pct=ndPct(NDB,p.id);return `<div class="v3-prog"><i style="width:${pct}%"></i></div><div class="xs v3-pl">已认领 ${pct}%（${ndClaimed(NDB,p.id)}/${p.total} 份）· 已有 ${ndNodeCount(NDB,p.id)} 个海外牧区节点参与${ndPending(NDB,p.id)?` · 待确认 ${ndPending(NDB,p.id)}`:''}</div>`};
+const ndNodeName=id=>{const n=ndNode(NDB,id);return n?esc(n.name):'—'};
+const v3Kpi=(label,val,unit,sub,icon,cls='')=>`<div class="kpi ${cls}"><div class="k-top"><span>${label}</span><span class="k-ico">${ic(icon)}</span></div><div class="k-val">${val}<small>${unit}</small></div><div class="k-sub">${sub}</div></div>`;
+const v3Note=t=>`<p class="xs muted mt12">${t}</p>`;
+function v3NodeScope(){const r=DB.session.role;if(r==='deacon')return ['s-syd'];if(r==='senior')return ['s-syd'];if(r==='steward')return null;return null}
+
+/* ===================== 同工与申请 ===================== */
+const TG_UI={tab:'struct'};
+VIEWS.tg_team=function(){
+  ndr();const tabs=[['struct','结构与角色'],['roster','同工名册'],['apps','申请审核',NDB.apps.filter(a=>a.status==='pending').length]];
+  let body='';
+  if(TG_UI.tab==='struct'){
+    body=`<div class="grid cols-2-1">
+      <div class="card"><div class="card-h"><h2><span class="orn"></span>牧区结构（2026-12 精简）</h2></div><div class="card-b v3-tree">
+        ${[['church','主任牧师','牧区负责人 · 牧养与运营','gold'],['group','组长/助理牧师','原区牧、助理牧师、牧师助理、组长合并为一个角色；可按人数与恩典累积申请其他牧区的主任牧师','terra'],['globe','注册宣教士','引流板块：只负责带人、累积内部统计（不挂钱、不挂恩典）',''],['pin','宣教士 · 非正式','只是一个标签：限在指定区域引流，引导认证为注册宣教士','dash']].map(([i,a,b,c],k)=>`<div class="v3-lv l${k} ${c}"><span class="k-ico">${ic(i)}</span><div><b>${a}</b><small>${b}</small></div></div>${k<3?`<i class="v3-arr">${ic('chevdown',16)}</i>`:''}`).join('')}
+      </div></div>
+      <div class="card"><div class="card-h"><h2><span class="orn"></span>同工板块</h2></div><div class="card-b v3-tg">
+        <p class="small" style="margin-top:0">同工的意思：大家一同为教会工作。牧师、组长、执事都是同工。</p>
+        ${[['shop','牧区管理员','由主任牧师申请','购物奉献合作的牧区组织：上架本牧区线上认领物品、发布圣物认领提案、整箱发货、零售商品与运费模板'],['scan','牧区执事','由组长申请','接单、打单、整箱签收、主日分发扫码核销、教会恩典角兑换、本地退换与寄往宣教地'],['headset','平台运营与客服','平台','客服与平台运营合并：先接待用户再转单、售后、牧师认证、牧区争议仲裁']].map(([i,a,b,c])=>`<div class="v3-tgi"><span class="k-ico">${ic(i)}</span><div><b>${a}</b> ${v3Tag(b)}<small>${c}</small></div></div>`).join('')}
+      </div></div></div>
+      <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>原角色 → 新角色</h2></div><div class="table-wrap"><table class="tbl resp"><thead><tr><th>原来</th><th>现在</th><th>说明</th></tr></thead><tbody>
+        ${[['主任牧师','主任牧师','核心角色，负责牧区的牧养与运营'],['区牧 / 助理牧师、牧师助理、组长','组长/助理牧师','职能相近，合并为一个标签'],['正式差派宣教士','注册宣教士','引流板块的主要角色'],['基层拓荒同工（非注册）','宣教士 + 「非正式」标签','不再是单独角色；引导认证为注册宣教士'],['机构管理员（同工机构管理端）','牧区管理员','主任牧师可申请；并入牧区后台'],['店员、发货','牧区执事','组长可申请；接单打单与线下核销'],['客服、平台运营','平台运营与客服','合并为一个平台角色']].map(r=>`<tr><td data-l="原来">${r[0]}</td><td data-l="现在"><b>${r[1]}</b></td><td data-l="说明" class="small muted">${r[2]}</td></tr>`).join('')}</tbody></table></div></div>`;
+  }else if(TG_UI.tab==='roster'){
+    const rows=[['示例牧者 阮文恩','av-nguyen','牧区管理员','邦美蜀西原教会 · 产地节点','主任牧师兼任'],['示例 · H\'Liên 姊妹','av-zhou','牧区管理员','郎边 K\'Ho 织布姊妹小组 · 产地节点','—'],['示例 · 许姊妹','av-xu','牧区执事','悉尼恩典堂 · 认领与恩典兑换点','组长/助理牧师兼任'],['示例 · 何姊妹','av-he','牧区执事','多伦多恩典 · 认领与恩典兑换点','—'],['示例 · 郑弟兄','av-chen','牧区执事','洛杉矶恩约华人教会 · 兑换点','—'],['示例 · 黄姊妹','av-liu','牧区执事','新加坡河畔福音堂 · 兑换点','—'],['平台运营与客服（示例）','av-support','平台运营与客服','全部牧区','客服 + 运营合并']];
+    body=`<div class="card"><div class="table-wrap"><table class="tbl resp"><thead><tr><th>同工</th><th>角色</th><th>节点 / 范围</th><th>兼任</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr><td data-l="同工"><div class="flex"><img class="av sm" src="${IMG(r[1])}" alt=""><b>${esc(r[0])}</b></div></td><td data-l="角色">${v3Tag(r[2],r[2]==='牧区执事'?'sage':r[2]==='平台运营与客服'?'terra':'')}</td><td data-l="节点">${esc(r[3])}</td><td data-l="兼任" class="small muted">${esc(r[4])}</td></tr>`).join('')}</tbody></table></div></div>`;
+  }else{
+    body=`<div class="banner">${ic('info')} <span>牧区管理员、新牧区主任牧师由平台审核；牧区执事由本牧区主任牧师审核，平台备案。门槛为演示，待定。</span></div>
+    <div class="card"><div class="table-wrap"><table class="tbl resp"><thead><tr><th>申请人</th><th>申请成为</th><th>牧区</th><th>说明</th><th>状态</th><th></th></tr></thead><tbody>
+      ${NDB.apps.map(a=>{const canOk=a.status==='pending'&&(DB.session.role==='admin'||(DB.session.role==='senior'&&a.kind==='执事'&&a.parish===DB.parishId));
+        const m=a.metrics?`<div class="xs muted">带领 ${a.metrics.members} 人（门槛 30）· 累积恩典 ${fmt(a.metrics.grace)}（门槛 1,000）· 服事 ${a.metrics.years} 年</div>`:'';
+        return `<tr><td data-l="申请人"><b>${esc(a.who)}</b><div class="xs muted">现为 ${esc(a.from)} · ${esc(a.date)}</div></td><td data-l="申请成为">${v3Tag(a.kind==='管理员'?'牧区管理员':a.kind==='执事'?'牧区执事':'新牧区主任牧师',a.kind==='主任牧师'?'terra':a.kind==='执事'?'sage':'')}</td>
+          <td data-l="牧区">${pShort(a.parish)}</td><td data-l="说明" class="small">${esc(a.note)}${m}</td><td data-l="状态">${a.status==='pending'?v3Tag('待审核','terra'):a.status==='approved'?v3Tag('已通过','sage'):v3Tag('未通过','umber')}</td>
+          <td class="r">${canOk?`<button class="btn xs primary" data-app-ok="${a.id}">通过</button> <button class="btn xs ghost" data-app-no="${a.id}">婉拒</button>`:''}</td></tr>`}).join('')}</tbody></table></div></div>`;
+  }
+  return `<div class="tabs">${tabs.map(([k,l,n])=>`<button class="${TG_UI.tab===k?'on':''}" data-tg-tab="${k}">${l}${n?`<span class="cnt">${n}</span>`:''}</button>`).join('')}</div>${body}`;
+};
+
+/* ===================== 圣物认领提案 ===================== */
+VIEWS.nd_props=function(rt){
+  ndr();const ed=canEdit('nd_props');const r=DB.session.role;
+  const list=NDB.proposals.filter(p=>r!=='steward'||p.origin===ROLES.steward.node);
+  if(rt&&rt.id){const p=ndProp(NDB,rt.id);if(p)return propDetail(p)}
+  return `<div class="banner">${ic('tagi')} <span><b>从「散户下单 → 国际小包」改为整批认领。</b>产地牧区节点发布整批「圣物认领提案」，海外牧区认领、信徒在本堂拼单；满额后打成几大箱，国际快递上门揽收，直发各堂负责人。</span></div>
+  <div class="flex between wrap mb12"><div class="small muted">${list.length} 个提案 · 产地节点均为「演示，尚未签约」</div>${ed?`<button class="btn primary" data-prop-new>${ic('plus',15)} 发布认领提案</button>`:''}</div>
+  <div class="v3-props">${list.map(p=>{const o=ndNode(NDB,p.origin);return `<div class="card v3-prop" data-go="nd_props/${p.id}">
+    <div class="v3-pimg"><img src="${IMG(p.img)}" alt=""><span class="v3-ps">${esc(ND_STATUS[p.status]||p.status)}</span></div>
+    <div class="card-b"><div class="xs v3-eye">${esc(p.eyebrow)} · ${esc(o.name)}</div><h3 class="serif">${esc(p.title)}</h3>
+      <div class="small muted">${p.total} ${esc(p.unitFull)} · ${esc(p.weight)} · 目标 ${fmt(p.target)} 圣爱果（演示）</div>
+      <div class="small mt8"><b>本季需求：</b>${esc(p.purpose)}</div>${ndProgHtml(p)}
+      <div class="mt8">${v3Tag('演示，尚未签约','terra')} ${v3Tag('截止 '+esc(p.deadline))}</div></div></div>`}).join('')}</div>
+  ${v3Note('恩典：文档写 30% 恩典金即时上链；界面显示「演示比例，待定」 · 演示，未上链')}`;
+};
+function propDetail(p){
+  const o=ndNode(NDB,p.origin);const cls=NDB.claims.filter(c=>c.prop===p.id);const ed=canEdit('nd_props')||canEdit('nd_claims')&&DB.session.role==='steward';
+  const isOrigin=DB.session.role==='steward'||DB.session.role==='admin';
+  const max=Math.max(...p.use.map(u=>u[1]));
+  return `<div class="flex between wrap mb12"><button class="btn sm ghost" data-go="nd_props">${ic('back',14)} 全部提案</button>
+    <div class="btn-row">${isOrigin&&p.status==='claiming'?`<button class="btn sm" data-prop-full="${p.id}">${ic('box',14)} 标记满额 · 开始整箱集货</button>`:''}<button class="btn sm ghost" data-prop-print="${p.id}">${ic('print',14)} 打印提案单</button></div></div>
+  <div class="grid cols-2-1">
+    <div>
+      <div class="card v3-hero"><img src="${IMG(p.img)}" alt=""><div class="v3-hero-b"><div class="xs">${esc(p.eyebrow)} · 产地牧区节点</div><h2 class="serif">${esc(p.title)}</h2><div class="small">${esc(p.coop)} · ${esc(p.coopEn)}</div></div></div>
+      <div class="card mt16"><div class="card-b"><p style="margin-top:0;line-height:1.7">${esc(p.story)}</p>
+        <div class="mt8">${v3Tag(esc(p.cert))} ${v3Tag(esc(p.audit))} ${v3Tag('演示，尚未签约','terra')} ${v3Tag('成员 '+p.members+' 人')}</div>
+        <div class="mt12"><b>本季需求：</b>${esc(p.purpose)}</div>${ndProgHtml(p)}<div class="xs muted mt8">${esc(p.boxPlan)}</div></div></div>
+      <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>节点认领</h2></div><div class="table-wrap"><table class="tbl resp"><thead><tr><th>消费牧区节点</th><th>认领</th><th>本堂已拼</th><th>申请人</th><th>整箱快递</th><th>状态</th><th></th></tr></thead><tbody>
+        ${cls.map(c=>`<tr><td data-l="节点"><b>${ndNodeName(c.node)}</b><div class="xs muted">${esc((ndNode(NDB,c.node)||{}).city||'')}</div></td><td data-l="认领">${c.qty} ${esc(p.unit)}</td><td data-l="已拼">${ndJoined(NDB,p.id,c.node)}</td><td data-l="申请人" class="small">${esc(c.by)}<div class="xs muted">${esc(c.date)}</div></td>
+          <td data-l="快递">${esc(cmCarrierName(c.courier))}</td><td data-l="状态">${v3Tag(ND_CLAIM_ST[c.status]||c.status,c.status==='pending'?'terra':c.status==='received'?'sage':'')}</td>
+          <td class="r">${c.status==='pending'&&isOrigin?`<button class="btn xs primary" data-cl-ok="${c.id}">确认</button> <button class="btn xs ghost" data-cl-no="${c.id}">婉拒</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>
+    </div>
+    <div>
+      <div class="card"><div class="card-h"><h2><span class="orn"></span>用途（演示）</h2></div><div class="card-b">${p.use.map(([n,v])=>`<div class="v3-use"><span>${esc(n)}</span><i><em style="width:${Math.round(v/max*100)}%"></em></i><b>${fmt(v)}</b></div>`).join('')}<p class="xs muted">单位：圣爱果（演示）。满额后在透明报告公开用途。</p></div></div>
+      <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>流程</h2></div><div class="card-b"><ol class="v3-flow">${['产地发布提案','海外牧区认领 · 信徒拼单','满额 · 整箱集货（B2B）','国际快递上门揽收','本堂负责人整箱签收','主日交谊厅扫码分发'].map((s,i)=>{const done=i<2||(i<4&&p.status!=='claiming')||(i>=4&&p.status==='shipped');return `<li class="${done?'ok':''}"><i>${done?ic('check',12,2.6):i+1}</i>${s}</li>`}).join('')}</ol></div></div>
+      <div class="card mt16"><div class="card-b small"><b>恩典</b>：信徒拼单支付后获得恩典，文档比例 30%，界面显示「演示比例，待定」。恩典只可在教会恩典角兑换实物灵修用品，不能提现、不能转让换钱。<div class="xs muted mt8">演示，未上链</div></div></div>
+    </div></div>`;
+}
+function propNewModal(){
+  const imgs=[['node-coffee-batch','咖啡'],['node-weave','织布'],['node-honey','蜂蜜']];
+  modal({title:'发布圣物认领提案',size:'',body:`<div class="form-grid">
+    <div class="field full"><label>提案名称 <span class="req">*</span></label><input class="input" name="title" value="2027 雨季西原埃德族教会罗布斯塔咖啡"></div>
+    <div class="field"><label>单位</label><input class="input" name="unit" value="包"></div><div class="field"><label>规格</label><input class="input" name="unitFull" value="包（250g 烘焙豆）"></div>
+    <div class="field"><label>整批数量</label><input class="input" name="total" type="number" value="600"></div><div class="field"><label>每份（圣爱果，演示）</label><input class="input" name="perUnit" type="number" value="9"></div>
+    <div class="field"><label>总重量</label><input class="input" name="weight" value="150 kg"></div><div class="field"><label>截止日期</label><input class="input" name="deadline" type="date" value="2027-03-31"></div>
+    <div class="field full"><label>本季需求（用途）</label><input class="input" name="purpose" value="雨季育苗 · 主日学教室修缮"></div>
+    <div class="field full"><label>示意图（AI 生成）</label><div class="v3-imgpick">${imgs.map(([k,l],i)=>`<label><input type="radio" name="img" value="${k}" ${i?'':'checked'}><img src="${IMG(k)}" alt=""><span>${l}</span></label>`).join('')}</div></div></div>
+    <p class="xs muted">发布后进入「认领中」；产地节点为「演示，尚未签约」。</p>`,
+    footer:`<button class="btn ghost" data-close-overlay>取消</button><button class="btn primary" data-prop-save>发布</button>`});
+}
+
+/* ===================== 节点认领与拼单 ===================== */
+const CL_UI={tab:'claims'};
+VIEWS.nd_claims=function(){
+  ndr();const sc=v3NodeScope();const r=DB.session.role;
+  const claims=NDB.claims.filter(c=>!sc||sc.includes(c.node)).filter(c=>r!=='steward'||ndProp(NDB,c.prop).origin===ROLES.steward.node);
+  const joins=NDB.joins.filter(j=>!sc||sc.includes(j.node));
+  const open=NDB.proposals.filter(p=>p.status==='claiming');
+  const nid=sc?sc[0]:null;
+  const body=CL_UI.tab==='claims'?`<div class="card"><div class="table-wrap"><table class="tbl resp"><thead><tr><th>提案</th><th>节点</th><th>认领</th><th>本堂已拼</th><th>申请人</th><th>状态</th><th></th></tr></thead><tbody>
+      ${claims.map(c=>{const p=ndProp(NDB,c.prop);return `<tr><td data-l="提案"><div class="flex">${v3Thumb(p.img,36)}<b class="small">${esc(p.title)}</b></div></td><td data-l="节点">${ndNodeName(c.node)}</td><td data-l="认领">${c.qty} ${esc(p.unit)}</td><td data-l="已拼">${ndJoined(NDB,p.id,c.node)}</td><td data-l="申请人" class="small">${esc(c.by)}</td>
+        <td data-l="状态">${v3Tag(ND_CLAIM_ST[c.status]||c.status,c.status==='pending'?'terra':c.status==='received'?'sage':'')}</td><td class="r">${c.status==='pending'&&r==='steward'?`<button class="btn xs primary" data-cl-ok="${c.id}">确认</button>`:''}<button class="btn xs ghost" data-go="nd_props/${p.id}">${ic('chev',13)}</button></td></tr>`}).join('')||`<tr><td colspan="7"><div class="empty">暂无</div></td></tr>`}</tbody></table></div></div>
+    ${nid&&canEdit('nd_claims')?`<div class="card mt16"><div class="card-h"><h2><span class="orn"></span>申请本区认领（${ndNodeName(nid)}）</h2></div><div class="card-b">${open.map(p=>{const ex=ndClaimOf(NDB,p.id,nid);const left=p.total-ndClaimed(NDB,p.id)-ndPending(NDB,p.id);
+      return `<div class="li"><img class="v3-thumb" src="${IMG(p.img)}" alt="" style="width:40px;height:40px"><div class="li-b"><div class="li-t">${esc(p.title)}</div><div class="li-s">全批 ${ndPct(NDB,p.id)}% · 还可认领 ${left} ${esc(p.unit)}${ex?` · 本堂已认领 ${ex.qty}（${ND_CLAIM_ST[ex.status]}）`:''}</div></div><button class="btn sm primary" data-cl-new="${p.id}" ${left<1?'disabled':''}>申请认领</button></div>`}).join('')}</div></div>`:''}`
+  :`<div class="card"><div class="table-wrap"><table class="tbl resp"><thead><tr><th>信徒</th><th>提案</th><th>节点</th><th>数量</th><th>领取码</th><th>状态</th></tr></thead><tbody>
+      ${joins.map(j=>{const p=ndProp(NDB,j.prop);return `<tr><td data-l="信徒"><b>${esc(j.name)}</b><div class="xs muted">${esc(j.date)}</div></td><td data-l="提案" class="small">${esc(p.title)}</td><td data-l="节点">${ndNodeName(j.node)}</td><td data-l="数量">${j.qty} ${esc(p.unit)}</td><td data-l="领取码"><code class="small">${esc(j.code)}</code></td><td data-l="状态">${j.status==='picked'?v3Tag('已领取','sage'):v3Tag('已支付 · 待领取')}</td></tr>`}).join('')}</tbody></table></div></div>
+    ${v3Note('信徒在 App 里「参与本堂会拼单」，账号钱包演示支付，无需填写国际地址；恩典：演示比例，待定 · 演示，未上链')}`;
+  return `<div class="tabs"><button class="${CL_UI.tab==='claims'?'on':''}" data-cl-tab="claims">节点认领<span class="cnt">${claims.length}</span></button><button class="${CL_UI.tab==='joins'?'on':''}" data-cl-tab="joins">信徒拼单<span class="cnt">${joins.length}</span></button></div>${body}`;
+};
+function clNewModal(pid){
+  const p=ndProp(NDB,pid);const nid=v3NodeScope()[0];const n=ndNode(NDB,nid);const left=p.total-ndClaimed(NDB,p.id)-ndPending(NDB,p.id);
+  modal({title:'申请本区认领',size:'narrow',body:`<p style="margin-top:0"><b>${esc(p.title)}</b><br><span class="small muted">还可认领 ${left} ${esc(p.unit)}</span></p>
+    <div class="field"><label>认领数量（${esc(p.unitFull)}）</label><input class="input" type="number" name="qty" value="${Math.min(60,left)}" min="10" max="${left}"></div>
+    <div class="field mt8"><label>收货负责人（整箱寄到这里）</label><input class="input" value="${esc(n.lead)} · ${esc(n.addr)}" disabled></div>
+    <div class="field mt8"><label>整箱揽收快递</label><select class="input" name="courier">${['dhl','ups','fedex'].map(c=>`<option value="${c}">${esc(cmCarrierName(c))}</option>`).join('')}</select></div>
+    <p class="xs muted">提交后等待产地牧区确认。演示，不产生真实交易。</p>`,
+    footer:`<button class="btn ghost" data-close-overlay>取消</button><button class="btn primary" data-cl-save="${pid}">提交认领</button>`});
+}
+
+/* ===================== 整箱发运 ===================== */
+VIEWS.nd_boxes=function(){
+  ndr();const sc=v3NodeScope();const r=DB.session.role;
+  const bx=NDB.boxes.filter(b=>!sc||sc.includes(b.node));
+  const ST={planned:['待打包','terra'],packed:['已打包 · 待揽收',''],transit:['运输中',''],received:['已签收','sage']};
+  return `<div class="banner">${ic('truck')} <span><b>B2B 整箱集货：</b>满额后产地只打几个大箱，平台第三方快递接口（演示）预约上门揽收，直发各堂负责人；零末端快递费。</span></div>
+  <div class="grid g4">${v3Kpi('整箱总数',bx.reduce((a,b)=>a+b.n,0),'箱','全部批次','box')}${v3Kpi('运输中',bx.filter(b=>b.status==='transit'||b.status==='packed').length,'票','清关 / 运输','truck')}${v3Kpi('已签收',bx.filter(b=>b.status==='received').length,'票','可开始主日分发','check','money')}${v3Kpi('总重量',bx.reduce((a,b)=>a+b.kg,0),'kg','整箱分摊运费','scan')}</div>
+  <div class="card mt16"><div class="table-wrap"><table class="tbl resp"><thead><tr><th>批次</th><th>发往</th><th>箱数 / 重量</th><th>快递 · 运单</th><th>状态</th><th></th></tr></thead><tbody>
+    ${bx.map(b=>{const p=ndProp(NDB,b.prop);const n=ndNode(NDB,b.node);const st=ST[b.status]||[b.status,''];return `<tr><td data-l="批次"><div class="flex">${v3Thumb(p.img,36)}<b class="small">${esc(p.title)}</b></div></td><td data-l="发往">${esc(n.name)}<div class="xs muted">${esc(n.lead)}</div></td><td data-l="箱数">${b.n} 箱 · ${b.kg} kg</td>
+      <td data-l="运单">${esc(cmCarrierName(b.courier))}<div class="xs muted">${esc(b.tracking||'待生成')}</div></td><td data-l="状态">${v3Tag(st[0],st[1])}</td>
+      <td class="r"><button class="btn xs ghost" data-bx-label="${b.id}">${ic('print',13)} 整箱面单</button>${(r==='steward'||r==='admin')&&b.status==='planned'?` <button class="btn xs primary" data-bx-pick="${b.id}">预约揽收</button>`:''}${r==='deacon'&&b.status==='transit'?` <button class="btn xs primary" data-bx-recv="${b.id}">确认签收</button>`:''}</td></tr>`}).join('')||`<tr><td colspan="6"><div class="empty">暂无整箱</div></td></tr>`}</tbody></table></div></div>
+  ${v3Note('整箱揽收与零售共用「运费模板与快递接口」；快递接口为演示，尚未对接。')}`;
+};
+function bxLabel(b){
+  const p=ndProp(NDB,b.prop);const n=ndNode(NDB,b.node);const o=ndNode(NDB,p.origin);
+  modal({title:'整箱面单（演示）',size:'narrow',body:`<div class="v3-label">${Array.from({length:Math.min(b.n,3)}).map((_,i)=>`<div class="v3-lbl"><div class="v3-lbl-h"><b>${esc(cmCarrierName(b.courier))}</b><span>B2B 整箱 · ${i+1}/${b.n}</span></div>
+    <div class="v3-lbl-r"><small>寄件</small><span>${esc(o.full.replace('示例 · ',''))}<br>${esc(o.addr)}</span></div><div class="v3-lbl-r"><small>收件</small><span><b>${esc(n.lead)}</b>（${esc(n.leadRole)}）<br>${esc(n.addr)}</span></div>
+    <div class="v3-lbl-r"><small>内件</small><span>${esc(p.title)} · 约 ${Math.round(b.kg/b.n)} kg · 圣物认领</span></div><div class="v3-bar">${'▌▍▎▏▌▍▌▎▍▏▌▍▎▌▍▏▌▎'.split('').join('')}</div><code>${esc(b.tracking||'待生成运单号')}-${i+1}</code></div>`).join('')}</div><p class="xs muted">演示面单，不能用于真实寄件。</p>`,
+    footer:`<button class="btn ghost" data-close-overlay>关闭</button><button class="btn primary" onclick="toast('已发送到打印机（演示）')">${ic('print',14)} 打印</button>`});
+}
+
+/* ===================== 主日分发核销 ===================== */
+VIEWS.nd_dist=function(){
+  ndr();const nid=(v3NodeScope()||['s-syd'])[0];const n=ndNode(NDB,nid);
+  const recv=NDB.boxes.filter(b=>b.node===nid&&b.status==='received').map(b=>b.prop);
+  const rows=NDB.joins.filter(j=>j.node===nid&&recv.includes(j.prop));const done=rows.filter(j=>j.status==='picked');const ed=canEdit('nd_dist');
+  return `<div class="banner">${ic('scan')} <span><b>功能 A · 整箱签收与主日分发站：</b>${esc(n.name)} · ${esc(n.hours)}。礼拜后在交谊厅按领取码核销分发，零末端快递费。</span></div>
+  <div class="grid g4">${v3Kpi('应领人数',rows.length,'人',esc(n.name),'people')}${v3Kpi('已领',done.length,'人',`${done.reduce((a,j)=>a+j.qty,0)} 件`,'check','money')}${v3Kpi('待领',rows.length-done.length,'人',`${rows.filter(j=>j.status!=='picked').reduce((a,j)=>a+j.qty,0)} 件`,'clock','terra')}${v3Kpi('核销方式','扫码','','App「节点核销台」同步','scan')}</div>
+  <div class="grid cols-2-1 mt16"><div class="card"><div class="card-h"><h2><span class="orn"></span>分发清单</h2></div><div class="table-wrap"><table class="tbl resp"><thead><tr><th></th><th>信徒</th><th>物品</th><th>领取码</th><th>核销时间</th></tr></thead><tbody>
+    ${rows.map(j=>{const p=ndProp(NDB,j.prop);return `<tr class="${j.status==='picked'?'v3-done':''}"><td data-l="核销"><input type="checkbox" class="v3-ck" data-dist-ck="${j.id}" ${j.status==='picked'?'checked':''} ${ed?'':'disabled'}></td><td data-l="信徒"><b>${esc(j.name)}</b></td><td data-l="物品" class="small">${esc(p.title)} × ${j.qty}</td><td data-l="领取码"><code class="small">${esc(j.code)}</code></td><td data-l="时间" class="small muted">${esc(j.pickedAt||'—')}</td></tr>`}).join('')||`<tr><td colspan="5"><div class="empty">还没有已签收的整箱</div></td></tr>`}</tbody></table></div></div>
+    <div class="card"><div class="card-h"><h2><span class="orn"></span>扫码 / 输入领取码</h2></div><div class="card-b"><img class="v3-scanimg" src="${IMG('node-sunday')}" alt="">
+      <div class="flex mt12"><input class="input grow" data-dist-code placeholder="例如 NODE-SYD-0307"><button class="btn primary" data-dist-go ${ed?'':'disabled'}>核销</button></div><p class="xs muted">扫码为模拟；信徒在 App「我的认领与领取码」出示。</p></div></div></div>`;
+};
+
+/* ===================== 教会恩典角 ===================== */
+VIEWS.nd_corner=function(){
+  ndr();const nid=(v3NodeScope()||['s-syd'])[0];const n=ndNode(NDB,nid);const c=NDB.corner[nid]||{items:[],log:[]};const ed=canEdit('nd_corner');
+  return `<div class="banner terra">${ic('lock')} <span><b>功能 C · 教会恩典角：恩典只能兑换实物灵修用品，不能提现，也不能转让换钱。</b>兑换比例为演示，待定；由牧区执事扫码核销。</span></div>
+  <div class="grid cols-2-1"><div class="card"><div class="card-h"><h2><span class="orn"></span>${esc(n.name)} · 现货库存</h2>${ed?`<button class="btn sm" data-cn-add>${ic('plus',14)} 新增物品</button>`:''}</div><div class="table-wrap"><table class="tbl resp"><thead><tr><th>物品</th><th>兑换所需恩典</th><th>现货</th><th></th></tr></thead><tbody>
+    ${c.items.map(it=>`<tr><td data-l="物品"><div class="flex">${v3Thumb(it.img,36)}<b>${esc(it.name)}</b></div></td><td data-l="恩典">${it.grace}（演示）</td><td data-l="现货">${it.stock?it.stock:v3Tag('缺货','terra')}</td><td class="r">${ed?`<button class="btn xs ghost" data-cn-stk="${it.id}" data-d="-1">－</button> <button class="btn xs ghost" data-cn-stk="${it.id}" data-d="5">＋5</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>
+    <div class="card"><div class="card-h"><h2><span class="orn"></span>兑换记录</h2></div><div class="card-b">${c.log.map(l=>`<div class="li"><div class="li-b"><div class="li-t">${esc(l.who)} · ${esc(l.item)} × ${l.qty}</div><div class="li-s">${esc(l.time)} · ${l.grace} 恩典 · 核销 ${esc(l.by)}</div></div></div>`).join('')||'<div class="empty">暂无</div>'}</div></div></div>
+  ${v3Note('演示，未上链')}`;
+};
+
+/* ===================== 退换 · 寄往宣教地 ===================== */
+VIEWS.nd_returns=function(){
+  ndr();const sc=v3NodeScope();const rs=NDB.returns.filter(r=>!sc||sc.includes(r.node));const ed=canEdit('nd_returns');
+  return `<div class="banner">${ic('undo')} <span><b>功能 B · 本地退换 / 上门取货点：</b>退换先在本堂处理（可用恩典角现货替换）；寄往宣教地的物资由本堂统一联络国际物流上门取件。</span></div>
+  <div class="flex between mb12"><span class="small muted">${rs.length} 条</span>${ed?`<button class="btn primary" data-rt-new>${ic('plus',15)} 登记寄往宣教地</button>`:''}</div>
+  <div class="card"><div class="table-wrap"><table class="tbl resp"><thead><tr><th>类型</th><th>内容</th><th>节点</th><th>快递</th><th>状态</th><th></th></tr></thead><tbody>
+    ${rs.map(r=>`<tr><td data-l="类型">${v3Tag(r.kind,r.kind==='寄往宣教地'?'':'sage')}</td><td data-l="内容"><b class="small">${esc(r.title)}</b><div class="xs muted">${esc(r.note)}</div></td><td data-l="节点">${ndNodeName(r.node)}</td><td data-l="快递">${r.courier?esc(cmCarrierName(r.courier))+' 上门取件':'本地处理'}</td><td data-l="状态">${esc(r.status)}</td>
+      <td class="r">${ed&&r.status.startsWith('待')?`<button class="btn xs primary" data-rt-done="${r.id}">${r.kind==='寄往宣教地'?'已揽收':'已处理'}</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>`;
+};
+
+/* ===================== 零售：店铺选择 ===================== */
+const CM_UI={shop:'kho',otab:'review',orderQ:''};
+function shopPick(){const shops=CDB.shops.filter(s=>s.id!=='sample');return `<label class="select-pill">${ic('shop',15)}<select data-cm-shop>${shops.map(s=>`<option value="${s.id}" ${CM_UI.shop===s.id?'selected':''}>${esc(s.local)}</option>`).join('')}</select></label>`}
+const retailBanner=()=>`<div class="banner">${ic('info')} <span>零售保留给同工机构的少量现货补货（与 App 结账共用数据）。主力改为「圣物认领提案」整批认领。同工机构：演示，尚未签约。</span></div>`;
+
+/* 商品与可售地区 */
+VIEWS.cm_goods=function(){
+  cmr();const ed=canEdit('cm_goods');const ps=CDB.products.filter(p=>p.shopId===CM_UI.shop);
+  return `${retailBanner()}<div class="flex between wrap mb12">${shopPick()}<span class="small muted">${ps.length} 个商品 · 勾选可售地区后，App 结账只显示该地区可售商品</span></div>
+  <div class="card"><div class="table-wrap"><table class="tbl resp"><thead><tr><th>商品</th><th>价格</th><th>库存</th><th>可售地区</th><th>状态</th><th></th></tr></thead><tbody>
+    ${ps.map(p=>{const us=p.skus.map(s=>s.usd);const st=p.skus.reduce((a,s)=>a+(s.stock||0),0);return `<tr><td data-l="商品"><div class="flex">${v3Thumb(p.img,40)}<div><b class="small">${esc(p.name)}</b><div class="xs muted">${esc(p.cat)} · ${p.skus.length} 个规格</div></div></div></td>
+      <td data-l="价格">${cmUsd(Math.min(...us))}${us.length>1&&Math.max(...us)!==Math.min(...us)?' – '+cmUsd(Math.max(...us)):''}</td><td data-l="库存">${st<10?v3Tag(st,'terra'):st}</td>
+      <td data-l="可售地区"><div class="v3-chips">${COMMERCE_SEED.regions.map(r=>`<span class="${(p.regions||[]).includes(r.id)?'on':''}">${esc(r.short)}</span>`).join('')}</div></td>
+      <td data-l="状态">${p.status==='在售'?v3Tag('在售','sage'):v3Tag(p.status,'umber')}</td><td class="r">${ed?`<button class="btn xs" data-gd-edit="${p.id}">${ic('edit',13)} 编辑</button>`:''}</td></tr>`}).join('')}</tbody></table></div></div>`;
+};
+function gdEdit(pid){
+  const p=cmProduct(CDB,pid);
+  modal({title:'编辑商品 · '+esc(p.name),body:`<div class="field"><label>状态</label><select class="input" name="status">${['在售','下架'].map(s=>`<option ${p.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="field mt12"><label>可售地区（用户按所在地区看到可售商品）</label><div class="v3-regs">${COMMERCE_SEED.regions.map(r=>`<label class="check"><input type="checkbox" name="rg" value="${r.id}" ${(p.regions||[]).includes(r.id)?'checked':''}> ${esc(r.name)}</label>`).join('')}</div></div>
+    <div class="field mt12"><label>规格 · 价格（美元）· 库存</label>${p.skus.map(s=>`<div class="flex mt8"><span class="small" style="min-width:7em">${esc(s.name)}</span><input class="input" style="width:110px" type="number" step="0.01" name="usd_${s.id}" value="${s.usd}"><input class="input" style="width:90px" type="number" name="stk_${s.id}" value="${s.stock}"></div>`).join('')}</div>`,
+    footer:`<button class="btn ghost" data-close-overlay>取消</button><button class="btn primary" data-gd-save="${pid}">保存</button>`});
+}
+
+/* 运费模板与快递接口 */
+VIEWS.cm_ship=function(){
+  cmr();const ed=canEdit('cm_ship');
+  const rows=COMMERCE_SEED.regions.map(r=>{const t=CDB.templates.find(x=>x.shopId===CM_UI.shop&&x.regionId===r.id);return {r,t}});
+  return `${retailBanner()}<div class="flex between wrap mb12">${shopPick()}<span class="small muted">每个地区可启用不同快递；用户结账时按所在地区选择快递</span></div>
+  <div class="card"><div class="card-h"><h2><span class="orn"></span>运费模板（按地区）</h2></div><div class="table-wrap"><table class="tbl resp"><thead><tr><th>地区</th><th>已启用快递 · 规则 · 时效</th><th></th></tr></thead><tbody>
+    ${rows.map(({r,t})=>`<tr><td data-l="地区"><b>${esc(r.name)}</b></td><td data-l="快递">${t?t.options.filter(o=>o.enabled).map(o=>`<span class="v3-op"><b>${esc(cmCarrierName(o.carrierId))}</b> ${o.feeType==='weight'?`首重 ${cmUsd(o.firstKgUsd)} · 续重 ${cmUsd(o.addKgUsd)}/kg`:`一口价 ${cmUsd(o.flatUsd)}`}${o.freeThresholdUsd!=null?` · 满 ${cmUsd(o.freeThresholdUsd)} 包邮`:''} · ${esc(o.eta)}</span>`).join('')||'<span class="muted small">未启用</span>':'<span class="muted small">不配送此地区</span>'}</td>
+      <td class="r">${ed&&t?`<button class="btn xs" data-sp-edit="${r.id}">${ic('edit',13)} 编辑</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>平台第三方快递接口（演示，尚未对接）</h2></div><div class="card-b v3-ints">${CDB.integrations.map(x=>{const c=cmCarrier(x.carrierId);return `<div class="v3-int"><b>${esc(c?c.name:x.carrierId)}</b><small>${esc(c?c.group:'')}</small><div class="xs">${x.features.map(f=>`<span class="tag outline">${esc(f)}</span>`).join(' ')}</div><div class="xs muted">近 30 天调用 ${x.calls30d}（演示）</div></div>`}).join('')}</div>
+    <div class="card-b" style="padding-top:0"><p class="xs muted" style="margin:0">圣物认领的整箱揽收（B2B）也走这些接口：DHL / UPS / FedEx 上门揽收，直发海外牧区负责人。</p></div></div>`;
+};
+function spEdit(rid){
+  const t=CDB.templates.find(x=>x.shopId===CM_UI.shop&&x.regionId===rid);
+  modal({title:'运费模板 · '+esc(cmRegionName(rid)),body:t.options.map((o,i)=>`<div class="v3-opedit"><label class="check"><input type="checkbox" name="en_${i}" ${o.enabled?'checked':''}> <b>${esc(cmCarrierName(o.carrierId))}</b></label>
+    <div class="flex wrap mt8"><select class="input" name="ft_${i}" style="width:110px"><option value="flat" ${o.feeType==='flat'?'selected':''}>一口价</option><option value="weight" ${o.feeType==='weight'?'selected':''}>按重量</option></select>
+    <input class="input" style="width:90px" type="number" step="0.1" name="a_${i}" value="${o.feeType==='weight'?o.firstKgUsd:o.flatUsd}" title="一口价 / 首重"><input class="input" style="width:90px" type="number" step="0.1" name="b_${i}" value="${o.addKgUsd||0}" title="续重"><input class="input" style="width:110px" name="eta_${i}" value="${esc(o.eta)}"></div></div>`).join(''),
+    footer:`<button class="btn ghost" data-close-overlay>取消</button><button class="btn primary" data-sp-save="${rid}">保存</button>`});
+}
+
+/* 零售订单：平台先接待，再转给同工 */
+VIEWS.cm_orders=function(){
+  cmr();const r=DB.session.role;
+  const os=CDB.orders.filter(o=>r==='admin'||r==='senior'||o.shopId===CM_UI.shop);
+  const cnt=k=>os.filter(o=>o.status===k).length;
+  const list=os.filter(o=>o.status===CM_UI.otab);
+  return `${retailBanner()}<div class="flex between wrap mb12">${r==='admin'||r==='senior'?'<span class="small muted">平台视角：全部同工的订单</span>':shopPick()}<span class="small muted">流程：用户下单 → 平台运营与客服先接待审核 → 转给同工（牧区执事接单打单）→ 发货 → 签收</span></div>
+  <div class="tabs">${CM_ORDER_FLOW.map(s=>`<button class="${CM_UI.otab===s.id?'on':''}" data-od-tab="${s.id}">${s.label}<span class="cnt">${cnt(s.id)}</span></button>`).join('')}</div>
+  <div class="card"><div class="table-wrap"><table class="tbl resp"><thead><tr><th>订单</th><th>买家 · 地区</th><th>商品</th><th>快递</th><th>金额</th><th></th></tr></thead><tbody>
+    ${list.map(o=>`<tr class="click" data-od="${o.id}"><td data-l="订单"><b class="small">${esc(o.id)}</b><div class="xs muted">${esc(o.createdAt)}</div></td><td data-l="买家">${esc(o.buyer.name)}<div class="xs muted">${esc(cmRegionShort(o.regionId))} · ${esc(o.buyer.city||'')}</div></td>
+      <td data-l="商品" class="small">${o.items.map(i=>esc(i.name)+' × '+i.qty).join('<br>')}</td><td data-l="快递">${esc(cmCarrierName(o.courierId))}${o.trackingNo?`<div class="xs muted">${esc(o.trackingNo)}</div>`:''}</td><td data-l="金额">${cmUsd(o.totalUsd)}</td><td class="r"><button class="btn xs">${ic('chev',13)}</button></td></tr>`).join('')||`<tr><td colspan="6"><div class="empty">这个状态暂无订单</div></td></tr>`}</tbody></table></div></div>`;
+};
+function odDrawer(id){
+  const o=cmOrder(CDB,id);const r=DB.session.role;const st=CM_STATUS[o.status];
+  const acts=[];
+  if(o.status==='review'&&r==='admin')acts.push(['accept','审核通过 · 转给同工','primary']);
+  if(o.status==='accept'&&(r==='deacon'||r==='steward'))acts.push(['toship','接单','primary']);
+  if(o.status==='toship'&&(r==='deacon'||r==='steward')){acts.push(['label','打印电子面单','']);acts.push(['shipped','确认发货','primary'])}
+  if(o.status==='shipped'&&(r==='admin'||r==='deacon'))acts.push(['delivered','标记已签收','']);
+  drawer({title:'订单 '+esc(o.id),body:`<div class="v3-od"><div class="flex between"><span>${v3Tag(st.label,o.status==='review'?'terra':o.status==='delivered'?'sage':'')}</span><b>${cmUsd(o.totalUsd)}</b></div>
+    <div class="li"><div class="li-b"><div class="li-t">${esc(o.buyer.name)}</div><div class="li-s">${esc(o.buyer.phone||'')} · ${esc(cmCountryName(o.buyer.countryId))} ${esc(o.buyer.city||'')}<br>${esc(o.buyer.address||'')}</div></div></div>
+    ${o.items.map(i=>`<div class="li">${v3Thumb(i.img,40)}<div class="li-b"><div class="li-t">${esc(i.name)}</div><div class="li-s">${esc(i.skuName)} × ${i.qty} · ${cmUsd(i.usd)}</div></div></div>`).join('')}
+    <div class="small mt8">快递：<b>${esc(cmCarrierName(o.courierId))}</b> · 运费 ${cmUsd(o.shippingUsd)}${o.trackingNo?` · 运单 ${esc(o.trackingNo)}`:''}</div>
+    <div class="small">恩典：${esc(o.grace||'比例待定')}</div>
+    <h4 class="mt16">进度</h4><ol class="v3-flow">${o.timeline.map(t=>`<li class="ok"><i>${ic('check',12,2.6)}</i><span><b>${esc(CM_STEP_LABEL[t.step]||t.step)}</b> · ${esc(t.time)}<br><span class="xs muted">${esc(t.note)}</span></span></li>`).join('')}</ol></div>`,
+    footer:acts.map(([k,l,c])=>`<button class="btn ${c}" data-od-act="${k}" data-id="${o.id}">${l}</button>`).join('')||'<span class="xs muted">当前身份在这一步无需操作</span>'});
+}
+
+/* 售后 */
+VIEWS.cm_after=function(){
+  cmr();const r=DB.session.role;const as=CDB.aftersales.filter(a=>r==='admin'||a.shopId===CM_UI.shop||r==='deacon');
+  return `${retailBanner()}<div class="card"><div class="table-wrap"><table class="tbl resp"><thead><tr><th>售后单</th><th>类型 · 原因</th><th>买家</th><th>金额</th><th>状态</th><th></th></tr></thead><tbody>
+    ${as.map(a=>`<tr><td data-l="售后单"><b class="small">${esc(a.id)}</b><div class="xs muted">${esc(a.orderId)}</div></td><td data-l="类型">${v3Tag(a.type)} <span class="small">${esc(a.reason)}</span><div class="xs muted">${esc(a.desc)}</div></td><td data-l="买家">${esc(a.buyer)}</td><td data-l="金额">${cmUsd(a.amountUsd)}</td><td data-l="状态">${v3Tag(a.status,a.status.includes('仲裁')?'terra':a.status.includes('完成')?'sage':'')}</td>
+      <td class="r">${r==='admin'&&!a.status.includes('完成')?`<button class="btn xs primary" data-as-ok="${a.id}">平台裁定 · 完成</button>`:''}${(r==='deacon'||r==='steward')&&!a.status.includes('完成')?`<button class="btn xs" data-as-local="${a.id}">本地换货（恩典角现货）</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>
+  ${v3Note('先由平台运营与客服接待；能在本地分发点处理的退换（功能 B），优先就地换货，不寄回产地。')}`;
+};
+
+/* 结算 · 牧区服务管理费 */
+VIEWS.cm_settle=function(){
+  cmr();const ss=CDB.settlements;const fee=typeof ECO!=='undefined'?(+ECO.feeRate||0):5;
+  return `${retailBanner()}<div class="grid g4">${v3Kpi('结算单',ss.length,'张','全部同工','doc')}${v3Kpi('销售额',cmUsd(ss.reduce((a,s)=>a+s.grossUsd,0)),'','零售 · 演示','coin','money')}${v3Kpi('牧区服务管理费',cmUsd(ss.reduce((a,s)=>a+s.feeUsd,0)),'','演示费率，待定','scale','terra')}${v3Kpi('待结算',ss.filter(s=>s.status!=='已结算').length,'张','每月 5 号（演示）','clock')}</div>
+  <div class="card mt16"><div class="table-wrap"><table class="tbl resp"><thead><tr><th>周期</th><th>同工</th><th>订单</th><th>销售额</th><th>运费</th><th>牧区服务管理费</th><th>退款</th><th>应结</th><th>状态</th></tr></thead><tbody>
+    ${ss.map(s=>{const sh=cmShop(CDB,s.shopId);return `<tr><td data-l="周期">${esc(s.period)}</td><td data-l="同工">${esc(sh?sh.local:s.shopId)}</td><td data-l="订单">${s.orders}</td><td data-l="销售额">${cmUsd(s.grossUsd)}</td><td data-l="运费">${cmUsd(s.shippingUsd)}</td><td data-l="管理费">${cmUsd(s.feeUsd)} <span class="xs muted">${s.feePct}%</span></td><td data-l="退款">${cmUsd(s.refundUsd)}</td><td data-l="应结"><b>${cmUsd(s.payoutUsd)}</b></td><td data-l="状态">${v3Tag(s.status,s.status==='已结算'?'sage':'terra')}</td></tr>`}).join('')}</tbody></table></div></div>
+  ${v3Note(`零售结算沿用演示费率 8%；牧区奉献收银台的牧区服务管理费演示费率为 ${fee}%（奉献与收银台里可调）。费率、计费范围与结算周期都待 Eddie 确定。演示，不产生真实交易。`)}`;
+};
+
+/* 客服工单（平台运营与客服） */
+VIEWS.cm_cs=function(){
+  cmr();
+  return `<div class="banner">${ic('headset')} <span>客服与平台运营合并：用户先由平台接待，再把订单和问题转给同工；工单自动翻译（演示）。</span></div>
+  <div class="card"><div class="table-wrap"><table class="tbl resp"><thead><tr><th>工单</th><th>主题</th><th>买家</th><th>状态</th><th></th></tr></thead><tbody>
+    ${CDB.tickets.map(t=>`<tr class="click" data-cs="${t.id}"><td data-l="工单"><b class="small">${esc(t.id)}</b><div class="xs muted">${esc(t.createdAt)}</div></td><td data-l="主题" class="small">${esc(t.subject)}</td><td data-l="买家">${esc(t.buyer)}</td><td data-l="状态">${v3Tag(t.status,t.status==='已解决'?'sage':'terra')}</td><td class="r"><button class="btn xs">${ic('chev',13)}</button></td></tr>`).join('')}</tbody></table></div></div>`;
+};
+function csDrawer(id){
+  const t=CDB.tickets.find(x=>x.id===id);
+  drawer({title:'工单 '+esc(t.id),body:`<p class="small" style="margin-top:0"><b>${esc(t.subject)}</b><br><span class="muted">${esc(t.buyer)} · 订单 ${esc(t.orderId||'—')}</span></p>
+    <div class="v3-msgs">${t.msgs.map(m=>`<div class="v3-msg ${m.from==='user'?'u':'p'}"><small>${m.from==='user'?esc(t.buyer):m.from==='partner'?'同工':'平台客服'} · ${esc(m.time)}</small><p>${esc(m.text)}</p></div>`).join('')}</div>
+    <div class="field mt12"><label>快捷回复</label><select class="input" data-cs-q>${CDB.quickReplies.map(q=>`<option>${esc(q)}</option>`).join('')}</select></div>
+    <textarea class="input mt8" rows="3" data-cs-text>${esc(CDB.quickReplies[0])}</textarea>`,
+    footer:`<button class="btn ghost" data-cs-fwd="${t.id}">转给同工</button><button class="btn primary" data-cs-send="${t.id}">回复</button>`});
+}
+
+/* ===================== 会籍与边界规则：新角色矩阵与全景 ===================== */
+VIEWS.eco_rules=function(){
+  const cols=['主任牧师','组长/助理牧师','注册宣教士','宣教士 · 非正式','牧区管理员','牧区执事','平台运营与客服'];
+  const caps=[
+    ['牧养与运营（讲道、圣礼、深度牧养）','y','p','n','n','n','n','n'],['带领小组、关怀跟进','y','y','n','n','n','n','n'],
+    ['跨牧区 / 跨地域引流','n','n','y','n','n','n','n'],['只在指定区域引流','n','n','n','y','n','n','n'],['申请拓荒预算','n','n','y','n','n','n','n'],
+    ['授权跨区探访、审批转会','y','n','n','n','n','n','n'],['发布圣物认领提案 · 上架线上认领物品','n','n','n','n','y','n','n'],
+    ['申请本区认领','y','n','n','n','n','y','n'],['接单打单 · 整箱签收 · 主日核销','n','n','n','n','n','y','n'],['恩典角兑换核销','n','n','n','n','n','y','n'],
+    ['订单先行接待 · 售后 · 牧区争议仲裁','n','n','n','n','n','n','y'],['私信 / 邀请其他牧区的正式会员','n','n','n','n','n','n','n']];
+  const q=RULE_UI.q.trim();const ppl=ECO.cross.filter(c=>!q||c.name.includes(q));
+  return `<div class="grid cols-2-1"><div>
+    <div class="card"><div class="card-h"><h2><span class="orn"></span>规则（2026-12 确定）</h2></div><div class="card-b eco-rules">
+      <p><i>1</i><span><b>牧区服务管理费</b>平台向牧区收取的费用统一叫这个名字，在「奉献与收银台」「结算」和透明报告里单列。</span></p>
+      <p><i>2</i><span><b>主任牧师 → 组长/助理牧师 → 注册宣教士 → 宣教士 · 非正式</b>区牧、助理牧师、牧师助理、组长合并为「组长/助理牧师」；「非正式」只是宣教士的标签，引导认证为注册宣教士。</span></p>
+      <p><i>3</i><span><b>同工</b>主任牧师可申请牧区管理员，组长可申请牧区执事；客服与平台运营合并为平台运营与客服。</span></p>
+      <p><i>4</i><span><b>一人一会籍</b>可以观看其他牧区的直播、资料库、代祷墙；其他牧区的牧师不能私信拉人。</span></p>
+      <p><i>5</i><span><b>转会需本人同意</b>交接单只有两个牧区的牧师能看到。</span></p>
+      <p><i>6</i><span><b>宣教 KPI 只做内部统计</b>不挂恩典、不挂钱、不做排行。碰撞先由平台仲裁（牧区争议）。</span></p></div></div>
+    <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>角色权限（RBAC）</h2></div>
+      <div class="table-wrap"><table class="tbl perm eco-cap v3-cap"><thead><tr><th>能力</th>${cols.map(c=>`<th class="c">${c}</th>`).join('')}</tr></thead>
+        <tbody>${caps.map(([n,...v])=>`<tr><td>${n}</td>${v.map(x=>`<td class="c"><span class="${x==='y'?'yes':x==='p'?'part':'no'}">${x==='y'?'可以':x==='p'?'部分':'不可'}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <div class="card-b"><p class="xs muted" style="margin:0">「部分」：组长/助理牧师协助主任牧师牧养，不单独主持圣礼。一个人可以同时是组长/助理牧师和牧区执事（例如许姊妹）。</p></div></div>
+  </div><div>
+    <div class="card"><div class="card-h"><h2><span class="orn"></span>生态全景</h2></div><div class="card-b eco-map v3-map">
+      <div class="em out">外部未信人群</div><i>${ic('chevdown',16)}</i>
+      <div class="em msn">${ic('globe',15)} 宣教士（引流）<small>注册宣教士 · 「非正式」标签 → 引导认证</small></div><i>${ic('chevdown',16)}</i>
+      <div class="em gov">${ic('scale',15)} 平台运营与客服（仲裁 · 审核）
+        <div class="em-row"><div class="em ps">牧区 A<small>主任牧师 → 组长/助理牧师 → 信徒</small></div><span class="em-tr">${ic('switch',16)}<small>转会</small></span><div class="em ps">牧区 B<small>主任牧师 → 组长/助理牧师 → 信徒</small></div></div></div>
+      <i>${ic('chevdown',16)}</i>
+      <div class="em v3-tgem">${ic('hands',15)} 同工<small>牧区管理员（产地提案）· 牧区执事（本地分发 · 恩典角）</small></div></div></div>
+    <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>跨牧区查找</h2></div><div class="card-b">
+      <label class="search">${ic('search')}<input placeholder="姓名" value="${esc(RULE_UI.q)}" data-rule-q></label>
+      <div class="mt12">${ppl.map((c,i)=>{const own=c.parish===DB.parishId;const none=!c.parish;
+        return `<div class="li"><img class="av" src="${IMG(c.avatar)}" alt=""><div class="li-b"><div class="li-t">${esc(c.name)}</div><div class="li-s">${none?'暂无正式会籍':'正式会籍：'+pShort(c.parish)}</div></div>
+        ${own?'<span class="tag sage">本牧区</span>':none?`<span class="tag">可联系 · 先问是否已有教会</span>`:`<button class="btn xs ghost eco-locked" data-rule-lock="${i}">${ic('lock',12)} 私信</button><button class="btn xs ghost eco-locked" data-rule-lock="${i}">${ic('lock',12)} 邀请</button>`}</div>`}).join('')}</div>
+      <p class="xs muted">其他牧区的正式会员：私信与邀请都被系统锁定；需要关怀时走「探访授权」。</p></div></div>
+  </div></div>`;
+};
+
+/* ===================== 仪表盘：同工 · 节点协作 ===================== */
+const _v3dash=VIEWS.dash;
+VIEWS.dash=function(rt){
+  let h=_v3dash(rt);const r=DB.session.role;
+  if(!['steward','deacon','admin','senior'].includes(r))return h;
+  ndr();const sc=v3NodeScope();
+  const kp=r==='steward'?[v3Kpi('认领中的提案',NDB.proposals.filter(p=>p.status==='claiming'&&p.origin==='o-bmt').length,'个','邦美蜀产地节点','tagi'),v3Kpi('待确认认领',NDB.claims.filter(c=>c.status==='pending').length,'笔','海外牧区申请','church','terra'),v3Kpi('待打包整箱',NDB.boxes.filter(b=>b.status==='planned').length,'票','满额后集货','box'),v3Kpi('待转零售订单',cmLoad().orders.filter(o=>o.status==='accept').length,'单','平台已审核','doc')]
+    :[v3Kpi('本堂认领中',NDB.claims.filter(c=>(!sc||sc.includes(c.node))&&c.status==='approved').length,'批','等待满额','church'),v3Kpi('运输中整箱',NDB.boxes.filter(b=>(!sc||sc.includes(b.node))&&b.status==='transit').length,'票','到货后主日分发','truck'),v3Kpi('待领取',NDB.joins.filter(j=>(!sc||sc.includes(j.node))&&j.status!=='picked').length,'人次','领取码','scan','terra'),v3Kpi('恩典角兑换',(NDB.corner['s-syd']||{log:[]}).log.length,'次','不能提现 · 不能转让','gift','money')];
+  const blk=`<div class="card mb16 v3-dashnd"><div class="card-h"><h2><span class="orn"></span>同工 · 牧区节点协作</h2><button class="btn sm ghost" data-go="${r==='steward'?'nd_props':'nd_claims'}">进入 ${ic('chev',13)}</button></div><div class="card-b"><div class="grid g4">${kp.join('')}</div></div></div>`;
+  return r==='steward'||r==='deacon'?blk+h:h+blk;
+};
+
+/* ===================== 事件 ===================== */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const tg=t.closest('[data-tg-tab]');if(tg){TG_UI.tab=tg.dataset.tgTab;route();return}
+  const ao=t.closest('[data-app-ok],[data-app-no]');if(ao){ndr();const id=ao.dataset.appOk||ao.dataset.appNo;const a=NDB.apps.find(x=>x.id===id);a.status=ao.dataset.appOk?'approved':'declined';ndLog(NDB,role().person,`${a.status==='approved'?'通过':'婉拒'} ${a.who} 的${a.kind}申请`);ndw();logAction(`同工申请：${a.who} → ${a.kind}（${a.status==='approved'?'通过':'婉拒'}）`);route();toast('已处理');return}
+  if(t.closest('[data-prop-new]')){propNewModal();return}
+  if(t.closest('[data-prop-save]')){const f=formData(overlayStack[overlayStack.length-1]||document);ndr();const id='np'+Date.now().toString(36);
+    NDB.proposals.unshift({id,origin:'o-bmt',title:f.title,en:'',img:f.img||'node-coffee-batch',eyebrow:'CERTIFIED CHURCH CO-OP',coop:'西原邦美蜀咖啡合作社',coopEn:'Buôn Ma Thuột Highland Coffee Co-op',story:'由邦美蜀西原教会信徒家庭整批供应（示例）。',members:86,unit:f.unit,unitFull:f.unitFull,total:+f.total||100,weight:f.weight,perUnit:+f.perUnit||10,target:(+f.total||100)*(+f.perUnit||10),purpose:f.purpose,use:[[f.purpose.split('·')[0].trim()||'用途',(+f.total||100)*(+f.perUnit||10)]],deadline:f.deadline,status:'claiming',boxPlan:'满额后按认领节点分箱',cert:'牧区认证 · 示例：阮文恩 牧师',audit:'待审计'});
+    ndLog(NDB,role().person,'发布认领提案「'+f.title+'」');ndw();logAction('发布圣物认领提案：'+f.title);closeAllOverlays();location.hash='#/nd_props/'+id;toast('已发布（演示）');return}
+  const pf=t.closest('[data-prop-full]');if(pf){ndr();const p=ndProp(NDB,pf.dataset.propFull);p.status='full';
+    NDB.claims.filter(c=>c.prop===p.id&&c.status==='approved').forEach(c=>{const kg=Math.round(c.qty*0.27);NDB.boxes.push({id:'bx'+Date.now().toString(36)+c.node,prop:p.id,node:c.node,n:Math.max(1,Math.ceil(kg/25)),kg,courier:c.courier,tracking:'',status:'planned',eta:'',log:[ecoNow()+' 满额，按认领节点分箱']})});
+    ndLog(NDB,role().person,'「'+p.title+'」标记满额，开始整箱集货');ndw();route();toast('已生成整箱发运单');return}
+  const pp=t.closest('[data-prop-print]');if(pp){toast('提案单已发送到打印机（演示）');return}
+  const co=t.closest('[data-cl-ok],[data-cl-no]');if(co){ndr();const c=NDB.claims.find(x=>x.id===(co.dataset.clOk||co.dataset.clNo));c.status=co.dataset.clOk?'approved':'declined';ndw();logAction('节点认领：'+ndNodeName(c.node)+(c.status==='approved'?' 已确认':' 已婉拒'));route();toast('已更新');return}
+  const ct=t.closest('[data-cl-tab]');if(ct){CL_UI.tab=ct.dataset.clTab;route();return}
+  const cn=t.closest('[data-cl-new]');if(cn){clNewModal(cn.dataset.clNew);return}
+  const cs2=t.closest('[data-cl-save]');if(cs2){const ov=(overlayStack[overlayStack.length-1]||document);const f=formData(ov);ndr();const nid=v3NodeScope()[0];
+    NDB.claims.push({id:'cl'+Date.now(),prop:cs2.dataset.clSave,node:nid,qty:+f.qty||10,status:'pending',by:role().person+'（'+role().name+'）',date:today(),courier:f.courier||'dhl'});ndw();logAction('申请本区认领');closeAllOverlays();route();toast('已提交，等待产地确认');return}
+  const bl=t.closest('[data-bx-label]');if(bl){ndr();bxLabel(NDB.boxes.find(b=>b.id===bl.dataset.bxLabel));return}
+  const bp=t.closest('[data-bx-pick]');if(bp){ndr();const b=NDB.boxes.find(x=>x.id===bp.dataset.bxPick);b.status='transit';b.tracking=cmTrackingNo(b.courier);b.log.push(ecoNow()+' 已预约上门揽收（'+cmCarrierName(b.courier)+'）');const p=ndProp(NDB,b.prop);if(p.status==='full')p.status='shipping';ndw();route();toast('已预约快递上门揽收（演示）');return}
+  const br=t.closest('[data-bx-recv]');if(br){ndr();const b=NDB.boxes.find(x=>x.id===br.dataset.bxRecv);b.status='received';b.log.push(ecoNow()+' 本堂负责人整箱签收');const c=ndClaimOf(NDB,b.prop,b.node);if(c)c.status='received';ndw();route();toast('已签收');return}
+  if(t.closest('[data-dist-go]')){ndr();const v=($('[data-dist-code]').value||'').trim().toUpperCase();const j=NDB.joins.find(x=>x.code===v);if(!j){toast('没有找到这个领取码');return}if(j.status==='picked'){toast('已经核销过');return}
+    j.status='picked';j.pickedAt=nowStr();ndw();route();toast('已核销：'+j.name);return}
+  const cnS=t.closest('[data-cn-stk]');if(cnS){ndr();const nid=(v3NodeScope()||['s-syd'])[0];const it=NDB.corner[nid].items.find(i=>i.id===cnS.dataset.cnStk);it.stock=Math.max(0,it.stock+(+cnS.dataset.d));ndw();route();return}
+  if(t.closest('[data-cn-add]')){ndr();const nid=(v3NodeScope()||['s-syd'])[0];NDB.corner[nid].items.push({id:'ci'+Date.now(),name:'诗篇经文书签（亚麻）',grace:8,stock:20,img:'node-corner'});ndw();route();toast('已新增示例物品');return}
+  if(t.closest('[data-rt-new]')){ndr();NDB.returns.unshift({id:'rt'+Date.now(),kind:'寄往宣教地',node:(v3NodeScope()||['s-syd'])[0],title:'二手圣经与诗歌本 1 箱 → 邦美蜀西原教会',courier:'dhl',status:'待上门揽收',date:today(),note:'后台登记'});ndw();route();toast('已登记');return}
+  const rd=t.closest('[data-rt-done]');if(rd){ndr();const x=NDB.returns.find(y=>y.id===rd.dataset.rtDone);x.status=x.kind==='寄往宣教地'?'已揽收 · 运输中':'已处理';ndw();route();return}
+  const ge=t.closest('[data-gd-edit]');if(ge){gdEdit(ge.dataset.gdEdit);return}
+  const gs=t.closest('[data-gd-save]');if(gs){cmr();const p=cmProduct(CDB,gs.dataset.gdSave);const ov=(overlayStack[overlayStack.length-1]||document);p.status=$('[name=status]',ov).value;p.regions=$$('[name=rg]:checked',ov).map(x=>x.value);
+    p.skus.forEach(s=>{const u=$(`[name=usd_${s.id}]`,ov),k=$(`[name=stk_${s.id}]`,ov);if(u)s.usd=+u.value;if(k)s.stock=+k.value});cmw();logAction('编辑商品：'+p.name);closeAllOverlays();route();toast('已保存，App 结账同步');return}
+  const se=t.closest('[data-sp-edit]');if(se){spEdit(se.dataset.spEdit);return}
+  const ss=t.closest('[data-sp-save]');if(ss){cmr();const tp=CDB.templates.find(x=>x.shopId===CM_UI.shop&&x.regionId===ss.dataset.spSave);const ov=(overlayStack[overlayStack.length-1]||document);
+    tp.options.forEach((o,i)=>{o.enabled=$(`[name=en_${i}]`,ov).checked;o.feeType=$(`[name=ft_${i}]`,ov).value;const a=+$(`[name=a_${i}]`,ov).value;if(o.feeType==='weight'){o.firstKgUsd=a;o.addKgUsd=+$(`[name=b_${i}]`,ov).value}else o.flatUsd=a;o.eta=$(`[name=eta_${i}]`,ov).value});
+    cmw();logAction('编辑运费模板：'+cmRegionName(tp.regionId));closeAllOverlays();route();toast('已保存');return}
+  const ot=t.closest('[data-od-tab]');if(ot){CM_UI.otab=ot.dataset.odTab;route();return}
+  const od=t.closest('[data-od]');if(od){odDrawer(od.dataset.od);return}
+  const oa=t.closest('[data-od-act]');if(oa){cmr();const o=cmOrder(CDB,oa.dataset.id);const k=oa.dataset.odAct;
+    if(k==='label'){closeAllOverlays();modal({title:'电子面单（演示）',size:'narrow',body:`<div class="v3-label"><div class="v3-lbl"><div class="v3-lbl-h"><b>${esc(cmCarrierName(o.courierId))}</b><span>${esc(o.id)}</span></div><div class="v3-lbl-r"><small>收件</small><span><b>${esc(o.buyer.name)}</b><br>${esc(o.buyer.address||'')}</span></div><div class="v3-lbl-r"><small>内件</small><span>${o.items.map(i=>esc(i.name)+' × '+i.qty).join('；')}</span></div><div class="v3-bar">▌▍▎▏▌▍▌▎▍▏▌▍▎▌▍▏▌▎</div><code>${esc(o.trackingNo||cmTrackingNo(o.courierId))}</code></div></div><p class="xs muted">平台快递接口生成（演示，尚未对接）。</p>`,footer:`<button class="btn primary" onclick="toast('已发送到打印机（演示）')">${ic('print',14)} 打印</button>`});return}
+    const step={accept:['dispatch','平台审核通过，已转给同工'],toship:['accept','牧区执事已接单'],shipped:['shipped','已交寄快递'],delivered:['delivered','已签收']}[k];
+    o.status=k;if(k==='shipped'&&!o.trackingNo)o.trackingNo=cmTrackingNo(o.courierId);o.timeline.push({time:nowStr(),step:step[0],actor:DB.session.role,note:step[1]});cmw();logAction('零售订单 '+o.id+'：'+step[1]);closeAllOverlays();CM_UI.otab=k;route();toast(step[1]);return}
+  const ak=t.closest('[data-as-ok],[data-as-local]');if(ak){cmr();const a=CDB.aftersales.find(x=>x.id===(ak.dataset.asOk||ak.dataset.asLocal));a.status=ak.dataset.asOk?'已完成（平台裁定）':'已完成（本地换货）';a.log.push({time:nowStr(),who:role().name,text:a.status});cmw();route();toast('已处理');return}
+  const cso=t.closest('[data-cs]');if(cso){cmr();csDrawer(cso.dataset.cs);return}
+  const csS=t.closest('[data-cs-send],[data-cs-fwd]');if(csS){cmr();const tk=CDB.tickets.find(x=>x.id===(csS.dataset.csSend||csS.dataset.csFwd));
+    if(csS.dataset.csSend){tk.msgs.push({time:nowStr(),from:'platform',to:'user',text:$('[data-cs-text]').value});tk.status='处理中'}else{tk.msgs.push({time:nowStr(),from:'platform',to:'partner',text:'（已转给同工处理）'});tk.status='已转同工'}
+    cmw();closeAllOverlays();route();toast(csS.dataset.csSend?'已回复':'已转给同工');return}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.matches('[data-cm-shop]')){CM_UI.shop=t.value;route();return}
+  if(t.matches('[data-dist-ck]')){ndr();const j=NDB.joins.find(x=>x.id===t.dataset.distCk);j.status=t.checked?'picked':'paid';j.pickedAt=t.checked?nowStr():'';ndw();route();return}
+  if(t.matches('[data-cs-q]')){const ta=$('[data-cs-text]');if(ta)ta.value=t.value}
+});
+
+/* ---------- 菜单角标 ---------- */
+const _v3badge=badgeFor;
+badgeFor=function(id){
+  if(id==='tg_team'){ndr();return NDB.apps.filter(a=>a.status==='pending').length}
+  if(id==='nd_claims'&&DB.session&&DB.session.role==='steward'){ndr();return NDB.claims.filter(c=>c.status==='pending').length}
+  if(id==='cm_orders'&&DB.session&&DB.session.role==='admin'){return cmLoad().orders.filter(o=>o.status==='review').length}
+  return _v3badge(id);
+};
+
+/* ---------- 顶栏：同工显示节点 ---------- */
+const _v3tb=topbarHtml;
+topbarHtml=function(cur){let h=_v3tb(cur);const r=role();if(r&&r.node){ndr();const n=ndNode(NDB,r.node);h=h.replace(/<span class="select-pill hide-sm" title="所属牧区">[\s\S]*?<\/span>/,`<span class="select-pill hide-sm">${ic(r.id==='steward'?'tagi':'scan',15)} ${esc(n.name)} · ${r.id==='steward'?'产地节点':'兑换点'}</span>`)}return h};
+
+/* ---------- 所有页面统一文案 ---------- */
+Object.keys(VIEWS).forEach(k=>{const f=VIEWS[k];VIEWS[k]=function(){return v3Fix(f.apply(this,arguments))}});
+const _v3sb=sidebarHtml;sidebarHtml=function(cur){return v3Fix(_v3sb(cur)).replace('<div class="sb-sys">牧区后台</div>','<div class="sb-sys">牧区后台 v3 · 含同工</div>')};
 
 /* ===== 牧区后台 · 外壳布局与路由 ===== */
 

@@ -829,6 +829,51 @@ tr.v3-done td{color:#5E7A3A}tr.v3-done b{text-decoration:line-through;text-decor
 .v4-amt{font-family:var(--serif);white-space:nowrap}.v4-amt.in{color:#6E5A1C}.v4-amt.out{color:#8A4A2A}
 tr.v4-draft td{background:#FBF7EC;color:var(--muted)}
 @media(max-width:820px){.v4-slots{grid-template-columns:1fr}}
+
+/* ===== 牧区后台 v5：五项公示公用账本 · 科目配置 · 牧养津贴 · 恩典角结算 · 零蓝 ===== */
+.v5-mode{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:7px;font-size:11px;font-weight:700;color:#FFF8E7;background:#8A6A2A;vertical-align:middle}
+.v5-mode.mA{background:#8A6A2A}.v5-mode.mB{background:#7A8240}.v5-mode.mC{background:#B5603A}
+.v5-kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #EADBB6;font-size:13px}.v5-kv:last-child{border-bottom:0}.v5-kv>span{color:#7A6A4A;display:inline-flex;align-items:center;gap:4px}.v5-kv>b{font-weight:600;color:#3A2A10;text-align:right}
+.v5-kvs{border-radius:12px;background:#FFFCF4;border:1px solid #EADBB6;padding:2px 12px}
+.v5-fx{border-radius:12px;background:#FFFCF4;border:1px solid #EADBB6;padding:2px 12px;margin-bottom:8px}
+.v5-fx .v5-kv.m>b,.v5-fx .v5-kv.m>span{color:#8E4A2E}.v5-fx .v5-kv.eq{background:#F6E7BE;margin:0 -12px;padding:8px 12px;border-bottom:0}.v5-fx .v5-kv.eq>span{color:#3A2A10;font-weight:700}.v5-fx .v5-kv.p>span{padding-left:10px;font-size:12.5px}
+.v5-h{font-size:12.5px;color:#7A5A22;margin:16px 0 6px;letter-spacing:.04em}
+.v5-vn{padding:9px 11px;border-radius:10px;background:#FBF3DF;color:#5A3E12;margin:0;display:flex;gap:6px;align-items:flex-start;line-height:1.6}
+.v5-big{font-family:var(--serif,serif);font-size:28px;margin-bottom:4px}.v5-big.in{color:#5E6530}.v5-big.hard{color:#8E4A2E}.v5-big.out{color:#6A4A1A}
+.v5-amt.in{color:#5E6530}.v5-amt.hard{color:#8E4A2E}.v5-amt.out{color:#6A4A1A}
+.v5-row{cursor:pointer}.v5-row:hover td{background:#FBF3DF}
+.v5-sep{width:1px;height:20px;background:#E2CD96;margin:0 6px;align-self:center}
+.v5-flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.v5-fcol{flex:1;min-width:180px;display:flex;flex-direction:column;gap:6px}.v5-fcol.w{flex:1.4}.v5-fcol>small{font-size:11.5px;color:#8A7A5A}
+.v5-farr{align-self:center;color:#B8913F;font-size:22px}
+.v5-fbox{display:flex;justify-content:space-between;gap:8px;padding:8px 11px;border-radius:10px;background:#FFFCF4;border:1px solid #EADBB6;font-size:12.5px;color:#4A3A22;text-align:left;font:inherit;font-size:12.5px}
+.v5-fbox b{font-weight:600}.v5-fbox.t{background:#F6E7BE;border-color:#E3C77F}.v5-fbox.h{background:#F8ECE0;border-color:#E9C9B1;color:#7A3A1E}.v5-fbox.n{background:linear-gradient(135deg,#F6E7BE,#EBD08C);border-color:#D9B76A;font-weight:700}
+button.v5-fbox.p{cursor:pointer}button.v5-fbox.p:hover{background:#FBF1D6}
+.v5-pools{display:flex;flex-direction:column;gap:12px}
+.v5-pool{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:8px 10px;font:inherit;cursor:pointer}.v5-pool:hover{border-color:#E3C77F;background:#FFFBEE}
+.v5-pt{display:flex;align-items:center;gap:8px;margin-bottom:2px}.v5-pt b{font-size:13.5px}
+.v5-pbar{height:9px;border-radius:999px;background:#F0E6CF;overflow:hidden;margin:6px 0 4px}.v5-pbar i{display:block;height:100%;border-radius:999px}
+.v5-pn{display:flex;justify-content:space-between;font-size:12px;color:#7A6A4A}
+.v5-bcols{display:flex;gap:6px;align-items:flex-end;margin-top:8px}
+.v5-bc{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;border-radius:10px;padding:4px 0;cursor:pointer;font:inherit}.v5-bc.on{background:#FBF1D6;outline:1px solid #E2CD96}
+.v5-bb{height:120px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}.v5-bb i{display:block;width:9px;min-height:2px;border-radius:3px 3px 0 0}
+.v5-bc b{font-size:11px;color:#5A3E12;font-weight:500}
+.v5-anet{padding:10px 12px;border-radius:12px;background:#FBF3DF;margin-bottom:10px;font-size:13px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.v5-anet b{font-size:17px}
+.v5-arow{padding:10px 0;border-bottom:1px dashed #EADBB6}
+.v5-at{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.v5-at b{font-size:13.5px}
+.v5-ain{display:flex;align-items:center;gap:10px;margin-top:6px}.v5-ain input[type=range]{flex:1;accent-color:#B8913F}.v5-ain .input.sm{width:72px;text-align:right}.v5-aamt{min-width:120px;text-align:right;font-weight:600;color:#3A2A10}
+.v5-awarn{color:#8E4A2E;min-height:0;margin-top:2px}
+.v5-asum{margin-top:12px;padding:10px 12px;border-radius:12px;font-weight:600;display:flex;gap:8px;align-items:center}.v5-asum.ok{background:#EEF0DA;color:#3E4418}.v5-asum.bad{background:#F8E0D2;color:#8E3A1E}
+.v5-allocbar{display:flex;height:28px;border-radius:9px;overflow:hidden;gap:2px}.v5-allocbar i{display:grid;place-items:center}.v5-allocbar em{font-style:normal;font-size:11px;color:#FFF8E7;font-weight:700}
+.v5-log{display:flex;flex-direction:column;padding:7px 0;border-bottom:1px dashed #EADBB6;font-size:12.5px}.v5-log small{color:#8A7A5A}
+.v5-cks{display:flex;flex-direction:column;gap:5px;margin-bottom:8px}
+.v5-ck{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;font-size:12.5px}.v5-ck span{flex:1}.v5-ck.ok{background:#EEF0DA;color:#3E4418}.v5-ck.no{background:#F8E6D8;color:#7A3A1E}
+.v5-mcard{display:block;text-align:left;font:inherit;cursor:pointer;border:1px solid #EADBB6;width:100%}.v5-mcard.on{outline:2px solid #C9A24E}
+.v5-mcard b{display:inline-block;margin-left:6px;font-size:14px}.v5-mcard p{margin:6px 0 8px}
+.v5-mcard.b{background:linear-gradient(180deg,#FBFBF1,#F1F0DC)}.v5-mcard.a{background:linear-gradient(180deg,#FFFBF0,#F6EAC9)}.v5-mcard.c{background:linear-gradient(180deg,#FFF8F1,#F8E9DC)}
+.v5-steps{display:flex;gap:6px;flex-wrap:wrap}.v5-steps span{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:#F0E6CF;color:#7A6A4A;font-size:12px}.v5-steps span.ok{background:#E7E8C8;color:#4E5524}
+.v5-price{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:13px}.v5-price span{padding:7px 11px;border-radius:10px;background:#FFFCF4;border:1px solid #EADBB6}.v5-price span.t{background:#F6E7BE;border-color:#E3C77F}.v5-price i{font-style:normal;color:#B8913F;font-weight:700}
+.drawer.wide{width:min(760px,96vw)}
 </style></head>
 <body class="adm">
 <div id="root"></div>
@@ -950,24 +995,30 @@ function cmTrackingNo(carrierId){
 }
 
 /* =====================================================================
-   圣爱工坊 · 牧区节点协作（购物奉献 × 线下牧区分发）共享数据与逻辑
-   手机 App（/app/ v9）与牧区后台（/admin/ v4）共用，同源 localStorage 键 sag_nodes_v2（v8 / v3 用 sag_nodes_v1，互不影响）：
-   App 里信徒「参与本堂会拼单」、执事「节点核销」→ 后台立即可见，反之亦然。
-   产地牧区提案 → 消费牧区认领 / 信徒拼单 → 满额整箱集货（B2B）→ 本地执事分发点（主日核销、退换取件、教会恩典角）
-   v9 / v4（t34u，Eddie 回复后）：
-     · 购物奉献：恩典按奉献额 100% 返还（参考 马太福音 25:29）；圣爱果 = 每次奉献额的 1/10（十一奉献结果子）。恩典仅可兑换实物，不可提现、不可转让。
-     · 价格链：产地牧区供货（产地价）→ 认领牧区销货（销货价 = 产地价 + 国际运费分摊 + 清关保险 + 分发损耗）；国际整箱运费由认领牧区承担。
-     · 不再有零售商城、不再单列「牧区服务管理费」：平台接收奉献，以恩典币流通，并公示「恩典币公示账本」（收入 / 支出分类，演示数据）。
-     · 恩典角三类来源：产地合作物品（认领改兑换，无需备货）、牧区日常物资（默认，牧区与平台结算）、商家供货（商家也可作为分发节点，演示，模式待周三讨论）。
-     · 同工审批：主任牧师申请 ≥30 人 / ≥1000 恩典 / ≥2 年实际牧养经验（需提交证明），首批开放 10 个名额；牧区执事由本牧区主任牧师审批、平台备案（待 Eddie 确认）。
-   全部为示例数据：产地节点「演示，尚未签约」；演示，未上链。
+   圣爱工坊 · 牧区节点协作（认领共助 × 线下牧区分发）共享数据与逻辑
+   手机 App（/app/ v10）与牧区后台（/admin/ v5）共用，同源 localStorage 键 sag_nodes_v3（v9 / v4 用 sag_nodes_v2，互不影响）。
+   v10 / v5（t35u / t36u，Eddie 的《恩典币公示公用账本》方案）：
+     · 三种单位：圣爱币 AGP（1:1 锚定 USD/USDT，演示，未上链，用于奉献、认领、物流、产地结汇、牧养津贴与结算）；
+       恩典金 GRC（每次 AGP 奉献 / 认领 100% 返还，马太福音 25:29；只在教会恩典角兑换实物，约 10 GRC ≈ 1 AGP 实物，不可提现、不可转让）；
+       圣爱果（每次奉献 / 认领的 10%，十一奉献果子；另有每日灵粮打卡的少量圣爱果）。
+     · 认领：销货价 = 产地价 + 国际物流与清关分摊（认领牧区承担）。例：西原咖啡 10 + 3 = 13 AGP；
+       信徒付 13 AGP → 3 AGP 入国际物流专项池、10 AGP 入圣约主金库（其中结汇产地合作社货款，余下为主金库净留存）→ 信徒得 13 GRC + 1.3 圣爱果。
+     · 主金库净留存（扣除硬性产地货款与国际运费后）按五项公示科目列支：同工薪资池 35% · 宣教与纯爱救助预备池 25% ·
+       平台技术与圣约基建运维 20% · 线下牧区活动与恩典角补贴 15% · 普世宣教拓荒机动基金 5%（后台可调，合计必须 100%）。
+     · 主任牧师「全职/带职牧养津贴（同工生活供应）」双轨：基础牧养保障 = 本牧区净留存 × 10%（≥30 人正常聚会与灵粮打卡）；
+       堂会流通绩效津贴 = 本牧区认领与专项奉献净留存 × 15%；其余 10% 为助理牧师与宣教士拓荒津贴。
+     · 恩典角三种结算：A 产地合作物品（并入下一批整箱）· B 牧区自备日常物资（默认，GRC 核销记入牧区 AGP 物资核销额度，按月 / 季结算）·
+       C 外部合作商家货源（平台以金库 AGP 直接结算商家，教会只见证与分发；模式待讨论）。
+   全部为示例数据：同工机构 / 产地节点「演示，尚未签约」；演示，未上链；实际法币结算与合规方案待定。
    ===================================================================== */
-const NODE_KEY='sag_nodes_v2';
-const ND_VERSION=4;
-const ND_RATE={grace:1,fruit:0.1};   // 恩典 = 奉献额 × 100%；圣爱果 = 奉献额 × 1/10（Eddie 2026-12-09 确定）
+const NODE_KEY='sag_nodes_v5';
+const ND_VERSION=5;
+const ND_RATE={grace:1,fruit:0.1,grcPerAgp:10};   // GRC = AGP × 100%；圣爱果 = AGP × 10%；恩典角约 10 GRC ≈ 1 AGP 实物（t35u）
 const ND_VERSE={zh:'「凡有的，还要加给他，叫他有余。」',zh_TW:'「凡有的，還要加給他，叫他有餘。」',en:'"For to everyone who has, more will be given, and he will have an abundance."',vi:'"Vì ai có thì sẽ được cho thêm, và sẽ có dư dật."',ko:'"무릇 있는 자는 받아 풍족하게 되고"',ja:'「だれでも持っている者は与えられて、いよいよ豊かになり」',th:'"เพราะว่าทุกคนที่มีอยู่แล้วจะได้เพิ่มขึ้นอีก และจะมีบริบูรณ์"'};
 const ND_VERSE_REF={zh:'马太福音 25:29',zh_TW:'馬太福音 25:29',en:'Matthew 25:29',vi:'Ma-thi-ơ 25:29',ko:'마태복음 25:29',ja:'マタイによる福音書 25:29',th:'มัทธิว 25:29'};
-const ndUsd=n=>'$'+(Math.round((+n||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:(Math.round((+n||0)*100)%100===0)?0:2,maximumFractionDigits:2});
+const ndUsd=n=>{const v=Math.round((+n||0)*100)/100;return v.toLocaleString('en-US',{maximumFractionDigits:2})+' AGP'};   // v10：金额单位统一为圣爱币 AGP（1:1 锚定 USD/USDT，演示）
+const ndAgp=ndUsd;
+const ndGrcAgp=g=>Math.round((+g||0)/ND_RATE.grcPerAgp*100)/100;
 const ndGrace=usd=>Math.round((+usd||0)*ND_RATE.grace*100)/100;
 const ndFruit=usd=>Math.round((+usd||0)*ND_RATE.fruit*100)/100;
 const ndNum=n=>(Math.round((+n||0)*100)/100).toLocaleString('en-US');
@@ -986,9 +1037,9 @@ const NODE_SEED={
     {id:'s-sgp',type:'steward',parishId:'p3',name:'新加坡河畔福音堂',full:'示例 · 新加坡河畔福音堂 · 认领与恩典兑换点',city:'新加坡',country:'新加坡',lon:103.83,lat:1.29,
       lead:'示例 · 黄姊妹',leadRole:'牧区执事',addr:'River Valley Rd, Singapore（示例）',hours:'主日 11:30–12:30 · 一楼',corner:false,certified:true},
     {id:'m-bne',type:'merchant',parishId:null,name:'绿篮亚洲杂货',full:'示例商家 · 绿篮亚洲杂货 · 商家分发节点（演示，模式待周三讨论）',city:'布里斯班',country:'澳大利亚',lon:153.03,lat:-27.47,
-      lead:'示例商家 · 吴老板',leadRole:'商家 · 分发节点',addr:'Sunnybank, Brisbane QLD（示例）',hours:'每日 10:00–19:00 · 凭恩典兑换码取货',certified:true,merchant:true},
+      lead:'示例商家 · 吴老板',leadRole:'商家 · 分发节点',addr:'Sunnybank, Brisbane QLD（示例）',hours:'每日 10:00–19:00 · 凭恩典金兑换码取货',certified:true,merchant:true},
     {id:'m-hcm',type:'merchant',parishId:null,name:'西贡手作坊',full:'示例商家 · 西贡手作坊 · 商家分发节点（演示，模式待周三讨论）',city:'胡志明市',country:'越南',lon:106.70,lat:10.78,
-      lead:'示例商家 · Lan 姊妹',leadRole:'商家 · 分发节点',addr:'Quận 1, TP.HCM（示例）',hours:'每日 09:00–20:00 · 凭恩典兑换码取货',certified:true,merchant:true},
+      lead:'示例商家 · Lan 姊妹',leadRole:'商家 · 分发节点',addr:'Quận 1, TP.HCM（示例）',hours:'每日 09:00–20:00 · 凭恩典金兑换码取货',certified:true,merchant:true},
     {id:'s-mel',type:'steward',parishId:'p6',name:'墨尔本姊妹祷告牧区',full:'示例 · 墨尔本姊妹祷告牧区 · 兑换点（认证中）',city:'墨尔本',country:'澳大利亚',lon:144.96,lat:-37.81,
       lead:'示例 · 周姊妹',leadRole:'执事申请中',addr:'200 Collins St, Melbourne（示例）',hours:'认证通过后开放',corner:false,certified:false},
   ],
@@ -996,23 +1047,23 @@ const NODE_SEED={
     {id:'np1',origin:'o-bmt',title:'2026 春季西原埃德族教会精品咖啡',en:'Spring 2026 Ê Đê Church Highland Coffee',img:'node-coffee-batch',
       eyebrow:'CERTIFIED CHURCH CO-OP',coop:'西原邦美蜀咖啡合作社',coopEn:'Buôn Ma Thuột Highland Coffee Co-op',
       story:'由邦美蜀西原教会 23 户埃德族（Ê Đê）信徒家庭组成，海拔 500–800 米火山红土种植阿拉比卡与罗布斯塔。整批认领后由合作社一次烘焙、分装、整箱发出。',
-      members:86,unit:'包',unitFull:'包（250g 烘焙豆）',total:800,weight:'200 kg',perUnit:10,target:8000,
-      chain:[['origin',7.2],['freight',1.8],['clear',0.4],['handle',0.6]],
-      purpose:'春季有机咖啡肥采购 · 两名神学生学费',use:[['有机咖啡肥',2400],['两名神学生学费',2000],['烘焙与包装',1360]],
+      members:86,unit:'包',unitFull:'包（250g 烘焙豆）',total:800,weight:'200 kg',perUnit:13,target:10400,pay:6,
+      chain:[['origin',10],['freight',3]],
+      purpose:'春季有机咖啡肥采购 · 两名神学生学费',use:[['有机咖啡肥',2000],['两名神学生学费',2000],['烘焙与包装',800]],
       deadline:'2027-01-10',status:'claiming',boxPlan:'满额后约 8 箱 × 25 kg，按认领节点分箱',cert:'牧区认证 · 示例：阮文恩 牧师',audit:'财务审计 2026Q3'},
     {id:'np2',origin:'o-dalat',title:'郎边 K\'Ho 族手织圣经书套',en:'K\'Ho Handwoven Bible Covers',img:'node-weave',
       eyebrow:'CERTIFIED CHURCH CO-OP',coop:'郎边 K\'Ho 织布姊妹小组',coopEn:'Langbiang K\'Ho Weavers',
       story:'K\'Ho 族姊妹用传统背带织机手织锦缎，再缝成圣经书套。每一件花纹都不同。',
-      members:31,unit:'件',unitFull:'件（标准本圣经书套）',total:300,weight:'约 75 kg',perUnit:40,target:12000,
-      chain:[['origin',28],['freight',8],['clear',2],['handle',2]],
-      purpose:'织布姊妹冬季收入 · 主日学教材',use:[['织布姊妹工钱',5000],['主日学教材',2000],['材料与缝制',1400]],
+      members:31,unit:'件',unitFull:'件（标准本圣经书套）',total:300,weight:'约 75 kg',perUnit:40,target:12000,pay:18,
+      chain:[['origin',30],['freight',10]],
+      purpose:'织布姊妹冬季收入 · 主日学教材',use:[['织布姊妹工钱',3600],['主日学教材',1200],['材料与缝制',600]],
       deadline:'2026-11-20',status:'shipped',boxPlan:'已分 8 箱发往 3 个节点',cert:'牧区认证 · 示例：H\'Liên 姊妹',audit:'财务审计 2026Q3'},
     {id:'np3',origin:'o-bmt',title:'西原高地咖啡花季野生蜂蜜',en:'Highland Coffee-Blossom Honey',img:'node-honey',
       eyebrow:'CERTIFIED CHURCH CO-OP',coop:'西原邦美蜀咖啡合作社',coopEn:'Buôn Ma Thuột Highland Coffee Co-op',
       story:'咖啡花开的三周里，教会养蜂家庭采下的野生蜂蜜。玻璃罐装，需整箱防震运输。',
-      members:12,unit:'罐',unitFull:'罐（500g）',total:400,weight:'约 260 kg（含罐）',perUnit:15,target:6000,
-      chain:[['origin',10.5],['freight',3],['clear',0.9],['handle',0.6]],
-      purpose:'养蜂家庭收入 · 教会屋顶修缮',use:[['养蜂家庭收购',2400],['教会屋顶修缮',1200],['防震包装',600]],
+      members:12,unit:'罐',unitFull:'罐（500g）',total:400,weight:'约 260 kg（含罐）',perUnit:15,target:6000,pay:7.2,
+      chain:[['origin',12],['freight',3]],
+      purpose:'养蜂家庭收入 · 教会屋顶修缮',use:[['养蜂家庭收购',1680],['教会屋顶修缮',800],['防震包装',400]],
       deadline:'2027-02-15',status:'claiming',boxPlan:'满额后约 12 箱（防震）',cert:'牧区认证 · 示例：阮文恩 牧师',audit:'财务审计 2026Q3'},
   ],
   claims:[
@@ -1047,37 +1098,37 @@ const NODE_SEED={
   /* 恩典角：三类来源（src）—— origin 产地合作物品（认领改兑换，无需备货）· daily 牧区日常物资（默认，牧区与平台结算）· merchant 商家供货（已与平台结算，教会只分发；演示，模式待周三讨论） */
   corner:{
     's-syd':{items:[
-      {id:'co1',src:'origin',prop:'np1',name:'西原精品咖啡 · 250g 包',grace:10,img:'node-coffee-batch'},
-      {id:'co2',src:'origin',prop:'np2',name:'K\'Ho 手织圣经书套',grace:40,img:'node-weave'},
-      {id:'co3',src:'origin',prop:'np3',name:'咖啡花季野生蜂蜜 · 500g',grace:15,img:'node-honey'},
-      {id:'cd1',src:'daily',name:'大米 · 5kg',grace:12,stock:40,img:'node-staples'},
-      {id:'cd2',src:'daily',name:'食用油 · 1L',grace:6,stock:36,img:'node-staples'},
-      {id:'cd3',src:'daily',name:'食盐 · 500g',grace:1,stock:60,img:'node-staples'},
-      {id:'cd4',src:'daily',name:'挂面 · 1kg',grace:3,stock:50,img:'node-staples'},
-      {id:'cd5',src:'daily',name:'白糖 · 1kg',grace:2,stock:0,img:'node-staples'},
-      {id:'cm1',src:'merchant',mer:'m-bne',name:'橄榄木小十字架',grace:20,stock:18,img:'node-corner'},
-      {id:'cm2',src:'merchant',mer:'m-bne',name:'蜂蜡香薰蜡烛',grace:18,stock:12,img:'node-corner'},
-      {id:'cm3',src:'merchant',mer:'m-hcm',name:'灵修笔记本（亚麻封面）',grace:15,stock:25,img:'node-merchant'},
-      {id:'cm4',src:'merchant',mer:'m-hcm',name:'亚洲公平贸易茶 · 100g',grace:9,stock:30,img:'node-merchant'}],
+      {id:'co1',src:'origin',prop:'np1',name:'西原精品咖啡 · 250g 包',grace:100,img:'node-coffee-batch'},
+      {id:'co2',src:'origin',prop:'np2',name:'K\'Ho 手织圣经书套',grace:400,img:'node-weave'},
+      {id:'co3',src:'origin',prop:'np3',name:'咖啡花季野生蜂蜜 · 500g',grace:150,img:'node-honey'},
+      {id:'cd1',src:'daily',name:'大米 · 5kg',grace:120,stock:40,img:'node-staples'},
+      {id:'cd2',src:'daily',name:'食用油 · 1L',grace:60,stock:36,img:'node-staples'},
+      {id:'cd3',src:'daily',name:'食盐 · 500g',grace:10,stock:60,img:'node-staples'},
+      {id:'cd4',src:'daily',name:'挂面 · 1kg',grace:30,stock:50,img:'node-staples'},
+      {id:'cd5',src:'daily',name:'白糖 · 1kg',grace:20,stock:0,img:'node-staples'},
+      {id:'cm1',src:'merchant',mer:'m-bne',name:'橄榄木小十字架',grace:200,stock:18,img:'node-corner'},
+      {id:'cm2',src:'merchant',mer:'m-bne',name:'蜂蜡香薰蜡烛',grace:180,stock:12,img:'node-corner'},
+      {id:'cm3',src:'merchant',mer:'m-hcm',name:'灵修笔记本（亚麻封面）',grace:150,stock:25,img:'node-merchant'},
+      {id:'cm4',src:'merchant',mer:'m-hcm',name:'亚洲公平贸易茶 · 100g',grace:90,stock:30,img:'node-merchant'}],
      log:[
-      {time:'2026-12-06 12:31',who:'示例 · 周姊妹',item:'食用油 · 1L',qty:2,grace:12,by:'示例 · 许姊妹',src:'daily'},
-      {time:'2026-12-06 12:26',who:'示例 · Ethan 刘',item:'橄榄木小十字架',qty:1,grace:20,by:'示例 · 许姊妹',src:'merchant'},
-      {time:'2026-11-29 12:40',who:'示例 · 林弟兄',item:'大米 · 5kg',qty:1,grace:12,by:'示例 · 许姊妹',src:'daily'}]},
+      {time:'2026-12-06 12:31',who:'示例 · 周姊妹',item:'食用油 · 1L',qty:2,grace:120,by:'示例 · 许姊妹',src:'daily'},
+      {time:'2026-12-06 12:26',who:'示例 · Ethan 刘',item:'橄榄木小十字架',qty:1,grace:200,by:'示例 · 许姊妹',src:'merchant'},
+      {time:'2026-11-29 12:40',who:'示例 · 林弟兄',item:'大米 · 5kg',qty:1,grace:120,by:'示例 · 许姊妹',src:'daily'}]},
     's-tor':{items:[
-      {id:'to1',src:'origin',prop:'np1',name:'西原精品咖啡 · 250g 包',grace:10,img:'node-coffee-batch'},
-      {id:'to2',src:'origin',prop:'np2',name:'K\'Ho 手织圣经书套',grace:40,img:'node-weave'},
-      {id:'td1',src:'daily',name:'大米 · 5kg',grace:12,stock:30,img:'node-staples'},
-      {id:'td2',src:'daily',name:'食盐 · 500g',grace:1,stock:40,img:'node-staples'}],log:[]},
+      {id:'to1',src:'origin',prop:'np1',name:'西原精品咖啡 · 250g 包',grace:100,img:'node-coffee-batch'},
+      {id:'to2',src:'origin',prop:'np2',name:'K\'Ho 手织圣经书套',grace:400,img:'node-weave'},
+      {id:'td1',src:'daily',name:'大米 · 5kg',grace:120,stock:30,img:'node-staples'},
+      {id:'td2',src:'daily',name:'食盐 · 500g',grace:10,stock:40,img:'node-staples'}],log:[]},
     's-la':{items:[
-      {id:'lo1',src:'origin',prop:'np1',name:'西原精品咖啡 · 250g 包',grace:10,img:'node-coffee-batch'},
-      {id:'ld1',src:'daily',name:'食用油 · 1L',grace:6,stock:20,img:'node-staples'}],log:[]},
+      {id:'lo1',src:'origin',prop:'np1',name:'西原精品咖啡 · 250g 包',grace:100,img:'node-coffee-batch'},
+      {id:'ld1',src:'daily',name:'食用油 · 1L',grace:60,stock:20,img:'node-staples'}],log:[]},
   },
   /* 产地合作物品的兑换登记（无需提前备货：到货后随整箱分发） */
   redeems:[
-    {id:'rd1',node:'s-syd',src:'origin',prop:'np1',item:'西原精品咖啡 · 250g 包',qty:3,grace:30,who:'示例 · 林弟兄',status:'registered',date:'2026-12-07'},
-    {id:'rd2',node:'s-syd',src:'origin',prop:'np2',item:'K\'Ho 手织圣经书套',qty:1,grace:40,who:'示例 · 周姊妹',status:'registered',date:'2026-12-08'},
-    {id:'rd3',node:'s-syd',src:'daily',itemId:'cd1',item:'大米 · 5kg',qty:1,grace:12,who:'示例 · 王阿姨',status:'ready',code:'GRACE-SYD-0611',date:'2026-12-08'},
-    {id:'rd4',node:'s-syd',src:'merchant',itemId:'cm1',item:'橄榄木小十字架',qty:1,grace:20,who:'示例 · 周姊妹',status:'ready',code:'GRACE-SYD-0612',date:'2026-12-08'},
+    {id:'rd1',node:'s-syd',src:'origin',prop:'np1',item:'西原精品咖啡 · 250g 包',qty:3,grace:300,who:'示例 · 林弟兄',status:'registered',date:'2026-12-07'},
+    {id:'rd2',node:'s-syd',src:'origin',prop:'np2',item:'K\'Ho 手织圣经书套',qty:1,grace:400,who:'示例 · 周姊妹',status:'registered',date:'2026-12-08'},
+    {id:'rd3',node:'s-syd',src:'daily',itemId:'cd1',item:'大米 · 5kg',qty:1,grace:120,who:'示例 · 王阿姨',status:'ready',code:'GRACE-SYD-0611',date:'2026-12-08'},
+    {id:'rd4',node:'s-syd',src:'merchant',itemId:'cm1',item:'橄榄木小十字架',qty:1,grace:200,who:'示例 · 周姊妹',status:'ready',code:'GRACE-SYD-0612',date:'2026-12-08'},
   ],
   returns:[
     {id:'rt1',kind:'寄往宣教地',node:'s-syd',title:'儿童主日学教材 2 箱 → 邦美蜀西原教会',courier:'dhl',status:'待上门揽收',date:'2026-12-05',note:'由悉尼恩典堂统一联络国际物流上门取件'},
@@ -1097,6 +1148,23 @@ const NODE_SEED={
     {id:'ap7',kind:'执事',who:'示例 · 陈姊妹',from:'组长/助理牧师',parish:'p3',status:'pending',rec:false,approver:'示例牧者 王以琳（主任牧师）',date:'2026-12-08',note:'新加坡河畔福音堂：增设主日分发执事'},
   ],
   /* 主任牧师首批名额：平台邀请入驻 */
+  /* 牧养津贴核算（2026-11，演示）：gross 认领 + 专项奉献流水；originpay 产地货款；logi 国际物流专项池；net = gross − originpay − logi 扣除产地货款与运费后的净留存；members 正式会籍；checkin 灵粮打卡活跃率 % */
+  allow:[
+    {node:'s-sgp',parish:'p3',name:'新加坡河畔福音堂',pastor:'示例牧者 王以琳',gross:10000,originpay:4000,logi:2000,net:4000,members:47,gather:true,checkin:76,paid:false},
+    {node:'s-syd',parish:'p1',name:'悉尼恩典堂',pastor:'示例牧者 林恩慈',gross:7800,originpay:3120,logi:1560,net:3120,members:168,gather:true,checkin:82,paid:true},
+    {node:'s-tor',parish:'p2',name:'多伦多恩典华人团契',pastor:'示例 · 多伦多主任牧师',gross:6500,originpay:2600,logi:1300,net:2600,members:92,gather:true,checkin:68,paid:false},
+    {node:'s-la',parish:'p5',name:'洛杉矶恩约华人教会',pastor:'示例 · 洛杉矶主任牧师',gross:3900,originpay:1560,logi:780,net:1560,members:26,gather:true,checkin:71,paid:false},
+    {node:'s-mel',parish:'p6',name:'墨尔本姊妹祷告牧区',pastor:'示例 · 墨尔本主任牧师',gross:2600,originpay:1040,logi:520,net:1040,members:38,gather:true,checkin:41,paid:false},
+  ],
+  /* 恩典角结算（GRC → AGP，约 10 GRC ≈ 1 AGP）：A 并入整箱 · B 牧区物资核销额度 · C 平台直接结算商家 */
+  settles:[
+    {id:'st1',mode:'daily',party:'s-syd',period:'2026-12（截至 12-10）',grc:1560,status:'pending'},
+    {id:'st2',mode:'daily',party:'s-syd',period:'2026-11',grc:4860,status:'done',date:'2026-12-05'},
+    {id:'st3',mode:'daily',party:'s-tor',period:'2026 Q4（季结）',grc:2980,status:'pending'},
+    {id:'st4',mode:'merchant',party:'m-bne',period:'2026-11',grc:2400,status:'done',date:'2026-12-05'},
+    {id:'st5',mode:'merchant',party:'m-hcm',period:'2026-12（截至 12-10）',grc:1500,status:'pending'},
+    {id:'st6',mode:'origin',party:'s-syd',period:'下一批整箱 · 西原精品咖啡',grc:1700,status:'batch',prop:'np1'},
+  ],
   slots:{total:10,filled:3,names:['示例牧者 阮文恩 · 邦美蜀西原教会','示例牧者 林恩慈 · 悉尼恩典堂','示例牧者 王以琳 · 新加坡河畔福音堂']},
   tickets:[
     {id:'CS-1201',subject:'主日领取码扫不出来',who:'示例 · 王阿姨',node:'s-syd',status:'待处理',createdAt:'2026-12-07 09:12',msgs:[{from:'user',time:'2026-12-07 09:12',text:'我的领取码在主日扫码时一直没反应，能帮我看看吗？'}]},
@@ -1105,59 +1173,93 @@ const NODE_SEED={
   ],
   log:[],
 };
-const ND_CHAIN_LABEL={origin:'产地价（产地牧区供货）',freight:'国际整箱运费分摊（认领牧区承担）',clear:'清关 · 保险 · 分箱',handle:'本堂分发与损耗'};
-const ND_CHAIN_COLOR={origin:'#8A6A2A',freight:'#C99A3A',clear:'#E3C27C',handle:'#B5603A'};
+const ND_CHAIN_LABEL={origin:'产地价（产地牧区供货 → 圣约主金库）',freight:'国际物流与清关分摊（认领牧区承担 → 国际物流专项池）',clear:'清关 · 保险 · 分箱',handle:'本堂分发与损耗'};
+const ND_CHAIN_COLOR={origin:'#8A6A2A',freight:'#B5603A',clear:'#E3C27C',handle:'#B5603A'};
 const ndChainSum=p=>Math.round(p.chain.reduce((a,c)=>a+c[1],0)*100)/100;
-const ND_SRC={origin:'产地合作物品',daily:'牧区日常物资',merchant:'商家供货'};
-const ND_SRC_NOTE={origin:'与购物奉献同一批货源，认领改为兑换：登记后随整箱到货在本堂分发，无需提前备货。',daily:'牧区自己备货的米、油、盐等日常物资（默认模式）：信徒用恩典兑换，牧区与平台按约定方式结算。',merchant:'商家供货，货款已由平台与商家统一结算，教会只负责分发；商家也可作为地图上的分发节点。演示，模式待周三讨论。'};
+const ND_SRC={origin:'产地合作物品',daily:'牧区自备日常物资',merchant:'外部合作商家货源'};
+const ND_MODE={origin:'A',daily:'B',merchant:'C'};
+const ND_SRC_NOTE={origin:'模式 A · 与圣物认领同源，不提前备货：信徒用 GRC 兑换后，直接并入本堂下一批整箱集货名单，从产地发出，到货后在本堂分发。',daily:'模式 B（默认主推）· 牧区自备的米、油、盐等日常物资：信徒用 GRC 扫码兑换后，系统扣减 GRC，并按约 10 GRC ≈ 1 AGP 给本牧区记入 AGP 物资核销额度，按月 / 按季统一结算。',merchant:'模式 C · 外部合作商家货源（模式待讨论）：平台直接用圣约主金库 AGP 与商家统一集采结算，教会只负责见证与分发；商家也可作为认证分发节点（地图赭红色）。演示。'};
 const ND_STATUS={claiming:'认领中',full:'已满额 · 待集货',shipping:'整箱运输中',shipped:'已发运 · 分发中',done:'已完成'};
 const ND_CLAIM_ST={pending:'待产地确认',approved:'已确认',shipped:'整箱运输中',received:'已签收 · 分发中'};
 const ndClone=o=>JSON.parse(JSON.stringify(o));
 
 /* ---------------------------------------------------------------------
-   恩典币公示账本（演示数据）
-   平台接收信徒奉献，以「恩典币」在平台内流通；参考教会的公示账本：收入（信徒奉献、购物奉献）与支出（服务器、网络、房租水电、
-   日用饮食、活动、宣教士同工津贴、主任牧师薪资、恩典角物资）按月公示。实际法币结算与合规方案待定。演示，未上链。
+   《恩典币公示公用账本》· 圣约主金库（演示数据，单位：圣爱币 AGP）
+   流入：信徒奉献 · 圣物认领 · 专项奉献 → 先扣除硬性款项（产地合作社结汇货款、国际物流专项池）→ 主金库净留存
+   → 按五项公示科目列支（比例后台可调，合计 100%）。实际法币结算与合规方案待定；演示，未上链。
    --------------------------------------------------------------------- */
-const ND_L_IN=[['offer','信徒奉献'],['shop','购物奉献']];
-const ND_L_OUT=[['srv','恩典服务器成本'],['net','恩典网络成本'],['rent','场地房租'],['util','水电'],['food','日用饮食'],['act','各类活动费用'],['msn','宣教士同工津贴'],['pst','主任牧师薪资'],['corner','恩典角物资']];
-const ND_L_NAME=Object.fromEntries(ND_L_IN.concat(ND_L_OUT));
-const ND_L_COLOR={offer:'#B8913F',shop:'#8A6A2A',srv:'#D9B76A',net:'#E8D3A0',rent:'#A5733A',util:'#C9A66B',food:'#7A8240',act:'#B5603A',msn:'#8C6B3E',pst:'#5E4426',corner:'#CF9A58'};
+const ND_L_IN=[['offer','信徒奉献'],['claim','圣物认领'],['special','专项奉献']];
+const ND_L_HARD=[['originpay','产地合作社结汇货款'],['logi','国际物流专项池']];
+const ND_POOLS=[
+  {k:'p1',name:'主任牧师及牧养同工薪资池',sub:'同工生活供应',pct:35,min:35,max:40,color:'#7A5A22',subs:[['pst','主任牧师牧养津贴（基础 + 绩效）'],['asst','助理牧师 / 宣教士拓荒津贴']],
+    desc:'全职 / 带职牧养津贴：主任牧师约 25%（基础牧养保障 10% + 堂会流通绩效 15%），助理牧师与宣教士拓荒津贴约 10%，按月以 AGP 发放并公示。'},
+  {k:'p2',name:'宣教与纯爱救助预备池',sub:'GRC 实物兑付储备',pct:25,min:25,max:30,color:'#B5603A',subs:[['grc','GRC 实物兑付储备'],['advance','产地教会无息生产预付款'],['relief','突发急难纯爱救助']],
+    desc:'支撑恩典金（GRC）在恩典角的实物兑付、亚非拉产地教会的无息生产预付款，以及突发灾情时的纯爱急难救助。'},
+  {k:'p3',name:'平台技术与圣约基建运维',sub:'如同教会的房租与水电',pct:20,min:15,max:20,color:'#C9A24E',subs:[['srv','恩典服务器成本'],['gas','区块链 Gas 代付'],['audit','全球网络与审计费']],
+    desc:'对应传统教会的房租、水电与日常办公：恩典服务器、区块链 Gas 代付（信徒零手续费）、全球网络与第三方审计。'},
+  {k:'p4',name:'线下牧区活动与恩典角补贴',sub:'日用饮食与团契活动',pct:15,min:10,max:15,color:'#7A8240',subs:[['tea','主日茶歇与爱宴'],['corner','恩典角日常物资周转损耗']],
+    desc:'补贴各认证牧区的主日茶歇、爱宴等线下团契，以及恩典角日常物资的周转损耗。'},
+  {k:'p5',name:'普世宣教拓荒机动基金',sub:'创世牧区冷启动',pct:5,min:5,max:5,color:'#D8BE86',subs:[['genesis','创世牧区冷启动（首批 10 个）'],['outreach','跨区福音推广']],
+    desc:'扶持首批 10 个创世牧区的冷启动宣教活动与跨区福音推广。'},
+];
+const ND_L_OUT=ND_POOLS.flatMap(p=>p.subs);
+const ND_L_POOL=Object.fromEntries(ND_POOLS.flatMap(p=>p.subs.map(s=>[s[0],p.k])));
+const ND_POOL=Object.fromEntries(ND_POOLS.map(p=>[p.k,p]));
+const ND_L_NAME=Object.fromEntries(ND_L_IN.concat(ND_L_HARD,ND_L_OUT));
+const ND_L_COLOR=Object.assign({offer:'#B8913F',claim:'#8A6A2A',special:'#D9B76A',originpay:'#A88A5C',logi:'#C98A62'},Object.fromEntries(ND_POOLS.flatMap(p=>p.subs.map(s=>[s[0],p.color]))));
 const ND_L_OPEN=62000;
+const ND_ALLOC_DEFAULT={p1:35,p2:25,p3:20,p4:15,p5:5};
 function ndLedgerSeed(){
   const M=['2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];
-  const offer=[41200,43800,45100,47900,52300,38600],shop=[6400,8100,9300,12700,16800,7900];
-  const out={srv:[2800,2800,2800,2900,2900,2900],net:[1600,1600,1700,1700,1700,1700],rent:[6500,6500,6500,6500,6500,6500],util:[1320,1410,1380,1290,1340,0],
-    food:[2150,2230,2190,2310,2260,980],act:[3200,2800,5600,4100,7800,2400],msn:[8400,8400,9000,9000,9600,0],pst:[11000,11000,12000,12000,12000,0],corner:[2100,2600,3300,3800,4600,2200]};
-  const day={srv:3,net:3,rent:1,util:15,food:18,act:20,msn:28,pst:28,corner:12};
-  const ttl={srv:'恩典服务器 · 云主机与数据库',net:'恩典网络 · CDN 与链上节点（演示）',rent:'场地房租 · 平台办公与线下堂点',util:'水电 · 办公与堂点',food:'日用饮食 · 同工餐与探访',
-    act:['宣教士培训营','夏季青年营','秋季感恩崇拜','牧区联合祷告会','圣诞崇拜与关怀','平安夜音乐崇拜'],msn:'宣教士同工津贴 · 注册宣教士',pst:'主任牧师薪资 · 各牧区',corner:'恩典角物资补给 · 米油盐与商家供货'};
-  const shopT=['圣物认领拼单 · K\'Ho 手织圣经书套','圣物认领拼单 · 西原精品咖啡','圣物认领拼单 · 咖啡花季野生蜂蜜'];
-  const E=[];let n=0;const add=(m,d,dir,cat,title,amt,memo)=>{if(amt>0)E.push({id:'L'+String(++n).padStart(3,'0'),date:m+'-'+String(d).padStart(2,'0'),dir,cat,title,amt,memo:memo||'',by:'示例 · 平台财务',pub:true})};
+  const offer=[18200,19400,20100,21600,23800,14200],claim=[13000,16900,19500,26000,32500,15600],special=[4200,3800,6100,5200,7400,3100];
+  const F={p1:.97,p2:.55,p3:.93,p4:.9,p5:.72},FD={p1:0,p2:.22,p3:.6,p4:.45,p5:.3};
+  const W={pst:.714,asst:.286,grc:.62,advance:.28,relief:.1,srv:.46,gas:.18,audit:.36,tea:.58,corner:.42,genesis:.7,outreach:.3};
+  const T={pst:'主任牧师牧养津贴 · 创世牧区（双轨：基础 10% + 绩效 15%）',asst:'助理牧师 / 宣教士拓荒津贴',grc:'GRC 实物兑付储备 · 恩典角结算',advance:'产地教会无息生产预付款',relief:'纯爱急难救助',
+    srv:'恩典服务器 · 云主机与数据库',gas:'区块链 Gas 代付（信徒零手续费）',audit:'全球网络与第三方审计',tea:'主日茶歇与爱宴补贴',corner:'恩典角日常物资周转损耗',genesis:'创世牧区冷启动宣教活动',outreach:'跨区福音推广'};
+  const MEMO={pst:'按公示标准发放，详见牧养津贴核算',asst:'12 位注册宣教士与助理牧师',grc:'模式 B 牧区物资核销额度 / 模式 C 商家集采',advance:'邦美蜀西原教会 · 雨季育苗',relief:'',srv:'',gas:'BSC 演示网络',audit:'',tea:'各认证牧区',corner:'',genesis:'',outreach:''};
+  const DAY={pst:28,asst:28,grc:10,advance:16,relief:22,srv:3,gas:5,audit:12,tea:19,corner:24,genesis:14,outreach:26};
+  const r10=x=>Math.round(x/10)*10;
+  const E=[];let n=0;const add=(m,d,dir,cat,title,amt,memo,pub=true)=>{if(amt>0)E.push({id:'L'+String(++n).padStart(3,'0'),date:m+'-'+String(d).padStart(2,'0'),dir,cat,title,amt,memo:memo||'',by:'示例 · 平台财务',pub})};
   M.forEach((m,i)=>{
     const dec=i===5;const wk=dec?[[2,.47],[9,.53]]:[[7,.24],[14,.26],[21,.25],[28,.25]];
-    let rest=offer[i];wk.forEach(([d,r],k)=>{const a=k===wk.length-1?rest:Math.round(offer[i]*r/100)*100;rest-=a;add(m,d,'in','offer','信徒奉献 · 第 '+(k+1)+' 周汇总',a,'全球各牧区信徒奉献，折合恩典币')});
-    const s1=Math.round(shop[i]*.55/100)*100;add(m,dec?4:10,'in','shop',shopT[i%3],s1,'购物奉献（恩典按奉献额 100% 返还）');add(m,dec?8:24,'in','shop',shopT[(i+1)%3],shop[i]-s1,'购物奉献');
-    Object.keys(out).forEach(c=>{const a=out[c][i];if(c==='act'){const t=ttl.act[i];if(dec)add(m,5,'out','act','圣诞崇拜物料预付',a,'场地布置与诗班服装');else{const a1=Math.round(a*.6/100)*100;add(m,day.act,'out','act','活动 · '+t,a1,'');add(m,day.act+3,'out','act','活动 · '+t+' 物料与餐点',a-a1,'')}}
-      else add(m,dec&&c==='food'?8:dec&&c==='corner'?6:day[c],'out',c,ttl[c],a,c==='pst'?'8 个牧区，按公示标准':c==='msn'?'12 位注册宣教士':'')});
+    let rest=offer[i];wk.forEach(([d,r],k)=>{const a=k===wk.length-1?rest:Math.round(offer[i]*r/100)*100;rest-=a;add(m,d,'in','offer','信徒奉献 · 第 '+(k+1)+' 周汇总',a,'法币无感充值 → AGP 奉献')});
+    const c1=Math.round(claim[i]*.6/13)*13;add(m,dec?4:9,'in','claim','圣物认领 · 西原精品咖啡（13 AGP / 包）',c1,'认领牧区：悉尼 · 多伦多 · 新加坡');add(m,dec?8:23,'in','claim','圣物认领 · K\'Ho 手织圣经书套 / 野生蜂蜜',claim[i]-c1,'');
+    add(m,dec?6:15,'in','special','专项奉献 · '+['夏季青年营','宣教士培训','秋收感恩','产地屋顶修缮','圣诞关怀','平安夜崇拜'][i],special[i],'');
+    const lg=Math.round(claim[i]*3/13),op=Math.round(claim[i]*6/13);
+    add(m,dec?9:25,'hard','logi','国际物流专项池 · 整箱海空运与清关',lg,'认领牧区承担，按 3 AGP / 包分摊（演示）');
+    add(m,dec?9:26,'hard','originpay','产地合作社结汇货款 · 邦美蜀 / 郎边',op,'硬性货款，先于净留存扣除（演示）');
+    const net=offer[i]+special[i]+claim[i]-lg-op;
+    ND_POOLS.forEach(p=>{const alloc=net*p.pct/100;const f=dec?FD[p.k]:F[p.k];p.subs.forEach(([c])=>{const a=r10(alloc*f*W[c]);if(a>0)add(m,dec&&DAY[c]>10?10:DAY[c],'out',c,T[c],a,MEMO[c])})});
   });
-  E.push({id:'L'+String(++n).padStart(3,'0'),date:'2026-12-08',dir:'out',cat:'act',title:'圣诞崇拜场地定金（待核）',amt:1800,memo:'草稿：待平台财务核对发票后公示',by:'示例 · 平台财务',pub:false});
-  E.push({id:'L'+String(++n).padStart(3,'0'),date:'2026-12-08',dir:'in',cat:'shop',title:'圣物认领拼单 · 野生蜂蜜（待到账）',amt:900,memo:'草稿：拼单款确认后公示',by:'示例 · 平台财务',pub:false});
+  E.push({id:'L'+String(++n).padStart(3,'0'),date:'2026-12-10',dir:'out',cat:'tea',title:'圣诞爱宴场地与餐食（待核）',amt:1800,memo:'草稿：待平台财务核对发票后公示',by:'示例 · 平台财务',pub:false});
+  E.push({id:'L'+String(++n).padStart(3,'0'),date:'2026-12-10',dir:'in',cat:'claim',title:'圣物认领 · 野生蜂蜜（待到账）',amt:900,memo:'草稿：认领款确认后公示',by:'示例 · 平台财务',pub:false});
   E.sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
   return {opening:ND_L_OPEN,entries:E};
 }
+/* 按月汇总：inc 流入合计 · hard 硬性扣除 · net 主金库净留存 · out 五项列支 · pool 各科目列支 */
 function ndLedgerMonths(db,pubOnly=true){
   const L=(db.ledger&&db.ledger.entries)||[];const m={};
-  L.filter(e=>!pubOnly||e.pub).forEach(e=>{const k=e.date.slice(0,7);const o=m[k]||(m[k]={m:k,inc:0,out:0,by:{}});if(e.dir==='in')o.inc+=e.amt;else o.out+=e.amt;o.by[e.cat]=(o.by[e.cat]||0)+e.amt});
+  L.filter(e=>!pubOnly||e.pub).forEach(e=>{const k=e.date.slice(0,7);const o=m[k]||(m[k]={m:k,inc:0,hard:0,net:0,out:0,by:{},pool:{p1:0,p2:0,p3:0,p4:0,p5:0}});
+    if(e.dir==='in')o.inc+=e.amt;else if(e.dir==='hard')o.hard+=e.amt;else{o.out+=e.amt;const pk=ND_L_POOL[e.cat];if(pk)o.pool[pk]+=e.amt}
+    o.by[e.cat]=(o.by[e.cat]||0)+e.amt;o.net=o.inc-o.hard});
   return Object.values(m).sort((a,b)=>a.m.localeCompare(b.m));
 }
-function ndLedgerCats(db,month,pubOnly=true){
-  const L=(db.ledger&&db.ledger.entries)||[];const o={};
-  L.filter(e=>(!pubOnly||e.pub)&&e.dir==='out'&&(!month||e.date.slice(0,7)===month)).forEach(e=>{o[e.cat]=(o[e.cat]||0)+e.amt});
-  return ND_L_OUT.map(([k,l])=>({k,l,v:o[k]||0,c:ND_L_COLOR[k]})).filter(x=>x.v>0);
+/* 五项科目：按配置比例的应列支（净留存 × 比例）与已列支 */
+function ndAlloc(db){return Object.assign({},ND_ALLOC_DEFAULT,db.alloc||{})}
+function ndPoolStats(db,month,pubOnly=true){
+  const ms=ndLedgerMonths(db,pubOnly).filter(x=>!month||x.m===month);const al=ndAlloc(db);const net=ms.reduce((a,x)=>a+x.net,0);
+  return ND_POOLS.map(p=>{const spent=ms.reduce((a,x)=>a+x.pool[p.k],0);const alloc=Math.round(net*al[p.k]/100);return Object.assign({},p,{pct:al[p.k],alloc,spent,left:alloc-spent})});
 }
-function ndLedgerBalance(db,pubOnly=true){const ms=ndLedgerMonths(db,pubOnly);return (db.ledger?db.ledger.opening:ND_L_OPEN)+ms.reduce((a,x)=>a+x.inc-x.out,0)}
-function ndSeed(){const s=ndClone(NODE_SEED);s.version=ND_VERSION;s.seq=500;s.ledger=ndLedgerSeed();return s}
+function ndLedgerCats(db,month,pubOnly=true){return ndPoolStats(db,month,pubOnly).map(p=>({k:p.k,l:p.name,v:p.spent,c:p.color})).filter(x=>x.v>0)}
+function ndLedgerBalance(db,pubOnly=true){const ms=ndLedgerMonths(db,pubOnly);return (db.ledger?db.ledger.opening:ND_L_OPEN)+ms.reduce((a,x)=>a+x.net-x.out,0)}
+/* 主任牧师双轨牧养津贴：基础 10%（≥30 人 + 正常聚会 + 灵粮打卡）+ 绩效 15%（认领与专项奉献净留存） */
+const ND_ALLOW={base:10,perf:15,asst:10,minMembers:30,minCheckin:50};
+function ndAllowCalc(o){
+  const net=+o.net||0,perfNet=o.perfNet==null?net:+o.perfNet;const ok=(+o.members||0)>=ND_ALLOW.minMembers&&o.gather!==false&&(+o.checkin||0)>=ND_ALLOW.minCheckin;
+  const base=ok?Math.round(net*ND_ALLOW.base)/100:0,perf=Math.round(perfNet*ND_ALLOW.perf)/100,asst=Math.round(net*ND_ALLOW.asst)/100;
+  return {ok,base,perf,total:Math.round((base+perf)*100)/100,asst,pct:net?Math.round((base+perf)/net*1000)/10:0};
+}
+function ndSeed(){const s=ndClone(NODE_SEED);s.version=ND_VERSION;s.seq=500;s.ledger=ndLedgerSeed();s.alloc=Object.assign({},ND_ALLOC_DEFAULT);s.allocLog=[{time:'2026-12-01 09:00',who:'示例 · 平台财务',text:'按 Eddie 方案设定默认比例 35 / 25 / 20 / 15 / 5'}];return s}
 function ndLoad(){try{const r=localStorage.getItem(NODE_KEY);if(r){const d=JSON.parse(r);if(d&&d.version===ND_VERSION)return d}}catch(e){}return ndSeed()}
 function ndSave(db){try{localStorage.setItem(NODE_KEY,JSON.stringify(db))}catch(e){}}
 const ndNode=(db,id)=>db.nodes.find(n=>n.id===id);
@@ -1527,7 +1629,7 @@ function seedDB(){
 /* =====================================================================
    牧区后台 · 核心：状态（localStorage）、路由、权限、通用 UI（弹窗 / 抽屉 / 提示）、图标、图表
    ===================================================================== */
-const STORE_KEY='sag_admin_v4';
+const STORE_KEY='sag_admin_v5';
 let DB=loadDB();
 function loadDB(){
   try{const raw=localStorage.getItem(STORE_KEY);if(raw){const d=JSON.parse(raw);if(d&&d.version===DATA_VERSION)return d}}catch(e){}
@@ -3492,7 +3594,7 @@ if(!DB.parishes.some(p=>p.id==='p7')){
 }
 
 /* ---------- 生态数据（单独保存，不影响原有后台数据） ---------- */
-const ECO_KEY='sag_admin_eco_v4';
+const ECO_KEY='sag_admin_eco_v5';
 function ecoSeed(){return JSON.parse(JSON.stringify({v:1,
   missionaries:[
     {id:'ms1',type:'formal',name:'示例 · 宣教士 苏约书亚',avatar:'av-msn',sending:'示例 · 新加坡河畔福音堂',areas:['胡志明市','平阳省','邦美蜀'],since:'2024-06',anchor:'',reach:[22,31,28,40,18],dec:9,sites:2},
@@ -4619,6 +4721,396 @@ document.addEventListener('click',e=>{
 
 /* ---------- 统一文案 + 页面标题 ---------- */
 ['nd_props','nd_corner','nd_ledger','nd_cs','nd_boxes','tg_team'].forEach(k=>{const f=VIEWS[k];VIEWS[k]=function(){return v3Fix(f.apply(this,arguments))}});
+
+/* =====================================================================
+   牧区后台 v5（t35u / t36u / t37u · Eddie 2026-12-11/12）
+   1 三种单位：AGP 圣爱币（1:1 演示锚定 USD/USDT）· GRC 恩典金（奉献 100% 返还，仅兑实物，约 10 GRC ≈ 1 AGP 实物）· 圣爱果（奉献 10% + 灵粮打卡）
+   2 恩典币公示公用账本：流入 − 硬性扣除（产地合作社结汇货款 + 国际物流专项池）= 主金库净留存 → 五项公示科目 35/25/20/15/5
+   3 五项科目配置：比例合计必须 = 100%，否则禁止保存；推荐区间仅提示
+   4 主任牧师双轨牧养津贴：基础 10%（≥30 人 + 正常聚会 + 灵粮打卡 ≥50%）+ 绩效 15% = 净留存 25%；助理牧师 / 宣教士 10%
+   5 恩典角三种结算：A 并入整箱 · B 牧区物资核销额度（默认）· C 平台直接结算商家（模式待讨论）
+   全部为演示：未上链、无真实资金；实际法币结算与合规方案待定。
+   ===================================================================== */
+const V5_RULE='恩典金（GRC）仅可兑换实物，不可提现、不可转让';
+const V5_DEMO='演示，未上链';
+const V5_FIAT='实际法币结算与合规方案待定';
+const V5_NODE='同工机构/产地节点：演示，尚未签约';
+const v5A=n=>ndNum(n)+' AGP';
+const v5ModeTag=src=>{const m=ND_MODE[src];return `<span class="v5-mode m${m}">${m}</span>`};
+const V5_MODE_NAME={origin:'模式 A · 产地合作物品 · 并入整箱',daily:'模式 B · 牧区自备 · 物资核销额度（默认）',merchant:'模式 C · 外部商家 · 平台直接结算（模式待讨论）'};
+const v5Party=id=>{const n=ndNode(NDB,id);return n?n.name:id};
+const v5Kv=(k,v,cls='')=>`<div class="v5-kv ${cls}"><span>${k}</span><b>${v}</b></div>`;
+const v5Hash=s=>{let h=2166136261>>>0,o='';for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}while(o.length<64){h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;h>>>=0;o+=h.toString(16).padStart(8,'0')}return '0x'+o.slice(0,64)};
+const v5Short=h=>h.slice(0,6)+'...'+h.slice(-4);
+
+/* ---------- 菜单与权限 ---------- */
+Object.assign(PERMS,{
+  nd_ledger: P3('edit','view','view','none','none','view','view'),
+  nd_alloc:  P3('edit','view','view','none','none','none','none'),
+  nd_allow:  P3('edit','view','view','none','none','none','none'),
+  nd_settle: P3('edit','view','none','none','none','view','view'),
+});
+(function(){
+  const g=MENU.find(x=>x.group==='恩典币 · 公示账本');
+  if(g){g.group='恩典币 · 公示公用账本';g.items=[{id:'nd_ledger',label:'恩典币公示公用账本',icon:'coin'},{id:'nd_alloc',label:'五项科目配置',icon:'gear'},{id:'nd_allow',label:'牧养津贴核算',icon:'people'},{id:'nd_settle',label:'恩典角结算',icon:'gift'}]}
+  MENU.forEach(g=>g.items.forEach(x=>{MOD_LABEL[x.id]=x.label;MOD_GROUP[x.id]=g.group}));
+})();
+V3_REPL.push(['恩典仅可兑换实物，不可提现、不可转让',V5_RULE],['恩典币公示账本','恩典币公示公用账本'],['恩典币公示公用账本公用账本','恩典币公示公用账本']);
+{const _sb5=sidebarHtml;sidebarHtml=function(cur){return _sb5(cur).replace('牧区后台 v4 · 含同工','牧区后台 v5 · 含同工')}}
+
+/* ---------- 公式块（账本 / 科目 / 津贴通用） ---------- */
+function v5Formula(mo){
+  const by=k=>mo.by[k]||0;const al=ndAlloc(NDB);
+  return `<div class="v5-fx">
+    ${v5Kv('信徒奉献 + 圣物认领 + 专项奉献',`${ndNum(by('offer'))} + ${ndNum(by('claim'))} + ${ndNum(by('special'))} = <b>${v5A(mo.inc)}</b>`)}
+    ${v5Kv('− 产地合作社结汇货款（硬性）',v5A(by('originpay')),'m')}
+    ${v5Kv('− 国际物流专项池（硬性）',v5A(by('logi')),'m')}
+    ${v5Kv('= 主金库净留存',v5A(mo.net),'eq')}
+    ${ND_POOLS.map(p=>v5Kv(`${v4Sw(p.color)}× ${al[p.k]}% ${esc(p.name)}`,v5A(Math.round(mo.net*al[p.k]/100)),'p')).join('')}</div>`;
+}
+
+/* ===================== 恩典币公示公用账本 ===================== */
+const L5={month:'2026-11',dir:'all',pool:'all'};
+VIEWS.nd_ledger=function(){
+  ndr();const adm=canEdit('nd_ledger');const pubOnly=!adm;
+  const ms=ndLedgerMonths(NDB,pubOnly);if(!ms.find(x=>x.m===L5.month))L5.month=ms[ms.length-1].m;
+  const mo=ms.find(x=>x.m===L5.month);const pools=ndPoolStats(NDB,L5.month,pubOnly);const bal=ndLedgerBalance(NDB,pubOnly);
+  const maxv=Math.max(1,...ms.map(m=>m.inc));const tot=pools.reduce((a,p)=>a+p.spent,0)||1;
+  let acc=0;const stops=pools.map(p=>{const a=acc/tot*100;acc+=p.spent;return `${p.color} ${a.toFixed(2)}% ${(acc/tot*100).toFixed(2)}%`}).join(',');
+  let es=(NDB.ledger.entries||[]).filter(e=>(adm||e.pub)&&e.date.startsWith(L5.month)&&(L5.dir==='all'||e.dir===L5.dir)&&(L5.pool==='all'||ND_L_POOL[e.cat]===L5.pool));
+  es=es.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+  const drafts=(NDB.ledger.entries||[]).filter(e=>!e.pub).length;
+  const chip=(attr,v,l,on)=>`<button class="v4-chip ${on?'on':''}" ${attr}="${v}">${l}</button>`;
+  const dirName={in:'流入',hard:'硬性扣除',out:'五项列支'};
+  const catCell=e=>e.dir==='out'?`${v4Sw(ND_POOL[ND_L_POOL[e.cat]].color)}${esc(ND_POOL[ND_L_POOL[e.cat]].name)}<div class="xs muted">${esc(ND_L_NAME[e.cat])}</div>`:`${v4Sw(ND_L_COLOR[e.cat])}${esc(ND_L_NAME[e.cat])}`;
+  return `<div class="banner">${ic('coin')} <span><b>恩典币公示公用账本 · 平台承担教会职能，不另收费用。</b>奉献与认领共助的资金归集到圣约主金库，先扣除硬性的产地合作社结汇货款与国际物流专项池，<b>主金库净留存</b>再按五项公示科目比例列支。单位 AGP（1:1 演示锚定 USD / USDT）· ${V5_DEMO}。</span></div>
+  <div class="flex between wrap mb12"><div class="v4-chips">${ms.map(m=>chip('data-l5-m',m.m,lgMM(m.m),m.m===L5.month)).join('')}</div>
+    <div class="btn-row"><button class="btn sm ghost" data-l5-month="${L5.month}">${ic('report',14)} 本月公式与明细</button><button class="btn sm ghost" data-go="nd_alloc">${ic('gear',14)} 五项科目配置</button>${adm?`<button class="btn sm primary" data-l5-new>${ic('plus',14)} 新增记录</button>`:''}</div></div>
+  <div class="grid g4">${v3Kpi('本月流入 '+lgMM(mo.m),fmt(mo.inc),' AGP','信徒奉献 + 圣物认领 + 专项奉献','plus','money')}${v3Kpi('硬性扣除',fmt(mo.hard),' AGP','产地结汇货款 + 国际物流专项池','truck')}${v3Kpi('主金库净留存',fmt(mo.net),' AGP','进入五项公示科目','coin')}${v3Kpi('累计结余',fmt(bal),' AGP',`含期初 ${fmt(NDB.ledger.opening)}${adm&&drafts?` · 草稿 ${drafts} 条`:''}`,'ledger')}</div>
+  <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>资金怎么走 · ${lgMM(mo.m)}</h2>${v3Tag(V5_DEMO,'terra')}</div><div class="card-b v5-flow">
+    <div class="v5-fcol"><small>流入</small>${['offer','claim','special'].map(k=>`<div class="v5-fbox" style="border-color:${ND_L_COLOR[k]}"><span>${esc(ND_L_NAME[k])}</span><b>${fmt(mo.by[k]||0)}</b></div>`).join('')}<div class="v5-fbox t"><span>合计</span><b>${fmt(mo.inc)}</b></div></div>
+    <div class="v5-farr">→</div>
+    <div class="v5-fcol"><small>硬性扣除（先于净留存）</small>${['originpay','logi'].map(k=>`<div class="v5-fbox h"><span>${esc(ND_L_NAME[k])}</span><b>−${fmt(mo.by[k]||0)}</b></div>`).join('')}<div class="v5-fbox n"><span>主金库净留存</span><b>${fmt(mo.net)}</b></div></div>
+    <div class="v5-farr">→</div>
+    <div class="v5-fcol w"><small>五项公示科目（应列支 = 净留存 × 比例）</small>${pools.map(p=>`<button class="v5-fbox p" data-l5-pool="${p.k}" style="border-left:5px solid ${p.color}"><span>${esc(p.name)} · ${p.pct}%</span><b>${fmt(p.alloc)}</b></button>`).join('')}</div>
+  </div></div>
+  <div class="grid cols-2-1 mt16">
+    <div class="card"><div class="card-h"><h2><span class="orn"></span>五项公示科目 · 应列支 / 已列支</h2><small class="muted">点击科目查看逐笔明细</small></div><div class="card-b v5-pools">
+      ${pools.map(p=>{const r=p.alloc?Math.min(100,Math.round(p.spent/p.alloc*100)):0;return `<button class="v5-pool" data-l5-pool="${p.k}"><div class="v5-pt">${v4Sw(p.color)}<b>${esc(p.name)}</b>${v3Tag(p.pct+'%')}<span class="xs muted">推荐 ${p.min===p.max?p.min:p.min+'–'+p.max}%</span></div>
+        <div class="xs muted">${esc(p.desc)}</div><div class="v5-pbar"><i style="width:${r}%;background:${p.color}"></i></div>
+        <div class="v5-pn"><span>应列支 ${v5A(p.alloc)} · 已列支 ${v5A(p.spent)} · 结余 ${v5A(p.left)}</span><b>${r}%</b></div></button>`}).join('')}</div></div>
+    <div class="card"><div class="card-h"><h2><span class="orn"></span>本期列支构成</h2></div><div class="card-b"><div class="v4-donutwrap"><div class="v4-donut" style="background:conic-gradient(${stops})"><span><small>已列支</small><b>${fmt(tot)}</b></span></div></div>
+      <div class="v5-bars mt12"><div class="v4-bleg"><span>${v4Sw('#C9A24E')}流入</span><span>${v4Sw('#7A8240')}净留存</span><span>${v4Sw('#B5603A')}列支</span></div>
+      <div class="v5-bcols">${ms.map(m=>`<button class="v5-bc ${m.m===L5.month?'on':''}" data-l5-m="${m.m}"><div class="v5-bb"><i style="height:${Math.round(m.inc/maxv*100)}%;background:#C9A24E"></i><i style="height:${Math.round(m.net/maxv*100)}%;background:#7A8240"></i><i style="height:${Math.round(m.out/maxv*100)}%;background:#B5603A"></i></div><b>${lgMM(m.m)}</b></button>`).join('')}</div></div></div></div>
+  </div>
+  <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>收支记录 · ${lgMM(L5.month)} <small class="muted">${es.length} 条</small></h2>
+    <div class="flex wrap">${[['all','全部'],['in','流入'],['hard','硬性扣除'],['out','五项列支']].map(([k,l])=>chip('data-l5-d',k,l,L5.dir===k)).join('')}<span class="v5-sep"></span>${[['all','全部科目']].concat(ND_POOLS.map(p=>[p.k,p.name.slice(0,6)])).map(([k,l])=>chip('data-l5-p',k,l,L5.pool===k)).join('')}</div></div>
+    <div class="table-wrap"><table class="tbl resp"><thead><tr><th>日期</th><th>凭证号</th><th>方向</th><th>科目</th><th>摘要</th><th class="r">AGP</th>${adm?'<th>状态</th><th></th>':''}</tr></thead><tbody>
+    ${es.map(e=>`<tr class="${e.pub?'':'v4-draft'} v5-row" data-l5-entry="${e.id}"><td data-l="日期" class="small">${esc(e.date)}</td><td data-l="凭证号" class="xs"><code>GL-${e.date.slice(0,7)}-${e.id}</code></td><td data-l="方向">${v3Tag(dirName[e.dir],e.dir==='in'?'sage':e.dir==='hard'?'terra':'')}</td><td data-l="科目" class="small">${catCell(e)}</td>
+      <td data-l="摘要"><b class="small">${esc(e.title)}</b>${e.memo?`<div class="xs muted">${esc(e.memo)}</div>`:''}</td><td class="r" data-l="AGP"><b class="v5-amt ${e.dir}">${e.dir==='in'?'+':'−'}${fmt(e.amt)}</b></td>
+      ${adm?`<td data-l="状态">${e.pub?v3Tag('已公示','sage'):v3Tag('草稿','terra')}</td><td class="r nowrap"><button class="btn xs ghost" data-l5-pub="${e.id}">${e.pub?'撤回':'发布'}</button> <button class="btn xs ghost" data-l5-edit="${e.id}">${ic('edit',12)}</button> <button class="btn xs ghost" data-l5-del="${e.id}">${ic('trash',12)}</button></td>`:''}</tr>`).join('')||`<tr><td colspan="8" class="muted small">本月暂无记录</td></tr>`}</tbody></table></div></div>
+  ${v3Note(`单位：圣爱币 AGP（1:1 演示锚定 USD / USDT）· ${V5_DEMO} · ${V5_FIAT}。${adm?'平台财务可录入、编辑、发布；只有「已公示」的记录会出现在 App。':'只读：录入与发布由平台财务负责。'}`)}`;
+};
+function l5EntryDrawer(id){
+  ndr();const e=NDB.ledger.entries.find(x=>x.id===id);if(!e)return;const mo=ndLedgerMonths(NDB,false).find(x=>x.m===e.date.slice(0,7));
+  const pool=e.dir==='out'?ND_POOL[ND_L_POOL[e.cat]]:null;
+  const vn={in:'信徒经圣约钱包奉献 / 认领，链上入库后按周汇总；可按交易哈希逐笔追溯（演示）。',hard:'产地结汇回单、整箱运单与清关单据扫描件；平台财务与产地牧区双签（演示）。',out:'发票或收据扫描件 + 经办同工签名 + 2 位主任牧师复核后公示（演示）。'}[e.dir];
+  drawer({title:'账目明细 · GL-'+e.date.slice(0,7)+'-'+e.id,body:`<div class="v5-big ${e.dir}">${e.dir==='in'?'+':'−'}${v5A(e.amt)}</div><div class="small"><b>${esc(e.title)}</b></div>
+    <div class="v5-kvs mt12">${v5Kv('日期',esc(e.date))}${v5Kv('方向',{in:'流入',hard:'硬性扣除',out:'五项列支'}[e.dir])}${v5Kv('科目',esc(ND_L_NAME[e.cat]||e.cat)+(pool?` · ${esc(pool.name)}（${ndAlloc(NDB)[pool.k]}%）`:''))}${v5Kv('备注',esc(e.memo||'—'))}${v5Kv('经办',esc(e.by||'—'))}${v5Kv('公示状态',e.pub?v3Tag('已公示','sage'):v3Tag('草稿','terra'))}${v5Kv('链上哈希（演示）',`<code>${v5Short(v5Hash('ledger'+e.id))}</code>`)}</div>
+    <h4 class="v5-h">凭证说明</h4><p class="small v5-vn">${ic('doc',14)} ${vn}</p>
+    <h4 class="v5-h">本月计算公式 · ${lgMM(mo.m)}（含草稿）</h4>${v5Formula(mo)}`,
+    footer:canEdit('nd_ledger')?`<button class="btn ghost" data-l5-edit="${e.id}">${ic('edit',14)} 编辑</button><button class="btn primary" data-l5-pub="${e.id}">${e.pub?'撤回为草稿':'发布到 App'}</button>`:'<span class="xs muted">只读</span>'});
+}
+function l5PoolDrawer(k){
+  ndr();const adm=canEdit('nd_ledger');const p=ndPoolStats(NDB,L5.month,!adm).find(x=>x.k===k);const mo=ndLedgerMonths(NDB,!adm).find(x=>x.m===L5.month);
+  const es=NDB.ledger.entries.filter(e=>(adm||e.pub)&&e.dir==='out'&&ND_L_POOL[e.cat]===k&&e.date.startsWith(L5.month));
+  drawer({title:`科目明细 · ${esc(p.name)} · ${lgMM(L5.month)}`,body:`<p class="small muted" style="margin-top:0">${esc(p.desc)}</p>
+    <div class="v5-fx">${v5Kv('主金库净留存',v5A(mo.net))}${v5Kv(`× ${p.pct}%（推荐 ${p.min===p.max?p.min:p.min+'–'+p.max}%）`,'= '+v5A(p.alloc),'p')}${v5Kv('− 已列支',v5A(p.spent),'m')}${v5Kv('= 本期结余（转下期）',v5A(p.left),'eq')}</div>
+    <h4 class="v5-h">子科目</h4><div class="v5-kvs">${p.subs.map(([c,l])=>v5Kv(esc(l),v5A(es.filter(e=>e.cat===c).reduce((a,e)=>a+e.amt,0)))).join('')}</div>
+    <h4 class="v5-h">逐笔明细 · ${es.length} 条</h4><table class="tbl"><tbody>${es.map(e=>`<tr class="v5-row" data-l5-entry="${e.id}"><td class="small">${esc(e.date)}</td><td class="small"><b>${esc(e.title)}</b><div class="xs muted">${esc(ND_L_NAME[e.cat])}${e.pub?'':' · 草稿'}</div></td><td class="r"><b>−${fmt(e.amt)}</b></td></tr>`).join('')||'<tr><td class="muted small">暂无</td></tr>'}</tbody></table>`});
+}
+function l5MonthDrawer(m){
+  ndr();const adm=canEdit('nd_ledger');const mo=ndLedgerMonths(NDB,!adm).find(x=>x.m===m);const pools=ndPoolStats(NDB,m,!adm);
+  drawer({title:`${lgMM(m)} 月度公式与明细`,body:`${v5Formula(mo)}<h4 class="v5-h">五项科目执行</h4><table class="tbl"><thead><tr><th>科目</th><th class="r">应列支</th><th class="r">已列支</th><th class="r">结余</th></tr></thead><tbody>
+    ${pools.map(p=>`<tr class="v5-row" data-l5-pool="${p.k}"><td class="small">${v4Sw(p.color)}${esc(p.name)} · ${p.pct}%</td><td class="r">${fmt(p.alloc)}</td><td class="r">${fmt(p.spent)}</td><td class="r">${fmt(p.left)}</td></tr>`).join('')}
+    <tr class="v4-sum"><td><b>合计</b></td><td class="r"><b>${fmt(pools.reduce((a,p)=>a+p.alloc,0))}</b></td><td class="r"><b>${fmt(mo.out)}</b></td><td class="r"><b>${fmt(pools.reduce((a,p)=>a+p.left,0))}</b></td></tr></tbody></table>
+    <p class="xs muted">硬性扣除先于净留存；应列支按当前配置比例计算（${ND_POOLS.map(p=>ndAlloc(NDB)[p.k]).join(' / ')}）。${V5_DEMO}</p>`});
+}
+function l5Modal(e){
+  const opt=(k,l)=>`<option value="${k}" ${e&&e.cat===k?'selected':''}>${l}</option>`;
+  const cats=`<optgroup label="流入">${ND_L_IN.map(([k,l])=>opt(k,l)).join('')}</optgroup><optgroup label="硬性扣除">${ND_L_HARD.map(([k,l])=>opt(k,l)).join('')}</optgroup>${ND_POOLS.map(p=>`<optgroup label="${p.name}（${ndAlloc(NDB)[p.k]}%）">${p.subs.map(([k,l])=>opt(k,l)).join('')}</optgroup>`).join('')}`;
+  modal({title:e?'编辑记录':'新增记录',size:'narrow',body:`<div class="form-grid">
+    <div class="field"><label>日期</label><input class="input" type="date" name="date" value="${e?e.date:'2026-12-12'}"></div>
+    <div class="field"><label>科目（决定方向：流入 / 硬性扣除 / 五项列支）</label><select class="input" name="cat">${cats}</select></div>
+    <div class="field full"><label>摘要 <span class="req">*</span></label><input class="input" name="title" value="${e?esc(e.title):''}" placeholder="例如：12 月恩典服务器云主机"></div>
+    <div class="field"><label>金额（AGP）<span class="req">*</span></label><input class="input" type="number" min="0" name="amt" value="${e?e.amt:''}"></div>
+    <div class="field"><label>备注 / 凭证说明</label><input class="input" name="memo" value="${e?esc(e.memo||''):''}" placeholder="发票号、回单号"></div>
+    <label class="check full"><input type="checkbox" name="pub" ${!e||e.pub?'checked':''}> 发布到 App 公示（取消勾选则保存为草稿）</label></div>
+    <p class="xs muted">方向由科目自动决定；五项列支会计入对应科目的「已列支」。${V5_FIAT}。</p>`,
+    footer:`<button class="btn ghost" data-close-overlay>取消</button><button class="btn primary" data-l5-save="${e?e.id:''}">保存</button>`});
+}
+const l5Dir=cat=>ND_L_IN.some(c=>c[0]===cat)?'in':ND_L_HARD.some(c=>c[0]===cat)?'hard':'out';
+
+/* ===================== 五项科目配置 ===================== */
+const A5={draft:null,month:'2026-11'};
+VIEWS.nd_alloc=function(){
+  ndr();const ed=canEdit('nd_alloc');const cur=ndAlloc(NDB);if(!A5.draft||!ed)A5.draft=Object.assign({},cur);
+  const ms=ndLedgerMonths(NDB);if(!ms.find(x=>x.m===A5.month))A5.month=ms[ms.length-1].m;const mo=ms.find(x=>x.m===A5.month);
+  return `<div class="banner">${ic('gear')} <span><b>五项公示科目比例（按主金库净留存计算）。</b>比例合计必须正好 100% 才能保存；推荐区间来自 Eddie 的方案，超出区间只提示不禁止。修改会写入变更记录，并在 App 公示账本中生效。${V5_DEMO}</span></div>
+  <div class="grid cols-2-1">
+    <div class="card"><div class="card-h"><h2><span class="orn"></span>比例配置</h2><div class="v4-chips">${ms.map(m=>`<button class="v4-chip ${m.m===A5.month?'on':''}" data-a5-m="${m.m}">${lgMM(m.m)}</button>`).join('')}</div></div><div class="card-b" data-a5-box>
+      <div class="v5-anet">${lgMM(A5.month)} 主金库净留存 <b>${v5A(mo.net)}</b><span class="xs muted">（流入 ${fmt(mo.inc)} − 硬性扣除 ${fmt(mo.hard)}）</span></div>
+      ${ND_POOLS.map(p=>`<div class="v5-arow" data-a5-row="${p.k}"><div class="v5-at">${v4Sw(p.color)}<b>${esc(p.name)}</b><span class="xs muted">${esc(p.sub)} · 推荐 ${p.min===p.max?p.min:p.min+'–'+p.max}%</span></div>
+        <div class="v5-ain"><input type="range" min="0" max="60" step="1" value="${A5.draft[p.k]}" data-a5="${p.k}" ${ed?'':'disabled'}><input class="input sm" type="number" min="0" max="100" step="1" value="${A5.draft[p.k]}" data-a5="${p.k}" ${ed?'':'disabled'}><span>%</span>
+        <b class="v5-aamt" data-a5-amt="${p.k}">${v5A(Math.round(mo.net*A5.draft[p.k]/100))}</b></div><div class="xs v5-awarn" data-a5-warn="${p.k}"></div></div>`).join('')}
+      <div class="v5-asum" data-a5-sum></div>
+      <div class="btn-row mt12">${ed?`<button class="btn ghost" data-a5-reset>恢复默认 35 / 25 / 20 / 15 / 5</button><button class="btn primary" data-a5-save>保存配置</button>`:'<span class="xs muted">只读：比例由平台财务配置，主任牧师可查看。</span>'}</div>
+    </div></div>
+    <div><div class="card"><div class="card-h"><h2><span class="orn"></span>当前生效</h2></div><div class="card-b"><div class="v5-allocbar">${ND_POOLS.map(p=>`<i style="flex:${cur[p.k]};background:${p.color}"><em>${cur[p.k]}%</em></i>`).join('')}</div>
+      <div class="v5-kvs mt12">${ND_POOLS.map(p=>v5Kv(`${v4Sw(p.color)}${esc(p.name)}`,cur[p.k]+'%')).join('')}</div>
+      <p class="xs muted">主任牧师双轨津贴（基础 10% + 绩效 15%）与助理 / 宣教士 10% 都在「同工薪资池」内列支。</p></div></div>
+      <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>变更记录</h2></div><div class="card-b">${(NDB.allocLog||[]).map(l=>`<div class="v5-log"><small>${esc(l.time)} · ${esc(l.who)}</small><span>${esc(l.text)}</span></div>`).join('')||'<p class="muted small">暂无</p>'}</div></div></div>
+  </div>`;
+};
+AFTER.nd_alloc=function(){a5Live()};
+function a5Live(){
+  const box=$('[data-a5-box]');if(!box)return;ndr();const mo=ndLedgerMonths(NDB).find(x=>x.m===A5.month);
+  const sum=ND_POOLS.reduce((a,p)=>a+(+A5.draft[p.k]||0),0);
+  ND_POOLS.forEach(p=>{const v=+A5.draft[p.k]||0;const a=box.querySelector(`[data-a5-amt="${p.k}"]`);if(a)a.textContent=v5A(Math.round(mo.net*v/100));
+    const w=box.querySelector(`[data-a5-warn="${p.k}"]`);if(w)w.textContent=v<p.min||v>p.max?`⚠ 超出推荐区间 ${p.min===p.max?p.min:p.min+'–'+p.max}%（仅提示）`:'';});
+  const s=box.querySelector('[data-a5-sum]');const ok=sum===100;
+  if(s){s.className='v5-asum '+(ok?'ok':'bad');s.innerHTML=ok?`${ic('check',15)} 合计 100% · 应列支合计 ${v5A(mo.net)}`:`${ic('lock',15)} 合计 ${sum}% · ${sum>100?'超出':'还差'} ${Math.abs(100-sum)}%，不能保存`}
+  const b=box.querySelector('[data-a5-save]');if(b)b.disabled=!ok;
+}
+document.addEventListener('input',e=>{const t=e.target.closest('[data-a5]');if(!t)return;const k=t.dataset.a5;let v=Math.max(0,Math.min(100,Math.round(+t.value||0)));A5.draft[k]=v;
+  document.querySelectorAll(`[data-a5="${k}"]`).forEach(x=>{if(x!==t)x.value=v});a5Live()});
+
+/* ===================== 主任牧师双轨牧养津贴核算 ===================== */
+const W5={gross:10000,originpay:4000,logi:2000,members:47,gather:true,checkin:76};
+function w5Result(o){const net=Math.max(0,(+o.gross||0)-(+o.originpay||0)-(+o.logi||0));return Object.assign({net},ndAllowCalc({net,members:o.members,gather:o.gather,checkin:o.checkin}))}
+VIEWS.nd_allow=function(){
+  ndr();const ed=canEdit('nd_allow');const r=w5Result(W5);const list=NDB.allow||[];
+  const sumT=list.reduce((a,x)=>a+ndAllowCalc(x).total,0),sumA=list.reduce((a,x)=>a+ndAllowCalc(x).asst,0);
+  const inp=(k,l,step=1)=>`<div class="field"><label>${l}</label><input class="input" type="number" min="0" step="${step}" value="${W5[k]}" data-w5="${k}"></div>`;
+  return `<div class="banner">${ic('people')} <span><b>全职 / 带职牧养津贴（同工生活供应）· 双轨制。</b>基础牧养保障 = 本牧区净留存 × 10%（需 ≥30 位正式会籍、正常主日聚会、灵粮打卡活跃 ≥50%）；堂会流通绩效津贴 = 认领与专项奉献净留存 × 15%；合计占净留存 25%。其余 10% 归助理牧师与宣教士拓荒津贴。都在「同工薪资池 35%」内列支。「工人得工价，是应当的。」— 路加福音 10:7</span></div>
+  <div class="grid cols-2-1">
+    <div class="card"><div class="card-h"><h2><span class="orn"></span>核算器（可修改试算）</h2>${v3Tag('示例：新加坡河畔福音堂')}</div><div class="card-b">
+      <div class="form-grid">${inp('gross','认领与专项奉献流水（AGP）')}${inp('originpay','− 产地合作社结汇货款')}${inp('logi','− 国际物流专项池')}${inp('members','正式会籍人数')}${inp('checkin','灵粮打卡活跃率（%）')}
+        <label class="check"><input type="checkbox" data-w5="gather" ${W5.gather?'checked':''}> 正常主日聚会</label></div>
+      <div data-w5-out>${w5OutHtml(r)}</div></div></div>
+    <div class="card"><div class="card-h"><h2><span class="orn"></span>2026-11 汇总</h2></div><div class="card-b">
+      <div class="v5-kvs">${v5Kv('参与核算牧区',list.length+' 个')}${v5Kv('主任牧师津贴合计',v5A(sumT))}${v5Kv('助理 / 宣教士 10% 合计',v5A(sumA))}${v5Kv('基础保障未满足',list.filter(x=>!ndAllowCalc(x).ok).length+' 个','m')}</div>
+      <p class="xs muted">发放后生成「同工薪资池 · 主任牧师牧养津贴」草稿记录，经平台财务发布后在 App 公示；牧者在圣约钱包收到 AGP（演示）。</p></div></div>
+  </div>
+  <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>各牧区 2026-11 津贴核算</h2><small class="muted">点击行查看明细</small></div><div class="table-wrap"><table class="tbl resp"><thead><tr><th>牧区 · 主任牧师</th><th class="r">流水</th><th class="r">硬性扣除</th><th class="r">净留存</th><th>基础资格</th><th class="r">基础 10%</th><th class="r">绩效 15%</th><th class="r">合计</th><th class="r">助理/宣教 10%</th><th>状态</th><th></th></tr></thead><tbody>
+    ${list.map(a=>{const c=ndAllowCalc(a);return `<tr class="v5-row" data-w5-row="${a.node}"><td data-l="牧区"><b class="small">${esc(a.name)}</b><div class="xs muted">${esc(a.pastor)}</div></td><td class="r" data-l="流水">${fmt(a.gross)}</td><td class="r" data-l="硬性">−${fmt((a.originpay||0)+(a.logi||0))}</td><td class="r" data-l="净留存"><b>${fmt(a.net)}</b></td>
+      <td data-l="资格">${c.ok?v3Tag('已满足','sage'):v3Tag(a.members<ND_ALLOW.minMembers?'会籍 '+a.members+' < 30':'打卡 '+a.checkin+'% < 50%','terra')}</td><td class="r" data-l="基础">${c.ok?fmt(c.base):'—'}</td><td class="r" data-l="绩效">${fmt(c.perf)}</td><td class="r" data-l="合计"><b>${fmt(c.total)}</b><div class="xs muted">${c.pct}%</div></td><td class="r" data-l="助理">${fmt(c.asst)}</td>
+      <td data-l="状态">${a.paid?v3Tag('已发放','sage'):v3Tag('待发放')}</td><td class="r">${ed&&!a.paid?`<button class="btn xs primary" data-w5-pay="${a.node}">发放（演示）</button>`:''}</td></tr>`}).join('')}</tbody></table></div></div>
+  ${v3Note(`演示数据 · ${V5_DEMO} · ${V5_FIAT}。门槛（30 人 / 50%）与比例来自 Eddie 2026-12-11 方案。`)}`;
+};
+function w5OutHtml(r){
+  const ck=(ok,l)=>`<div class="v5-ck ${ok?'ok':'no'}">${ic(ok?'check':'lock',13)} ${l}</div>`;
+  return `<div class="v5-fx mt12">${v5Kv('认领与专项奉献流水',v5A(W5.gross))}${v5Kv('− 产地合作社结汇货款',v5A(W5.originpay),'m')}${v5Kv('− 国际物流专项池',v5A(W5.logi),'m')}${v5Kv('= 本牧区净留存',v5A(r.net),'eq')}</div>
+    <h4 class="v5-h">基础保障资格核对</h4><div class="v5-cks">${ck(W5.members>=ND_ALLOW.minMembers,`正式会籍 ${W5.members} ≥ 30`)}${ck(W5.gather,'正常主日聚会')}${ck(W5.checkin>=ND_ALLOW.minCheckin,`灵粮打卡活跃 ${W5.checkin}% ≥ 50%`)}</div>
+    <div class="v5-fx">${v5Kv(`基础牧养保障 = ${fmt(r.net)} × 10%`,r.ok?v5A(r.base):'不发放（资格未满足）')}${v5Kv(`堂会流通绩效津贴 = ${fmt(r.net)} × 15%`,v5A(r.perf))}${v5Kv('主任牧师本月合计',`${v5A(r.total)} · 占净留存 ${r.pct}%`,'eq')}${v5Kv(`助理牧师 / 宣教士拓荒津贴 = ${fmt(r.net)} × 10%`,v5A(r.asst),'p')}</div>`;
+}
+function w5Drawer(node){
+  ndr();const a=(NDB.allow||[]).find(x=>x.node===node);if(!a)return;const c=ndAllowCalc(a);
+  const ck=(ok,l,v)=>`<div class="v5-ck ${ok?'ok':'no'}">${ic(ok?'check':'lock',13)} <span>${l}</span><b>${v}</b></div>`;
+  drawer({title:`牧养津贴明细 · ${esc(a.name)}`,body:`<div class="small muted">${esc(a.pastor)} · 核算期间 2026-11（12-01 发放）</div>
+    <h4 class="v5-h">计算公式</h4><div class="v5-fx">${v5Kv('认领与专项奉献流水',v5A(a.gross))}${v5Kv('− 产地合作社结汇货款',v5A(a.originpay||0),'m')}${v5Kv('− 国际物流专项池',v5A(a.logi||0),'m')}${v5Kv('= 本牧区净留存',v5A(a.net),'eq')}</div>
+    <h4 class="v5-h">基础保障资格核对</h4><div class="v5-cks">${ck(a.members>=ND_ALLOW.minMembers,'正式会籍 ≥ 30',a.members)}${ck(a.gather!==false,'正常主日聚会',a.gather!==false?'已满足':'未满足')}${ck(a.checkin>=ND_ALLOW.minCheckin,'灵粮打卡活跃 ≥ 50%',a.checkin+'%')}</div>
+    <div class="v5-fx">${v5Kv(`基础牧养保障 10%`,c.ok?v5A(c.base):'本月不发放')}${v5Kv('堂会流通绩效津贴 15%',v5A(c.perf))}${v5Kv('主任牧师合计',`${v5A(c.total)} · ${c.pct}%`,'eq')}${v5Kv('助理牧师 / 宣教士拓荒津贴 10%',v5A(c.asst),'p')}${v5Kv('同工薪资池内其余',v5A(Math.max(0,Math.round(a.net*.35-c.total-c.asst))))}</div>
+    <h4 class="v5-h">发放</h4><div class="v5-kvs">${v5Kv('状态',a.paid?v3Tag('已发放','sage'):v3Tag('待发放'))}${v5Kv('收款',`圣约钱包 <code>0x71C9...8E4A</code>（演示）`)}${v5Kv('账本科目','同工薪资池 · 主任牧师牧养津贴')}${v5Kv('Gas','0（平台圣约基建池代付）')}</div>
+    <p class="xs muted">「工人得工价，是应当的。」— 路加福音 10:7 · ${V5_DEMO}</p>`,
+    footer:canEdit('nd_allow')&&!a.paid?`<button class="btn primary" data-w5-pay="${a.node}">发放（演示）</button>`:'<span class="xs muted">'+(a.paid?'已发放':'只读')+'</span>'});
+}
+document.addEventListener('input',e=>{const t=e.target.closest('[data-w5]');if(!t)return;const k=t.dataset.w5;W5[k]=k==='gather'?t.checked:(+t.value||0);const o=$('[data-w5-out]');if(o)o.innerHTML=w5OutHtml(w5Result(W5))});
+document.addEventListener('change',e=>{const t=e.target.closest('[data-w5="gather"]');if(!t)return;W5.gather=t.checked;const o=$('[data-w5-out]');if(o)o.innerHTML=w5OutHtml(w5Result(W5))});
+
+/* ===================== 恩典角结算（A / B / C） ===================== */
+const S5={mode:'all'};
+const s5Agp=st=>Math.round(st.grc/ND_RATE.grcPerAgp*100)/100;
+const S5_ST={pending:['待结算',''],done:['已结算','sage'],batch:['随整箱','terra']};
+function s5Items(st){
+  /* 逐笔：真实兑换（redeems）+ 恩典角日志；不足部分为「期初汇总（示例）」 */
+  const out=[];const nodeId=st.mode==='merchant'?null:st.party;
+  (NDB.redeems||[]).filter(r=>r.src===st.mode&&(st.mode==='merchant'?((ndNode(NDB,r.node)||{}).id&&NDB.corner[r.node]&&(NDB.corner[r.node].items||[]).some(i=>i.id===r.itemId&&i.mer===st.party)):r.node===nodeId)).forEach(r=>out.push({date:r.date,who:r.who,item:r.item,qty:r.qty,grc:r.grace,code:r.code}));
+  Object.keys(NDB.corner||{}).forEach(nid=>{const c=NDB.corner[nid];(c.log||[]).filter(l=>(l.src||'daily')===st.mode&&(st.mode==='merchant'?(c.items||[]).some(i=>i.name===l.item&&i.mer===st.party):nid===nodeId)).forEach(l=>out.push({date:String(l.time).slice(0,10),who:l.who,item:l.item,qty:l.qty,grc:l.grace,code:'—'}))});
+  const used=out.reduce((a,x)=>a+x.grc,0);if(st.grc>used)out.push({date:st.period,who:'本期其余兑换（汇总，示例）',item:'多笔日常物资',qty:'—',grc:st.grc-used,code:'—'});
+  return out;
+}
+VIEWS.nd_settle=function(){
+  ndr();const ed=canEdit('nd_settle');const all=NDB.settles||[];const list=all.filter(s=>S5.mode==='all'||s.mode===S5.mode);
+  const tot=m=>all.filter(s=>s.mode===m);
+  const card=(m,l,d,cls)=>{const xs=tot(m);const g=xs.reduce((a,s)=>a+s.grc,0),p=xs.filter(s=>s.status!=='done').reduce((a,s)=>a+s.grc,0);
+    return `<button class="card v5-mcard ${cls} ${S5.mode===m?'on':''}" data-s5-mode="${m}"><div class="card-b">${v5ModeTag(m)}<b>${l}</b><p class="xs muted">${d}</p>${v5Kv('累计 GRC',fmt(g)+' GRC ≈ '+v5A(g/10))}${v5Kv('未结算',fmt(p)+' GRC ≈ '+v5A(p/10))}</div></button>`};
+  return `<div class="banner">${ic('gift')} <span><b>恩典角结算：约 10 GRC ≈ 1 AGP 实物。</b>信徒用 GRC 兑换实物 → 恩典角按模式结算：A 随整箱、B 给牧区记入 AGP 物资核销额度（按月 / 季）、C 平台从圣约主金库直接结算商家。结算款计入「宣教与纯爱救助预备池 · GRC 实物兑付储备」。${V5_RULE}。</span></div>
+  <div class="grid g3">${card('daily','牧区自备（默认）','米、油、盐等由牧区备货；扣 GRC 后按 10:1 记入 AGP 物资核销额度','b')}${card('origin','产地合作物品','与圣物认领同源；兑换登记并入下一批整箱，不单独付款','a')}${card('merchant','外部商家货源','平台以主金库 AGP 直接结算商家；教会只见证与分发 · 模式待讨论','c')}</div>
+  <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>结算单 <small class="muted">${list.length} 张</small></h2><div class="v4-chips"><button class="v4-chip ${S5.mode==='all'?'on':''}" data-s5-mode="all">全部</button>${['daily','origin','merchant'].map(m=>`<button class="v4-chip ${S5.mode===m?'on':''}" data-s5-mode="${m}">${ND_MODE[m]} · ${esc(ND_SRC[m])}</button>`).join('')}</div></div>
+    <div class="table-wrap"><table class="tbl resp"><thead><tr><th>结算单</th><th>模式</th><th>结算对象</th><th>期间</th><th class="r">GRC</th><th class="r">折合 AGP</th><th>状态</th><th></th></tr></thead><tbody>
+    ${list.map(s=>`<tr class="v5-row" data-s5-row="${s.id}"><td data-l="结算单"><code>${s.id.toUpperCase()}</code></td><td data-l="模式">${v5ModeTag(s.mode)}</td><td data-l="对象"><b class="small">${esc(v5Party(s.party))}</b><div class="xs muted">${s.mode==='merchant'?'商家节点（赭红）':'牧区节点'}</div></td><td data-l="期间" class="small">${esc(s.period)}</td>
+      <td class="r" data-l="GRC">${fmt(s.grc)}</td><td class="r" data-l="AGP"><b>${s.mode==='origin'?'—':v5A(s5Agp(s))}</b></td><td data-l="状态">${v3Tag(...S5_ST[s.status])}${s.date?`<div class="xs muted">${esc(s.date)}</div>`:''}</td>
+      <td class="r">${ed&&s.status==='pending'?`<button class="btn xs primary" data-s5-ok="${s.id}">确认结算</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>
+  ${v3Note(`演示数据 · ${V5_DEMO} · ${V5_FIAT} · ${V5_NODE}`)}`;
+};
+function s5Drawer(id){
+  ndr();const st=(NDB.settles||[]).find(x=>x.id===id);if(!st)return;const its=s5Items(st);const ed=canEdit('nd_settle');
+  const flow=st.mode==='daily'?'GRC 核销 → ÷10 → 牧区 AGP 物资核销额度 → 主金库按月 / 季划付（宣教与纯爱救助预备池 · GRC 实物兑付储备）'
+    :st.mode==='merchant'?'GRC 核销 → ÷10 → 平台以圣约主金库 AGP 直接结算商家（同一科目）；教会只见证与分发':'GRC 兑换登记 → 并入下一批整箱名单 → 随产地结汇货款一起结算（不单独付款）';
+  drawer({title:'结算单 '+st.id.toUpperCase(),size:'wide',body:`<div class="flex wrap" style="gap:6px">${v5ModeTag(st.mode)}<b>${esc(V5_MODE_NAME[st.mode])}</b>${v3Tag(...S5_ST[st.status])}</div>
+    <div class="v5-kvs mt12">${v5Kv('结算对象',esc(v5Party(st.party)))}${v5Kv('期间',esc(st.period))}${v5Kv('GRC 合计',fmt(st.grc)+' GRC')}${v5Kv('换算',`${fmt(st.grc)} GRC ÷ 10 = <b>${v5A(s5Agp(st))}</b>${st.mode==='origin'?'（随整箱，不单独付款）':''}`)}${v5Kv('结算科目','宣教与纯爱救助预备池 · GRC 实物兑付储备')}${st.date?v5Kv('结算日期',esc(st.date)):''}${st.voucher?v5Kv('账本凭证',`<code>${esc(st.voucher)}</code>`):''}</div>
+    <h4 class="v5-h">资金路径</h4><p class="small v5-vn">${ic('doc',14)} ${flow}</p>
+    <h4 class="v5-h">逐笔兑换明细 · ${its.length} 笔</h4><table class="tbl"><thead><tr><th>日期</th><th>信徒</th><th>物品</th><th>兑换码</th><th class="r">GRC</th><th class="r">≈ AGP</th></tr></thead><tbody>
+      ${its.map(x=>`<tr><td class="small">${esc(x.date)}</td><td class="small">${esc(x.who)}</td><td class="small">${esc(x.item)} × ${esc(String(x.qty))}</td><td class="xs"><code>${esc(x.code)}</code></td><td class="r">${fmt(x.grc)}</td><td class="r">${ndNum(x.grc/10)}</td></tr>`).join('')}
+      <tr class="v4-sum"><td colspan="4"><b>合计</b></td><td class="r"><b>${fmt(st.grc)}</b></td><td class="r"><b>${ndNum(s5Agp(st))}</b></td></tr></tbody></table>
+    <h4 class="v5-h">确认状态</h4><div class="v5-steps">${[['兑换核销（执事扫码）',1],['结算单生成',1],[st.mode==='origin'?'并入整箱名单':'平台财务确认',st.status!=='pending'],[st.mode==='origin'?'随产地货款结算':'主金库划付 · 账本公示',st.status==='done']].map(([l,ok],i)=>`<span class="${ok?'ok':''}">${ok?ic('check',12):i+1} ${l}</span>`).join('')}</div>
+    <p class="xs muted">${V5_RULE} · ${V5_DEMO} · ${V5_FIAT}</p>`,
+    footer:ed&&st.status==='pending'?`<button class="btn ghost" data-close-overlay>关闭</button><button class="btn primary" data-s5-ok="${st.id}">确认结算 ${v5A(s5Agp(st))}</button>`:'<button class="btn ghost" data-close-overlay>关闭</button>'});
+}
+
+/* ---------- 点击事件 ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target;let b;
+  if((b=t.closest('[data-l5-m]'))){L5.month=b.dataset.l5M;route();return}
+  if((b=t.closest('[data-l5-d]'))){L5.dir=b.dataset.l5D;route();return}
+  if((b=t.closest('[data-l5-p]'))){L5.pool=b.dataset.l5P;route();return}
+  if((b=t.closest('[data-l5-pub]'))){ndr();const x=NDB.ledger.entries.find(y=>y.id===b.dataset.l5Pub);if(x){x.pub=!x.pub;ndw();logAction((x.pub?'公示':'撤回')+'账本记录：'+x.title);closeAllOverlays();route();toast(x.pub?'已发布到 App 公示':'已撤回为草稿')}return}
+  if((b=t.closest('[data-l5-edit]'))){ndr();closeAllOverlays();l5Modal(NDB.ledger.entries.find(x=>x.id===b.dataset.l5Edit));return}
+  if((b=t.closest('[data-l5-del]'))){ndr();const i=NDB.ledger.entries.findIndex(y=>y.id===b.dataset.l5Del);if(i>=0){const x=NDB.ledger.entries.splice(i,1)[0];ndw();logAction('删除账本记录：'+x.title);route();toast('已删除')}return}
+  if(t.closest('[data-l5-new]')){l5Modal(null);return}
+  if((b=t.closest('[data-l5-save]'))){const f=formData(overlayStack[overlayStack.length-1]||document);ndr();
+    if(!(f.title||'').trim()||!(+f.amt>0)){toast('请填写摘要和金额');return}
+    const o={date:f.date||'2026-12-12',dir:l5Dir(f.cat),cat:f.cat,title:f.title.trim(),amt:Math.round(+f.amt),memo:f.memo||'',pub:!!f.pub};
+    if(b.dataset.l5Save)Object.assign(NDB.ledger.entries.find(y=>y.id===b.dataset.l5Save),o);else NDB.ledger.entries.unshift(Object.assign({id:'L'+Date.now().toString(36),by:role().person},o));
+    ndw();logAction('账本记录：'+o.title);closeAllOverlays();route();toast(o.pub?'已保存并公示':'已保存为草稿');return}
+  if((b=t.closest('[data-l5-pool]'))){l5PoolDrawer(b.dataset.l5Pool);return}
+  if((b=t.closest('[data-l5-month]'))){l5MonthDrawer(b.dataset.l5Month);return}
+  if((b=t.closest('[data-l5-entry]'))&&!t.closest('button')){l5EntryDrawer(b.dataset.l5Entry);return}
+  /* 配置 */
+  if((b=t.closest('[data-a5-m]'))){A5.month=b.dataset.a5M;route();return}
+  if(t.closest('[data-a5-reset]')){A5.draft=Object.assign({},ND_ALLOC_DEFAULT);route();toast('已恢复默认（未保存）');return}
+  if(t.closest('[data-a5-save]')){const sum=ND_POOLS.reduce((a,p)=>a+(+A5.draft[p.k]||0),0);if(sum!==100){toast('比例合计必须为 100%');return}
+    ndr();const old=ndAlloc(NDB);NDB.alloc=Object.assign({},A5.draft);NDB.allocLog=NDB.allocLog||[];
+    NDB.allocLog.unshift({time:nowStr(),who:role().person,text:`比例调整：${ND_POOLS.map(p=>old[p.k]).join(' / ')} → ${ND_POOLS.map(p=>NDB.alloc[p.k]).join(' / ')}`});
+    A5.draft=Object.assign({},NDB.alloc);ndw();logAction('五项科目比例：'+ND_POOLS.map(p=>NDB.alloc[p.k]).join('/'));route();toast('已保存，App 公示账本同步生效');return}
+  /* 津贴 */
+  if((b=t.closest('[data-w5-pay]'))){ndr();const a=NDB.allow.find(x=>x.node===b.dataset.w5Pay);if(!a)return;const c=ndAllowCalc(a);a.paid=true;
+    NDB.ledger.entries.unshift({id:'L'+Date.now().toString(36),date:'2026-12-01',dir:'out',cat:'pst',title:`主任牧师牧养津贴 · ${a.name}（基础 ${ndNum(c.base)} + 绩效 ${ndNum(c.perf)}）`,amt:Math.round(c.total),memo:'2026-11 核算 · 草稿：待平台财务发布',by:role().person,pub:false});
+    if(c.asst>0)NDB.ledger.entries.unshift({id:'L'+(Date.now()+1).toString(36),date:'2026-12-01',dir:'out',cat:'asst',title:`助理牧师 / 宣教士拓荒津贴 · ${a.name}`,amt:Math.round(c.asst),memo:'2026-11 核算 · 草稿',by:role().person,pub:false});
+    ndw();logAction('发放牧养津贴（演示）：'+a.name);closeAllOverlays();route();toast('已生成账本草稿（演示）');return}
+  if((b=t.closest('[data-w5-row]'))&&!t.closest('button')){w5Drawer(b.dataset.w5Row);return}
+  /* 结算 */
+  if((b=t.closest('[data-s5-mode]'))){S5.mode=b.dataset.s5Mode;route();return}
+  if((b=t.closest('[data-s5-ok]'))){ndr();const st=NDB.settles.find(x=>x.id===b.dataset.s5Ok);if(!st||st.status!=='pending')return;const amt=s5Agp(st);
+    st.status='done';st.date='2026-12-12';const lid='L'+Date.now().toString(36);st.voucher='GL-2026-12-'+lid;
+    NDB.ledger.entries.unshift({id:lid,date:'2026-12-12',dir:'out',cat:'grc',title:`恩典角结算 · ${v5Party(st.party)} · 模式 ${ND_MODE[st.mode]}（${fmt(st.grc)} GRC ÷ 10）`,amt:Math.round(amt),memo:'结算单 '+st.id.toUpperCase(),by:role().person,pub:true});
+    ndw();logAction('恩典角结算：'+st.id);closeAllOverlays();route();toast(`已结算 ${v5A(amt)}，已写入公示账本`);return}
+  if((b=t.closest('[data-s5-row]'))&&!t.closest('button')){s5Drawer(b.dataset.s5Row);return}
+});
+
+/* ===================== 圣物认领提案：价格链 + 资金流向 ===================== */
+function v5Split(p){const o=(p.chain.find(c=>c[0]==='origin')||[0,0])[1],f=(p.chain.find(c=>c[0]==='freight')||[0,0])[1];const pay=p.pay!=null?p.pay:Math.round(o*.6*100)/100;return {o,f,pay,net:Math.round((o-pay)*100)/100}}
+function v5FlowCard(p){
+  const s=v5Split(p);const al=ndAlloc(NDB);const T=p.total;
+  return `<div class="card mt16"><div class="card-h"><h2><span class="orn"></span>资金流向：这 ${ndNum(p.perUnit)} AGP 去了哪里</h2>${v3Tag('结汇 / 净留存拆分为演示数字，待确认','terra')}</div><div class="card-b">
+    <table class="tbl resp"><thead><tr><th>环节</th><th class="r">每${esc(p.unit)}</th><th class="r">整批 ${T} ${esc(p.unit)}</th><th>去向</th></tr></thead><tbody>
+      <tr class="v4-sum"><td data-l="环节"><b>信徒支付（销货价）</b></td><td class="r" data-l="每份"><b>${v5A(p.perUnit)}</b></td><td class="r" data-l="整批"><b>${v5A(p.perUnit*T)}</b></td><td data-l="去向" class="small muted">圣约钱包 → 认领合约</td></tr>
+      <tr><td data-l="环节">${v4Sw('#B5603A')}国际物流与清关分摊</td><td class="r" data-l="每份">${v5A(s.f)}</td><td class="r" data-l="整批">${v5A(s.f*T)}</td><td data-l="去向" class="small muted">认领牧区承担 → 国际物流专项池（硬性）</td></tr>
+      <tr><td data-l="环节">${v4Sw('#8A6A2A')}产地价 → 圣约主金库</td><td class="r" data-l="每份">${v5A(s.o)}</td><td class="r" data-l="整批">${v5A(s.o*T)}</td><td data-l="去向" class="small muted">进入主金库</td></tr>
+      <tr><td data-l="环节" style="padding-left:28px">− 产地合作社结汇货款</td><td class="r" data-l="每份">${v5A(s.pay)}</td><td class="r" data-l="整批">${v5A(s.pay*T)}</td><td data-l="去向" class="small muted">满额后付给 ${esc(p.coop)}（硬性）</td></tr>
+      <tr><td data-l="环节" style="padding-left:28px"><b>= 主金库净留存</b></td><td class="r" data-l="每份"><b>${v5A(s.net)}</b></td><td class="r" data-l="整批"><b>${v5A(s.net*T)}</b></td><td data-l="去向" class="small muted">按五项公示科目列支 ↓</td></tr>
+      ${ND_POOLS.map(pl=>`<tr><td data-l="环节" style="padding-left:44px" class="small">${v4Sw(pl.color)}${esc(pl.name)} ${al[pl.k]}%</td><td class="r small" data-l="每份">${ndNum(s.net*al[pl.k]/100)}</td><td class="r small" data-l="整批">${ndNum(s.net*T*al[pl.k]/100)}</td><td></td></tr>`).join('')}
+    </tbody></table>
+    <div class="v4-reward mt12"><div class="g"><b>信徒获得 GRC +${ndNum(ndGrace(p.perUnit))}</b><small>AGP 的 100% · 马太福音 25:29 · 约 10 GRC ≈ 1 AGP 实物</small></div><div class="f"><b>圣爱果 +${ndNum(ndFruit(p.perUnit))}</b><small>AGP 的 10% · 十一奉献果子</small></div></div>
+    <p class="xs muted">兑付偿付性：${ndNum(ndGrace(p.perUnit))} GRC ≈ ${ndNum(ndGrcAgp(ndGrace(p.perUnit)))} AGP 实物，由宣教与纯爱救助预备池（${ndNum(s.net*al.p2/100)}）+ 恩典角补贴（${ndNum(s.net*al.p4/100)}）承担。${V5_RULE}。</p></div></div>`;
+}
+function propDetail(p){
+  const o=ndNode(NDB,p.origin);const cls=NDB.claims.filter(c=>c.prop===p.id);const isOrigin=DB.session.role==='steward'||DB.session.role==='admin';
+  const max=Math.max(...p.use.map(u=>u[1]));const js=NDB.joins.filter(j=>j.prop===p.id);const s=v5Split(p);
+  return `<div class="flex between wrap mb12"><button class="btn sm ghost" data-go="nd_props">${ic('back',14)} 全部提案</button>
+    <div class="btn-row">${isOrigin&&p.status==='claiming'?`<button class="btn sm" data-prop-full="${p.id}">${ic('box',14)} 标记满额 · 开始整箱集货</button>`:''}<button class="btn sm ghost" data-prop-print="${p.id}">${ic('print',14)} 打印提案单</button></div></div>
+  <div class="grid cols-2-1">
+    <div>
+      <div class="card v3-hero"><img src="${IMG(p.img)}" alt=""><div class="v3-hero-b"><div class="xs">${esc(p.eyebrow)} · ${esc(o.name)}</div><h2 class="serif">${esc(p.title)}</h2><div class="small">${esc(p.coop)} · ${esc(p.coopEn)}</div></div></div>
+      <div class="card mt16"><div class="card-b"><p style="margin-top:0;line-height:1.7">${esc(p.story)}</p>
+        <div class="mt8">${v3Tag(esc(p.cert))} ${v3Tag(esc(p.audit))} ${v3Tag('演示，尚未签约','terra')} ${v3Tag('成员 '+p.members+' 人')}</div>
+        <div class="mt12"><b>本季需求：</b>${esc(p.purpose)}</div>${ndProgHtml(p)}<div class="xs muted mt8">${esc(p.boxPlan)}</div></div></div>
+      <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>价格构成：产地价 + 国际物流与清关 = 销货价</h2></div><div class="card-b">
+        ${v4ChainBar(p)}<div class="v5-price"><span>产地价 <b>${v5A(s.o)}</b></span><i>+</i><span>国际物流与清关分摊 <b>${v5A(s.f)}</b></span><i>=</i><span class="t">销货价 <b>${v5A(p.perUnit)}</b> / ${esc(p.unit)}</span></div>
+        <p class="xs muted" style="margin:8px 0 0">国际整箱运费与清关由认领牧区承担，已分摊进销货价，信徒不另付运费。单位 AGP（1:1 演示锚定 USD / USDT）。</p></div></div>
+      ${v5FlowCard(p)}
+      <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>节点认领</h2></div><div class="table-wrap"><table class="tbl resp"><thead><tr><th>消费牧区节点</th><th>认领</th><th>本堂已拼</th><th>申请人</th><th>状态</th><th></th></tr></thead><tbody>
+        ${cls.map(c=>`<tr><td data-l="节点"><b>${ndNodeName(c.node)}</b></td><td data-l="认领">${c.qty} ${esc(p.unit)}</td><td data-l="已拼">${ndJoined(NDB,p.id,c.node)}</td><td data-l="申请人" class="small">${esc(c.by||'—')}</td>
+          <td data-l="状态">${v3Tag(ND_CLAIM_ST[c.status]||c.status,c.status==='pending'?'terra':c.status==='received'?'sage':'')}</td>
+          <td class="r">${c.status==='pending'&&isOrigin?`<button class="btn xs primary" data-cl-ok="${c.id}">确认</button> <button class="btn xs ghost" data-cl-no="${c.id}">婉拒</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>
+      <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>参与拼单的信徒（示例）</h2><small class="muted">${js.length} 笔 · ${js.reduce((a,j)=>a+j.qty,0)} ${esc(p.unit)}</small></div><div class="table-wrap"><table class="tbl resp"><thead><tr><th>信徒</th><th>节点</th><th>数量</th><th class="r">AGP</th><th>GRC / 圣爱果</th><th>领取码</th><th>状态</th></tr></thead><tbody>
+        ${js.map(j=>{const a=j.amt!=null?j.amt:j.qty*p.perUnit;return `<tr><td data-l="信徒" class="small">${esc(j.name)}</td><td data-l="节点" class="small">${ndNodeName(j.node)}</td><td data-l="数量">${j.qty}</td><td class="r" data-l="AGP">${fmt(a)}</td><td data-l="GRC" class="small">+${ndNum(ndGrace(a))} / +${ndNum(ndFruit(a))}</td><td data-l="领取码" class="xs"><code>${esc(j.code)}</code></td><td data-l="状态">${v3Tag(j.status==='picked'?'已领取':'已支付',j.status==='picked'?'sage':'')}</td></tr>`}).join('')}</tbody></table></div></div>
+    </div>
+    <div>
+      <div class="card"><div class="card-h"><h2><span class="orn"></span>产地用途（来自结汇货款）</h2></div><div class="card-b">${p.use.map(([n,v])=>`<div class="v3-use"><span>${esc(n)}</span><i><em style="width:${Math.round(v/max*100)}%"></em></i><b>${v5A(v)}</b></div>`).join('')}
+        <p class="xs muted">合计 ${v5A(p.use.reduce((a,u)=>a+u[1],0))} = 结汇货款 ${v5A(s.pay)} × ${p.total}。满额后产地出具用途报告并公示。</p></div></div>
+      <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>流程</h2></div><div class="card-b"><ol class="v3-flow">${['产地发布提案（产地价）','海外牧区认领 · 信徒用圣约钱包 AGP 拼单','满额 · 整箱集货','国际物流专项池支付整箱运费与清关','主金库向产地合作社结汇货款','本堂负责人整箱签收','主日交谊厅扫码分发'].map(x=>`<li>${x}</li>`).join('')}</ol></div></div>
+      <div class="card mt16"><div class="card-b small">${v4Verse()}<p class="xs v4-nocash">${ic('lock',12)} ${V5_RULE} · ${V5_DEMO}</p><p class="xs muted">${V5_NODE}</p></div></div>
+    </div></div>`;
+}
+function propNewModal(){
+  const imgs=[['node-coffee-batch','咖啡'],['node-weave','织布'],['node-honey','蜂蜜']];
+  const inp=(n,l,v)=>`<div class="field"><label>${l}</label><input class="input" type="number" step="0.1" min="0" name="${n}" value="${v}" data-chain-in></div>`;
+  modal({title:'发布圣物认领提案',body:`<div class="form-grid">
+    <div class="field full"><label>提案名称 <span class="req">*</span></label><input class="input" name="title" value="2027 雨季西原埃德族教会罗布斯塔咖啡"></div>
+    <div class="field"><label>单位</label><input class="input" name="unit" value="包"></div><div class="field"><label>规格</label><input class="input" name="unitFull" value="包（250g 烘焙豆）"></div>
+    <div class="field"><label>整批数量</label><input class="input" name="total" type="number" value="600" data-chain-total></div><div class="field"><label>总重量</label><input class="input" name="weight" value="150 kg"></div>
+    <div class="field"><label>截止日期</label><input class="input" name="deadline" type="date" value="2027-03-31"></div><div class="field"><label>&nbsp;</label><span class="xs muted">单位：AGP（1:1 演示锚定 USD / USDT）</span></div>
+    <div class="full v4-chainform"><b class="small">价格链（每份 · AGP · 演示）</b>
+      <div class="form-grid">${inp('c_origin','产地价（进入圣约主金库）','10')}${inp('c_freight','国际物流与清关分摊（→ 国际物流专项池）','3')}${inp('c_pay','其中：产地合作社结汇货款','6')}</div>
+      <div class="v4-calc"><span>销货价 = 产地价 + 国际物流与清关分摊 = <b data-chain-sum>13 AGP</b> / 份</span><span data-chain-grace></span><span data-chain-batch></span></div>
+      <p class="xs muted" style="margin:6px 0 0">结汇货款必须 ≤ 产地价；产地价 − 结汇货款 = 主金库净留存（按五项科目列支）。结汇 / 净留存拆分为演示数字，待确认。</p></div>
+    <div class="field full"><label>本季需求（用途）</label><input class="input" name="purpose" value="雨季育苗 · 主日学教室修缮"></div>
+    <div class="field full"><label>示意图（AI 生成）</label><div class="v3-imgpick">${imgs.map(([k,l],i)=>`<label><input type="radio" name="img" value="${k}" ${i?'':'checked'}><img src="${IMG(k)}" alt=""><span>${l}</span></label>`).join('')}</div></div></div>
+    <p class="xs muted">发布后进入「认领中」；${V5_NODE}。GRC 100%、圣爱果 10%；${V5_RULE}。</p>`,
+    footer:`<button class="btn ghost" data-close-overlay>取消</button><button class="btn primary" data-prop-save>发布</button>`});
+  setTimeout(v4ChainCalc,0);
+}
+function v4ChainCalc(){
+  const ov=overlayStack[overlayStack.length-1];if(!ov)return;const g=n=>+((ov.querySelector(`[name=${n}]`)||{}).value)||0;
+  const o=g('c_origin'),f=g('c_freight'),pay=g('c_pay'),sum=o+f,tot=g('total')||0;const q=s=>ov.querySelector(s);const r2=x=>Math.round(x*100)/100;
+  if(q('[data-chain-sum]'))q('[data-chain-sum]').textContent=v5A(r2(sum));
+  if(q('[data-chain-grace]'))q('[data-chain-grace]').textContent=`每份：GRC +${ndNum(ndGrace(sum))}（100%）· 圣爱果 +${ndNum(ndFruit(sum))}（10%）· 主金库净留存 ${ndNum(r2(o-pay))}${pay>o?' ⚠ 结汇货款不能大于产地价':''}`;
+  if(q('[data-chain-batch]'))q('[data-chain-batch]').textContent=`整批 ${v5A(r2(sum*tot))}：物流池 ${ndNum(r2(f*tot))} · 结汇货款 ${ndNum(r2(pay*tot))} · 净留存 ${ndNum(r2((o-pay)*tot))}`;
+}
+function v4PropSave(){
+  const f=formData(overlayStack[overlayStack.length-1]||document);ndr();
+  if(!(f.title||'').trim()){toast('请填写提案名称');return}
+  const r2=x=>Math.round((+x||0)*100)/100;const o=r2(f.c_origin),fr=r2(f.c_freight),pay=r2(f.c_pay);
+  if(o<=0){toast('请填写产地价');return}if(pay>o){toast('结汇货款不能大于产地价');return}
+  const total=+f.total||100;const id='np'+Date.now().toString(36);const per=r2(o+fr);
+  NDB.proposals.unshift({id,origin:'o-bmt',title:f.title,en:'',img:f.img||'node-coffee-batch',eyebrow:'CERTIFIED CHURCH CO-OP',coop:'西原邦美蜀咖啡合作社',coopEn:'Buôn Ma Thuột Highland Coffee Co-op',story:'由邦美蜀西原教会信徒家庭整批供应（示例）。',members:86,unit:f.unit,unitFull:f.unitFull,total,weight:f.weight,
+    perUnit:per,target:r2(per*total),pay,chain:[['origin',o],['freight',fr]],purpose:f.purpose,use:[[(f.purpose||'用途').split('·')[0].trim()||'用途',Math.round(pay*total)]],deadline:f.deadline,status:'claiming',boxPlan:'满额后按认领节点分箱；国际整箱运费由认领牧区承担',cert:'牧区认证 · 示例：阮文恩 牧师',audit:'待审计'});
+  ndLog(NDB,role().person,`发布认领提案「${f.title}」（产地价 ${v5A(o)} + 物流 ${v5A(fr)} = ${v5A(per)}）`);ndw();logAction('发布圣物认领提案：'+f.title);closeAllOverlays();location.hash='#/nd_props/'+id;toast('已发布（演示）');
+}
+/* 提案列表卡：价格行 */
+{const _props5=VIEWS.nd_props;VIEWS.nd_props=function(rt){let h=_props5.apply(this,arguments);
+  return h.replace(/价格为 USD 演示数字/g,'单位 AGP（1:1 演示锚定）').replace(/销货价含运费分摊/g,'销货价含国际物流与清关分摊').replace(/购物奉献：恩典 100%（马太福音 25:29）、圣爱果 = 奉献额的 1\/10（十一奉献结果子）/g,'认领奉献：GRC 100%（马太福音 25:29）、圣爱果 = AGP 的 10%（十一奉献果子）')}}
+
+/* ---------- 教会恩典角：GRC ≈ AGP 与模式标记 ---------- */
+{const _cn5=VIEWS.nd_corner;VIEWS.nd_corner=function(){let h=_cn5.apply(this,arguments);
+  h=h.replace(/恩典与实物的面值演示为 1 恩典 ≈ \$1，待定。/g,'恩典角按约 10 GRC ≈ 1 AGP 实物标价。')
+    .replace(/>(\d+)（演示）</g,(m,g)=>`>${fmt(+g)} GRC <span class="xs muted">≈ ${ndNum(g/10)} AGP</span><`)
+    .replace('>牧区日常物资<span','>B · 牧区日常物资<span').replace('>产地合作物品<span','>A · 产地合作物品<span').replace('>商家供货<span','>C · 商家供货<span')
+    .replace(/(\d[\d,]*) 恩典/g,'$1 GRC');
+  return `<div class="banner">${ic('doc')} <span>结算方式：${['daily','origin','merchant'].map(m=>`${v5ModeTag(m)} ${esc(V5_MODE_NAME[m])}`).join(' · ')}。 <a href="#/nd_settle">查看恩典角结算单 →</a></span></div>`+h}}
+
+/* ---------- 财务页里的账本卡 ---------- */
+function ledgerCardHtml(){
+  ndr();const ms=ndLedgerMonths(NDB);const cur=ms[ms.length-1];const prev=ms[ms.length-2]||cur;
+  return `<div class="card mt16 eco-fee"><div class="card-h"><h2><span class="orn"></span>恩典币公示公用账本（替代服务费）</h2>${v3Tag(V5_DEMO,'terra')}</div><div class="card-b">
+    <p class="small" style="margin-top:0">平台承担教会职能，不另收费用：流入 − 产地结汇货款 − 国际物流专项池 = 主金库净留存，再按五项科目 ${ND_POOLS.map(p=>ndAlloc(NDB)[p.k]).join(' / ')} 列支。</p>
+    <div class="v5-kvs">${v5Kv(lgMM(prev.m)+' 流入 / 净留存 / 列支',`${fmt(prev.inc)} / ${fmt(prev.net)} / ${fmt(prev.out)} AGP`)}${v5Kv(lgMM(cur.m)+' 流入 / 净留存 / 列支（截至 12-10）',`${fmt(cur.inc)} / ${fmt(cur.net)} / ${fmt(cur.out)} AGP`)}${v5Kv('累计结余',v5A(ndLedgerBalance(NDB)))}</div>
+    <div class="flex mt12"><button class="btn sm primary" data-go="nd_ledger">打开恩典币公示公用账本 ${ic('chev',13)}</button></div></div></div>`;
+}
+
+['nd_ledger','nd_alloc','nd_allow','nd_settle','nd_props','nd_corner'].forEach(k=>{const f=VIEWS[k];VIEWS[k]=function(){return v3Fix(f.apply(this,arguments))}});
 
 /* ===== 牧区后台 · 外壳布局与路由 ===== */
 

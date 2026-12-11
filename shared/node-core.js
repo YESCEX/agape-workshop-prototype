@@ -3,7 +3,7 @@
    手机 App（/app/ v10）与牧区后台（/admin/ v5）共用，同源 localStorage 键 sag_nodes_v3（v9 / v4 用 sag_nodes_v2，互不影响）。
    v10 / v5（t35u / t36u，Eddie 的《恩典币公示公用账本》方案）：
      · 三种单位：圣爱币 AGP（1:1 锚定 USD/USDT，演示，未上链，用于奉献、认领、物流、产地结汇、牧养津贴与结算）；
-       恩典金 GRC（每次 AGP 奉献 / 认领 100% 返还，马太福音 25:29；只在教会恩典角兑换实物，约 10 GRC ≈ 1 AGP 实物，不可提现、不可转让）；
+       恩典金 GRC（每次 AGP 奉献 / 认领 100% 返还，哥林多后书 9:6–11；只在教会恩典角兑换实物，约 10 GRC ≈ 1 AGP 实物，不可提现、不可转让）；
        圣爱果（每次奉献 / 认领的 10%，十一奉献果子；另有每日灵粮打卡的少量圣爱果）。
      · 认领：销货价 = 产地价 + 国际物流与清关分摊（认领牧区承担）。例：西原咖啡 10 + 3 = 13 AGP；
        信徒付 13 AGP → 3 AGP 入国际物流专项池、10 AGP 入圣约主金库（其中结汇产地合作社货款，余下为主金库净留存）→ 信徒得 13 GRC + 1.3 圣爱果。
@@ -15,11 +15,11 @@
        C 外部合作商家货源（平台以金库 AGP 直接结算商家，教会只见证与分发；模式待讨论）。
    全部为示例数据：同工机构 / 产地节点「演示，尚未签约」；演示，未上链；实际法币结算与合规方案待定。
    ===================================================================== */
-const NODE_KEY='sag_nodes_v5';
-const ND_VERSION=5;
+const NODE_KEY='sag_nodes_v6';
+const ND_VERSION=6;
 const ND_RATE={grace:1,fruit:0.1,grcPerAgp:10};   // GRC = AGP × 100%；圣爱果 = AGP × 10%；恩典角约 10 GRC ≈ 1 AGP 实物（t35u）
-const ND_VERSE={zh:'「凡有的，还要加给他，叫他有余。」',zh_TW:'「凡有的，還要加給他，叫他有餘。」',en:'"For to everyone who has, more will be given, and he will have an abundance."',vi:'"Vì ai có thì sẽ được cho thêm, và sẽ có dư dật."',ko:'"무릇 있는 자는 받아 풍족하게 되고"',ja:'「だれでも持っている者は与えられて、いよいよ豊かになり」',th:'"เพราะว่าทุกคนที่มีอยู่แล้วจะได้เพิ่มขึ้นอีก และจะมีบริบูรณ์"'};
-const ND_VERSE_REF={zh:'马太福音 25:29',zh_TW:'馬太福音 25:29',en:'Matthew 25:29',vi:'Ma-thi-ơ 25:29',ko:'마태복음 25:29',ja:'マタイによる福音書 25:29',th:'มัทธิว 25:29'};
+const ND_VERSE={zh:'「捐得乐意的人是神所喜爱的……使你们凡事富足，可以多多施舍。」',zh_TW:'「捐得樂意的人是神所喜愛的……使你們凡事富足，可以多多施捨。」',en:'"God loves a cheerful giver… you will be enriched in every way so that you can be generous on every occasion."',vi:'"Đức Chúa Trời yêu kẻ dâng của cách vui lòng… anh em được giàu có mọi đường để làm mọi việc rộng rãi."',ko:'"하나님은 즐겨 내는 자를 사랑하시느니라… 너희가 모든 일에 넉넉하여 너그럽게 연보를 함은"',ja:'「神は喜んで与える人を愛してくださいます……あなたがたはすべてにおいて富む者とされて、惜しみなく与えることができます。」',th:'"พระเจ้าทรงรักผู้ที่ให้ด้วยใจยินดี… ท่านจะมั่งมีในทุกสิ่ง เพื่อจะได้ใจกว้างในทุกโอกาส"'};
+const ND_VERSE_REF={zh:'哥林多后书 9:6–11',zh_TW:'哥林多後書 9:6–11',en:'2 Corinthians 9:6–11',vi:'2 Cô-rinh-tô 9:6–11',ko:'고린도후서 9:6–11',ja:'コリント人への第二の手紙 9:6–11',th:'2 โครินธ์ 9:6–11'};
 const ndUsd=n=>{const v=Math.round((+n||0)*100)/100;return v.toLocaleString('en-US',{maximumFractionDigits:2})+' AGP'};   // v10：金额单位统一为圣爱币 AGP（1:1 锚定 USD/USDT，演示）
 const ndAgp=ndUsd;
 const ndGrcAgp=g=>Math.round((+g||0)/ND_RATE.grcPerAgp*100)/100;
@@ -48,7 +48,7 @@ const NODE_SEED={
       lead:'示例 · 周姊妹',leadRole:'执事申请中',addr:'200 Collins St, Melbourne（示例）',hours:'认证通过后开放',corner:false,certified:false},
   ],
   proposals:[
-    {id:'np1',origin:'o-bmt',title:'2026 春季西原埃德族教会精品咖啡',en:'Spring 2026 Ê Đê Church Highland Coffee',img:'node-coffee-batch',
+    {id:'np1',festival:'圣诞爱宴伴手礼专批',festImg:'xmas-giftbox',origin:'o-bmt',title:'2026 春季西原埃德族教会精品咖啡',en:'Spring 2026 Ê Đê Church Highland Coffee',img:'node-coffee-batch',
       eyebrow:'CERTIFIED CHURCH CO-OP',coop:'西原邦美蜀咖啡合作社',coopEn:'Buôn Ma Thuột Highland Coffee Co-op',
       story:'由邦美蜀西原教会 23 户埃德族（Ê Đê）信徒家庭组成，海拔 500–800 米火山红土种植阿拉比卡与罗布斯塔。整批认领后由合作社一次烘焙、分装、整箱发出。',
       members:86,unit:'包',unitFull:'包（250g 烘焙豆）',total:800,weight:'200 kg',perUnit:13,target:10400,pay:6,
@@ -133,6 +133,9 @@ const NODE_SEED={
     {id:'rd2',node:'s-syd',src:'origin',prop:'np2',item:'K\'Ho 手织圣经书套',qty:1,grace:400,who:'示例 · 周姊妹',status:'registered',date:'2026-12-08'},
     {id:'rd3',node:'s-syd',src:'daily',itemId:'cd1',item:'大米 · 5kg',qty:1,grace:120,who:'示例 · 王阿姨',status:'ready',code:'GRACE-SYD-0611',date:'2026-12-08'},
     {id:'rd4',node:'s-syd',src:'merchant',itemId:'cm1',item:'橄榄木小十字架',qty:1,grace:200,who:'示例 · 周姊妹',status:'ready',code:'GRACE-SYD-0612',date:'2026-12-08'},
+    /* v6：探访关怀转赠（信徒用 GRC 兑换后转给堂会探访名单，由执事送达） */
+    {id:'rd5',node:'s-syd',src:'daily',itemId:'cd1',item:'大米 · 5kg',qty:1,grace:120,who:'示例 · 林弟兄',status:'ready',code:'VISIT-SYD-0701',date:'2026-12-09',visit:{cat:'elder',bless:'愿主医治你，平安常在。',status:'pending'}},
+    {id:'rd6',node:'s-syd',src:'daily',itemId:'cd2',item:'食用油 · 1L',qty:2,grace:120,who:'示例 · 王阿姨',status:'done',code:'VISIT-SYD-0698',date:'2026-12-06',visit:{cat:'mom',bless:'恭喜得着产业，愿主赐母子平安。',status:'delivered',by:'示例 · 许姊妹（牧区执事）',at:'2026-12-08 15:20'}},
   ],
   returns:[
     {id:'rt1',kind:'寄往宣教地',node:'s-syd',title:'儿童主日学教材 2 箱 → 邦美蜀西原教会',courier:'dhl',status:'待上门揽收',date:'2026-12-05',note:'由悉尼恩典堂统一联络国际物流上门取件'},
@@ -154,20 +157,26 @@ const NODE_SEED={
   /* 主任牧师首批名额：平台邀请入驻 */
   /* 牧养津贴核算（2026-11，演示）：gross 认领 + 专项奉献流水；originpay 产地货款；logi 国际物流专项池；net = gross − originpay − logi 扣除产地货款与运费后的净留存；members 正式会籍；checkin 灵粮打卡活跃率 % */
   allow:[
-    {node:'s-sgp',parish:'p3',name:'新加坡河畔福音堂',pastor:'示例牧者 王以琳',gross:10000,originpay:4000,logi:2000,net:4000,members:47,gather:true,checkin:76,paid:false},
-    {node:'s-syd',parish:'p1',name:'悉尼恩典堂',pastor:'示例牧者 林恩慈',gross:7800,originpay:3120,logi:1560,net:3120,members:168,gather:true,checkin:82,paid:true},
+    {node:'s-sgp',parish:'p3',name:'新加坡河畔福音堂',pastor:'示例牧者 王以琳',gross:10000,originpay:4000,logi:2000,net:4000,members:47,gather:true,checkin:76,paid:false,cosign:{platform:{by:'示例 · 平台财务',time:'2026-12-01 09:00'},elder:null}},
+    {node:'s-syd',parish:'p1',name:'悉尼恩典堂',pastor:'示例牧者 林恩慈',gross:7800,originpay:3120,logi:1560,net:3120,members:168,gather:true,checkin:82,paid:true,cosign:{platform:{by:'示例 · 平台财务',time:'2026-12-01 09:00'},elder:{by:'示例 · 张长老 · 悉尼恩典堂长执会',time:'2026-12-01 20:15'}}},
     {node:'s-tor',parish:'p2',name:'多伦多恩典华人团契',pastor:'示例 · 多伦多主任牧师',gross:6500,originpay:2600,logi:1300,net:2600,members:92,gather:true,checkin:68,paid:false},
-    {node:'s-la',parish:'p5',name:'洛杉矶恩约华人教会',pastor:'示例 · 洛杉矶主任牧师',gross:3900,originpay:1560,logi:780,net:1560,members:26,gather:true,checkin:71,paid:false},
-    {node:'s-mel',parish:'p6',name:'墨尔本姊妹祷告牧区',pastor:'示例 · 墨尔本主任牧师',gross:2600,originpay:1040,logi:520,net:1040,members:38,gather:true,checkin:41,paid:false},
+    {node:'s-la',parish:'p5',name:'洛杉矶恩约华人教会',pastor:'示例 · 洛杉矶主任牧师',gross:3900,originpay:1560,logi:780,net:1560,members:26,gather:true,checkin:71,paid:false,grace:{month:1,since:'2026-11',warned:'2026-11-28 10:00',why:'正式会籍 26 人，低于 30 人门槛'},cosign:{platform:null,elder:null}},
+    {node:'s-mel',parish:'p6',name:'墨尔本姊妹祷告牧区',pastor:'示例 · 墨尔本主任牧师',gross:2600,originpay:1040,logi:520,net:1040,members:38,gather:true,checkin:41,paid:false,grace:{month:2,since:'2026-10',warned:'2026-10-28 10:00',why:'灵粮打卡活跃率 41%，连续两个月低于 50%'},cosign:{platform:null,elder:null}},
   ],
   /* 恩典角结算（GRC → AGP，约 10 GRC ≈ 1 AGP）：A 并入整箱 · B 牧区物资核销额度 · C 平台直接结算商家 */
   settles:[
-    {id:'st1',mode:'daily',party:'s-syd',period:'2026-12（截至 12-10）',grc:1560,status:'pending'},
-    {id:'st2',mode:'daily',party:'s-syd',period:'2026-11',grc:4860,status:'done',date:'2026-12-05'},
+    {id:'st1',mode:'daily',party:'s-syd',period:'2026-12（截至 12-10）',grc:1560,status:'pending',cosign:{platform:{by:'示例 · 平台财务',time:'2026-12-10 18:00'},elder:null}},
+    {id:'st2',mode:'daily',party:'s-syd',period:'2026-11',grc:4860,status:'done',date:'2026-12-05',cosign:{platform:{by:'示例 · 平台财务',time:'2026-12-04 18:00'},elder:{by:'示例 · 张长老 · 悉尼恩典堂长执会',time:'2026-12-05 09:30'}}},
     {id:'st3',mode:'daily',party:'s-tor',period:'2026 Q4（季结）',grc:2980,status:'pending'},
     {id:'st4',mode:'merchant',party:'m-bne',period:'2026-11',grc:2400,status:'done',date:'2026-12-05'},
     {id:'st5',mode:'merchant',party:'m-hcm',period:'2026-12（截至 12-10）',grc:1500,status:'pending'},
     {id:'st6',mode:'origin',party:'s-syd',period:'下一批整箱 · 西原精品咖啡',grc:1700,status:'batch',prop:'np1'},
+  ],
+  /* v6：产地牧区近况回音（每月一次实地更新 · 30 秒语音代祷 · 项目里程碑） */
+  originUpdates:[
+    {id:'ou1',prop:'np1',kind:'photo',date:'2026-11-30',img:'origin-roof',by:'示例牧者 阮文恩 · 邦美蜀西原教会',title:'上一批 500 包的认领款，修好了主日学教室的屋顶',text:'雨季前换上了新的铁皮屋顶和木梁，32 个埃德族孩子主日终于不用再挤在漏雨的角落。谢谢远方弟兄姊妹的记念。'},
+    {id:'ou2',prop:'np1',kind:'voice',date:'2026-12-06',dur:30,by:'示例牧者 阮文恩',title:'30 秒语音代祷 · 为本批咖啡的采收',lines:[[0,'亲爱的主，我们为远方认领这批咖啡的弟兄姊妹感谢你。'],[8,'求你保守采收与烘焙的每一双手，'],[15,'也保守整箱平安运到悉尼、多伦多与新加坡。'],[22,'愿这份爱宴伴手礼，成为圣诞节里彼此的祝福。奉主名，阿们。']]},
+    {id:'ou3',prop:'np1',kind:'milestone',date:'2026-12-09',by:'示例 · 产地合作社',title:'本批已采收 500 包所需生豆，烘焙进度 320 / 500',text:'预计 12-18 完成烘焙与分装，12-20 整箱交给国际物流。'},
   ],
   slots:{total:10,filled:3,names:['示例牧者 阮文恩 · 邦美蜀西原教会','示例牧者 林恩慈 · 悉尼恩典堂','示例牧者 王以琳 · 新加坡河畔福音堂']},
   tickets:[
@@ -182,17 +191,17 @@ const ND_CHAIN_COLOR={origin:'#8A6A2A',freight:'#B5603A',clear:'#E3C27C',handle:
 const ndChainSum=p=>Math.round(p.chain.reduce((a,c)=>a+c[1],0)*100)/100;
 const ND_SRC={origin:'产地合作物品',daily:'牧区自备日常物资',merchant:'外部合作商家货源'};
 const ND_MODE={origin:'A',daily:'B',merchant:'C'};
-const ND_SRC_NOTE={origin:'模式 A · 与圣物认领同源，不提前备货：信徒用 GRC 兑换后，直接并入本堂下一批整箱集货名单，从产地发出，到货后在本堂分发。',daily:'模式 B（默认主推）· 牧区自备的米、油、盐等日常物资：信徒用 GRC 扫码兑换后，系统扣减 GRC，并按约 10 GRC ≈ 1 AGP 给本牧区记入 AGP 物资核销额度，按月 / 按季统一结算。',merchant:'模式 C · 外部合作商家货源（模式待讨论）：平台直接用圣约主金库 AGP 与商家统一集采结算，教会只负责见证与分发；商家也可作为认证分发节点（地图赭红色）。演示。'};
+const ND_SRC_NOTE={origin:'模式 A · 与宣教好物认领同源，不提前备货：信徒用 GRC 兑换后，直接并入本堂下一批整箱集货名单，从产地发出，到货后在本堂分发。',daily:'模式 B（默认主推）· 牧区自备的米、油、盐等日常物资：信徒用 GRC 扫码兑换后，系统扣减 GRC，并按约 10 GRC ≈ 1 AGP 给本牧区记入 AGP 物资核销额度，按月 / 按季统一结算。',merchant:'模式 C · 外部合作商家货源（模式待讨论）：平台直接用圣约主金库 AGP 与商家统一集采结算，教会只负责见证与分发；商家也可作为认证分发节点（地图赭红色）。演示。'};
 const ND_STATUS={claiming:'认领中',full:'已满额 · 待集货',shipping:'整箱运输中',shipped:'已发运 · 分发中',done:'已完成'};
 const ND_CLAIM_ST={pending:'待产地确认',approved:'已确认',shipped:'整箱运输中',received:'已签收 · 分发中'};
 const ndClone=o=>JSON.parse(JSON.stringify(o));
 
 /* ---------------------------------------------------------------------
    《恩典币公示公用账本》· 圣约主金库（演示数据，单位：圣爱币 AGP）
-   流入：信徒奉献 · 圣物认领 · 专项奉献 → 先扣除硬性款项（产地合作社结汇货款、国际物流专项池）→ 主金库净留存
+   流入：信徒奉献 · 宣教好物认领 · 专项奉献 → 先扣除硬性款项（产地合作社结汇货款、国际物流专项池）→ 主金库净留存
    → 按五项公示科目列支（比例后台可调，合计 100%）。实际法币结算与合规方案待定；演示，未上链。
    --------------------------------------------------------------------- */
-const ND_L_IN=[['offer','信徒奉献'],['claim','圣物认领'],['special','专项奉献']];
+const ND_L_IN=[['offer','信徒奉献'],['claim','宣教好物认领'],['special','专项奉献']];
 const ND_L_HARD=[['originpay','产地合作社结汇货款'],['logi','国际物流专项池']];
 const ND_POOLS=[
   {k:'p1',name:'主任牧师及牧养同工薪资池',sub:'同工生活供应',pct:35,min:35,max:40,color:'#7A5A22',subs:[['pst','主任牧师牧养津贴（基础 + 绩效）'],['asst','助理牧师 / 宣教士拓荒津贴']],
@@ -227,7 +236,7 @@ function ndLedgerSeed(){
   M.forEach((m,i)=>{
     const dec=i===5;const wk=dec?[[2,.47],[9,.53]]:[[7,.24],[14,.26],[21,.25],[28,.25]];
     let rest=offer[i];wk.forEach(([d,r],k)=>{const a=k===wk.length-1?rest:Math.round(offer[i]*r/100)*100;rest-=a;add(m,d,'in','offer','信徒奉献 · 第 '+(k+1)+' 周汇总',a,'法币无感充值 → AGP 奉献')});
-    const c1=Math.round(claim[i]*.6/13)*13;add(m,dec?4:9,'in','claim','圣物认领 · 西原精品咖啡（13 AGP / 包）',c1,'认领牧区：悉尼 · 多伦多 · 新加坡');add(m,dec?8:23,'in','claim','圣物认领 · K\'Ho 手织圣经书套 / 野生蜂蜜',claim[i]-c1,'');
+    const c1=Math.round(claim[i]*.6/13)*13;add(m,dec?4:9,'in','claim','宣教好物认领 · 西原精品咖啡（13 AGP / 包）',c1,'认领牧区：悉尼 · 多伦多 · 新加坡');add(m,dec?8:23,'in','claim','宣教好物认领 · K\'Ho 手织圣经书套 / 野生蜂蜜',claim[i]-c1,'');
     add(m,dec?6:15,'in','special','专项奉献 · '+['夏季青年营','宣教士培训','秋收感恩','产地屋顶修缮','圣诞关怀','平安夜崇拜'][i],special[i],'');
     const lg=Math.round(claim[i]*3/13),op=Math.round(claim[i]*6/13);
     add(m,dec?9:25,'hard','logi','国际物流专项池 · 整箱海空运与清关',lg,'认领牧区承担，按 3 AGP / 包分摊（演示）');
@@ -236,7 +245,7 @@ function ndLedgerSeed(){
     ND_POOLS.forEach(p=>{const alloc=net*p.pct/100;const f=dec?FD[p.k]:F[p.k];p.subs.forEach(([c])=>{const a=r10(alloc*f*W[c]);if(a>0)add(m,dec&&DAY[c]>10?10:DAY[c],'out',c,T[c],a,MEMO[c])})});
   });
   E.push({id:'L'+String(++n).padStart(3,'0'),date:'2026-12-10',dir:'out',cat:'tea',title:'圣诞爱宴场地与餐食（待核）',amt:1800,memo:'草稿：待平台财务核对发票后公示',by:'示例 · 平台财务',pub:false});
-  E.push({id:'L'+String(++n).padStart(3,'0'),date:'2026-12-10',dir:'in',cat:'claim',title:'圣物认领 · 野生蜂蜜（待到账）',amt:900,memo:'草稿：认领款确认后公示',by:'示例 · 平台财务',pub:false});
+  E.push({id:'L'+String(++n).padStart(3,'0'),date:'2026-12-10',dir:'in',cat:'claim',title:'宣教好物认领 · 野生蜂蜜（待到账）',amt:900,memo:'草稿：认领款确认后公示',by:'示例 · 平台财务',pub:false});
   E.sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
   return {opening:ND_L_OPEN,entries:E};
 }
@@ -244,7 +253,7 @@ function ndLedgerSeed(){
 function ndLedgerMonths(db,pubOnly=true){
   const L=(db.ledger&&db.ledger.entries)||[];const m={};
   L.filter(e=>!pubOnly||e.pub).forEach(e=>{const k=e.date.slice(0,7);const o=m[k]||(m[k]={m:k,inc:0,hard:0,net:0,out:0,by:{},pool:{p1:0,p2:0,p3:0,p4:0,p5:0}});
-    if(e.dir==='in')o.inc+=e.amt;else if(e.dir==='hard')o.hard+=e.amt;else{o.out+=e.amt;const pk=ND_L_POOL[e.cat];if(pk)o.pool[pk]+=e.amt}
+    if(e.dir==='in')o.inc+=e.amt;else if(e.dir==='rev')o.inc-=e.amt;else if(e.dir==='hard')o.hard+=e.amt;else{o.out+=e.amt;const pk=ND_L_POOL[e.cat];if(pk)o.pool[pk]+=e.amt}
     o.by[e.cat]=(o.by[e.cat]||0)+e.amt;o.net=o.inc-o.hard});
   return Object.values(m).sort((a,b)=>a.m.localeCompare(b.m));
 }
@@ -258,10 +267,22 @@ function ndLedgerCats(db,month,pubOnly=true){return ndPoolStats(db,month,pubOnly
 function ndLedgerBalance(db,pubOnly=true){const ms=ndLedgerMonths(db,pubOnly);return (db.ledger?db.ledger.opening:ND_L_OPEN)+ms.reduce((a,x)=>a+x.net-x.out,0)}
 /* 主任牧师双轨牧养津贴：基础 10%（≥30 人 + 正常聚会 + 灵粮打卡）+ 绩效 15%（认领与专项奉献净留存） */
 const ND_ALLOW={base:10,perf:15,asst:10,minMembers:30,minCheckin:50};
-function ndAllowCalc(o){
+function ndAllowCalc(o,simMonth){
   const net=+o.net||0,perfNet=o.perfNet==null?net:+o.perfNet;const ok=(+o.members||0)>=ND_ALLOW.minMembers&&o.gather!==false&&(+o.checkin||0)>=ND_ALLOW.minCheckin;
-  const base=ok?Math.round(net*ND_ALLOW.base)/100:0,perf=Math.round(perfNet*ND_ALLOW.perf)/100,asst=Math.round(net*ND_ALLOW.asst)/100;
-  return {ok,base,perf,total:Math.round((base+perf)*100)/100,asst,pct:net?Math.round((base+perf)/net*1000)/10:0};
+  /* v6 宽限期：首次未达标的当月为宽限期（第 1 个月），基础牧养保障照常发放并发关怀预警；连续第 2 个月仍未达标，基础部分暂停（绩效部分照常） */
+  const gm=simMonth||(o.grace&&o.grace.month)||0;const graceProtect=!ok&&gm===1;
+  const base=(ok||graceProtect)?Math.round(net*ND_ALLOW.base)/100:0,perf=Math.round(perfNet*ND_ALLOW.perf)/100,asst=Math.round(net*ND_ALLOW.asst)/100;
+  return {ok,graceProtect,graceMonth:ok?0:gm,base,perf,total:Math.round((base+perf)*100)/100,asst,pct:net?Math.round((base+perf)/net*1000)/10:0};
+}
+/* v6 探访关怀转赠：分类 */
+const ND_VISIT_CAT={elder:'病患长者',mom:'产后姊妹',newfam:'新移民家庭',deacon:'交由执事统筹'};
+/* v6 异常冲正预演：fail 流标全额退款（AGP 原路退回 + GRC / 圣爱果回滚）；damage 破损理赔（物流专项池先行补发，向快递保险追偿） */
+function ndReversal(db,pid,kind,dmgUnits){
+  const p=db.proposals.find(x=>x.id===pid);if(!p)return null;const js=db.joins.filter(j=>j.prop===pid);
+  const o=(p.chain.find(c=>c[0]==='origin')||[0,0])[1],f=(p.chain.find(c=>c[0]==='freight')||[0,0])[1];
+  if(kind==='fail'){const rows=js.map(j=>{const amt=j.amt!=null?j.amt:j.qty*p.perUnit;return {id:j.id,name:j.name,node:j.node,qty:j.qty,agp:amt,grc:ndGrace(amt),fruit:ndFruit(amt)}});
+    const sum=k=>Math.round(rows.reduce((a,r)=>a+r[k],0)*100)/100;return {kind,p,rows,agp:sum('agp'),grc:sum('grc'),fruit:sum('fruit')}}
+  const n=dmgUnits||6;const unit=Math.round((o+f)*100)/100;return {kind,p,units:n,unit,cost:Math.round(n*unit*100)/100};
 }
 function ndSeed(){const s=ndClone(NODE_SEED);s.version=ND_VERSION;s.seq=500;s.ledger=ndLedgerSeed();s.alloc=Object.assign({},ND_ALLOC_DEFAULT);s.allocLog=[{time:'2026-12-01 09:00',who:'示例 · 平台财务',text:'按 Eddie 方案设定默认比例 35 / 25 / 20 / 15 / 5'}];return s}
 function ndLoad(){try{const r=localStorage.getItem(NODE_KEY);if(r){const d=JSON.parse(r);if(d&&d.version===ND_VERSION)return d}}catch(e){}return ndSeed()}

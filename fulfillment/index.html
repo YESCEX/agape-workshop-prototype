@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F8F3E8">
+<title>圣爱工坊 · 厂商供货原型（审阅）</title>
+<style>
+@font-face{font-family:'Noto Serif SC';src:url('../fonts/NotoSerifSC-Regular.woff2') format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:'Noto Serif SC';src:url('../fonts/NotoSerifSC-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Noto Sans SC';src:url('../fonts/NotoSansSC-Regular.woff2') format('woff2');font-weight:400 500;font-display:swap}
+:root{--ivory:#F8F3E8;--ink:#2E2419;--muted:#857667;--gold:#A8802F;--line:rgba(92,64,32,.16)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:'Noto Sans SC',sans-serif;line-height:1.6}
+main{max-width:880px;margin:0 auto;padding:36px 20px 64px}
+h1{font-family:'Noto Serif SC',serif;font-weight:700;letter-spacing:.08em;font-size:32px;margin:0}
+.en{letter-spacing:.22em;color:var(--gold);font-size:12px}
+a{color:#8A6422}
+.card{display:block;background:#FFFDF8;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0;text-decoration:none;color:inherit}
+.card:hover{border-color:#C2A04E}
+.card b{font-family:'Noto Serif SC',serif;font-size:20px}
+.card span{display:block;color:var(--muted);font-size:14px}
+.note{background:#F6EDD6;border:1px solid rgba(194,160,78,.4);border-radius:12px;padding:12px 14px;color:#6B4C2E}
+ul{padding-left:18px}
+code{font-size:13px}
+:focus-visible{outline:2px solid #C2A04E;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<p class="en">VERITAS CARITAS</p>
+<h1>厂商供货原型</h1>
+<p>给 Eddie 审阅、给 Codex 开发用。只做可点击演示，没有真实支付，也没有上链。厂商包括产地牧区和合作商家。</p>
+<div class="note">请在同一个网站里打开下面三端，改过的状态才会互相看见。旧的 App v11、牧区后台 v6、已并入后台的同工机构页都还在，这次没有改它们。</div>
+<a class="card" href="../admin/v7.html"><b>牧区后台 v7</b><span>供货单总览、产地接单与分箱、清关与破损、售后、结汇对账、平台审核。产地牧区用牧区管理员。</span></a>
+<a class="card" href="../app/v12.html"><b>信徒 App v12</b><span>陈恩慈的认领进度、恩典角商家货的到货和领取、售后申请。手机样式。</span></a>
+<a class="card" href="../merchant/"><b>合作商家端</b><span>新页面。绿篮与西贡手作坊的接单、备货、发货、分发节点核销、对账。未定的规则标着「待定」。</span></a>
+<h2>对照</h2>
+<ul>
+<li><a href="../app/">App v11</a> · <a href="../admin/">牧区后台 v6</a> · <a href="../partner/">同工机构页（已并入，只作对照）</a></li>
+<li>交接文档在仓库 <code>docs/codex-handoff/</code>。开发以 v12 / v7 / 商家端和 <code>shared/supply-v12.js</code> 为准，不要用它们覆盖整包旧版。</li>
+</ul>
+<p>演示，未上链。恩典金（GRC）仅可兑换实物，不可提现、不可转让。同工机构/产地节点：演示，尚未签约。实际法币结算与合规方案待定。</p>
+</main>
+</body>
+</html>

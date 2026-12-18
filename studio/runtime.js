@@ -59,7 +59,7 @@
     el.className = 'screen' + (item.detail ? ' detail' : '') + (mode === 'enter' ? ' enter' : '');
     const back = item.detail ? '<button class="iconbtn" data-back aria-label="返回">' + icon('back') + '</button>' : '<span></span>';
     const over = item.hero ? ' over' : '';
-    el.innerHTML = '<header class="top' + over + '"><div class="top-left">' + back + '</div><h1>' + (item.title || '') + '</h1><div class="top-right"></div></header><div class="scroll"><div class="ptr"><i></i><span>下拉刷新</span></div><div class="body"></div></div>';
+    el.innerHTML = '<header class="top' + over + '"><div class="top-left">' + back + '</div><h1>' + (item.title || '') + '</h1><div class="top-right"></div></header><div class="ptr"><i></i><span>下拉刷新</span></div><div class="scroll"><div class="body"></div></div>';
     el.querySelector('.body').innerHTML = renderScreen(item);
     bindScroll(el);
     return el;
@@ -77,11 +77,18 @@
     const top = screenEl(item, mode === 'push' ? 'enter' : '');
     stage.appendChild(top);
     paintTabs();
+    if (window.StudioAfterPaint) window.StudioAfterPaint();
     if (mode === 'push') {
       top.classList.add('enter');
+      top.style.transition = 'none';
+      top.style.transform = 'translateX(100%)';
       void top.offsetWidth;
       requestAnimationFrame(function () {
-        requestAnimationFrame(function () { top.classList.remove('enter'); });
+        requestAnimationFrame(function () {
+          top.style.transition = 'transform .46s cubic-bezier(.32,.72,0,1)';
+          top.style.transform = 'translateX(0)';
+          top.classList.remove('enter');
+        });
       });
     }
   }
@@ -99,6 +106,7 @@
     animating = true;
     if (top) {
       top.classList.add('leaving');
+      top.style.transition = 'transform .46s cubic-bezier(.32,.72,0,1)';
       top.style.transform = 'translateX(100%)';
       if (under) {
         under.classList.add('under-back');
@@ -108,7 +116,7 @@
         stack.pop();
         animating = false;
         show('pop');
-      }, 340);
+      }, 460);
     } else {
       stack.pop();
       animating = false;
@@ -130,7 +138,7 @@
     sheet.style.transform = 'translateY(110%)';
     layer.classList.add('open');
     void sheet.offsetHeight;
-    sheet.style.transition = 'transform .36s cubic-bezier(.32,.72,0,1)';
+    sheet.style.transition = 'transform .48s cubic-bezier(.32,.72,0,1)';
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { sheet.style.transform = 'translateY(0)'; });
     });
@@ -165,6 +173,8 @@
       dist = y - y0;
       if (dist > 12 && sc.scrollTop <= 0) {
         armed = true;
+        sc.classList.add('pulling');
+        sc.scrollTop = 0;
         ptr.classList.add('show');
         ptr.querySelector('span').textContent = dist > 64 ? '松开刷新' : '下拉刷新';
       }
@@ -178,13 +188,21 @@
         setTimeout(function () {
           el.querySelector('.body').innerHTML = renderScreen(current());
           ptr.classList.remove('show', 'spin');
+          sc.classList.remove('pulling');
+          if (window.StudioAfterPaint) window.StudioAfterPaint();
           toast('已刷新');
         }, 560);
-      } else ptr.classList.remove('show');
+      } else {
+        ptr.classList.remove('show');
+        sc.classList.remove('pulling');
+      }
       armed = false;
     }
     sc.addEventListener('touchstart', function (e) { start(e.touches[0].clientY); }, { passive: true });
-    sc.addEventListener('touchmove', function (e) { move(e.touches[0].clientY); }, { passive: true });
+    sc.addEventListener('touchmove', function (e) {
+      move(e.touches[0].clientY);
+      if (armed && e.cancelable) e.preventDefault();
+    }, { passive: false });
     sc.addEventListener('touchend', end);
     sc.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'touch') return;
@@ -251,12 +269,17 @@
   });
 
   function clearPress() {
-    phone.querySelectorAll('.is-press').forEach(function (n) { n.classList.remove('is-press'); });
+    clearTimeout(clearPress._t);
+    clearPress._t = setTimeout(function () {
+      phone.querySelectorAll('.is-press').forEach(function (n) { n.classList.remove('is-press'); });
+    }, 220);
   }
-  phone.addEventListener('pointerdown', function (e) {
-    const b = e.target.closest('button, a.role, a.old, .card, .face, .row');
+  function markPress(e) {
+    const b = e.target.closest('button, a.role, a.old, .card, .face, .row, .pill, .city');
     if (b) b.classList.add('is-press');
-  });
+  }
+  phone.addEventListener('pointerdown', markPress);
+  phone.addEventListener('touchstart', markPress, { passive: true });
   phone.addEventListener('pointerup', clearPress);
   phone.addEventListener('pointercancel', clearPress);
   phone.addEventListener('pointerleave', clearPress);
@@ -268,7 +291,11 @@
     if (e.target.closest('.scrim')) closeSheet();
   });
 
-  setTimeout(function () { phone.querySelector('.splash').classList.add('hide'); }, 1100);
+  setTimeout(function () {
+    const splash = phone.querySelector('.splash');
+    splash.classList.add('hide');
+    setTimeout(function () { splash.classList.add('gone'); }, 420);
+  }, 1100);
 
   window.NativeApp = {
     start: function (opt) {
@@ -286,6 +313,7 @@
       if (body) body.innerHTML = renderScreen(current());
       else show('tab');
       paintTabs();
+      if (window.StudioAfterPaint) window.StudioAfterPaint();
     },
     current: current,
     icon: icon

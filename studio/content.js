@@ -65,11 +65,28 @@ window.STUDIO_CONTENT = {
     { id: 'p7', name: '胡志明市恩泉堂', city: '胡志明市', pastor: '陈以诺', members: 64, img: 'parish-church', intro: '第一郡主堂；第七郡家庭聚会点由宣教士引流、本牧区牧养。' }
   ],
   bible: [
-    { id: 'b1', title: '诗篇 23', line: '耶和华是我的牧者，我必不至缺乏。', img: 'bible-psalm' },
-    { id: 'b2', title: '约翰福音 1', line: '太初有道，道与神同在。', img: 'bible-gospel' },
-    { id: 'b3', title: '哥林多后书 9', line: '捐得乐意的人是神所喜爱的。', img: 'bible-epistle' },
-    { id: 'b4', title: '创世记 1', line: '起初，神创造天地。', img: 'bible-creation' }
+    { id: 'b1', title: '诗篇 23', line: '耶和华是我的牧者，我必不至缺乏。', img: 'bible-psalm', verses: ['耶和华是我的牧者，我必不至缺乏。', '他使我躺卧在青草地上，领我在可安歇的水边。', '他使我的灵魂苏醒，为自己的名引导我走义路。', '我虽然行过死荫的幽谷，也不怕遭害，因为你与我同在；你的杖，你的竿，都安慰我。', '在我敌人面前，你为我摆设筵席；你用油膏了我的头，使我的福杯满溢。', '我一生一世必有恩惠慈爱随着我；我且要住在耶和华的殿中，直到永远。'] },
+    { id: 'b2', title: '约翰福音 1', line: '太初有道，道与神同在。', img: 'bible-gospel', verses: ['太初有道，道与神同在，道就是神。', '这道太初与神同在。', '万物是借着他造的；凡被造的，没有一样不是借着他造的。', '生命在他里头，这生命就是人的光。', '光照在黑暗里，黑暗却不接受光。'] },
+    { id: 'b3', title: '哥林多后书 9', line: '捐得乐意的人是神所喜爱的。', img: 'bible-epistle', verses: ['少种的少收，多种的多收，这话是真的。', '各人要随本心所酌定的，不要作难，不要勉强，因为捐得乐意的人是神所喜爱的。', '神能将各样的恩惠多多地加给你们，使你们凡事常常充足，能多行各样善事。'] },
+    { id: 'b4', title: '创世记 1', line: '起初，神创造天地。', img: 'bible-creation', verses: ['起初，神创造天地。', '地是空虚混沌，渊面黑暗；神的灵运行在水面上。', '神说：要有光，就有了光。', '神看光是好的，就把光暗分开了。', '神称光为昼，称暗为夜。有晚上，有早晨，这是头一日。'] }
   ],
+  bibleThemes: [['stars', '星空'], ['light', '圣光'], ['glass', '彩窗'], ['gold', '金尘'], ['parchment', '羊皮卷']],
+  danmaku: [
+    { who: '示例 · 多伦多 姊妹 A', text: '为父亲的手术代祷，求主赐平安' },
+    { who: '示例 · 悉尼 陈弟兄', text: '阿们' },
+    { who: '示例 · 伦敦 执事', text: '为产地教会的净水项目祷告' },
+    { who: '示例 · 广州 周姊妹', text: '阿们！愿主怜悯' },
+    { who: '一位匿名肢体', text: '求主医治家里的关系' },
+    { who: '示例 · 温哥华 李弟兄', text: '感谢主，上周的祷告蒙应允了' },
+    { who: '示例 · 墨尔本 小组', text: '为青年人的信心代祷' },
+    { who: '示例 · 上海 平信徒', text: '阿们' }
+  ],
+  parishPins: { p1: [84, 73], p2: [27, 29], p3: [83, 63], p4: [66, 46], p5: [14, 37], p6: [91, 85], p7: [72, 56] },
+  onchain: {
+    name: 'V-Critical', symbol: '圣爱果', decimals: 6, chain: 'BNB Smart Chain', chainId: 56, standard: 'BEP-20',
+    address: '0x050ea889771e0cbc6ff01bfc68cfba16ef491f22',
+    rpcs: ['https://bsc-dataseed.binance.org/', 'https://bsc-dataseed1.binance.org/', 'https://bsc-rpc.publicnode.com']
+  },
   courses: [
     { id: 'c1', title: '登山宝训 · 天国子民的生命', teacher: '王以琳', lessons: '3/8 课', img: 'course-c1' },
     { id: 'c2', title: '诗篇中的祷告', teacher: '林恩慈', lessons: '1/6 课', img: 'course-c2' },

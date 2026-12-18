@@ -6,7 +6,9 @@
   const state = {
     chip: 'all', city: C.city, shop: 'm-bne', origin: 'o-bmt', deacon: 's-syd',
     prayerDone: false, soundOn: false, msn: 'ms1', fellow: 'msg',
-    transfer: { reason: '', to: '', consent: false }
+    transfer: { reason: '', to: '', consent: false },
+    bibleTheme: 'stars', bibleRate: 0.9, parishView: 'list', walletTab: 'builtin',
+    walletReady: false, roomAmens: 347, roomFeed: null
   };
   try { Object.assign(state, JSON.parse(localStorage.getItem('sag_studio_app') || '{}')); } catch (e) {}
   function save() { localStorage.setItem('sag_studio_app', JSON.stringify(state)); }
@@ -62,9 +64,9 @@
   }
   function chips(items, key) {
     const cur = state[key || 'chip'];
-    return '<div class="chips">' + items.map(function (it) {
+    return '<div class="chip-wrap"><div class="chips">' + items.map(function (it) {
       return '<button class="pill' + (cur === it[0] ? ' on' : '') + '" data-chip="' + it[0] + '" data-chipkey="' + (key || 'chip') + '">' + it[1] + '</button>';
-    }).join('') + '</div>';
+    }).join('') + '</div></div>';
   }
   function menu(rows) {
     return '<div class="block">' + rows.map(function (r) {
@@ -78,25 +80,29 @@
   function believer(item) {
     if (item.name === 'fellow') {
       const seg = state.fellow || 'msg';
-      let body = '';
-      if (seg === 'wall') body = wallList();
-      else if (seg === 'contacts') body = contactsBody();
-      else body = '<div class="block"><h3>消息</h3>' + C.threads.map(function (t) {
-        const p = person(t.id);
-        return '<button class="row" data-open="chat" data-id="' + t.id + '"><img alt="" src="' + img(p.img) + '"><span><b>' + p.name + '</b><small>' + t.text + '</small></span><span class="go">' + t.time + '</span></button>';
-      }).join('') + '</div>';
+      const tabs = '<div class="seg sticky"><button class="pill' + (seg === 'msg' ? ' on' : '') + '" data-fellow="msg">消息</button><button class="pill' + (seg === 'wall' ? ' on' : '') + '" data-fellow="wall">代祷墙</button><button class="pill' + (seg === 'contacts' ? ' on' : '') + '" data-fellow="contacts">通讯录</button></div>';
+      if (seg === 'wall') return tabs + wallList();
+      if (seg === 'contacts') return tabs + contactsBody();
       return '<section class="hero"><img alt="" src="' + img('pers-shepherd') + '"><div class="shade"></div><div class="kicker">今日祷告</div><h2>' + (state.prayerDone ? '今天已完成祷告' : '今天，与神安静片刻') + '</h2><p>' + (state.prayerDone ? '愿你今天的祷告，成为明天继续亲近神的力量。' : '每日完成一次个人祷告，记 1 枚恩典（待释放圣爱果）。') + '</p><div class="acts"><button class="goldbtn" data-open="personal">' + (state.prayerDone ? '查看祷告' : '开始今日祷告') + '</button><button class="ghostbtn" data-open="wall">去代祷墙</button></div></section>'
         + '<section class="panel"><h3>团契里的肢体</h3><div class="rail-wrap"><div class="rail">' + railPeople().map(function (p) { return '<button class="face" data-open="person" data-id="' + p.id + '"><img alt="" src="' + img(p.img) + '"><span>' + p.name + '</span></button>'; }).join('') + '</div></div></section>'
-        + '<div class="seg"><button class="pill' + (seg === 'msg' ? ' on' : '') + '" data-fellow="msg">消息</button><button class="pill' + (seg === 'wall' ? ' on' : '') + '" data-fellow="wall">代祷墙</button><button class="pill' + (seg === 'contacts' ? ' on' : '') + '" data-fellow="contacts">通讯录</button></div>'
-        + body;
+        + tabs
+        + '<div class="block"><h3>消息</h3>' + C.threads.map(function (t) {
+          const p = person(t.id);
+          return '<button class="row" data-open="chat" data-id="' + t.id + '"><img alt="" src="' + img(p.img) + '"><span><b>' + p.name + '</b><small>' + t.text + '</small></span><span class="go">' + t.time + '</span></button>';
+        }).join('') + '</div>';
     }
     if (item.name === 'wall') return wallList();
     if (item.name === 'contacts') return contactsBody();
     if (item.name === 'parish') {
+      const list = C.parishes.filter(function (p) { return state.chip !== 'mine' || p.joined; });
+      const view = state.chip === 'mine' ? 'list' : (state.parishView || 'list');
       return chips([['all', '发现牧区'], ['mine', '我的牧区']])
-        + '<div class="grid2">' + C.parishes.filter(function (p) { return state.chip !== 'mine' || p.joined; }).map(function (p) {
+        + (state.chip === 'mine' ? '' : '<div class="seg"><button class="pill' + (view === 'list' ? ' on' : '') + '" data-parish-view="list">列表</button><button class="pill' + (view === 'map' ? ' on' : '') + '" data-parish-view="map">地图</button></div>')
+        + (view === 'map' ? parishMap(list) + '<div class="block">' + list.map(function (p) {
+          return '<button class="row" data-open="parish" data-id="' + p.id + '"><span><b>' + p.name + '</b><small>' + p.city + ' · ' + p.pastor + '</small></span></button>';
+        }).join('') + '</div>' : '<div class="grid2">' + list.map(function (p) {
           return '<button class="card" data-open="parish" data-id="' + p.id + '"><img alt="" src="' + img(p.img) + '"><div class="cb"><b>' + p.name + '</b><small>' + p.city + ' · ' + p.members + ' 人</small><small>' + p.pastor + '</small></div></button>';
-        }).join('') + '</div>'
+        }).join('') + '</div>')
         + menu([['apply', '申请开设牧区', '由认证牧师发起，经平台审核']]);
     }
     if (item.name === 'food') {
@@ -106,7 +112,7 @@
         + '<button data-open="courses">' + gem('g3', 'book') + '课程</button>'
         + '<button data-open="sound">' + gem('g1', 'heart') + '音景</button></div>'
         + '<section class="hero" style="min-height:280px;margin:8px 16px;border-radius:24px;overflow:hidden"><img alt="" src="' + img('food-hero') + '"><div class="shade"></div><div class="kicker">今日经文</div><h2 style="font-size:26px">捐得乐意的人是神所喜爱的。</h2><p>哥林多后书 9:6–11</p><div class="acts"><button class="goldbtn" data-open="bible" data-id="b3">翻页阅读</button><button class="ghostbtn" data-open="sound">音景</button></div></section>'
-        + '<div class="block"><h3>圣经</h3></div><div class="rail">' + C.bible.map(function (b) { return '<button class="card" style="flex:none;width:148px" data-open="bible" data-id="' + b.id + '"><img alt="" src="' + img(b.img) + '" style="height:96px"><div class="cb"><b>' + b.title + '</b></div></button>'; }).join('') + '</div>'
+        + '<div class="block"><h3>圣经</h3></div><div class="rail-wrap"><div class="rail">' + C.bible.map(function (b) { return '<button class="card" style="flex:none;width:168px" data-open="bible" data-id="' + b.id + '"><img alt="" src="' + img(b.img) + '" style="height:96px"><div class="cb"><b>' + b.title + '</b></div></button>'; }).join('') + '</div></div>'
         + menu([['library', '资料库', '信经、主祷文、要理问答'], ['plans', '读经计划', '四十天与小组读经'], ['live', '直播祷告日', '预约与回放'], ['ai', 'AI 牧者', 'AI 陪伴，非真人牧师']]);
     }
     if (item.name === 'giving') {
@@ -212,14 +218,13 @@
         + menu([['live', '直播', '本堂与联祷'], ['library', '资料库', '只读'], ['wall', '代祷墙', '本堂与公开代祷'], ['membership', '会籍', p.joined ? '正式会籍' : '可以观看，加入需申请'], ['transfer', '转会', '换牧区请走转会']])
         + '<div class="block"><button class="goldbtn" data-toast="' + (p.joined ? '已在本堂' : '已提交申请（演示）') + '">' + (p.joined ? '进入本堂' : '申请加入') + '</button></div>';
     }
-    if (item.name === 'bible') {
-      const b = C.bible.find(function (x) { return x.id === item.id; }) || C.bible[0];
-      return '<div class="block"><img alt="" src="' + img(b.img) + '" style="width:100%;height:180px;border-radius:20px"><h3>' + b.title + '</h3><p style="font-family:Noto Serif SC,serif;font-size:20px;line-height:1.7">' + b.line + '</p><p class="fine">经文来自公有领域译本。可打开音景陪伴阅读。</p><button class="linebtn" data-open="sound">音景</button></div>';
-    }
+    if (item.name === 'bible') return bibleReader(item.id);
+    if (item.name === 'room') return liveRoom();
+    if (item.name === 'onchain') return onchainView();
     if (item.name === 'sound') {
       return '<div class="block"><img alt="" src="' + img('chapel-quiet') + '" style="width:100%;height:180px;border-radius:20px"><h3>属灵音景</h3><p>默认静音。打开后是轻柔的竖琴微光，只在本机播放。</p><button class="goldbtn" data-sound>' + (state.soundOn ? '音景 · 竖琴微光' : '音景 · 静音') + '</button></div>';
     }
-    if (item.name === 'live') return '<div class="block"><img alt="" src="' + img('live-hero') + '" style="width:100%;height:180px;border-radius:20px"><h3>直播祷告日</h3>' + C.lives.map(function (l) { return '<div class="row"><span><b>' + l.title + '</b><small>' + l.host + ' · ' + l.when + '</small></span></div>'; }).join('') + '<button class="goldbtn" data-toast="已预约提醒（演示）">预约提醒</button></div>';
+    if (item.name === 'live') return '<div class="block"><img alt="" src="' + img('live-hero') + '" style="width:100%;height:180px;border-radius:20px"><h3>直播祷告日</h3>' + C.lives.map(function (l) { return '<div class="row"><span><b>' + l.title + '</b><small>' + l.host + ' · ' + l.when + '</small></span></div>'; }).join('') + '<button class="goldbtn" data-open="room">进入直播间</button> <button class="linebtn" data-toast="已预约提醒（演示）">预约提醒</button></div>';
     if (item.name === 'courses') return '<div class="grid2">' + C.courses.map(function (c) { return '<button class="card" data-open="course" data-id="' + c.id + '"><img alt="" src="' + img(c.img) + '"><div class="cb"><b>' + c.title + '</b><small>' + c.teacher + '</small><small>' + c.lessons + '</small></div></button>'; }).join('') + '</div>';
     if (item.name === 'course') {
       const c = C.courses.find(function (x) { return x.id === item.id; }) || C.courses[0];
@@ -228,7 +233,7 @@
     if (item.name === 'library') return '<div class="grid2">' + C.library.map(function (l) { return '<div class="card"><img alt="" src="' + img(l.img) + '"><div class="cb"><b>' + l.title + '</b><small>' + l.type + '</small></div></div>'; }).join('') + '</div>';
     if (item.name === 'plans') return '<div class="grid2"><div class="card"><img alt="" src="' + img('plan-fast40') + '"><div class="cb"><b>四十天读经</b><small>个人计划</small></div></div><div class="card"><img alt="" src="' + img('readplan-group') + '"><div class="cb"><b>小组读经</b><small>晨更小组</small></div></div></div>';
     if (item.name === 'personal') return '<div class="block"><img alt="" src="' + img('pers-hero') + '" style="width:100%;height:180px;border-radius:20px"><h3>个人祷告</h3><p>每日完成一次个人祷告，记 1 枚恩典（待释放圣爱果）。</p><div class="seg"><span class="pill on">自由祷告</span><span class="pill">ACTS</span><span class="pill">主祷文</span><span class="pill">日记</span></div><p class="fine">恩典为待释放圣爱果，暂不可兑现、不可转让。同一天重复完成不重复计算。</p><button class="goldbtn" data-pray>' + (state.prayerDone ? '今日已完成' : '完成今日祷告') + '</button></div>';
-    if (item.name === 'wallet') return '<div class="block"><div class="kpi"><span>圣约钱包</span><b>361 AGP</b></div><p>745 恩典金 GRC · 185 圣爱果</p>' + compliance() + '</div>';
+    if (item.name === 'wallet') return walletView();
     if (item.name === 'ledger') return '<div class="block"><h3>我的恩典账本</h3><button class="row"><span><b>个人祷告</b><small>今天</small></span><b class="price">+1</b></button><button class="row"><span><b>认领奉献</b><small>演示</small></span><b class="price">+52</b></button></div>' + compliance();
     if (item.name === 'public') return publicLedger();
     if (item.name === 'supply' || item.name === 'grace' || item.name === 'claims') {
@@ -284,6 +289,61 @@
     return '<div class="block"><p>这一页保留原来的演示内容。</p></div>';
   }
 
+  function parishMap(list) {
+    return '<div class="map-wrap"><img alt="" src="../app/img/map-world.webp">' + list.map(function (p) {
+      const pin = (C.parishPins && C.parishPins[p.id]) || [50, 50];
+      return '<button class="map-pin" data-open="parish" data-id="' + p.id + '" style="left:' + pin[0] + '%;top:' + pin[1] + '%"><i></i><span>' + p.city + '</span></button>';
+    }).join('') + '</div><p class="fine">点地图上的标记进入牧区。地图为示意。</p>';
+  }
+
+  function bibleReader(id) {
+    const list = C.bible;
+    const idx = Math.max(0, list.findIndex(function (x) { return x.id === id; }));
+    const b = list[idx] || list[0];
+    const theme = state.bibleTheme || 'stars';
+    const prev = list[idx - 1];
+    const next = list[idx + 1];
+    return '<div class="reader ' + theme + '"><div class="theme-row">' + C.bibleThemes.map(function (t) {
+      return '<button class="pill' + (theme === t[0] ? ' on' : '') + '" data-bible-theme="' + t[0] + '">' + t[1] + '</button>';
+    }).join('') + '</div><h3>' + b.title + '</h3>' + (b.verses || [b.line]).map(function (v, i) {
+      return '<p class="verse"><i>' + (i + 1) + '</i>' + v + '</p>';
+    }).join('') + '<div class="read-row"><button class="goldbtn" data-bible-read>' + (state.bibleReading ? '暂停朗读' : '朗读本章') + '</button><button class="linebtn" data-bible-rate>语速 ' + (state.bibleRate || 0.9) + '</button></div><div class="read-row">'
+      + (prev ? '<button class="linebtn" data-open="bible" data-id="' + prev.id + '">上一章 · ' + prev.title + '</button>' : '')
+      + (next ? '<button class="linebtn" data-open="bible" data-id="' + next.id + '">下一章 · ' + next.title + '</button>' : '')
+      + '</div><p class="fine">经文来自公有领域译本。主题只改变阅读背景。</p></div>';
+  }
+
+  function liveRoom() {
+    if (!state.roomFeed) state.roomFeed = C.danmaku.slice(0, 6).map(function (d) { return { who: d.who, text: d.text }; });
+    return '<div class="room"><div class="room-stage"><img alt="" src="' + img('live-hero') + '"><div class="shade"></div><p>周五晚 · 全球联祷直播</p><p>示例牧者 林恩慈 · 1286 人在线</p><p>「应当一无挂虑，只要凡事借着祷告、祈求，和感谢，将你们所要的告诉神。」</p><div class="danmaku" id="danmaku"></div></div>'
+      + '<div class="room-feed" id="roomFeed">' + state.roomFeed.map(function (d) { return '<div><b>' + d.who + '</b> ' + d.text + '</div>'; }).join('') + '</div>'
+      + '<div class="block"><button class="goldbtn" data-room-amen>阿们 · ' + state.roomAmens + '</button> <button class="linebtn" data-room-req>递交代祷</button></div></div>';
+  }
+
+  function walletView() {
+    const tab = state.walletTab || 'builtin';
+    const ready = !!state.walletReady;
+    return '<div class="seg"><button class="pill' + (tab === 'builtin' ? ' on' : '') + '" data-wallet-tab="builtin">内置钱包</button><button class="pill' + (tab === 'external' ? ' on' : '') + '" data-wallet-tab="external">外部钱包</button></div>'
+      + (!ready
+        ? '<div class="block"><h3>' + (tab === 'builtin' ? '创建内置钱包' : '连接外部钱包') + '</h3><p>' + (tab === 'builtin' ? '演示中不生成真实密钥。' : '演示列表：WalletConnect、MetaMask。') + '</p><button class="goldbtn" data-wallet-create>' + (tab === 'builtin' ? '创建内置钱包（演示）' : '连接外部钱包（演示）') + '</button></div>'
+        : '<div class="wallet-card"><span>' + (tab === 'builtin' ? '内置钱包' : '外部钱包') + ' · 演示，未上链</span><b>185 圣爱果</b><small>0x9f3a…7f80</small></div>')
+      + '<div class="block"><div class="kpi"><span>圣约钱包</span><b>361 AGP</b></div><p>745 恩典金 GRC · 余额为演示数据。</p><button class="linebtn" data-open="onchain">查看链上实时数据</button></div>'
+      + compliance();
+  }
+
+  function onchainView() {
+    const C0 = C.onchain;
+    const live = state.ocLive || {};
+    return '<div class="block"><h3>圣爱果链上数据</h3><p>本页只读展示，不发交易。钱包余额仍是演示数据。</p><div class="oc-facts">'
+      + '<div><span>网络</span><b>' + C0.chain + ' · chain ' + C0.chainId + '</b></div>'
+      + '<div><span>代币</span><b>圣爱果 · V-Critical · ' + C0.standard + '</b></div>'
+      + '<div><span>合约</span><b>' + C0.address + '</b></div>'
+      + '<div><span>读取状态</span><b>' + (live.status || '尚未读取') + '</b></div>'
+      + (live.name ? '<div><span>链上名称</span><b>' + live.name + '</b></div>' : '')
+      + (live.block ? '<div><span>最新区块</span><b>' + live.block + '</b></div>' : '')
+      + '</div><button class="goldbtn" data-oc-read>重新读取公开节点</button><p class="fine">演示，未上链。恩典与链上圣爱果的兑换关系仍待确认。</p></div>';
+  }
+
   function publicLedger() {
     return '<div class="block"><img alt="" src="' + img('ledger-pools') + '" style="width:100%;height:140px;border-radius:18px"><h3>恩典币公示公用账本</h3><p>先扣除产地货款与国际运费，再按五项科目列支。演示，未上链。</p></div>'
       + '<div class="block">' + C.pools.map(function (p) { return '<div class="row"><span><b>' + p.name + '</b><small>' + p.desc + '</small></span><b class="price">' + p.pct + '</b></div>'; }).join('') + '</div>'
@@ -319,7 +379,7 @@
       ['已落户', '已落户'],
       ['引导回原牧区', '引导回原牧区']
     ];
-    return chips([['all', '全部'], ['new', '派发中'], ['acc', '陪同中'], ['set', '已落户'], ['back', '回原牧区']])
+    return chips([['all', '全部'], ['new', '派发中'], ['acc', '陪同中'], ['set', '已落户'], ['back', '引导回原牧区']])
       + groups.map(function (g) {
         const rows = mine.filter(function (s) {
           if (state.chip === 'new') return s.status === '待牧师确认';
@@ -502,7 +562,8 @@
     calendar: '节期日历', disputes: '牧区争议', rules: '会籍规则', allow: '牧养津贴', audit: '平台审核', cs: '客服工单',
     notice: '公告', money: '奉献', report: '透明报告', media: '资料库', groups: '小组', boxes: '整箱', returns: '退换',
     team: '同工', props: '认领提案', 'parish-info': '牧区资料', 'msn-profile': '宣教士资料', kpi: '内部统计',
-    'prayers-mine': '我的代祷', apply: '开设牧区', ai: 'AI 牧者', prayers: '代祷'
+    'prayers-mine': '我的代祷', apply: '开设牧区', ai: 'AI 牧者', prayers: '代祷',
+    room: '直播间', onchain: '链上数据'
   };
 
   function openNamed(name, id) {
@@ -570,7 +631,46 @@
     const chip = e.target.closest('[data-chip]');
     if (chip) { state[chip.dataset.chipkey || 'chip'] = chip.dataset.chip; NativeApp.refresh(); return; }
     const fellow = e.target.closest('[data-fellow]');
-    if (fellow) { state.fellow = fellow.dataset.fellow; state.chip = 'all'; NativeApp.refresh(); return; }
+    if (fellow) {
+      state.fellow = fellow.dataset.fellow;
+      state.chip = 'all';
+      NativeApp.refresh();
+      const sc = document.querySelector('.screen:last-child .scroll');
+      if (sc) sc.scrollTop = 0;
+      syncFellowChrome();
+      return;
+    }
+    const pview = e.target.closest('[data-parish-view]');
+    if (pview) { state.parishView = pview.dataset.parishView; NativeApp.refresh(); return; }
+    const theme = e.target.closest('[data-bible-theme]');
+    if (theme) { state.bibleTheme = theme.dataset.bibleTheme; NativeApp.refresh(); return; }
+    if (e.target.closest('[data-bible-read]')) { toggleBibleRead(); return; }
+    if (e.target.closest('[data-bible-rate]')) {
+      state.bibleRate = state.bibleRate >= 1.2 ? 0.8 : +(state.bibleRate + 0.2).toFixed(1);
+      NativeApp.refresh();
+      return;
+    }
+    const wtab = e.target.closest('[data-wallet-tab]');
+    if (wtab) { state.walletTab = wtab.dataset.walletTab; NativeApp.refresh(); return; }
+    if (e.target.closest('[data-wallet-create]')) { state.walletReady = true; NativeApp.toast('已创建演示钱包'); NativeApp.refresh(); return; }
+    if (e.target.closest('[data-oc-read]')) { loadOnchain(); return; }
+    if (e.target.closest('[data-room-amen]')) {
+      state.roomAmens += 1;
+      state.roomFeed = (state.roomFeed || []).concat([{ who: '我', text: '阿们' }]);
+      NativeApp.refresh();
+      return;
+    }
+    if (e.target.closest('[data-room-req]')) {
+      NativeApp.sheet('<h2>递交代祷</h2><label class="field">代祷事项<textarea rows="3">求主赐平安。</textarea></label><button class="goldbtn" style="width:100%" data-room-send>递交</button>', function (sheet) {
+        sheet.querySelector('[data-room-send]').onclick = function () {
+          const text = sheet.querySelector('textarea').value.trim() || '求主赐平安。';
+          state.roomFeed = (state.roomFeed || []).concat([{ who: '我', text: text }]);
+          NativeApp.closeSheet();
+          NativeApp.refresh();
+        };
+      });
+      return;
+    }
     const open = e.target.closest('[data-open]');
     if (open) { openNamed(open.dataset.open, open.dataset.id); return; }
     if (e.target.closest('[data-pray]')) {
@@ -624,9 +724,113 @@
     }
   });
 
+  let speakTimer = null;
+  function toggleBibleRead() {
+    if (!('speechSynthesis' in window)) { NativeApp.toast('这台设备不能朗读'); return; }
+    if (state.bibleReading) {
+      speechSynthesis.cancel();
+      state.bibleReading = false;
+      NativeApp.refresh();
+      return;
+    }
+    const cur = NativeApp.current();
+    const b = C.bible.find(function (x) { return x.id === (cur && cur.id); }) || C.bible[0];
+    const u = new SpeechSynthesisUtterance((b.verses || [b.line]).join(''));
+    u.lang = 'zh-CN';
+    u.rate = state.bibleRate || 0.9;
+    u.onend = function () { state.bibleReading = false; NativeApp.refresh(); };
+    state.bibleReading = true;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+    NativeApp.refresh();
+  }
+
+  function decodeAbiString(hex) {
+    if (!hex || hex === '0x') return '';
+    const h = hex.slice(2);
+    const off = parseInt(h.slice(0, 64), 16) * 2;
+    const ln = parseInt(h.slice(off, off + 64), 16);
+    const raw = h.slice(off + 64, off + 64 + ln * 2);
+    try { return decodeURIComponent(raw.replace(/../g, '%$&')); } catch (e) { return ''; }
+  }
+
+  async function loadOnchain() {
+    state.ocLive = { status: '正在读取公开节点' };
+    NativeApp.refresh();
+    const C0 = C.onchain;
+    for (let i = 0; i < C0.rpcs.length; i++) {
+      try {
+        const rpc = C0.rpcs[i];
+        const call = function (method, params) {
+          return fetch(rpc, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: method, params: params }) }).then(function (r) { return r.json(); });
+        };
+        const block = await call('eth_blockNumber', []);
+        const name = await call('eth_call', [{ to: C0.address, data: '0x06fdde03' }, 'latest']);
+        if (!block.result) throw new Error('no block');
+        state.ocLive = { status: '已从公开节点读取', block: String(parseInt(block.result, 16)), name: decodeAbiString(name.result) || C0.name };
+        NativeApp.refresh();
+        return;
+      } catch (e) {}
+    }
+    state.ocLive = { status: '公开节点暂时读不到，合约信息仍可查看' };
+    NativeApp.refresh();
+  }
+
+  let roomTimer = null;
+  function bindRoom() {
+    const dm = document.getElementById('danmaku');
+    clearInterval(roomTimer);
+    if (!dm) return;
+    let k = 0;
+    const spawn = function () {
+      if (!document.body.contains(dm)) { clearInterval(roomTimer); return; }
+      const d = C.danmaku[k++ % C.danmaku.length];
+      const el = document.createElement('span');
+      el.className = 'dm';
+      el.textContent = d.who + '：' + d.text;
+      el.style.top = (8 + (k % 3) * 28) + '%';
+      dm.appendChild(el);
+      setTimeout(function () { el.remove(); }, 8000);
+    };
+    spawn();
+    roomTimer = setInterval(spawn, 1800);
+  }
+
+  function syncFellowChrome() {
+    if (end !== 'believer') return;
+    const cur = NativeApp.current();
+    if (!cur || cur.detail || cur.name !== 'fellow') return;
+    const top = document.querySelector('.screen:last-child .top');
+    const h1 = top && top.querySelector('h1');
+    if (!top) return;
+    const seg = state.fellow || 'msg';
+    if (seg === 'msg') {
+      top.classList.add('over');
+      if (h1) h1.textContent = '团契';
+    } else {
+      top.classList.remove('over');
+      if (h1) h1.textContent = seg === 'wall' ? '代祷墙' : '通讯录';
+    }
+    placeCity();
+  }
+
+  window.StudioAfterPaint = function () {
+    bindRoom();
+    syncFellowChrome();
+    const cur = NativeApp.current();
+    if (cur && cur.name === 'onchain' && !(state.ocLive && state.ocLive.status && state.ocLive.status !== '尚未读取')) loadOnchain();
+  };
+
   function placeCity() {
     if (end !== 'believer') return;
-    const top = document.querySelector('.screen:last-child .top.over .top-right');
+    const cur = NativeApp.current();
+    const screen = document.querySelector('.screen:last-child');
+    if (!screen) return;
+    if (!cur || cur.detail || cur.name !== 'fellow' || (state.fellow && state.fellow !== 'msg')) {
+      screen.querySelectorAll('.city').forEach(function (n) { n.remove(); });
+      return;
+    }
+    const top = screen.querySelector('.top.over .top-right');
     if (!top) return;
     const existing = top.querySelector('.city span');
     if (existing) {

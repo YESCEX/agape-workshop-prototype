@@ -17,3 +17,5 @@ Agape Workshop / Caritas Commons — clickable design prototype (demo, sample da
 - 交给 Codex 的说明：`docs/codex-handoff/`
 
 `app/index.html` 仍是 App v11，`admin/index.html` 仍是牧区后台 v6。`/partner/` 已并入牧区后台，只留对照。Codex 以 v12、v7 和商家端为准。
+
+各角色可单独打开的审阅原型在 `ends/index.html`。拆开是为了设计分析，是否独立上线待定。说明见 `docs/codex-handoff/06-各端原型.md`。

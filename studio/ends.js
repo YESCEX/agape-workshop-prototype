@@ -293,7 +293,7 @@
     return '<div class="map-wrap"><img alt="" src="../app/img/map-world.webp">' + list.map(function (p) {
       const pin = (C.parishPins && C.parishPins[p.id]) || [50, 50];
       return '<button class="map-pin" data-open="parish" data-id="' + p.id + '" style="left:' + pin[0] + '%;top:' + pin[1] + '%"><i></i><span>' + p.city + '</span></button>';
-    }).join('') + '</div><p class="fine">点地图上的标记进入牧区。地图为示意。</p>';
+    }).join('') + '</div>';
   }
 
   function bibleReader(id) {
@@ -310,7 +310,7 @@
     }).join('') + '<div class="read-row"><button class="goldbtn" data-bible-read>' + (state.bibleReading ? '暂停朗读' : '朗读本章') + '</button><button class="linebtn" data-bible-rate>语速 ' + (state.bibleRate || 0.9) + '</button></div><div class="read-row">'
       + (prev ? '<button class="linebtn" data-open="bible" data-id="' + prev.id + '">上一章 · ' + prev.title + '</button>' : '')
       + (next ? '<button class="linebtn" data-open="bible" data-id="' + next.id + '">下一章 · ' + next.title + '</button>' : '')
-      + '</div><p class="fine">经文来自公有领域译本。主题只改变阅读背景。</p></div>';
+      + '</div></div>';
   }
 
   function liveRoom() {
@@ -632,6 +632,7 @@
     if (chip) { state[chip.dataset.chipkey || 'chip'] = chip.dataset.chip; NativeApp.refresh(); return; }
     const fellow = e.target.closest('[data-fellow]');
     if (fellow) {
+      NativeApp.hideToast();
       state.fellow = fellow.dataset.fellow;
       state.chip = 'all';
       NativeApp.refresh();
@@ -790,7 +791,7 @@
       el.textContent = d.who + '：' + d.text;
       el.style.top = (8 + (k % 3) * 28) + '%';
       dm.appendChild(el);
-      setTimeout(function () { el.remove(); }, 8000);
+      setTimeout(function () { el.remove(); }, 9200);
     };
     spawn();
     roomTimer = setInterval(spawn, 1800);

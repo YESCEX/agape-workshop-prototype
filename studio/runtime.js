@@ -16,11 +16,15 @@
   let sheetCloser = null;
   let animating = false;
 
+  function hideToast() {
+    clearTimeout(toast._t);
+    toastEl.classList.remove('show');
+  }
   function toast(text) {
     toastEl.textContent = text;
     toastEl.classList.add('show');
     clearTimeout(toast._t);
-    toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+    toast._t = setTimeout(hideToast, 900);
   }
 
   function icon(name) {
@@ -57,6 +61,7 @@
   function screenEl(item, mode) {
     const el = document.createElement('section');
     el.className = 'screen' + (item.detail ? ' detail' : '') + (mode === 'enter' ? ' enter' : '');
+    el.dataset.page = item.name || '';
     const back = item.detail ? '<button class="iconbtn" data-back aria-label="返回">' + icon('back') + '</button>' : '<span></span>';
     const over = item.hero ? ' over' : '';
     el.innerHTML = '<header class="top' + over + '"><div class="top-left">' + back + '</div><h1>' + (item.title || '') + '</h1><div class="top-right"></div></header><div class="ptr"><i></i><span>下拉刷新</span></div><div class="scroll"><div class="body"></div></div>';
@@ -68,54 +73,78 @@
   function show(mode) {
     const item = current();
     stage.innerHTML = '';
-    if (stack.length > 1 && mode !== 'tab') {
-      const prev = stack[stack.length - 2];
-      const under = screenEl(prev);
-      under.classList.add('under');
-      stage.appendChild(under);
-    }
-    const top = screenEl(item, mode === 'push' ? 'enter' : '');
+    const top = screenEl(item, '');
     stage.appendChild(top);
     paintTabs();
     if (window.StudioAfterPaint) window.StudioAfterPaint();
-    if (mode === 'push') {
-      top.classList.add('enter');
-      top.style.transition = 'none';
-      top.style.transform = 'translateX(100%)';
-      void top.offsetWidth;
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          top.style.transition = 'transform .46s cubic-bezier(.32,.72,0,1)';
-          top.style.transform = 'translateX(0)';
-          top.classList.remove('enter');
-        });
-      });
-    }
   }
 
   function push(item) {
     if (animating) return;
+    hideToast();
+    const prev = stage.querySelector('.screen:last-child');
     stack.push(item);
-    show('push');
+    stage.querySelectorAll('.screen.under').forEach(function (node) {
+      node.classList.remove('under', 'under-back');
+      node.style.display = 'none';
+      node.style.transform = '';
+    });
+    if (prev) {
+      prev.classList.add('under');
+      prev.style.display = '';
+      prev.style.transform = 'translateX(-18%)';
+    }
+    const top = screenEl(item, 'enter');
+    stage.appendChild(top);
+    paintTabs();
+    if (window.StudioAfterPaint) window.StudioAfterPaint();
+    top.classList.add('enter');
+    top.style.transition = 'none';
+    top.style.transform = 'translateX(100%)';
+    void top.offsetWidth;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        top.style.transition = 'transform .46s cubic-bezier(.32,.72,0,1)';
+        top.style.transform = 'translateX(0)';
+        top.classList.remove('enter');
+      });
+    });
   }
 
   function pop() {
     if (stack.length < 2 || animating) return;
-    const top = stage.querySelector('.screen:last-child');
-    const under = stage.querySelector('.screen.under');
+    hideToast();
+    const screens = stage.querySelectorAll('.screen');
+    const top = screens[screens.length - 1];
+    const under = screens[screens.length - 2];
     animating = true;
     if (top) {
       top.classList.add('leaving');
       top.style.transition = 'transform .46s cubic-bezier(.32,.72,0,1)';
       top.style.transform = 'translateX(100%)';
       if (under) {
-        under.classList.add('under-back');
+        under.style.display = '';
+        under.classList.add('under', 'under-back');
         under.style.transform = 'translateX(0)';
       }
       setTimeout(function () {
         stack.pop();
+        if (top.parentNode) top.parentNode.removeChild(top);
+        if (under) {
+          under.classList.remove('under', 'under-back');
+          under.style.transform = '';
+          under.style.display = '';
+        }
+        const left = stage.querySelectorAll('.screen');
+        if (left.length > 1) {
+          const nextUnder = left[left.length - 2];
+          nextUnder.style.display = '';
+          nextUnder.classList.add('under');
+          nextUnder.style.transform = 'translateX(-18%)';
+        }
         animating = false;
-        show('pop');
+        paintTabs();
+        if (window.StudioAfterPaint) window.StudioAfterPaint();
       }, 460);
     } else {
       stack.pop();
@@ -125,6 +154,7 @@
   }
 
   function goTab(id) {
+    hideToast();
     const tab = tabs.find(function (t) { return t.id === id; }) || tabs[0];
     stack.length = 0;
     stack.push({ tab: tab.id, name: tab.root, title: tab.title, hero: !!tab.hero });
@@ -306,6 +336,7 @@
     push: push,
     pop: pop,
     toast: toast,
+    hideToast: hideToast,
     sheet: openSheet,
     closeSheet: closeSheet,
     refresh: function () {

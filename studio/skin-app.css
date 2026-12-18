@@ -1,0 +1,280 @@
+/* 信徒 App 新版皮肤。
+   形式参照 woahfun.com 手机端（2026-12-19）：铺满的写实照片、大号衬线标题、
+   金色渐变胶囊主按钮、描边次按钮、金圈头像、横向筛选胶囊、下划线页签、
+   底部五个线性图标，选中为金色并有一条金色短线。
+   颜色仍是圣爱工坊的象牙、羊皮纸、香槟金、橄榄、赤陶。不用近黑底，不用蓝色。 */
+
+html.studio-app {
+  --paper: #F8F3E8;
+  --paper2: #EFE4CF;
+  --card: #FFFDF8;
+  --gold: #C2A04E;
+  --gold2: #E6C478;
+  --gold-deep: #A8802F;
+  --gold-pale: #F6EDD6;
+  --ink: #2E2419;
+  --ink2: #4A3B2B;
+  --muted: #857667;
+  --line: rgba(168, 128, 47, .28);
+  --line2: rgba(168, 128, 47, .48);
+  --nave: #3E2C1C;
+  --tab: 64px;
+  --nav: 56px;
+}
+
+html.studio-app body.a-app { background: #E7DCC4; font-size: 16px; }
+html.studio-app #stage,
+html.studio-app .pg,
+html.studio-app .pg-scroll {
+  background:
+    radial-gradient(120% 40% at 50% -8%, rgba(230, 196, 120, .18), transparent 55%),
+    #F8F3E8;
+}
+
+/* 顶栏 56px */
+html.studio-app .navbar { min-height: calc(56px + var(--sat)); }
+html.studio-app .pg:not(.is-root) .navbar,
+html.studio-app .pg.is-root .navbar.small {
+  background: rgba(248, 243, 232, .94);
+  box-shadow: 0 1px 0 rgba(168, 128, 47, .28);
+}
+html.studio-app .large-title { padding: 0 16px 8px; }
+html.studio-app .large-title h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: #2E2419;
+}
+html.studio-app .navbar .nb-t { font-size: 18px; letter-spacing: .02em; }
+
+/* 底部五个线性图标。选中金色，上方一条短金线。中间不再凸起。 */
+html.studio-app #tabbar {
+  height: calc(64px + var(--sab));
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: rgba(255, 253, 248, .96);
+  border-top: 1px solid rgba(168, 128, 47, .32);
+  backdrop-filter: blur(16px);
+}
+html.studio-app #tabbar .tb {
+  position: relative;
+  min-height: 64px;
+  gap: 2px;
+  color: #8A7760;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+html.studio-app #tabbar .tb.on { color: #A8802F; font-weight: 600; }
+html.studio-app #tabbar .tb.on::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 22px;
+  height: 3px;
+  margin-left: -11px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, #F0D492, #C2A04E);
+}
+html.studio-app #tabbar .tb.ctr .tb-orb {
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+html.studio-app #tabbar .tb-i { height: 24px; }
+html.studio-app body > a[href="../ends/index.html"] { display: none; }
+html.studio-app .studio-home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 128, 47, .45);
+  background: rgba(255, 253, 248, .88);
+  color: #6B4C2E;
+  font-size: 12px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+/* 下划线文字页签（社交页的做法） */
+html.studio-app .seg {
+  margin: 0 16px 10px;
+  padding: 0;
+  gap: 0;
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 1px solid rgba(168, 128, 47, .28);
+}
+html.studio-app .seg button {
+  min-height: 44px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #857667;
+  font-size: 16px;
+}
+html.studio-app .seg button.on {
+  background: transparent;
+  color: #2E2419;
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 #C2A04E;
+}
+
+/* 横向筛选胶囊 */
+html.studio-app .chips { gap: 8px; padding: 2px 16px 10px; }
+html.studio-app .chip {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 128, 47, .5);
+  background: #FFFDF8;
+  color: #4A3B2B;
+  font-size: 14px;
+}
+html.studio-app .chip.on {
+  background: linear-gradient(180deg, #F6E3AE, #E6C478 42%, #C2A04E);
+  color: #2A1B10;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+/* 写实照片主视觉：大号衬线标题压在照片下沿，金色胶囊主按钮 */
+html.studio-app .today-card.has-pic {
+  min-height: 58vh;
+  margin: 0 -16px 12px;
+  width: calc(100% + 32px);
+  border-radius: 0 0 28px 28px;
+  border: 0;
+  box-shadow: none;
+  padding: 22px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #FBF6EA;
+}
+html.studio-app .today-card .pic-bg { object-fit: cover; object-position: center 22%; }
+html.studio-app .today-card .tc-title {
+  font-size: 30px;
+  line-height: 1.25;
+  letter-spacing: 0;
+  max-width: 12em;
+  text-shadow: 0 2px 16px rgba(42, 27, 16, .45);
+}
+html.studio-app .today-card .tc-sub { font-size: 14px; max-width: 22em; line-height: 1.5; }
+html.studio-app .today-card .tc-btn {
+  align-self: flex-start;
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #F8E7B8 0%, #E6C478 40%, #C2A04E 78%, #A8802F 100%);
+  color: #2A1B10;
+  box-shadow: 0 8px 18px rgba(168, 128, 47, .32), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+html.studio-app .cover,
+html.studio-app .live-hero,
+html.studio-app .org-hero,
+html.studio-app .pd-cover,
+html.studio-app .sp-hero,
+html.studio-app .course-hero {
+  border-radius: 22px;
+  overflow: hidden;
+}
+html.studio-app .pic-bg,
+html.studio-app .map-wrap .pic-bg { object-fit: cover; }
+
+/* 金圈头像 */
+html.studio-app .av {
+  box-shadow: 0 0 0 2px #E6C478, 0 4px 10px rgba(62, 44, 28, .12);
+}
+html.studio-app .av .pic-bg { object-fit: cover; }
+
+/* 卡片、列表 */
+html.studio-app .card,
+html.studio-app .wcard,
+html.studio-app .list {
+  border-radius: 20px;
+  border: 1px solid rgba(168, 128, 47, .38);
+  box-shadow: 0 8px 20px rgba(62, 44, 28, .05);
+}
+html.studio-app .li { min-height: 64px; }
+html.studio-app .li .li-t b { font-size: 16px; }
+html.studio-app .li .li-s { font-size: 13px; white-space: normal; }
+html.studio-app .remind-row,
+html.studio-app .wall-rule {
+  border-radius: 18px;
+  border: 1px solid rgba(168, 128, 47, .35);
+}
+
+/* 立体小图标：金、橄榄、赤陶、象牙。不用蓝、紫、青。 */
+html.studio-app .rr-i,
+html.studio-app .wr-i,
+html.studio-app .sq-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 248, 228, .95), transparent 42%),
+    linear-gradient(160deg, #F6E3AE, #C2A04E 55%, #8E6A2E);
+  color: #3E2C1C;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 6px 12px rgba(168, 128, 47, .28);
+}
+html.studio-app .sq-ico.wine,
+html.studio-app .rr-i {
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 244, 236, .9), transparent 42%),
+    linear-gradient(160deg, #E7C3B6, #A45C54 58%, #6E3A36);
+  color: #3E221C;
+}
+
+/* 胶囊主按钮、描边次按钮 */
+html.studio-app .btn.gold {
+  min-height: 48px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #F8E7B8 0%, #E6C478 40%, #C2A04E 78%, #A8802F 100%);
+  color: #2A1B10;
+  box-shadow: 0 8px 18px rgba(168, 128, 47, .28), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+html.studio-app .btn.outline,
+html.studio-app .btn.ghost {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 128, 47, .55);
+  background: rgba(255, 253, 248, .8);
+  color: #3E2C1C;
+}
+html.studio-app .btn.sm { min-height: 36px; border-radius: 999px; }
+html.studio-app .bottom-bar {
+  gap: 10px;
+  background: rgba(248, 243, 232, .96);
+  border-top: 1px solid rgba(168, 128, 47, .28);
+}
+html.studio-app .bottom-bar .btn { flex: 1; }
+
+/* 底部弹层 */
+html.studio-app .sheet-pn {
+  border-radius: 22px 22px 0 0;
+  background: #F8F3E8;
+  border-top: 1px solid rgba(168, 128, 47, .4);
+}
+html.studio-app .sheet-grab { background: rgba(168, 128, 47, .35); }
+
+html.studio-app .sec-h h2 { font-size: 20px; }
+html.studio-app img { max-width: 100%; }
+html.studio-app .pg-scroll { overflow-x: hidden; }
+html.studio-app .li-b,
+html.studio-app .wc-who,
+html.studio-app .rr-b { min-width: 0; }
+html.studio-app .today-card .tc-title,
+html.studio-app .large-title h1,
+html.studio-app .li .li-s,
+html.studio-app .wc-body p {
+  word-break: normal;
+  overflow-wrap: break-word;
+}

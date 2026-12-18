@@ -11,9 +11,9 @@ Agape Workshop / Caritas Commons — clickable design prototype (demo, sample da
 可点击原型，不是正式后端。产地牧区和合作商家都算厂商。
 
 - 审阅入口：`fulfillment/index.html`
-- 牧区后台 v7：`admin/v7.html`（产地牧区用牧区管理员）
-- 信徒 App v12：`app/v12.html`
-- 合作商家端：`merchant/index.html`（新页面）
+- 完整 App v12：`app/v12.html`（含 v11 全部页面，并接入厂商供货）
+- 完整牧区后台 v7：`admin/v7.html`（含 v6 全部模块，并接入厂商供货）
+- 合作商家端：`merchant/index.html`
 - 交给 Codex 的说明：`docs/codex-handoff/`
 
-`app/index.html` 仍是 App v11，`admin/index.html` 仍是牧区后台 v6。`/partner/` 已并入牧区后台，只留对照。不要用 v12 / v7 覆盖这两个 index。
+`app/index.html` 仍是 App v11，`admin/index.html` 仍是牧区后台 v6。`/partner/` 已并入牧区后台，只留对照。Codex 以 v12、v7 和商家端为准。

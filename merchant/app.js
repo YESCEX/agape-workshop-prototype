@@ -84,7 +84,7 @@
     if (UI.view === 'home') {
       title = a.title;
       const wait = rows.filter(function (o) { return o.status === 'accept' || o.status === 'prepare' || o.status === 'ready_verify'; }).length;
-      body = '<div class="banner terra">这是新的合作商家端，不是已经并入牧区后台的旧同工机构页。谁发起采购、如何接单、货送到哪里：待定。下面两条路径都是演示。</div>'
+      body = '<div class="banner terra">这是完整方案里的合作商家端，和 App v12、牧区后台 v7 共用同一套供货单。它不是已经并入牧区后台的旧同工机构页。谁发起采购、如何接单、货送到哪里：待定。下面两条路径都是演示。</div>'
         + '<div class="grid g3"><div class="kpi"><span>本店供货单</span><b>' + rows.length + '</b><em>只看自己</em></div><div class="kpi"><span>待处理</span><b>' + wait + '</b><em>接单、备货或核销</em></div><div class="kpi"><span>分发节点</span><b>' + rows.filter(function (o) { return o.path === 'node'; }).length + '</b><em>核销路径待定</em></div></div>'
         + '<div class="card" style="margin-top:12px"><div class="card-h"><h2>最近的单</h2></div>' + table(rows) + '</div>';
     } else if (UI.view === 'orders') { title = '接单 · 备货 · 发货'; body = '<div class="card">' + table(rows) + '</div>'; }

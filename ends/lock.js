@@ -7,6 +7,27 @@
   const note = root.dataset.note || '本页是这个身份能看的完整后台。是否独立上线，待定。';
   if (!role) return;
 
+  const css = document.createElement('style');
+  css.textContent = '@media(max-width:800px){.banner, #end-lock-bar{display:block}.banner a, #end-lock-bar a{display:inline-block;margin:6px 8px 0 0;white-space:nowrap}#end-lock-bar select{display:block;margin:8px 0 0;max-width:100%}}';
+  document.head.appendChild(css);
+
+  function stripSupplyBanner() {
+    if (typeof VIEWS === 'undefined') return;
+    ['dash', 'nd_props', 'nd_boxes', 'nd_returns', 'nd_settle'].forEach(function (id) {
+      const f = VIEWS[id];
+      if (!f || f._endStrip) return;
+      const g = function () {
+        let h = f.apply(this, arguments);
+        if (typeof h === 'string' && typeof perm === 'function' && perm('sp_home') === 'none') {
+          h = h.replace(/<div class="banner">厂商供货（产地牧区 \+ 合作商家）[\s\S]*?<\/div>/g, '');
+        }
+        return h;
+      };
+      g._endStrip = 1;
+      VIEWS[id] = g;
+    });
+  }
+
   function paint() {
     document.querySelectorAll('[data-role-switch]').forEach(function (b) { b.style.display = 'none'; });
     const sys = document.querySelector('.sb-sys');
@@ -41,6 +62,7 @@
       setTimeout(boot, 40);
       return;
     }
+    stripSupplyBanner();
     const prev = route;
     route = function () {
       const out = prev.apply(this, arguments);
@@ -54,7 +76,7 @@
     if (allow.indexOf(cur) < 0) {
       loginAs(role);
       if (wanted && wanted.indexOf('#/') === 0 && wanted !== '#/dash' && wanted !== '#/login') location.hash = wanted;
-    } else paint();
+    } else route();
   }
   boot();
 })();

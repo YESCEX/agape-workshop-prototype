@@ -2030,13 +2030,13 @@ VIEWS.dash=function(){
 
   const kpiLeader=lg?`
     <div class="kpi"><div class="k-top"><span>本组成员</span><span class="k-ico">${ic('group')}</span></div><div class="k-val">${ms.filter(m=>m.groupIds.includes(lg.id)).length}<small>人</small></div><div class="k-sub">${esc(lg.name)}</div></div>
-    <div class="kpi"><div class="k-top"><span>上次点名出席率</span><span class="k-ico">${ic('check')}</span></div><div class="k-val">86<small>%</small></div><div class="k-sub">12/02（周三）晨更</div></div>
+    <div class="kpi"><div class="k-top"><span>上次点名出席率</span><span class="k-ico">${ic('check')}</span></div><div class="k-val">86<small>%</small></div><div class="k-sub">12/01（周二）晨更</div></div>
     <div class="kpi terra"><div class="k-top"><span>本组代祷</span><span class="k-ico">${ic('pray')}</span></div><div class="k-val">${prayers.filter(x=>x.status==='published').length}<small>条</small></div><div class="k-sub">已蒙应允 ${answered} 条</div></div>
     <div class="kpi"><div class="k-top"><span>本周小组聚会</span><span class="k-ico">${ic('calendar')}</span></div><div class="k-val">2<small>次</small></div><div class="k-sub">${esc(lg.meet)}</div></div>`:'';
 
   const kpis=isLeader()?`<div class="grid g4">${kpiLeader}</div>`:`<div class="grid g5">
     <div class="kpi"><div class="k-top"><span>会友总数</span><span class="k-ico">${ic('people')}</span></div><div class="k-val">${p.id==='p1'?236:p.stats?Math.round(p.stats.prayers/5):ms.length}<small>人</small></div><div class="k-sub"><span class="up">▲ 6</span> 较上月</div></div>
-    <div class="kpi"><div class="k-top"><span>本月活跃会友</span><span class="k-ico">${ic('heart')}</span></div><div class="k-val">${p.id==='p1'?168:120}<small>人</small></div><div class="k-sub">活跃率 ${p.id==='p1'?71:64}%</div></div>
+    <div class="kpi"><div class="k-top"><span>本月活跃会友</span><span class="k-ico">${ic('heart')}</span></div><div class="k-val">${p.id==='p1'?168:Math.min((p.stats?Math.round(p.stats.prayers/5):ms.length), Math.round((p.stats?Math.round(p.stats.prayers/5):ms.length)*0.64))}<small>人</small></div><div class="k-sub">活跃率 ${p.id==='p1'?71:64}%</div></div>
     <div class="kpi terra"><div class="k-top"><span>代祷</span><span class="k-ico">${ic('pray')}</span></div><div class="k-val">${fmt(p.stats?p.stats.prayers:0)}<small>次</small></div><div class="k-sub">本月新增 ${prayers.length} 条 · 蒙应允 ${answered}</div></div>
     ${perm('money')!=='none'?`<div class="kpi money"><div class="k-top"><span>本月奉献</span><span class="k-ico">${ic('coin')}</span></div><div class="k-val sag-big">${sagIco(22)} ${fmt(inc.offering)}</div><div class="k-sub">圣爱果 · <span class="demo-flag">演示，未上链</span></div></div>`
       :`<div class="kpi"><div class="k-top"><span>小组数</span><span class="k-ico">${ic('group')}</span></div><div class="k-val">${groups.length}<small>个</small></div><div class="k-sub">组长由牧师审核</div></div>`}
@@ -3656,7 +3656,7 @@ if(!DB.parishes.some(p=>p.id==='p7')){
 }
 
 /* ---------- 生态数据（单独保存，不影响原有后台数据） ---------- */
-const ECO_KEY='sag_admin_eco_v6';
+const ECO_KEY='sag_ends_eco_v1';
 function ecoSeed(){return JSON.parse(JSON.stringify({v:1,
   missionaries:[
     {id:'ms1',type:'formal',name:'示例 · 宣教士 苏约书亚',avatar:'av-msn',sending:'示例 · 新加坡河畔福音堂',areas:['胡志明市','平阳省','邦美蜀'],since:'2024-06',anchor:'',reach:[22,31,28,40,18],dec:9,sites:2},
@@ -3676,6 +3676,10 @@ function ecoSeed(){return JSON.parse(JSON.stringify({v:1,
     {id:'sk5',name:'示例 · Minh',ms:'ms1',to:'p7',crowd:'大学生',area:'胡志明市 第七郡',by:'人群特征',group:'',groupName:'第七郡青年小组',status:'new',acc:0,follow:'',consent:true,date:'2026-12-05',bg:'英语角认识，已决志，想加入青年小组。',log:['12/05 派发给陈以诺牧师']},
     {id:'sk6',name:'示例 · 阿成',ms:'ms2',to:'p7',crowd:'职场青年',area:'胡志明市 第七郡',by:'常住地址',group:'',groupName:'职场团契',status:'accompany',acc:1,follow:'',consent:true,date:'2026-11-18',bg:'已决志，周四晚上有空。',log:['11/18 派发（挂靠邻近注册牧师 陈以诺）','11/19 确认交接','11/27 陪同第 1 次聚会']},
     {id:'sk7',name:'示例 · 阿兰',ms:'ms2',to:'p7',crowd:'年轻妈妈',area:'胡志明市 第七郡',by:'常住地址',group:'',groupName:'职场团契',status:'settled',acc:2,follow:'',consent:true,date:'2026-10-10',bg:'',log:['10/10 派发','10/24 已落户']},
+    {id:'sk8',name:'示例 · 阮文山',ms:'ms1',to:'p4',crowd:'农户',area:'邦美蜀',by:'常住地址',group:'',groupName:'产地代祷小组',status:'accompany',acc:1,follow:'',consent:true,date:'2026-11-22',bg:'咖啡采收期间认识，愿意参加主日。',log:['11/22 派发给阮文恩牧师','11/23 确认交接','12/06 陪同第 1 次主日']},
+    {id:'sk9',name:'示例 · H\'Yen',ms:'ms1',to:'p4',crowd:'青年',area:'邦美蜀',by:'人群特征',group:'',status:'settled',acc:2,follow:'',consent:true,date:'2026-10-02',bg:'',log:['10/02 派发','10/18 已落户，宣教士退出牧养']},
+    {id:'sk10',name:'示例 · 陈安',ms:'ms1',to:'p7',crowd:'工厂青年',area:'平阳省',by:'常住地址',group:'',status:'new',acc:0,follow:'',consent:true,date:'2026-12-12',bg:'工业区英语角认识，已决志。',log:['12/12 派发，等待牧师确认交接']},
+    {id:'sk11',name:'示例 · 林母',ms:'ms1',to:'p7',crowd:'长者',area:'胡志明市',by:'常住地址',group:'',status:'returned',acc:0,consent:false,hasParish:'胡志明市某堂会（固定聚会）',date:'2026-12-08',bg:'已有固定聚会。',log:['12/08 发现已有固定聚会，引导回原教会，不做派发']},
   ],
   visits:[
     {id:'vs1',home:'p1',homePastor:'示例牧者 林恩慈',member:'示例 · 陈恩慈',reqParish:'p2',reqBy:'示例牧者 赵守望',place:'多伦多总医院（示例）',reason:'出差期间住院，家人请求探访',status:'pending',days:14,scope:'',date:'2026-12-05',log:['12/05 赵守望牧师报备，等待授权']},

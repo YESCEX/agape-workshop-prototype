@@ -7,15 +7,23 @@
 
   const GOODS = {
     'm-bne': [
-      { id: 'g1', name: '橄榄木小十字架', sku: 'BNE-CROSS-S', grc: 200, demoAgp: 20, stock: 18, path: '分发节点核销', ship: '布里斯班门店' },
-      { id: 'g2', name: '蜂蜡香薰蜡烛', sku: 'BNE-CANDLE-1', grc: 180, demoAgp: 18, stock: 12, path: '集采发往牧区', ship: '悉尼恩典堂' },
-      { id: 'g3', name: '亚麻祷告手帕', sku: 'BNE-CLOTH', grc: 90, demoAgp: 9, stock: 40, path: '待定', ship: '待定' },
-      { id: 'g4', name: '橄榄木书签', sku: 'BNE-MARK', grc: 60, demoAgp: 6, stock: 55, path: '待定', ship: '待定' }
+      { id: 'g1', name: '橄榄木小十字架', sku: 'BNE-CROSS-S', grc: 200, demoAgp: 20, stock: 18, cat: '宣教好物', path: '本单演示为分发节点核销', ship: '布里斯班门店' },
+      { id: 'g2', name: '蜂蜡香薰蜡烛', sku: 'BNE-CANDLE-1', grc: 180, demoAgp: 18, stock: 12, cat: '宣教好物', path: '本单演示为集采发往牧区', ship: '悉尼恩典堂' },
+      { id: 'g3', name: '亚麻祷告手帕', sku: 'BNE-CLOTH', grc: 90, demoAgp: 9, stock: 40, cat: '宣教好物', path: '待定', ship: '待定' },
+      { id: 'g4', name: '橄榄木书签', sku: 'BNE-MARK', grc: 60, demoAgp: 6, stock: 55, cat: '宣教好物', path: '待定', ship: '待定' },
+      { id: 'g5', name: '橄榄木圣餐杯垫', sku: 'BNE-COAST', grc: 80, demoAgp: 8, stock: 24, cat: '宣教好物', path: '待定', ship: '待定' },
+      { id: 'g6', name: '蜂蜡小烛（三支装）', sku: 'BNE-CANDLE-3', grc: 240, demoAgp: 24, stock: 16, cat: '宣教好物', path: '待定', ship: '待定' },
+      { id: 'g7', name: '亚麻圣经袋', sku: 'BNE-BAG', grc: 260, demoAgp: 26, stock: 9, cat: '宣教好物', path: '待定', ship: '待定' },
+      { id: 'g8', name: '橄榄木念珠手环', sku: 'BNE-BAND', grc: 150, demoAgp: 15, stock: 20, cat: '宣教好物', path: '待定', ship: '待定' }
     ],
     'm-hcm': [
-      { id: 'h1', name: '灵修笔记本（亚麻封面）', sku: 'HCM-NOTE', grc: 150, demoAgp: 15, stock: 40, path: '集采发往牧区', ship: '悉尼恩典堂' },
-      { id: 'h2', name: '亚洲公平贸易茶 · 100g', sku: 'HCM-TEA', grc: 90, demoAgp: 9, stock: 30, path: '集采发往牧区', ship: '已分发' },
-      { id: 'h3', name: '手绘主日程序单夹', sku: 'HCM-CLIP', grc: 70, demoAgp: 7, stock: 22, path: '待定', ship: '待定' }
+      { id: 'h1', name: '灵修笔记本（亚麻封面）', sku: 'HCM-NOTE', grc: 150, demoAgp: 15, stock: 40, cat: '宣教好物', path: '本单演示为集采发往牧区', ship: '悉尼恩典堂' },
+      { id: 'h2', name: '亚洲公平贸易茶 · 100g', sku: 'HCM-TEA', grc: 90, demoAgp: 9, stock: 30, cat: '宣教好物', path: '本单演示为集采，已分发', ship: '悉尼恩典堂' },
+      { id: 'h3', name: '手绘主日程序单夹', sku: 'HCM-CLIP', grc: 70, demoAgp: 7, stock: 22, cat: '宣教好物', path: '待定', ship: '待定' },
+      { id: 'h4', name: '棉麻诗班领巾', sku: 'HCM-SCARF', grc: 110, demoAgp: 11, stock: 18, cat: '宣教好物', path: '待定', ship: '待定' },
+      { id: 'h5', name: '藤编奉献袋', sku: 'HCM-BASKET', grc: 130, demoAgp: 13, stock: 14, cat: '宣教好物', path: '待定', ship: '待定' },
+      { id: 'h6', name: '公平贸易咖啡挂耳 · 8包', sku: 'HCM-DRIP', grc: 160, demoAgp: 16, stock: 26, cat: '宣教好物', path: '待定', ship: '待定' },
+      { id: 'h7', name: '亚麻经文卡（12 张）', sku: 'HCM-CARD', grc: 80, demoAgp: 8, stock: 36, cat: '宣教好物', path: '待定', ship: '待定' }
     ]
   };
 
@@ -36,7 +44,8 @@
     if (!rows.length) return '<div class="empty">这家店没有符合筛选的供货单。</div>';
     return '<div class="table-wrap"><table class="tbl"><thead><tr><th>单号</th><th>品名</th><th>路径</th><th>数量</th><th>去向</th><th>状态</th><th>会友</th></tr></thead><tbody>'
       + rows.map(function (o) {
-        return '<tr class="click" data-open="' + o.id + '"><td><b>' + esc(o.id) + '</b></td><td>' + esc(o.title) + '</td><td>' + (o.path === 'node' ? '分发节点核销' : '集采发往牧区') + ' <span class="pend">待定</span></td><td>' + o.qty + ' ' + esc(o.unit) + '</td><td>' + esc(S.partyName(o.destId)) + '</td><td><span class="tag ' + (S.tone(o.status) === 'sage' ? 'sage' : S.tone(o.status) === 'terra' ? 'terra' : '') + '">' + esc(S.statusLabel(o)) + '</span></td><td>' + (o.lines || []).length + ' 人</td></tr>';
+        const pathText = (o.path === 'node' ? '分发节点核销' : '集采发往牧区') + '（待定）';
+        return '<tr class="click" data-open="' + o.id + '"><td data-l="单号"><b>' + esc(o.id) + '</b></td><td data-l="品名">' + esc(o.title) + '</td><td data-l="路径"><span class="pend">待定</span> ' + esc(pathText) + '</td><td data-l="数量">' + o.qty + ' ' + esc(o.unit) + '</td><td data-l="去向">' + esc(S.partyName(o.destId)) + '</td><td data-l="状态"><span class="tag ' + (S.tone(o.status) === 'sage' ? 'sage' : S.tone(o.status) === 'terra' ? 'terra' : '') + '">' + esc(S.statusLabel(o)) + '</span></td><td data-l="会友">' + (o.lines || []).length + ' 人</td></tr>';
       }).join('') + '</tbody></table></div>';
   }
   function steps(o) {
@@ -106,7 +115,7 @@
   }
   function goods() {
     return '<div class="card"><div class="card-h"><h2>供货商品</h2></div><table class="tbl"><thead><tr><th>货品</th><th>SKU</th><th>兑换口径</th><th>库存</th><th>演示路径</th><th>送到</th></tr></thead><tbody>'
-      + GOODS[shop].map(function (g) { return '<tr class="click" data-good="' + g.id + '"><td><b>' + esc(g.name) + '</b></td><td>' + esc(g.sku) + '</td><td>' + g.grc + ' GRC · 约 ' + g.demoAgp + ' AGP<br><span class="pend">合同价待定</span></td><td>' + g.stock + '</td><td>' + esc(g.path) + '</td><td>' + esc(g.ship) + '</td></tr>'; }).join('')
+      + GOODS[shop].map(function (g) { return '<tr class="click" data-good="' + g.id + '"><td data-l="货品"><b>' + esc(g.name) + '</b><div class="small muted">' + esc(g.cat) + '</div></td><td data-l="SKU">' + esc(g.sku) + '</td><td data-l="兑换口径">' + g.grc + ' GRC · 约 ' + g.demoAgp + ' AGP<br><span class="pend">合同价待定</span></td><td data-l="库存">' + g.stock + '</td><td data-l="演示路径">' + esc(g.path) + '</td><td data-l="送到">' + esc(g.ship) + '</td></tr>'; }).join('')
       + '</tbody></table></div>';
   }
   function goodDetail(id) {
@@ -121,9 +130,10 @@
       + kv('结算', '平台用金库 AGP 统一集采。周期与单价待定。')
       + kv('发货', '谁发起采购、接到单后货送到牧区还是本店，待定。')
       + '</div><p class="small">同工机构/产地节点：演示，尚未签约。实际法币结算与合规方案待定。</p></div></div>'
-      + '<div class="card"><div class="card-h"><h2>员工</h2><span class="pend">权限待定</span></div><table class="tbl"><thead><tr><th>人</th><th>演示岗位</th><th>能做的</th></tr></thead><tbody>'
-      + '<tr><td>' + esc(p.lead) + '</td><td>店主</td><td>接单、备货、发货、核销、看对账</td></tr>'
-      + '<tr><td>示例店员</td><td>核销</td><td>只核销兑换码。岗位是否单设，待定。</td></tr></tbody></table></div>';
+      + '<div class="card"><div class="card-h"><h2>店内的人</h2><span class="pend">岗位编制待定</span></div><div class="card-b"><p class="small">下面是方便看页面的演示名单。谁可以接单、谁可以对账、要不要单设核销岗，都还没定。</p></div><table class="tbl"><thead><tr><th>人</th><th>演示称呼</th><th>演示里先给看的</th><th>状态</th></tr></thead><tbody>'
+      + [['店主', p.lead, '店铺、商品、供货单、核销、对账', '示例'], ['备货', '示例 · 备货同工', '看待备货的单，不能改对账', '示例'], ['核销', '示例 · 门店核销', '分发节点兑换码', '示例'], ['对账', '示例 · 对账同工', '看对账单，不能自行结清', '示例']].map(function (r) {
+        return '<tr><td data-l="人"><b>' + esc(r[1]) + '</b></td><td data-l="称呼">' + r[0] + '</td><td data-l="先给看">' + r[2] + '</td><td data-l="状态"><span class="pend">待定</span> ' + r[3] + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
   }
 
   function render() {
@@ -140,7 +150,7 @@
     document.getElementById('app').innerHTML = '<div class="layout"><aside class="sidebar"><div class="sb-brand"><div><b>圣爱工坊</b><small>MERCHANT</small></div></div><div class="sb-ver">合作商家端</div><nav class="sb-nav">'
       + tabs.map(function (t) { return '<button class="sb-item' + (UI.tab === t[0] || (t[0] === 'orders' && UI.tab === 'order') ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('')
       + '</nav><div class="sb-foot">演示，未上链<br>恩典金（GRC）仅可兑换实物，不可提现、不可转让<br>同工机构/产地节点：演示，尚未签约<br>实际法币结算与合规方案待定<div style="margin-top:8px"><a href="./index.html">全部端</a></div></div></aside>'
-      + '<div class="main"><header class="topbar"><div class="tb-title"><div class="crumb">是否独立上线：待定</div><h1>' + esc(p.name) + '</h1></div><div class="tb-right"><select data-shop><option value="m-bne"' + (shop === 'm-bne' ? ' selected' : '') + '>绿篮亚洲杂货</option><option value="m-hcm"' + (shop === 'm-hcm' ? ' selected' : '') + '>西贡手作坊</option></select></div></header><div class="content"><div class="banner">这是商家自己的完整页面，不是跳到别处的目录。谁发起采购、如何接单、货送到哪里：待定。</div>' + main + '</div></div></div>';
+      + '<div class="main"><header class="topbar"><button class="btn menu-btn" type="button" data-nav>菜单</button><div class="tb-title"><div class="crumb">是否独立上线：待定</div><h1>' + esc(p.name) + '</h1></div><div class="tb-right"><select data-shop><option value="m-bne"' + (shop === 'm-bne' ? ' selected' : '') + '>绿篮亚洲杂货</option><option value="m-hcm"' + (shop === 'm-hcm' ? ' selected' : '') + '>西贡手作坊</option></select></div></header><div class="content"><div class="banner">这是商家自己的完整页面，不是跳到别处的目录。谁发起采购、如何接单、货送到哪里：待定。</div>' + main + '</div></div></div>';
   }
   function filterOrders() {
     let rows = orders();
@@ -162,8 +172,10 @@
     S.save(d); toast('已更新，其他端同一单号会一起变'); render();
   }
   document.addEventListener('click', function (e) {
-    const t = e.target.closest('[data-tab],[data-open],[data-good],[data-act],[data-status]');
+    const t = e.target.closest('[data-nav],[data-tab],[data-open],[data-good],[data-act],[data-status]');
     if (!t) return;
+    if (t.hasAttribute('data-nav')) { document.body.classList.toggle('nav'); return; }
+    document.body.classList.remove('nav');
     if (t.hasAttribute('data-tab')) { UI.id = ''; go(t.getAttribute('data-tab')); return; }
     if (t.hasAttribute('data-open')) { UI.tab = 'order'; UI.id = t.getAttribute('data-open'); render(); return; }
     if (t.hasAttribute('data-good')) { UI.tab = 'goods'; UI.id = t.getAttribute('data-good'); render(); return; }

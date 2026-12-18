@@ -1,10 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F8F3E8"><title>合作商家 · 圣爱工坊</title>
-<link rel="stylesheet" href="shell.css"></head><body>
-<div id="app"></div><div id="toast" role="status"></div>
-<script>window.END_ID='merchant'</script>
-<script src="catalog.js"></script>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F8F3E8">
+<title>合作商家端 · 圣爱工坊</title>
+<link rel="stylesheet" href="../shared/supply-desk.css">
+<style>
+.sp-steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sp-step{padding:3px 8px;border-radius:999px;background:#FBF4E2;border:1px dashed #D9C08A;font-size:12px;color:#8A6A2A}
+.sp-step.on{border-style:solid;font-weight:600}
+.sp-step.ok{background:#EEF0DC;border:1px solid #CBD39E;color:#4F6237}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.cols-2-1{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.7fr);gap:12px}
+@media(max-width:860px){.form-grid,.cols-2-1{grid-template-columns:1fr}}
+</style>
+</head><body>
+<div id="app"></div>
+<div id="toast" role="status"></div>
 <script src="../shared/supply-v12.js"></script>
-<script src="app.js"></script>
+<script src="merchant.js"></script>
 </body></html>

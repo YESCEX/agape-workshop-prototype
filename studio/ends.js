@@ -782,19 +782,42 @@
     const dm = document.getElementById('danmaku');
     clearInterval(roomTimer);
     if (!dm) return;
+    if (dm.dataset.bound === '1') return;
+    dm.dataset.bound = '1';
+    const lanes = [null, null, null];
+    const speed = 72;
+    const gap = 36;
     let k = 0;
+    let nextLane = 0;
+    function laneReady(lane, box) {
+      const prev = lanes[lane];
+      if (!prev || !prev.isConnected) return true;
+      return prev.getBoundingClientRect().right <= box.right - gap;
+    }
     const spawn = function () {
       if (!document.body.contains(dm)) { clearInterval(roomTimer); return; }
+      const box = dm.getBoundingClientRect();
+      let lane = -1;
+      for (let i = 0; i < lanes.length; i++) {
+        const candidate = (nextLane + i) % lanes.length;
+        if (laneReady(candidate, box)) { lane = candidate; break; }
+      }
+      if (lane < 0) return;
       const d = C.danmaku[k++ % C.danmaku.length];
       const el = document.createElement('span');
       el.className = 'dm';
       el.textContent = d.who + '：' + d.text;
-      el.style.top = (8 + (k % 3) * 28) + '%';
+      el.style.top = (lane * 28) + 'px';
       dm.appendChild(el);
-      setTimeout(function () { el.remove(); }, 9200);
+      const width = el.getBoundingClientRect().width;
+      const duration = (box.width + width) / speed;
+      el.style.animationDuration = duration + 's';
+      lanes[lane] = el;
+      nextLane = (lane + 1) % lanes.length;
+      setTimeout(function () { el.remove(); }, duration * 1000 + 240);
     };
     spawn();
-    roomTimer = setInterval(spawn, 1800);
+    roomTimer = setInterval(spawn, 280);
   }
 
   function syncFellowChrome() {

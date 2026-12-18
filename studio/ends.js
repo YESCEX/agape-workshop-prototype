@@ -1,22 +1,33 @@
-/* 各端屏幕。供货读写 sag_supply_v12，和旧版是同一份演示数据。 */
+/* 各端屏幕。供货读写 sag_supply_v12。宣教士端不出现供货单。 */
 (function () {
   const C = window.STUDIO_CONTENT;
   const S = window.SAG_SUPPLY;
   const end = document.body.dataset.end;
-  const state = { filter: 'all', city: C.city, shop: 'm-bne', origin: 'o-bmt', deacon: 's-syd', prayerDone: false };
-  try {
-    const saved = JSON.parse(localStorage.getItem('sag_studio_app') || '{}');
-    Object.assign(state, saved);
-  } catch (e) {}
+  const state = {
+    chip: 'all', city: C.city, shop: 'm-bne', origin: 'o-bmt', deacon: 's-syd',
+    prayerDone: false, soundOn: false, msn: 'ms1', fellow: 'msg',
+    transfer: { reason: '', to: '', consent: false }
+  };
+  try { Object.assign(state, JSON.parse(localStorage.getItem('sag_studio_app') || '{}')); } catch (e) {}
   function save() { localStorage.setItem('sag_studio_app', JSON.stringify(state)); }
   function img(name) { return '../app/img/' + name + '.webp'; }
-  function person(id) { return C.people.find(function (p) { return p.id === id; }) || C.people[0]; }
+  function person(id) {
+    if (id === 'anon') return { id: 'anon', name: '一位匿名肢体', img: 'chapel-quiet', role: '匿名', church: '' };
+    return C.people.find(function (p) { return p.id === id; }) || C.people[0];
+  }
+  const ORDER_IMG = {
+    'SO-2604': 'node-coffee-batch', 'SO-2610': 'origin-roof', 'SO-2601': 'node-weave',
+    'SO-2602': 'prod-kho', 'SO-2605': 'artisan-kho', 'SO-2603': 'node-honey',
+    'SO-2606': 'prod-p12', 'SO-2607': 'prod-p3', 'SO-2608': 'prod-p1', 'SO-2609': 'prod-p9'
+  };
   function orderImg(o) {
+    if (ORDER_IMG[o.id]) return img(ORDER_IMG[o.id]);
     if (o.img === 'pack') return '../shared/img/supply-pack.jpg';
     if (o.img === 'damage') return '../shared/img/supply-damage.jpg';
-    if (o.img === 'merchant') return '../shared/img/supply-merchant.jpg';
-    const map = { coffee: 'node-coffee-batch', weave: 'node-weave', honey: 'node-honey' };
-    return img(map[o.img] || 'node-boxes');
+    return img('node-boxes');
+  }
+  function gem(tone, name) {
+    return '<i class="gem ' + tone + '">' + NativeApp.icon(name) + '</i>';
   }
   function compliance() {
     return '<div class="fine">' + S.COMPLIANCE.map(function (x) { return '<div>' + x + '</div>'; }).join('') + '</div>';
@@ -30,104 +41,316 @@
     if (end === 'pastor' || end === 'leader') return { role: 'pastor', partyId: 's-syd', name: end === 'leader' ? '示例 · 林弟兄' : '示例牧者 林恩慈' };
     return { role: 'pastor', partyId: 's-syd', name: '示例' };
   }
+  function canSupply() { return end !== 'missionary' && end !== 'elder'; }
   function orders() {
-    if (end === 'elder' || end === 'missionary') return S.load().orders.filter(function (o) { return o.destId === 's-syd' || o.witnessId === 's-syd'; });
+    if (!canSupply() && end !== 'elder') return [];
+    if (end === 'elder') return [];
     return S.visibleOrders(S.load(), actor());
   }
   function filtered() {
     let rows = orders();
-    if (state.filter === 'origin') rows = rows.filter(function (o) { return o.kind === 'origin'; });
-    if (state.filter === 'merchant') rows = rows.filter(function (o) { return o.kind === 'merchant'; });
-    if (state.filter === 'mine') rows = rows.filter(function (o) { return S.actionsFor(S.load(), o, actor()).length; });
+    if (state.chip === 'origin') rows = rows.filter(function (o) { return o.kind === 'origin'; });
+    if (state.chip === 'merchant') rows = rows.filter(function (o) { return o.kind === 'merchant'; });
+    if (state.chip === 'mine') rows = rows.filter(function (o) { return S.actionsFor(S.load(), o, actor()).length; });
     return rows;
   }
-
   function orderCards(rows) {
     if (!rows.length) return '<p class="fine">这里还没有供货单。</p>';
     return '<div class="grid2">' + rows.map(function (o) {
-      return '<button class="card" data-open="order" data-id="' + o.id + '"><img alt="" src="' + orderImg(o) + '"><div class="cb"><b>' + S.esc(o.title) + '</b><small>' + o.id + ' · ' + S.esc(S.partyName(o.vendorId)) + '</small><small class="price">' + S.esc(S.statusLabel(o)) + '</small>' + (o.pathPending || !o.full && o.kind === 'origin' ? '' : '') + (o.pathPending ? '<span class="pend">待定</span>' : '') + '</div></button>';
+      return '<button class="card" data-open="order" data-id="' + o.id + '"><img alt="" src="' + orderImg(o) + '"><div class="cb"><b>' + S.esc(o.title) + '</b><small>' + o.id + ' · ' + S.esc(S.partyName(o.vendorId)) + '</small><small class="price">' + S.esc(S.statusLabel(o)) + '</small>' + (o.pathPending ? '<span class="pend">待定</span>' : '') + '</div></button>';
     }).join('') + '</div>';
   }
-
-  function chips(items) {
+  function chips(items, key) {
+    const cur = state[key || 'chip'];
     return '<div class="chips">' + items.map(function (it) {
-      return '<button class="pill' + (state.filter === it[0] ? ' on' : '') + '" data-filter="' + it[0] + '">' + it[1] + '</button>';
+      return '<button class="pill' + (cur === it[0] ? ' on' : '') + '" data-chip="' + it[0] + '" data-chipkey="' + (key || 'chip') + '">' + it[1] + '</button>';
     }).join('') + '</div>';
+  }
+  function menu(rows) {
+    return '<div class="block">' + rows.map(function (r) {
+      return '<button class="row" data-open="' + r[0] + '"' + (r[3] ? ' data-id="' + r[3] + '"' : '') + '><span><b>' + r[1] + '</b><small>' + r[2] + '</small></span><span class="go">›</span></button>';
+    }).join('') + '</div>';
+  }
+  function railPeople() {
+    return C.people.filter(function (p) { return ['lin2', 'lin', 'xu', 'zhou', 'liu', 'he', 'wang', 'chen'].indexOf(p.id) >= 0; });
   }
 
   function believer(item) {
     if (item.name === 'fellow') {
-      return '<section class="hero"><img alt="" src="' + img('pers-shepherd') + '"><div class="shade"></div><div class="kicker">今日祷告</div><h2>' + (state.prayerDone ? '今天已完成祷告' : '今天，与神安静片刻') + '</h2><p>' + (state.prayerDone ? '愿你今天的祷告，成为明天继续亲近神的力量。' : '每日完成一次个人祷告。恩典为待释放圣爱果。') + '</p><div class="acts"><button class="goldbtn" data-pray>' + (state.prayerDone ? '查看祷告' : '开始今日祷告') + '</button><button class="ghostbtn" data-open="wall">去代祷墙</button></div></section>'
-        + '<section class="panel"><h3>团契里的肢体</h3><div class="rail">' + C.people.map(function (p) { return '<button class="face" data-open="person" data-id="' + p.id + '"><img alt="" src="' + img(p.img) + '"><span>' + p.name + '</span></button>'; }).join('') + '</div></section>'
-        + '<div class="block"><h3>消息</h3>' + C.threads.map(function (t) { const p = person(t.id); return '<button class="row" data-open="chat" data-id="' + t.id + '"><img alt="" src="' + img(p.img) + '"><span><b>' + p.name + '</b><small>' + t.text + '</small></span><span class="go">' + t.time + '</span></button>'; }).join('') + '</div>';
-    }
-    if (item.name === 'wall') {
-      return chips([['all', '全部'], ['open', '代祷中'], ['answered', '已蒙应允']]) + '<div class="block">' + C.prayers.filter(function (p) { return state.filter === 'all' || (state.filter === 'answered' ? p.answered : !p.answered); }).map(function (p) {
-        const who = person(p.who);
-        return '<button class="row" data-open="prayer" data-id="' + p.id + '"><img alt="" src="' + img(who.img) + '"><span><b>' + p.title + '</b><small>' + who.name + ' · ' + p.n + ' 人在代祷</small></span>' + (p.answered ? '<span class="tag sage">已蒙应允</span>' : '') + '</button>';
+      const seg = state.fellow || 'msg';
+      let body = '';
+      if (seg === 'wall') body = wallList();
+      else if (seg === 'contacts') body = contactsBody();
+      else body = '<div class="block"><h3>消息</h3>' + C.threads.map(function (t) {
+        const p = person(t.id);
+        return '<button class="row" data-open="chat" data-id="' + t.id + '"><img alt="" src="' + img(p.img) + '"><span><b>' + p.name + '</b><small>' + t.text + '</small></span><span class="go">' + t.time + '</span></button>';
       }).join('') + '</div>';
+      return '<section class="hero"><img alt="" src="' + img('pers-shepherd') + '"><div class="shade"></div><div class="kicker">今日祷告</div><h2>' + (state.prayerDone ? '今天已完成祷告' : '今天，与神安静片刻') + '</h2><p>' + (state.prayerDone ? '愿你今天的祷告，成为明天继续亲近神的力量。' : '每日完成一次个人祷告，记 1 枚恩典（待释放圣爱果）。') + '</p><div class="acts"><button class="goldbtn" data-open="personal">' + (state.prayerDone ? '查看祷告' : '开始今日祷告') + '</button><button class="ghostbtn" data-open="wall">去代祷墙</button></div></section>'
+        + '<section class="panel"><h3>团契里的肢体</h3><div class="rail-wrap"><div class="rail">' + railPeople().map(function (p) { return '<button class="face" data-open="person" data-id="' + p.id + '"><img alt="" src="' + img(p.img) + '"><span>' + p.name + '</span></button>'; }).join('') + '</div></div></section>'
+        + '<div class="seg"><button class="pill' + (seg === 'msg' ? ' on' : '') + '" data-fellow="msg">消息</button><button class="pill' + (seg === 'wall' ? ' on' : '') + '" data-fellow="wall">代祷墙</button><button class="pill' + (seg === 'contacts' ? ' on' : '') + '" data-fellow="contacts">通讯录</button></div>'
+        + body;
     }
+    if (item.name === 'wall') return wallList();
+    if (item.name === 'contacts') return contactsBody();
     if (item.name === 'parish') {
-      return '<div class="chips"><button class="pill' + (state.filter !== 'mine' ? ' on' : '') + '" data-filter="all">发现牧区</button><button class="pill' + (state.filter === 'mine' ? ' on' : '') + '" data-filter="mine">我的牧区</button></div>'
-        + '<div class="grid2">' + C.parishes.filter(function (p) { return state.filter !== 'mine' || p.joined; }).map(function (p) {
+      return chips([['all', '发现牧区'], ['mine', '我的牧区']])
+        + '<div class="grid2">' + C.parishes.filter(function (p) { return state.chip !== 'mine' || p.joined; }).map(function (p) {
           return '<button class="card" data-open="parish" data-id="' + p.id + '"><img alt="" src="' + img(p.img) + '"><div class="cb"><b>' + p.name + '</b><small>' + p.city + ' · ' + p.members + ' 人</small><small>' + p.pastor + '</small></div></button>';
-        }).join('') + '</div>';
+        }).join('') + '</div>'
+        + menu([['apply', '申请开设牧区', '由认证牧师发起，经平台审核']]);
     }
     if (item.name === 'food') {
-      return '<div class="cats"><button data-open="bible" data-id="b1"><i class="gem g1"></i>圣经</button><button data-open="live"><i class="gem g2"></i>直播</button><button data-open="bible" data-id="b3"><i class="gem g3"></i>讲道</button><button data-open="prayer-day"><i class="gem g1"></i>祷告</button></div>'
-        + '<section class="hero" style="min-height:280px;margin:8px 16px;border-radius:24px;overflow:hidden"><img alt="" src="' + img('food-hero') + '"><div class="shade"></div><div class="kicker">今日经文</div><h2 style="font-size:26px">捐得乐意的人是神所喜爱的。</h2><p>哥林多后书 9:6–11</p><div class="acts"><button class="goldbtn" data-open="bible" data-id="b3">翻页阅读</button></div></section>'
-        + '<div class="block"><h3>圣经</h3></div><div class="rail">' + C.bible.map(function (b) { return '<button class="card" style="flex:none;width:148px" data-open="bible" data-id="' + b.id + '"><img alt="" src="' + img(b.img) + '" style="height:96px"><div class="cb"><b>' + b.title + '</b></div></button>'; }).join('') + '</div>';
+      return '<div class="cats">'
+        + '<button data-open="bible" data-id="b1">' + gem('g1', 'book') + '圣经</button>'
+        + '<button data-open="live">' + gem('g2', 'pray') + '直播</button>'
+        + '<button data-open="courses">' + gem('g3', 'book') + '课程</button>'
+        + '<button data-open="sound">' + gem('g1', 'heart') + '音景</button></div>'
+        + '<section class="hero" style="min-height:280px;margin:8px 16px;border-radius:24px;overflow:hidden"><img alt="" src="' + img('food-hero') + '"><div class="shade"></div><div class="kicker">今日经文</div><h2 style="font-size:26px">捐得乐意的人是神所喜爱的。</h2><p>哥林多后书 9:6–11</p><div class="acts"><button class="goldbtn" data-open="bible" data-id="b3">翻页阅读</button><button class="ghostbtn" data-open="sound">音景</button></div></section>'
+        + '<div class="block"><h3>圣经</h3></div><div class="rail">' + C.bible.map(function (b) { return '<button class="card" style="flex:none;width:148px" data-open="bible" data-id="' + b.id + '"><img alt="" src="' + img(b.img) + '" style="height:96px"><div class="cb"><b>' + b.title + '</b></div></button>'; }).join('') + '</div>'
+        + menu([['library', '资料库', '信经、主祷文、要理问答'], ['plans', '读经计划', '四十天与小组读经'], ['live', '直播祷告日', '预约与回放'], ['ai', 'AI 牧者', 'AI 陪伴，非真人牧师']]);
     }
     if (item.name === 'giving') {
-      return '<section class="hero" style="min-height:240px;margin:12px 16px;border-radius:24px;overflow:hidden"><img alt="" src="' + img('cashier-offer') + '"><div class="shade"></div><div class="kicker">奉献</div><h2 style="font-size:28px">圣约钱包</h2><p>361 AGP · 演示，未上链</p><div class="acts"><button class="goldbtn" data-open="wallet">打开钱包</button><button class="ghostbtn" data-open="supply">认领履约</button></div></section>'
-        + '<div class="block"><button class="row" data-open="supply"><span><b>认领履约</b><small>产地备货到主日领取</small></span></button><button class="row" data-open="grace"><span><b>恩典角 · 商家到货</b><small>合作商家供货的在途和领取</small></span></button><button class="row" data-open="ledger"><span><b>我的恩典账本</b><small>奉献、个人祷告</small></span></button></div>' + compliance();
+      return '<section class="hero" style="min-height:240px;margin:12px 16px;border-radius:24px;overflow:hidden"><img alt="" src="' + img('cashier-offer') + '"><div class="shade"></div><div class="kicker">奉献</div><h2 style="font-size:28px">圣约钱包</h2><p>361 AGP · 演示，未上链</p><div class="acts"><button class="goldbtn" data-open="wallet">打开钱包</button><button class="ghostbtn" data-open="public">公示账本</button></div></section>'
+        + menu([
+          ['supply', '认领履约', '产地备货到主日领取'],
+          ['grace', '恩典角 · 商家到货', '合作商家供货的在途和领取'],
+          ['ledger', '我的恩典账本', '奉献、个人祷告'],
+          ['public', '恩典币公示公用账本', '五项科目与流水'],
+          ['special', '专项奉献', '净水、育苗、教材'],
+          ['tours', '宣教行程', '只作展示，费用待定'],
+          ['life', '生命礼仪', '婚礼、新生、追思'],
+          ['vaults', '五个金库', '即将开放']
+        ]) + compliance();
     }
     if (item.name === 'me') {
       return '<section class="me-card"><img alt="" src="' + img('av-me') + '"><div class="shade"></div><div class="mb"><h2>陈恩慈</h2><p>悉尼恩典堂 · 平信徒</p><button class="goldbtn" data-open="wallet" style="width:100%;margin-top:12px">打开圣约钱包</button></div></section>'
-        + '<div class="cats"><button data-open="wallet"><i class="gem g1"></i>钱包</button><button data-open="ledger"><i class="gem g2"></i>账本</button><button data-open="wall"><i class="gem g3"></i>代祷</button><button data-open="supply"><i class="gem g1"></i>履约</button><button data-open="grace"><i class="gem g2"></i>恩典角</button></div>'
-        + '<div class="block"><button class="row" data-open="aftersale"><span><b>售后 / 退换</b><small>退换、补发、部分到货。终裁待定</small></span></button><button class="row" data-reset><span><b>重置演示数据</b><small>只清这个 App 的祷告打卡</small></span></button></div>' + compliance();
+        + '<div class="cats five">'
+        + '<button data-open="wallet">' + gem('g1', 'coin') + '钱包</button>'
+        + '<button data-open="ledger">' + gem('g2', 'book') + '账本</button>'
+        + '<button data-open="wall">' + gem('g3', 'pray') + '代祷</button>'
+        + '<button data-open="contacts">' + gem('g1', 'people') + '通讯录</button>'
+        + '<button data-open="membership">' + gem('g2', 'home') + '会籍</button></div>'
+        + menu([
+          ['public', '公示账本', '五项公示科目'],
+          ['transfer', '转会', '三步走，须本人同意'],
+          ['membership', '我的会籍', '一人只属一个牧区'],
+          ['prayers-mine', '我的代祷与祷告打卡', '连续天数与发布'],
+          ['claims', '我的认领', '领取码与履约'],
+          ['supply', '认领履约', '产地到主日领取'],
+          ['grace', '恩典角', '商家到货'],
+          ['aftersale', '售后 / 退换', '终裁待定'],
+          ['sound', '音景', '默认静音'],
+          ['mission', '宣教', '只读介绍'],
+          ['settings', '设置', '语言与城市'],
+          ['confirm', '需求确认清单', '尚未写成制度的问题']
+        ]) + compliance();
     }
     return detail(item);
   }
 
+  function wallList() {
+    const rows = C.prayers.filter(function (p) { return state.chip === 'all' || (state.chip === 'answered' ? p.answered : !p.answered); });
+    return chips([['all', '全部'], ['open', '代祷中'], ['answered', '已蒙应允']])
+      + '<div class="block">' + rows.map(function (p) {
+        const who = person(p.who);
+        return '<button class="row" data-open="prayer" data-id="' + p.id + '"><img alt="" src="' + img(who.img) + '"><span><b>' + p.title + '</b><small>' + who.name + ' · ' + p.n + ' 人在代祷 · ' + p.time + '</small></span>' + (p.answered ? '<span class="tag sage">已蒙应允</span>' : '<span class="tag">' + p.tier + '</span>') + '</button>';
+      }).join('') + '</div>'
+      + '<div class="block"><button class="goldbtn" style="width:100%" data-open="compose">发布代祷</button></div>';
+  }
+
+  function contactsBody() {
+    const friends = C.friends.map(person);
+    const pastors = friends.filter(function (p) { return p.pastor; });
+    const lay = friends.filter(function (p) { return !p.pastor; });
+    return menu([
+      ['requests', '新的朋友', C.requestsIn.length + ' 条待处理'],
+      ['pastors', '牧师名录', '认证牧师 · 一对一代祷'],
+      ['ai', 'AI 牧者', 'AI 陪伴，非真人牧师']
+    ])
+      + '<div class="block"><h3>牧区小组</h3>' + C.parishes.filter(function (p) { return p.joined; }).map(function (p) {
+        return '<button class="row" data-open="parish" data-id="' + p.id + '"><span><b>' + p.name + '</b><small>' + p.pastor + ' · ' + p.members + ' 人</small></span></button>';
+      }).join('') + '</div>'
+      + '<div class="block"><h3>牧师</h3>' + pastors.map(contactRow).join('') + '</div>'
+      + '<div class="block"><h3>平信徒</h3>' + lay.map(contactRow).join('') + '</div>';
+  }
+  function contactRow(p) {
+    return '<button class="row" data-open="person" data-id="' + p.id + '"><img alt="" src="' + img(p.img) + '"><span><b>' + p.name + '</b><small>' + p.church + '</small></span></button>';
+  }
+
   function detail(item) {
-    if (item.name === 'chat' || item.name === 'person') {
+    if (item.name === 'chat' || item.name === 'ai') {
+      const id = item.name === 'ai' ? 'ai' : item.id;
+      const p = person(id);
+      const msgs = (C.chats[id] || [{ who: 'them', text: '平安。我在这里陪你祷告、听你说。（演示）', time: '现在' }]);
+      return '<div class="block"><div class="row"><img alt="" src="' + img(p.img) + '"><span><b>' + p.name + '</b><small>' + p.role + '</small></span></div>'
+        + msgs.map(function (m) { return '<div class="bubble' + (m.who === 'me' ? ' me' : '') + '">' + m.text + '<small class="fine" style="padding:4px 0 0">' + m.time + '</small></div>'; }).join('')
+        + '<button class="goldbtn" data-toast="已送出（演示）">发送</button></div>';
+    }
+    if (item.name === 'person') {
       const p = person(item.id);
-      return '<div class="block"><div class="row"><img alt="" src="' + img(p.img) + '"><span><b>' + p.name + '</b><small>' + p.role + '</small></span></div><p>' + (item.name === 'chat' ? (C.threads.find(function (t) { return t.id === item.id; }) || {}).text : '示例肢体。') + '</p><button class="goldbtn" data-toast="已送出（演示）">发送</button></div>';
+      return '<div class="block"><div class="row"><img alt="" src="' + img(p.img) + '"><span><b>' + p.name + '</b><small>' + p.role + ' · ' + p.church + '</small></span></div><p>示例人物，非真实个人。</p><button class="goldbtn" data-open="chat" data-id="' + p.id + '">发消息</button> <button class="linebtn" data-open="compose">为 TA 发起代祷</button></div>';
     }
     if (item.name === 'prayer') {
-      const p = C.prayers.find(function (x) { return x.id === item.id; });
+      const p = C.prayers.find(function (x) { return x.id === item.id; }) || C.prayers[0];
       const who = person(p.who);
-      return '<div class="block"><div class="row"><img alt="" src="' + img(who.img) + '"><span><b>' + who.name + '</b><small>' + p.n + ' 人在代祷</small></span></div><h3>' + p.title + '</h3><p>' + p.text + '</p><button class="goldbtn" data-toast="已为 TA 祷告">为 TA 祷告</button></div>';
+      return '<div class="block"><div class="row"><img alt="" src="' + img(who.img) + '"><span><b>' + who.name + '</b><small>' + p.n + ' 人在代祷 · ' + p.time + '</small></span></div>'
+        + '<h3>' + p.title + '</h3><p>' + p.text + '</p><p><span class="tag">' + p.tier + '</span> ' + (p.answered ? '<span class="tag sage">已蒙应允</span>' : '') + '</p>'
+        + '<h3>代祷的人</h3><div class="faces">' + (p.prayers || []).map(function (id) { const x = person(id); return '<img alt="' + x.name + '" src="' + img(x.img) + '">'; }).join('') + '</div>'
+        + '<div class="note">代祷合约（演示）：记下这次代祷。恩典为待释放圣爱果，暂不可兑现、不可转让。演示，未上链。</div>'
+        + '<h3>回应</h3>' + ((p.comments || []).map(function (c) { const x = person(c.who); return '<div class="row"><img alt="" src="' + img(x.img) + '"><span><b>' + x.name + '</b><small>' + c.text + ' · ' + c.time + '</small></span></div>'; }).join('') || '<p class="fine">还没有文字回应。</p>')
+        + '<button class="goldbtn" data-toast="已为 TA 祷告">为 TA 祷告</button> <button class="linebtn" data-toast="已说阿们">阿们</button>'
+        + '<h3>墙上其他代祷</h3>' + C.prayers.filter(function (x) { return x.id !== p.id; }).slice(0, 3).map(function (x) {
+          const o = person(x.who);
+          return '<button class="row" data-open="prayer" data-id="' + x.id + '"><img alt="" src="' + img(o.img) + '"><span><b>' + x.title + '</b><small>' + o.name + ' · ' + x.n + ' 人在代祷</small></span></button>';
+        }).join('') + '</div>';
     }
+    if (item.name === 'compose') return '<div class="block"><label class="field">代祷事项<textarea rows="4">求主赐平安。</textarea></label><button class="goldbtn" data-toast="已发布到代祷墙（演示）">发布</button></div>';
     if (item.name === 'parish') {
-      const p = C.parishes.find(function (x) { return x.id === item.id; });
-      return '<section class="hero" style="min-height:280px"><img alt="" src="' + img(p.img) + '"><div class="shade"></div><div class="kicker">' + p.city + '</div><h2 style="font-size:28px">' + p.name + '</h2><p>' + p.pastor + ' · ' + p.members + ' 人</p></section><div class="block"><p>主日崇拜与小组仍按本堂安排。加入申请在演示里只作展示。</p><button class="goldbtn" data-toast="' + (p.joined ? '已在本堂' : '已提交申请（演示）') + '">' + (p.joined ? '进入本堂' : '申请加入') + '</button></div>';
+      const p = C.parishes.find(function (x) { return x.id === item.id; }) || C.parishes[0];
+      return '<section class="hero" style="min-height:280px"><img alt="" src="' + img(p.img) + '"><div class="shade"></div><div class="kicker">' + p.city + '</div><h2 style="font-size:28px">' + p.name + '</h2><p>' + p.pastor + ' · ' + p.members + ' 人</p></section>'
+        + '<div class="block"><p>' + p.intro + '</p></div>'
+        + menu([['live', '直播', '本堂与联祷'], ['library', '资料库', '只读'], ['wall', '代祷墙', '本堂与公开代祷'], ['membership', '会籍', p.joined ? '正式会籍' : '可以观看，加入需申请'], ['transfer', '转会', '换牧区请走转会']])
+        + '<div class="block"><button class="goldbtn" data-toast="' + (p.joined ? '已在本堂' : '已提交申请（演示）') + '">' + (p.joined ? '进入本堂' : '申请加入') + '</button></div>';
     }
     if (item.name === 'bible') {
       const b = C.bible.find(function (x) { return x.id === item.id; }) || C.bible[0];
-      return '<div class="block"><img alt="" src="' + img(b.img) + '" style="width:100%;height:180px;border-radius:20px"><h3>' + b.title + '</h3><p style="font-family:Noto Serif SC,serif;font-size:20px;line-height:1.7">' + b.line + '</p><p class="fine">经文来自公有领域译本，页面为演示。</p></div>';
+      return '<div class="block"><img alt="" src="' + img(b.img) + '" style="width:100%;height:180px;border-radius:20px"><h3>' + b.title + '</h3><p style="font-family:Noto Serif SC,serif;font-size:20px;line-height:1.7">' + b.line + '</p><p class="fine">经文来自公有领域译本。可打开音景陪伴阅读。</p><button class="linebtn" data-open="sound">音景</button></div>';
     }
-    if (item.name === 'live') return '<div class="block"><img alt="" src="' + img('live-hero') + '" style="width:100%;height:180px;border-radius:20px"><h3>每周直播祷告日</h3><p>下一场为演示日程，尚未接入真实直播。</p><button class="goldbtn" data-toast="已预约提醒（演示）">预约提醒</button></div>';
+    if (item.name === 'sound') {
+      return '<div class="block"><img alt="" src="' + img('chapel-quiet') + '" style="width:100%;height:180px;border-radius:20px"><h3>属灵音景</h3><p>默认静音。打开后是轻柔的竖琴微光，只在本机播放。</p><button class="goldbtn" data-sound>' + (state.soundOn ? '音景 · 竖琴微光' : '音景 · 静音') + '</button></div>';
+    }
+    if (item.name === 'live') return '<div class="block"><img alt="" src="' + img('live-hero') + '" style="width:100%;height:180px;border-radius:20px"><h3>直播祷告日</h3>' + C.lives.map(function (l) { return '<div class="row"><span><b>' + l.title + '</b><small>' + l.host + ' · ' + l.when + '</small></span></div>'; }).join('') + '<button class="goldbtn" data-toast="已预约提醒（演示）">预约提醒</button></div>';
+    if (item.name === 'courses') return '<div class="grid2">' + C.courses.map(function (c) { return '<button class="card" data-open="course" data-id="' + c.id + '"><img alt="" src="' + img(c.img) + '"><div class="cb"><b>' + c.title + '</b><small>' + c.teacher + '</small><small>' + c.lessons + '</small></div></button>'; }).join('') + '</div>';
+    if (item.name === 'course') {
+      const c = C.courses.find(function (x) { return x.id === item.id; }) || C.courses[0];
+      return '<div class="block"><img alt="" src="' + img(c.img) + '" style="width:100%;height:180px;border-radius:20px"><h3>' + c.title + '</h3><p>' + c.teacher + ' · ' + c.lessons + '</p><button class="goldbtn" data-toast="已记下进度（演示）">继续学习</button></div>';
+    }
+    if (item.name === 'library') return '<div class="grid2">' + C.library.map(function (l) { return '<div class="card"><img alt="" src="' + img(l.img) + '"><div class="cb"><b>' + l.title + '</b><small>' + l.type + '</small></div></div>'; }).join('') + '</div>';
+    if (item.name === 'plans') return '<div class="grid2"><div class="card"><img alt="" src="' + img('plan-fast40') + '"><div class="cb"><b>四十天读经</b><small>个人计划</small></div></div><div class="card"><img alt="" src="' + img('readplan-group') + '"><div class="cb"><b>小组读经</b><small>晨更小组</small></div></div></div>';
+    if (item.name === 'personal') return '<div class="block"><img alt="" src="' + img('pers-hero') + '" style="width:100%;height:180px;border-radius:20px"><h3>个人祷告</h3><p>每日完成一次个人祷告，记 1 枚恩典（待释放圣爱果）。</p><div class="seg"><span class="pill on">自由祷告</span><span class="pill">ACTS</span><span class="pill">主祷文</span><span class="pill">日记</span></div><p class="fine">恩典为待释放圣爱果，暂不可兑现、不可转让。同一天重复完成不重复计算。</p><button class="goldbtn" data-pray>' + (state.prayerDone ? '今日已完成' : '完成今日祷告') + '</button></div>';
     if (item.name === 'wallet') return '<div class="block"><div class="kpi"><span>圣约钱包</span><b>361 AGP</b></div><p>745 恩典金 GRC · 185 圣爱果</p>' + compliance() + '</div>';
     if (item.name === 'ledger') return '<div class="block"><h3>我的恩典账本</h3><button class="row"><span><b>个人祷告</b><small>今天</small></span><b class="price">+1</b></button><button class="row"><span><b>认领奉献</b><small>演示</small></span><b class="price">+52</b></button></div>' + compliance();
-    if (item.name === 'supply' || item.name === 'grace') {
+    if (item.name === 'public') return publicLedger();
+    if (item.name === 'supply' || item.name === 'grace' || item.name === 'claims') {
+      if (end === 'missionary') return '<p class="fine">宣教士不处理厂商供货。</p>';
       const kind = item.name === 'grace' ? 'merchant' : 'origin';
-      const rows = orders().filter(function (o) { return o.kind === kind; });
-      return '<p class="note">' + (kind === 'origin' ? S.VERSE + ' ' + S.VERSE_REF : '商家货送到牧区还是门店，待定。') + '</p>' + orderCards(rows) + compliance();
+      const rows = item.name === 'claims' ? orders() : orders().filter(function (o) { return o.kind === kind; });
+      return '<p class="note">' + (item.name === 'grace' ? '商家货送到牧区还是门店，待定。' : S.VERSE + ' ' + S.VERSE_REF) + '</p>' + orderCards(rows) + compliance();
     }
     if (item.name === 'aftersale') {
       const ids = orders().map(function (o) { return o.id; });
       const cases = S.load().aftersales.filter(function (c) { return ids.indexOf(c.orderId) >= 0; });
       return '<div class="block">' + (cases.map(function (c) { return '<button class="row" data-open="order" data-id="' + c.orderId + '"><span><b>' + c.id + '</b><small>' + S.esc(c.title) + '</small></span><span class="tag">' + (S.AS_STATUS[c.status] || '') + '</span></button>'; }).join('') || '<p>还没有售后。</p>') + '<p class="fine">终裁规则待定。</p></div>';
     }
+    if (item.name === 'membership') return '<div class="block"><h3>我的会籍</h3><p>正式会籍：悉尼恩典堂。一人只属一个牧区。可以观看其他牧区的直播、资料库和代祷墙。其他牧区的牧师不能私信邀请你。换牧区请走转会，需要你本人同意。</p><button class="goldbtn" data-open="transfer">申请转会</button></div>';
+    if (item.name === 'transfer') return transferForm();
+    if (item.name === 'requests') return '<div class="block">' + C.requestsIn.map(function (r) { const p = person(r.who); return '<div class="row"><img alt="" src="' + img(p.img) + '"><span><b>' + p.name + '</b><small>' + r.text + '</small></span><button class="linebtn" data-toast="已通过（演示）">通过</button></div>'; }).join('') + '</div>';
+    if (item.name === 'pastors') return '<div class="block">' + C.people.filter(function (p) { return p.pastor; }).map(contactRow).join('') + '</div>';
+    if (item.name === 'settings') return '<div class="block"><div class="row"><span><b>所在城市</b><small>' + state.city + '</small></span></div><div class="row"><span><b>语言</b><small>简体中文</small></span></div><p class="fine">音景默认静音，可在灵粮里打开。</p></div>';
+    if (item.name === 'confirm' || item.name === 'openq') return '<div class="block">' + S.OPEN.map(function (q) { return '<div class="row"><span><b>' + q.id + ' ' + q.title + '</b><small>' + q.detail + '</small></span><span class="pend">待定</span></div>'; }).join('') + '</div>';
+    if (item.name === 'special') return '<div class="grid2">' + C.specials.map(function (s) { return '<div class="card"><img alt="" src="' + img(s.img) + '"><div class="cb"><b>' + s.title + '</b><small>' + s.raised + '</small></div></div>'; }).join('') + '</div>';
+    if (item.name === 'tours') return '<div class="grid2"><div class="card"><img alt="" src="' + img('tour-israel') + '"><div class="cb"><b>以色列</b><small>费用待定</small></div></div><div class="card"><img alt="" src="' + img('tour-turkey') + '"><div class="cb"><b>土耳其</b><small>费用待定</small></div></div><div class="card"><img alt="" src="' + img('tour-vietnam') + '"><div class="cb"><b>越南产地</b><small>费用待定</small></div></div></div>';
+    if (item.name === 'life') return '<div class="grid2"><div class="card"><img alt="" src="' + img('life-wedding') + '"><div class="cb"><b>婚礼</b></div></div><div class="card"><img alt="" src="' + img('life-baby') + '"><div class="cb"><b>新生</b></div></div><div class="card"><img alt="" src="' + img('life-memorial') + '"><div class="cb"><b>追思</b></div></div></div>';
+    if (item.name === 'vaults') return '<div class="grid2">' + [1, 2, 3, 4, 5].map(function (n) { return '<div class="card"><img alt="" src="' + img('vault-' + n) + '"><div class="cb"><b>金库 ' + n + '</b><small>即将开放</small></div></div>'; }).join('') + '</div>';
+    if (item.name === 'mission') return '<div class="block"><img alt="" src="' + img('eco-mission') + '" style="width:100%;height:160px;border-radius:20px"><h3>宣教</h3><p>宣教士负责引流，不负责牧养。慕道友落户后交给牧区。</p></div>';
+    if (item.name === 'prayers-mine') return '<div class="block"><p>连续祷告 ' + (state.prayerDone ? '已打卡' : '今日尚未完成') + '。</p>' + wallList() + '</div>';
+    if (item.name === 'apply') return '<div class="block"><p>申请开设牧区由认证牧师发起，经平台审核后开放。</p><button class="goldbtn" data-toast="已提交（演示）">提交申请</button></div>';
     if (item.name === 'order') return orderDetail(item.id);
-    if (item.name === 'members') return '<div class="block">' + C.members.map(function (m) { return '<div class="row"><span><b>' + m.name + '</b><small>' + m.group + ' · ' + m.status + '</small></span></div>'; }).join('') + '</div>';
+    if (item.name === 'members') return '<div class="block">' + C.members.map(function (m) { return '<div class="row"><img alt="" src="' + img(m.img) + '"><span><b>' + m.name + '</b><small>' + m.group + ' · ' + m.status + '</small></span></div>'; }).join('') + '</div>';
+    if (item.name === 'groups') return '<div class="grid2">' + C.groups.map(function (g) { return '<div class="card"><img alt="" src="' + img(g.img) + '"><div class="cb"><b>' + g.name + '</b><small>' + g.lead + ' · ' + g.n + ' 人</small></div></div>'; }).join('') + '</div>';
     if (item.name === 'settle') return settleView();
-    if (item.name === 'openq') return '<div class="block">' + S.OPEN.map(function (q) { return '<div class="row"><span><b>' + q.id + ' ' + q.title + '</b><small>' + q.detail + '</small></span><span class="pend">待定</span></div>'; }).join('') + '</div>';
-    if (item.name === 'seekers') return '<div class="block">' + C.seekers.map(function (s) { return '<div class="row"><span><b>' + s.name + '</b><small>' + s.area + ' · ' + s.status + '</small></span></div>'; }).join('') + '</div>';
+    if (item.name === 'seekers' || item.name === 'seeker') return seekerList(item);
     if (item.name === 'goods') return goodsView();
+    if (item.name === 'transfers') return transferAdmin();
+    if (item.name === 'visits') return '<div class="block">' + C.visits.map(function (v) { return '<div class="row"><img alt="" src="' + img(v.img) + '" style="border-radius:12px"><span><b>' + v.member + '</b><small>' + v.place + ' · ' + v.reason + '</small></span><span class="tag">' + v.status + '</span></div>'; }).join('') + '</div>';
+    if (item.name === 'events') return '<div class="grid2">' + C.events.map(function (e) { return '<div class="card"><img alt="" src="' + img(e.img) + '"><div class="cb"><b>' + e.title + '</b><small>' + e.when + '</small></div></div>'; }).join('') + '</div>';
+    if (item.name === 'calendar') return '<div class="grid2">' + C.festivals.map(function (e) { return '<div class="card"><img alt="" src="' + img(e.img) + '"><div class="cb"><b>' + e.title + '</b><small>' + e.when + '</small></div></div>'; }).join('') + '</div>';
+    if (item.name === 'disputes') return '<div class="block">' + C.disputes.map(function (d) { return '<div class="row"><span><b>' + d.title + '</b><small>' + d.type + ' · ' + d.stage + '</small></span></div>'; }).join('') + '</div>';
+    if (item.name === 'rules') return '<div class="block"><p>一人一会籍。其他牧区牧师不能私信邀请。转会须本人同意。交接单只有两位牧师能看。</p><p class="fine">会籍与边界规则按现有原型展示。</p></div>';
+    if (item.name === 'allow') return '<div class="block"><div class="row"><span><b>悉尼恩典堂</b><small>正式会籍 168 · 打卡 82% · 已联署</small></span></div><div class="row"><span><b>洛杉矶恩约华人教会</b><small>宽限期第 1 个月 · 会籍低于 30 人</small></span><span class="pend">待定</span></div><div class="row"><span><b>墨尔本姊妹祷告牧区</b><small>宽限期已满 · 打卡低于 50%</small></span></div><p class="fine">津贴核算只读。实际法币结算与合规方案待定。</p></div>';
+    if (item.name === 'audit') return '<div class="block"><div class="row"><span><b>开设牧区申请</b><small>墨尔本兑换点</small></span><span class="tag">待审</span></div><div class="row"><span><b>牧师认证</b><small>示例申请</small></span><span class="tag">待审</span></div><button class="goldbtn" data-toast="已记下审核（演示）">通过一条</button></div>';
+    if (item.name === 'cs') return '<div class="block"><div class="row"><span><b>CS-1203</b><small>恩典兑换后库存显示不对 · 已完成</small></span></div><div class="row"><span><b>待处理工单</b><small>主日领取码无法核销（示例）</small></span><span class="tag terra">待处理</span></div></div>';
+    if (item.name === 'notice') return '<div class="block"><div class="row"><span><b>本周五全球联祷直播</b><small>今天</small></span></div><div class="row"><span><b>晨更改在线上</b><small>3 天前</small></span></div><button class="goldbtn" data-toast="已群发（演示）">发布公告</button></div>';
+    if (item.name === 'money') return '<div class="block"><div class="kpi"><span>本月奉献（演示）</span><b>14,200</b></div><p>收银台与透明报告。实际法币结算与合规方案待定。</p></div>' + compliance();
+    if (item.name === 'report') return publicLedger();
+    if (item.name === 'media') return '<div class="grid2"><div class="card"><img alt="" src="' + img('lib-l1') + '"><div class="cb"><b>主日照片</b></div></div><div class="card"><img alt="" src="' + img('live-hero') + '"><div class="cb"><b>直播回放</b></div></div></div>';
+    if (item.name === 'parish-info') return '<div class="block"><img alt="" src="' + img('parish-p1') + '" style="width:100%;height:160px;border-radius:20px"><h3>悉尼恩典堂</h3><p>主任牧师林恩慈。主日崇拜、晨更与小组关怀。</p></div>';
+    if (item.name === 'msn-profile') return msnProfile();
+    if (item.name === 'kpi') return msnKpi();
+    if (item.name === 'boxes') return orderCards(orders().filter(function (o) { return o.kind === 'origin'; }));
+    if (item.name === 'returns') return detail({ name: 'aftersale' });
+    if (item.name === 'team') return '<div class="block"><div class="row"><img alt="" src="' + img('av-xu') + '"><span><b>许姊妹</b><small>执事申请 · 已在本堂</small></span></div><div class="row"><img alt="" src="' + img('av-zhou') + '"><span><b>周姊妹</b><small>执事申请中 · 墨尔本</small></span><span class="tag">待审</span></div></div>';
+    if (item.name === 'props') return '<div class="grid2"><button class="card" data-open="supply"><img alt="" src="' + img('node-coffee-batch') + '"><div class="cb"><b>西原精品咖啡</b><small>宣教好物</small></div></button><button class="card" data-open="supply"><img alt="" src="' + img('node-weave') + '"><div class="cb"><b>手织圣经书套</b><small>宣教好物</small></div></button><button class="card" data-open="supply"><img alt="" src="' + img('node-honey') + '"><div class="cb"><b>野生蜂蜜</b><small>宣教好物</small></div></button></div>';
     return '<div class="block"><p>这一页保留原来的演示内容。</p></div>';
+  }
+
+  function publicLedger() {
+    return '<div class="block"><img alt="" src="' + img('ledger-pools') + '" style="width:100%;height:140px;border-radius:18px"><h3>恩典币公示公用账本</h3><p>先扣除产地货款与国际运费，再按五项科目列支。演示，未上链。</p></div>'
+      + '<div class="block">' + C.pools.map(function (p) { return '<div class="row"><span><b>' + p.name + '</b><small>' + p.desc + '</small></span><b class="price">' + p.pct + '</b></div>'; }).join('') + '</div>'
+      + '<div class="block"><h3>近期流水</h3>' + C.ledger.map(function (l) { return '<div class="row"><span><b>' + l.title + '</b><small>' + l.date + (l.pending ? ' · 待核，尚未公示' : '') + '</small></span><b class="price">' + l.amt + '</b></div>'; }).join('') + '</div>'
+      + compliance();
+  }
+
+  function transferForm() {
+    const t = state.transfer || {};
+    return '<div class="block"><img alt="" src="' + img('eco-transfer') + '" style="width:100%;height:140px;border-radius:18px"><h3>转会 · 换牧区</h3><p>三步：提出申请、原牧师推荐、新牧区面谈编组。须本人同意。</p>'
+      + '<p><b>1 · 原因</b></p><button class="pill' + (t.reason === 'geo' ? ' on' : '') + '" data-reason="geo">搬家</button> <button class="pill' + (t.reason === 'life' ? ' on' : '') + '" data-reason="life">生命阶段</button>'
+      + '<p><b>2 · 转到</b></p>' + C.parishes.filter(function (p) { return p.id !== 'p1'; }).map(function (p) { return '<button class="row" data-to="' + p.id + '"><span><b>' + p.name + '</b><small>' + p.city + '</small></span>' + (t.to === p.id ? '<span class="tag">已选</span>' : '') + '</button>'; }).join('')
+      + '<label class="field"><span><input type="checkbox" data-consent ' + (t.consent ? 'checked' : '') + '> 我同意原牧区牧师把牧养交接单交给新牧区牧师</span></label>'
+      + '<p class="fine">只有两位牧师能看到交接单。转会不产生费用。</p>'
+      + '<button class="goldbtn" data-transfer>提交给原牧师</button></div>';
+  }
+
+  function transferAdmin() {
+    return '<div class="block">' + C.transfers.map(function (t) {
+      return '<div class="row"><img alt="" src="' + img(t.img) + '"><span><b>' + t.member + '</b><small>' + t.from + ' → ' + t.to + ' · ' + t.reason + '</small></span><span class="tag">' + t.step + '</span></div>';
+    }).join('') + '<div class="note">三步：原牧师确认并出具推荐信，本人同意后同步档案，新牧区面谈并编组。异常转入须先核实原会籍。</div><p class="fine">转会审批只给主任牧师。组长看不到交接单。交接内容只交给两位牧师。</p></div>';
+  }
+
+  function seekerList(item) {
+    const mine = end === 'missionary' ? C.seekers.filter(function (s) { return s.ms === state.msn; }) : C.seekers;
+    if (item.name === 'seeker') {
+      const s = C.seekers.find(function (x) { return x.id === item.id; }) || mine[0];
+      return '<div class="block"><img alt="" src="' + img(s.img) + '" style="width:100%;height:180px;border-radius:20px"><h3>' + s.name + '</h3><p>' + s.area + ' · ' + s.status + '</p><p>' + s.bg + '</p><button class="goldbtn" data-toast="已记下这一步（演示）">更新进度</button></div>';
+    }
+    const groups = [
+      ['待牧师确认', '派发中'],
+      ['陪同中', '陪同'],
+      ['已落户', '已落户'],
+      ['引导回原牧区', '引导回原牧区']
+    ];
+    return chips([['all', '全部'], ['new', '派发中'], ['acc', '陪同中'], ['set', '已落户'], ['back', '回原牧区']])
+      + groups.map(function (g) {
+        const rows = mine.filter(function (s) {
+          if (state.chip === 'new') return s.status === '待牧师确认';
+          if (state.chip === 'acc') return s.status === '陪同中';
+          if (state.chip === 'set') return s.status === '已落户';
+          if (state.chip === 'back') return s.status === '引导回原牧区';
+          return s.status === g[0] || (g[0] === '待牧师确认' && s.status === '待牧师确认');
+        }).filter(function (s) { return state.chip !== 'all' || s.status === g[0]; });
+        if (state.chip !== 'all') {
+          return '';
+        }
+        return '<div class="block"><h3>' + g[1] + '</h3>' + (rows.map(seekerRow).join('') || '<p class="fine">这一栏暂时没有人。</p>') + '</div>';
+      }).join('')
+      + (state.chip === 'all' ? '' : '<div class="block">' + mine.filter(function (s) {
+        if (state.chip === 'new') return s.status === '待牧师确认';
+        if (state.chip === 'acc') return s.status === '陪同中';
+        if (state.chip === 'set') return s.status === '已落户';
+        if (state.chip === 'back') return s.status === '引导回原牧区';
+        return true;
+      }).map(seekerRow).join('') + '</div>');
+  }
+  function seekerRow(s) {
+    return '<button class="row" data-open="seeker" data-id="' + s.id + '"><img alt="" src="' + img(s.img) + '" style="border-radius:12px"><span><b>' + s.name + '</b><small>' + s.area + ' · ' + s.status + '</small></span></button>';
+  }
+
+  function msnProfile() {
+    const formal = state.msn !== 'ms2';
+    return '<div class="block"><img alt="" src="' + img(formal ? 'av-msn' : 'av-pio') + '" style="width:96px;height:96px;border-radius:50%"><h3>' + (formal ? '苏约书亚' : '黎氏恩') + '</h3><p>' + (formal ? '正式差派宣教士' : '基层拓荒同工 · 非注册') + '</p><p>服事区域：' + (formal ? '胡志明市、平阳省、邦美蜀' : '胡志明市第七郡') + '</p><p>宣教士是引流板块，不负责牧养。</p><button class="linebtn" data-sheet="switch">切换身份</button></div>';
+  }
+  function msnKpi() {
+    return '<div class="kpis"><div class="kpi"><span>接触（内部）</span><b>' + (state.msn === 'ms2' ? 12 : 28) + '</b></div><div class="kpi"><span>决志</span><b>' + (state.msn === 'ms2' ? 3 : 9) + '</b></div></div><p class="fine">统计只做内部参考，不与恩典或金钱挂钩。</p>';
   }
 
   function orderDetail(id) {
@@ -151,39 +374,35 @@
       if (end === 'platform' || end === 'elder' || end === 'pastor') return true;
       if (end === 'origin') return st.vendorId === state.origin;
       if (end === 'merchant') return st.vendorId === state.shop;
-      return st.vendorId === 'o-bmt' || st.vendorId === 'o-dalat';
+      return false;
     });
     return '<div class="block">' + rows.map(function (st) {
       const acts = end === 'elder' ? [] : S.settlementActions(st, actor());
-      return '<div class="card" style="margin-bottom:10px"><div class="cb"><b>' + S.esc(st.title) + '</b><small>' + S.esc(st.note || '') + '</small>' + (st.warning ? '<small><span class="pend">待定</span> ' + S.esc(st.warning) + '</small>' : '') + (st.eligible ? '' : '<small>' + S.esc(st.lockReason || '未满额，不能结汇') + '</small>') + acts.map(function (a) { return '<button class="linebtn" data-settle="' + a.id + '" data-id="' + st.id + '">' + a.label + '</button>'; }).join('') + '</div></div>';
+      return '<div class="card" style="margin-bottom:10px"><div class="cb"><b>' + S.esc(st.title) + '</b><small>' + S.esc(st.note || '') + '</small>' + (st.warning ? '<small><span class="pend">待定</span> ' + S.esc(st.warning) + '</small>' : '') + (st.eligible ? '' : '<small>' + S.esc(st.lockReason || '未满额，不能结汇') + '</small>') + acts.map(function (a) { return '<button class="linebtn" data-settle="' + a.id + '" data-id="' + st.id + '">' + a.label + '</button>'; }).join('') + (end === 'elder' ? '<small>长执只读。供货结汇是否联署，待定。</small>' : '') + '</div></div>';
     }).join('') + '</div>' + compliance();
   }
 
   function goodsView() {
-    const goods = state.shop === 'm-hcm'
-      ? [['灵修笔记本', 'prod-p1'], ['公平贸易茶', 'prod-p9'], ['手绘程序单夹', 'prod-p5']]
-      : [['橄榄木小十字架', 'prod-p3'], ['蜂蜡香薰蜡烛', 'prod-p12'], ['亚麻祷告手帕', 'prod-p6']];
-    return '<div class="grid2">' + goods.map(function (g) { return '<div class="card"><img alt="" src="' + img(g[1]) + '"><div class="cb"><b>' + g[0] + '</b><small>宣教好物</small><small><span class="pend">合同价待定</span></small></div></div>'; }).join('') + '</div>';
+    const goods = C.goodsMerchant[state.shop] || C.goodsMerchant['m-bne'];
+    return '<div class="grid2">' + goods.map(function (g) { return '<div class="card"><img alt="" src="' + img(g[1]) + '"><div class="cb"><b>' + g[0] + '</b><small>宣教好物</small><small><span class="pend">合同价待定</span></small></div></div>'; }).join('') + '</div><p class="fine">没有零售商城。这里只是本店可供节点认领的好物。</p>';
   }
 
+  const MORE = {
+    pastor: [['parish-info', '牧区资料', '本堂介绍'], ['members', '会友管理', '本堂名单'], ['groups', '小组管理', '晨更、青年、姊妹'], ['transfers', '转会审批', '三步与异常核实'], ['visits', '探访授权', '跨堂临时关怀'], ['seekers', '慕道友派发', '确认交接'], ['events', '活动管理', '晨更与查经'], ['prayers', '代祷管理', '本堂代祷'], ['courses', '课程与辅导', '讲道课程'], ['media', '资料库', '图片与回放'], ['calendar', '节期日历', '爱宴与纪念'], ['money', '奉献与收银台', '演示'], ['public', '公示公用账本', '五项科目'], ['allow', '牧养津贴', '只读核算'], ['orders', '认领与供货', '查看本堂相关单'], ['settle', '结汇与对账', '未满额不能结汇'], ['notice', '公告', '群发'], ['disputes', '牧区争议', '拉羊与归属'], ['rules', '会籍规则', '一人一会籍'], ['openq', '待定事项', '尚未写成制度']],
+    leader: [['members', '本组会友', '晨更小组'], ['groups', '小组', '点名与关怀'], ['events', '活动', '本组聚会'], ['prayers', '代祷', '本组代祷'], ['seekers', '慕道友', '查看派发'], ['courses', '课程', '辅导'], ['media', '资料库', '只读'], ['notice', '公告', '本组通知'], ['calendar', '节期日历', '本堂节期'], ['rules', '会籍规则', '只读'], ['orders', '认领查看', '本组相关'], ['openq', '待定事项', '尚未写成制度']],
+    deacon: [['verify', '主日核销', '领取码'], ['receive', '整箱签收', '破损登记'], ['corner', '恩典角', '商家到货'], ['returns', '退换', '终裁待定'], ['boxes', '整箱', '在途与签收'], ['members', '会友', '本堂'], ['calendar', '节期日历', '主日安排'], ['public', '公示账本', '只读'], ['report', '透明报告', '只读'], ['openq', '待定事项', '核销见证待定']],
+    platform: [['audit', '平台审核', '牧区与认证'], ['cs', '客服工单', '待处理'], ['orders', '全部供货单', '产地与商家'], ['settle', '结汇对账', '演示'], ['public', '公示账本', '可编辑演示'], ['allow', '牧养津贴', '平台核对'], ['seekers', '慕道友', '全平台'], ['transfers', '转会', '只看流程'], ['disputes', '争议裁定', '平台'], ['calendar', '节期日历', '全教会'], ['openq', '待定事项', '十五项']],
+    origin: [['orders', '供货单', '接单备货发运'], ['props', '认领提案', '宣教好物'], ['boxes', '整箱发运', '分箱'], ['settle', '对账', '未满额不能结汇'], ['public', '公示账本', '只读'], ['calendar', '节期日历', '产地批次'], ['goods', '宣教好物', '不是零售'], ['openq', '待定事项', '接单时限等待定']],
+    merchant: [['orders', '供货单', '接单发货'], ['goods', '本店好物', '合同价待定'], ['verify', '分发节点核销', '路径待定'], ['settle', '对账', '集采'], ['openq', '待定事项', '送到哪里待定']],
+    elder: [['public', '公示公用账本', '只读'], ['allow', '牧养津贴', '联署确认'], ['settle', '恩典角结算', '只读'], ['money', '奉献查看', '只读'], ['report', '透明报告', '只读'], ['props', '认领提案', '只读'], ['calendar', '节期日历', '只读'], ['openq', '待定事项', '结汇联署待定']],
+    missionary: [['seekers', '慕道友派发', '派发、陪同、落户'], ['msn-profile', '我的资料', '正式或拓荒'], ['kpi', '内部统计', '不与金钱挂钩'], ['disputes', '牧区争议', '慕道友归属'], ['rules', '会籍规则', '只读'], ['calendar', '节期日历', '只读'], ['openq', '待定事项', '独立上线待定']]
+  };
+
   function desk(item) {
-    if (item.detail || ['order', 'members', 'settle', 'openq', 'seekers', 'goods', 'wall', 'supply'].indexOf(item.name) >= 0) {
-      if (item.name === 'supply' || item.name === 'orders') {
-        return chips([['all', '全部'], ['origin', '产地牧区'], ['merchant', '合作商家'], ['mine', '待我处理']]) + orderCards(filtered());
-      }
-      return detail(item);
-    }
-    if (item.name === 'home') {
-      const rows = orders();
-      const todo = rows.filter(function (o) { return S.actionsFor(S.load(), o, actor()).length; }).length;
-      const hero = end === 'origin' ? 'parish-p4' : end === 'missionary' ? 'eco-mission' : end === 'merchant' ? 'node-merchant' : 'parish-church';
-      const title = { pastor: '悉尼恩典堂', leader: '晨更小组', deacon: '主日分发', platform: '平台运营', origin: state.origin === 'o-dalat' ? '郎边' : '邦美蜀', merchant: state.shop === 'm-hcm' ? '西贡手作坊' : '绿篮亚洲杂货', elder: '财务监督', missionary: '宣教引流' }[end];
-      return '<section class="hero" style="min-height:320px"><img alt="" src="' + img(hero) + '"><div class="shade"></div><div class="kicker">圣爱工坊</div><h2 style="font-size:30px">' + title + '</h2><p>' + rows.length + ' 张可见供货单 · ' + todo + ' 项可处理</p><div class="acts"><button class="goldbtn" data-open="orders">查看供货单</button>' + (end === 'merchant' || end === 'origin' || end === 'deacon' ? '<button class="ghostbtn" data-sheet="switch">切换</button>' : '') + '</div></section>'
-        + '<div class="cats"><button data-open="orders"><i class="gem g1"></i>供货</button><button data-open="members"><i class="gem g2"></i>会友</button><button data-open="settle"><i class="gem g3"></i>对账</button><button data-open="openq"><i class="gem g1"></i>待定</button></div>'
-        + '<div class="kpis"><div class="kpi"><span>供货单</span><b>' + rows.length + '</b></div><div class="kpi"><span>待处理</span><b>' + todo + '</b></div></div>'
-        + orderCards(rows.slice(0, 4)) + compliance();
-    }
-    if (item.name === 'orders' || item.name === 'receive' || item.name === 'review') {
+    if (item.name === 'home') return deskHome();
+    if (item.name === 'more') return menu(MORE[end] || []) + compliance();
+    if (item.name === 'orders' || item.name === 'receive' || item.name === 'review' || item.name === 'supply') {
+      if (end === 'missionary') return seekerList({ name: 'seekers' });
       let rows = filtered();
       if (item.name === 'receive') rows = rows.filter(function (o) { return ['receive', 'partial', 'sunday'].indexOf(o.status) >= 0 || o.damage; });
       if (item.name === 'review') rows = rows.filter(function (o) { return ['review', 'returned', 'rejected', 'accept'].indexOf(o.status) >= 0; });
@@ -191,15 +410,52 @@
     }
     if (item.name === 'verify') return orderCards(orders().filter(function (o) { return o.path === 'node' || o.status === 'ready_verify' || o.status === 'sunday'; }));
     if (item.name === 'corner') return orderCards(orders().filter(function (o) { return o.kind === 'merchant'; }));
-    if (item.name === 'members') return detail({ name: 'members' });
-    if (item.name === 'prayers') return believer({ name: 'wall' });
-    if (item.name === 'settle') return settleView();
-    if (item.name === 'seekers') return detail({ name: 'seekers' });
-    if (item.name === 'goods') return goodsView();
-    if (item.name === 'more') {
-      return '<div class="block"><button class="row" data-open="members"><span><b>会友</b><small>本堂示例名单</small></span></button><button class="row" data-open="settle"><span><b>结汇与对账</b><small>未满额不能结汇</small></span></button><button class="row" data-open="openq"><span><b>待定事项</b><small>还没有写成制度</small></span></button><button class="row" data-open="goods"><span><b>宣教好物</b><small>不是零售商城</small></span></button></div>' + compliance();
-    }
+    if (item.name === 'prayers') return wallList();
+    if (item.name === 'members' || item.name === 'groups' || item.name === 'settle' || item.name === 'seekers' || item.name === 'goods' || item.name === 'openq') return detail(item);
     return detail(item);
+  }
+
+  function deskHome() {
+    if (end === 'leader') {
+      return '<section class="hero" style="min-height:280px"><img alt="" src="' + img('grp-g1') + '"><div class="shade"></div><div class="kicker">组长 / 助理牧师</div><h2 style="font-size:30px">晨更小组</h2><p>林弟兄 · 本组会友、活动、代祷与慕道友。财务不在本组范围。</p><div class="acts"><button class="goldbtn" data-open="members">本组会友</button><button class="ghostbtn" data-open="events">活动</button></div></section>'
+        + '<div class="cats"><button data-open="members">' + gem('g1', 'people') + '会友</button><button data-open="events">' + gem('g2', 'book') + '活动</button><button data-open="prayers">' + gem('g3', 'pray') + '代祷</button><button data-open="seekers">' + gem('g1', 'route') + '慕道</button></div>'
+        + '<div class="block"><h3>本组近况</h3>' + C.members.filter(function (m) { return m.group === '晨更小组'; }).map(function (m) { return '<div class="row"><img alt="" src="' + img(m.img) + '"><span><b>' + m.name + '</b><small>' + m.status + '</small></span></div>'; }).join('') + '</div>'
+        + compliance();
+    }
+    if (end === 'missionary') {
+      const rows = C.seekers.filter(function (s) { return s.ms === state.msn; });
+      const n = function (st) { return rows.filter(function (s) { return s.status === st; }).length; };
+      const formal = state.msn !== 'ms2';
+      return '<section class="hero" style="min-height:300px"><img alt="" src="' + img('eco-mission') + '"><div class="shade"></div><div class="kicker">' + (formal ? '正式差派宣教士' : '基层拓荒同工') + '</div><h2 style="font-size:30px">' + (formal ? '苏约书亚' : '黎氏恩') + '</h2><p>宣教士是引流板块，不负责牧养。服事区域：' + (formal ? '胡志明市、平阳省、邦美蜀' : '第七郡') + '</p><div class="acts"><button class="goldbtn" data-open="seekers">慕道友派发</button><button class="ghostbtn" data-sheet="switch">切换</button></div></section>'
+        + '<div class="kpis"><div class="kpi"><span>派发中</span><b>' + n('待牧师确认') + '</b></div><div class="kpi"><span>陪同中</span><b>' + n('陪同中') + '</b></div><div class="kpi"><span>已落户</span><b>' + n('已落户') + '</b></div><div class="kpi"><span>引导回原牧区</span><b>' + n('引导回原牧区') + '</b></div></div>'
+        + '<div class="cats"><button data-open="seekers">' + gem('g1', 'route') + '派发</button><button data-open="msn-profile">' + gem('g2', 'me') + '资料</button><button data-open="kpi">' + gem('g3', 'chart') + '统计</button><button data-open="rules">' + gem('g1', 'book') + '规则</button></div>'
+        + seekerList({ name: 'seekers' })
+        + '<p class="fine">统计只做内部参考，不与恩典或金钱挂钩。</p>' + compliance();
+    }
+    if (end === 'elder') {
+      return '<section class="hero" style="min-height:280px"><img alt="" src="' + img('node-ledger') + '"><div class="shade"></div><div class="kicker">长执财务监督</div><h2 style="font-size:30px">张长老</h2><p>只读查看公示账本、牧养津贴与结算。联署在平台核对之后。</p><div class="acts"><button class="goldbtn" data-open="public">打开公示账本</button></div></section>'
+        + '<div class="cats"><button data-open="public">' + gem('g1', 'coin') + '公示</button><button data-open="allow">' + gem('g2', 'people') + '津贴</button><button data-open="settle">' + gem('g3', 'book') + '结算</button><button data-open="report">' + gem('g1', 'chart') + '报告</button></div>'
+        + publicLedger();
+    }
+    const rows = orders();
+    const todo = rows.filter(function (o) { return S.actionsFor(S.load(), o, actor()).length; }).length;
+    const hero = end === 'origin' ? 'parish-p4' : end === 'merchant' ? 'node-merchant' : end === 'deacon' ? 'node-sunday' : 'parish-church';
+    const title = { pastor: '悉尼恩典堂', deacon: '主日分发', platform: '平台运营', origin: state.origin === 'o-dalat' ? '郎边' : '邦美蜀', merchant: state.shop === 'm-hcm' ? '西贡手作坊' : '绿篮亚洲杂货' }[end];
+    const shortcuts = end === 'pastor'
+      ? [['members', '会友', 'people', 'g1'], ['transfers', '转会', 'route', 'g2'], ['public', '公示', 'coin', 'g3'], ['seekers', '慕道', 'pray', 'g1']]
+      : end === 'leader'
+        ? [['members', '会友', 'people', 'g1'], ['events', '活动', 'book', 'g2'], ['prayers', '代祷', 'pray', 'g3'], ['groups', '小组', 'home', 'g1']]
+          : end === 'deacon'
+          ? [['verify', '核销', 'scan', 'g1'], ['receive', '签收', 'box', 'g2'], ['corner', '恩典角', 'coin', 'g3'], ['returns', '退换', 'route', 'g1']]
+          : end === 'platform'
+            ? [['audit', '审核', 'book', 'g1'], ['orders', '供货', 'box', 'g2'], ['cs', '客服', 'people', 'g3'], ['public', '公示', 'coin', 'g1']]
+            : end === 'origin'
+              ? [['orders', '供货', 'box', 'g1'], ['props', '提案', 'book', 'g2'], ['settle', '对账', 'coin', 'g3'], ['openq', '待定', 'more', 'g1']]
+              : [['orders', '供货', 'box', 'g1'], ['goods', '好物', 'coin', 'g2'], ['verify', '核销', 'scan', 'g3'], ['settle', '对账', 'book', 'g1']];
+    return '<section class="hero" style="min-height:300px"><img alt="" src="' + img(hero) + '"><div class="shade"></div><div class="kicker">圣爱工坊</div><h2 style="font-size:30px">' + title + '</h2><p>' + (canSupply() ? rows.length + ' 张可见供货单 · ' + todo + ' 项可处理' : '本堂牧养与公示') + '</p><div class="acts"><button class="goldbtn" data-open="' + (end === 'pastor' ? 'members' : 'orders') + '">' + (end === 'pastor' ? '会友与牧养' : '查看供货单') + '</button>' + (end === 'merchant' || end === 'origin' || end === 'deacon' ? '<button class="ghostbtn" data-sheet="switch">切换</button>' : '') + '</div></section>'
+      + '<div class="cats">' + shortcuts.map(function (s) { return '<button data-open="' + s[0] + '">' + gem(s[3], s[2]) + s[1] + '</button>'; }).join('') + '</div>'
+      + (canSupply() ? '<div class="kpis"><div class="kpi"><span>供货单</span><b>' + rows.length + '</b></div><div class="kpi"><span>待处理</span><b>' + todo + '</b></div></div>' + orderCards(rows.slice(0, 4)) : '')
+      + compliance();
   }
 
   function render(item) {
@@ -215,42 +471,46 @@
       { id: 'giving', label: '奉献', icon: 'heart', root: 'giving', title: '奉献' },
       { id: 'me', label: '我的', icon: 'me', root: 'me', title: '我的' }
     ],
-    pastor: deskTabs('总览', '会友', '代祷', '认领'),
-    leader: deskTabs('总览', '会友', '活动', '代祷'),
-    deacon: [
-      { id: 'home', label: '总览', icon: 'home', root: 'home', title: '总览', hero: true },
-      { id: 'verify', label: '核销', icon: 'box', root: 'verify', title: '核销' },
-      { id: 'corner', label: '恩典', icon: 'coin', root: 'corner', title: '恩典角' },
-      { id: 'receive', label: '签收', icon: 'pray', root: 'receive', title: '签收' },
-      { id: 'more', label: '更多', icon: 'more', root: 'more', title: '更多' }
-    ],
-    platform: deskTabs('总览', '审核', '供货', '对账', ['home', 'review', 'orders', 'settle']),
-    origin: deskTabs('总览', '供货', '对账', '待定', ['home', 'orders', 'settle', 'openq']),
-    merchant: [
-      { id: 'home', label: '总览', icon: 'home', root: 'home', title: '总览', hero: true },
-      { id: 'orders', label: '供货', icon: 'box', root: 'orders', title: '供货单' },
-      { id: 'verify', label: '核销', icon: 'pray', root: 'verify', title: '核销' },
-      { id: 'settle', label: '对账', icon: 'coin', root: 'settle', title: '对账' },
-      { id: 'more', label: '更多', icon: 'more', root: 'more', title: '更多' }
-    ],
-    elder: deskTabs('总览', '账本', '对账', '待定', ['home', 'settle', 'settle', 'openq']),
-    missionary: deskTabs('总览', '慕道', '供货', '待定', ['home', 'seekers', 'orders', 'openq'])
+    pastor: deskTabs('总览', '会友', '转会', '公示', ['home', 'members', 'transfers', 'public'], ['home', 'people', 'route', 'coin']),
+    leader: deskTabs('总览', '会友', '活动', '代祷', ['home', 'members', 'events', 'prayers'], ['home', 'people', 'book', 'pray']),
+    deacon: deskTabs('总览', '核销', '恩典角', '签收', ['home', 'verify', 'corner', 'receive'], ['home', 'scan', 'coin', 'box']),
+    platform: deskTabs('总览', '审核', '供货', '公示', ['home', 'audit', 'orders', 'public'], ['home', 'book', 'box', 'coin']),
+    origin: deskTabs('总览', '供货', '对账', '待定', ['home', 'orders', 'settle', 'openq'], ['home', 'box', 'coin', 'book']),
+    merchant: deskTabs('总览', '供货', '核销', '对账', ['home', 'orders', 'verify', 'settle'], ['home', 'box', 'scan', 'coin']),
+    elder: deskTabs('总览', '公示', '津贴', '结算', ['home', 'public', 'allow', 'settle'], ['home', 'coin', 'people', 'book']),
+    missionary: deskTabs('总览', '慕道', '陪同', '统计', ['home', 'seekers', 'seekers', 'kpi'], ['home', 'route', 'people', 'chart'])
   };
 
-  function deskTabs(a, b, c, d, roots) {
-    const r = roots || ['home', 'members', 'prayers', 'orders'];
+  function deskTabs(a, b, c, d, roots, icons) {
     return [
-      { id: 't0', label: a, icon: 'home', root: r[0], title: a, hero: true },
-      { id: 't1', label: b, icon: 'people', root: r[1], title: b },
-      { id: 't2', label: c, icon: 'box', root: r[2], title: c },
-      { id: 't3', label: d, icon: 'coin', root: r[3], title: d },
+      { id: 't0', label: a, icon: icons[0], root: roots[0], title: a, hero: true },
+      { id: 't1', label: b, icon: icons[1], root: roots[1], title: b },
+      { id: 't2', label: c, icon: icons[2], root: roots[2], title: c },
+      { id: 't3', label: d, icon: icons[3], root: roots[3], title: d },
       { id: 'more', label: '更多', icon: 'more', root: 'more', title: '更多' }
     ];
   }
 
+  const TITLES = {
+    order: '供货单', chat: '消息', person: '肢体', prayer: '代祷', parish: '牧区', bible: '圣经', live: '直播',
+    wallet: '圣约钱包', ledger: '恩典账本', supply: '认领履约', grace: '恩典角', aftersale: '售后', wall: '代祷墙',
+    members: '会友', settle: '对账', openq: '待定', seekers: '慕道友', seeker: '慕道友', goods: '宣教好物', orders: '供货单',
+    contacts: '通讯录', public: '公示账本', transfer: '转会', transfers: '转会审批', membership: '会籍', sound: '音景',
+    personal: '个人祷告', courses: '课程', course: '课程', library: '资料库', plans: '读经计划', requests: '新的朋友',
+    pastors: '牧师名录', settings: '设置', confirm: '需求确认', special: '专项奉献', tours: '宣教行程', life: '生命礼仪',
+    vaults: '金库', mission: '宣教', claims: '我的认领', compose: '发布代祷', visits: '探访授权', events: '活动',
+    calendar: '节期日历', disputes: '牧区争议', rules: '会籍规则', allow: '牧养津贴', audit: '平台审核', cs: '客服工单',
+    notice: '公告', money: '奉献', report: '透明报告', media: '资料库', groups: '小组', boxes: '整箱', returns: '退换',
+    team: '同工', props: '认领提案', 'parish-info': '牧区资料', 'msn-profile': '宣教士资料', kpi: '内部统计',
+    'prayers-mine': '我的代祷', apply: '开设牧区', ai: 'AI 牧者', prayers: '代祷'
+  };
+
   function openNamed(name, id) {
-    const titles = { order: '供货单', chat: '消息', person: '肢体', prayer: '代祷', parish: '牧区', bible: '圣经', live: '直播', wallet: '圣约钱包', ledger: '恩典账本', supply: '认领履约', grace: '恩典角', aftersale: '售后', wall: '代祷墙', members: '会友', settle: '对账', openq: '待定', seekers: '慕道友', goods: '宣教好物', orders: '供货单' };
-    NativeApp.push({ detail: true, name: name, id: id, title: titles[name] || '详情', tab: NativeApp.current().tab });
+    if (name === 'seekers' && end === 'missionary' && NativeApp.current() && NativeApp.current().name === 'seekers' && !id) {
+      NativeApp.refresh();
+      return;
+    }
+    NativeApp.push({ detail: true, name: name, id: id, title: TITLES[name] || '详情', tab: NativeApp.current().tab });
   }
 
   function ask(action, orderId, needs) {
@@ -285,16 +545,48 @@
     NativeApp.refresh();
   }
 
+  let audioCtx = null;
+  function toggleSound() {
+    state.soundOn = !state.soundOn;
+    save();
+    if (state.soundOn) {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'sine';
+        o.frequency.value = 392;
+        g.gain.value = 0.03;
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start();
+        setTimeout(function () { o.stop(); }, 900);
+      } catch (e) {}
+      NativeApp.toast('音景 · 竖琴微光');
+    } else NativeApp.toast('音景 · 静音');
+    NativeApp.refresh();
+  }
+
   document.body.addEventListener('click', function (e) {
-    const filter = e.target.closest('[data-filter]');
-    if (filter) { state.filter = filter.dataset.filter; NativeApp.refresh(); return; }
+    const chip = e.target.closest('[data-chip]');
+    if (chip) { state[chip.dataset.chipkey || 'chip'] = chip.dataset.chip; NativeApp.refresh(); return; }
+    const fellow = e.target.closest('[data-fellow]');
+    if (fellow) { state.fellow = fellow.dataset.fellow; state.chip = 'all'; NativeApp.refresh(); return; }
     const open = e.target.closest('[data-open]');
     if (open) { openNamed(open.dataset.open, open.dataset.id); return; }
     if (e.target.closest('[data-pray]')) {
       state.prayerDone = true; save(); NativeApp.toast('今日祷告已记下（演示）'); NativeApp.refresh(); return;
     }
-    if (e.target.closest('[data-reset]')) {
-      state.prayerDone = false; save(); NativeApp.toast('已重置祷告打卡'); NativeApp.refresh(); return;
+    if (e.target.closest('[data-sound]')) { toggleSound(); return; }
+    const reason = e.target.closest('[data-reason]');
+    if (reason) { state.transfer.reason = reason.dataset.reason; save(); NativeApp.refresh(); return; }
+    const to = e.target.closest('[data-to]');
+    if (to) { state.transfer.to = to.dataset.to; save(); NativeApp.refresh(); return; }
+    if (e.target.closest('[data-consent]')) { state.transfer.consent = e.target.closest('[data-consent]').checked; save(); return; }
+    if (e.target.closest('[data-transfer]')) {
+      const t = state.transfer;
+      if (!t.reason || !t.to || !t.consent) { NativeApp.toast('请选择原因、牧区并勾选本人同意'); return; }
+      NativeApp.toast('已交给原牧师（演示）');
+      return;
     }
     const toastBtn = e.target.closest('[data-toast]');
     if (toastBtn) { NativeApp.toast(toastBtn.dataset.toast); return; }
@@ -312,7 +604,8 @@
       const opts = end === 'merchant' ? [['m-bne', '绿篮亚洲杂货'], ['m-hcm', '西贡手作坊']]
         : end === 'origin' ? [['o-bmt', '邦美蜀'], ['o-dalat', '郎边']]
         : end === 'deacon' ? [['s-syd', '悉尼'], ['s-sgp', '新加坡'], ['s-tor', '多伦多']]
-        : [['syd', '悉尼']];
+        : end === 'missionary' ? [['ms1', '苏约书亚 · 正式差派'], ['ms2', '黎氏恩 · 拓荒同工']]
+        : [];
       NativeApp.sheet('<h2>切换</h2>' + opts.map(function (o) { return '<button class="row" data-pick="' + o[0] + '"><span><b>' + o[1] + '</b></span></button>'; }).join(''), function (sheet) {
         sheet.querySelectorAll('[data-pick]').forEach(function (b) {
           b.onclick = function () {
@@ -320,7 +613,7 @@
             if (end === 'merchant') state.shop = v;
             if (end === 'origin') state.origin = v;
             if (end === 'deacon') state.deacon = v;
-            if (v === 'syd') state.city = '悉尼';
+            if (end === 'missionary') state.msn = v;
             save();
             NativeApp.closeSheet();
             NativeApp.refresh();
@@ -334,7 +627,12 @@
   function placeCity() {
     if (end !== 'believer') return;
     const top = document.querySelector('.screen:last-child .top.over .top-right');
-    if (!top || top.querySelector('.city')) return;
+    if (!top) return;
+    const existing = top.querySelector('.city span');
+    if (existing) {
+      if (existing.textContent !== state.city) existing.textContent = state.city;
+      return;
+    }
     const b = document.createElement('button');
     b.className = 'city';
     b.innerHTML = '<span>' + state.city + '</span>';
@@ -350,6 +648,7 @@
     save();
     NativeApp.closeSheet();
     NativeApp.refresh();
+    placeCity();
     NativeApp.toast('已切换到' + state.city);
   });
   const stage = document.querySelector('.stage');

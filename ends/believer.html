@@ -3346,7 +3346,7 @@ function cmTrackingNo(carrierId){
      · 主金库净留存（扣除硬性产地货款与国际运费后）按五项公示科目列支：同工薪资池 35% · 宣教与纯爱救助预备池 25% ·
        平台技术与圣约基建运维 20% · 线下牧区活动与恩典角补贴 15% · 普世宣教拓荒机动基金 5%（后台可调，合计必须 100%）。
      · 主任牧师「全职/带职牧养津贴（同工生活供应）」双轨：基础牧养保障 = 本牧区净留存 × 10%（≥30 人正常聚会与灵粮打卡）；
-       堂会流通绩效津贴 = 本牧区认领与专项奉献净留存 × 15%；其余 10% 为助理牧师与宣教士拓荒津贴。
+       堂会流通牧养津贴 = 本牧区认领与专项奉献净留存 × 15%；其余 10% 为助理牧师与宣教士拓荒津贴。
      · 恩典角三种结算：A 产地合作物品（并入下一批整箱）· B 牧区自备日常物资（默认，GRC 核销记入牧区 AGP 物资核销额度，按月 / 季结算）·
        C 外部合作商家货源（平台以金库 AGP 直接结算商家，教会只见证与分发；模式待讨论）。
    全部为示例数据：同工机构 / 产地节点「演示，尚未签约」；演示，未上链；实际法币结算与合规方案待定。
@@ -3540,8 +3540,8 @@ const ndClone=o=>JSON.parse(JSON.stringify(o));
 const ND_L_IN=[['offer','信徒奉献'],['claim','宣教好物认领'],['special','专项奉献']];
 const ND_L_HARD=[['originpay','产地合作社结汇货款'],['logi','国际物流专项池']];
 const ND_POOLS=[
-  {k:'p1',name:'主任牧师及牧养同工薪资池',sub:'同工生活供应',pct:35,min:35,max:40,color:'#7A5A22',subs:[['pst','主任牧师牧养津贴（基础 + 绩效）'],['asst','助理牧师 / 宣教士拓荒津贴']],
-    desc:'全职 / 带职牧养津贴：主任牧师约 25%（基础牧养保障 10% + 堂会流通绩效 15%），助理牧师与宣教士拓荒津贴约 10%，按月以 AGP 发放并公示。'},
+  {k:'p1',name:'主任牧师及牧养同工薪资池',sub:'同工生活供应',pct:35,min:35,max:40,color:'#7A5A22',subs:[['pst','主任牧师牧养津贴（基础 + 牧养津贴）'],['asst','助理牧师 / 宣教士拓荒津贴']],
+    desc:'全职 / 带职牧养津贴：主任牧师约 25%（基础牧养保障 10% + 堂会流通牧养津贴 15%），助理牧师与宣教士拓荒津贴约 10%，按月以 AGP 发放并公示。'},
   {k:'p2',name:'宣教与纯爱救助预备池',sub:'GRC 实物兑付储备',pct:25,min:25,max:30,color:'#B5603A',subs:[['grc','GRC 实物兑付储备'],['advance','产地教会无息生产预付款'],['relief','突发急难纯爱救助']],
     desc:'支撑恩典金（GRC）在恩典角的实物兑付、亚非拉产地教会的无息生产预付款，以及突发灾情时的纯爱急难救助。'},
   {k:'p3',name:'平台技术与圣约基建运维',sub:'如同教会的房租与水电',pct:20,min:15,max:20,color:'#C9A24E',subs:[['srv','恩典服务器成本'],['gas','区块链 Gas 代付'],['audit','全球网络与审计费']],
@@ -3563,7 +3563,7 @@ function ndLedgerSeed(){
   const offer=[18200,19400,20100,21600,23800,14200],claim=[13000,16900,19500,26000,32500,15600],special=[4200,3800,6100,5200,7400,3100];
   const F={p1:.97,p2:.55,p3:.93,p4:.9,p5:.72},FD={p1:0,p2:.22,p3:.6,p4:.45,p5:.3};
   const W={pst:.714,asst:.286,grc:.62,advance:.28,relief:.1,srv:.46,gas:.18,audit:.36,tea:.58,corner:.42,genesis:.7,outreach:.3};
-  const T={pst:'主任牧师牧养津贴 · 创世牧区（双轨：基础 10% + 绩效 15%）',asst:'助理牧师 / 宣教士拓荒津贴',grc:'GRC 实物兑付储备 · 恩典角结算',advance:'产地教会无息生产预付款',relief:'纯爱急难救助',
+  const T={pst:'主任牧师牧养津贴 · 创世牧区（双轨：基础 10% + 牧养津贴 15%）',asst:'助理牧师 / 宣教士拓荒津贴',grc:'GRC 实物兑付储备 · 恩典角结算',advance:'产地教会无息生产预付款',relief:'纯爱急难救助',
     srv:'恩典服务器 · 云主机与数据库',gas:'区块链 Gas 代付（信徒零手续费）',audit:'全球网络与第三方审计',tea:'主日茶歇与爱宴补贴',corner:'恩典角日常物资周转损耗',genesis:'创世牧区冷启动宣教活动',outreach:'跨区福音推广'};
   const MEMO={pst:'按公示标准发放，详见牧养津贴核算',asst:'12 位注册宣教士与助理牧师',grc:'模式 B 牧区物资核销额度 / 模式 C 商家集采',advance:'邦美蜀西原教会 · 雨季育苗',relief:'',srv:'',gas:'BSC 演示网络',audit:'',tea:'各认证牧区',corner:'',genesis:'',outreach:''};
   const DAY={pst:28,asst:28,grc:10,advance:16,relief:22,srv:3,gas:5,audit:12,tea:19,corner:24,genesis:14,outreach:26};
@@ -3601,11 +3601,11 @@ function ndPoolStats(db,month,pubOnly=true){
 }
 function ndLedgerCats(db,month,pubOnly=true){return ndPoolStats(db,month,pubOnly).map(p=>({k:p.k,l:p.name,v:p.spent,c:p.color})).filter(x=>x.v>0)}
 function ndLedgerBalance(db,pubOnly=true){const ms=ndLedgerMonths(db,pubOnly);return (db.ledger?db.ledger.opening:ND_L_OPEN)+ms.reduce((a,x)=>a+x.net-x.out,0)}
-/* 主任牧师双轨牧养津贴：基础 10%（≥30 人 + 正常聚会 + 灵粮打卡）+ 绩效 15%（认领与专项奉献净留存） */
+/* 主任牧师双轨牧养津贴：基础 10%（≥30 人 + 正常聚会 + 灵粮打卡）+ 牧养津贴 15%（认领与专项奉献净留存） */
 const ND_ALLOW={base:10,perf:15,asst:10,minMembers:30,minCheckin:50};
 function ndAllowCalc(o,simMonth){
   const net=+o.net||0,perfNet=o.perfNet==null?net:+o.perfNet;const ok=(+o.members||0)>=ND_ALLOW.minMembers&&o.gather!==false&&(+o.checkin||0)>=ND_ALLOW.minCheckin;
-  /* v6 宽限期：首次未达标的当月为宽限期（第 1 个月），基础牧养保障照常发放并发关怀预警；连续第 2 个月仍未达标，基础部分暂停（绩效部分照常） */
+  /* v6 宽限期：首次未达标的当月为宽限期（第 1 个月），基础牧养保障照常发放并发关怀预警；连续第 2 个月仍未达标，基础部分暂停（牧养津贴部分照常） */
   const gm=simMonth||(o.grace&&o.grace.month)||0;const graceProtect=!ok&&gm===1;
   const base=(ok||graceProtect)?Math.round(net*ND_ALLOW.base)/100:0,perf=Math.round(perfNet*ND_ALLOW.perf)/100,asst=Math.round(net*ND_ALLOW.asst)/100;
   return {ok,graceProtect,graceMonth:ok?0:gm,base,perf,total:Math.round((base+perf)*100)/100,asst,pct:net?Math.round((base+perf)/net*1000)/10:0};
@@ -3744,14 +3744,14 @@ const COOPS = {
 const PRODUCTS = [
   {id:'p1',coop:'vn-bmt',name:'西原晨祷 · 阿拉比卡咖啡豆',en:'Highland Morning Prayer Arabica',price:18,unit:'250g',ico:'coffee',tone:['#4A3525','#7A5A3C'],story:'火山红土上缓慢成熟的阿拉比卡，中烘，带可可与红糖尾韵。每包附一张手写代祷卡。',tag:'读经咖啡'},
   {id:'p2',coop:'vn-bmt',name:'罗布斯塔 · 守夜浓醇',en:'Vigil Robusta',price:15,unit:'250g',ico:'bean',tone:['#3A2A1E','#5E4430'],story:'适合越式滴滤或炼乳咖啡，醇厚、低酸。',tag:'读经咖啡'},
-  {id:'p3',coop:'vn-bmt',name:'手工橄榄木十字架',en:'Hand-carved Olive Wood Cross',price:24,unit:'12cm',ico:'cross',tone:['#6B4E32','#9A7A52'],story:'由合作社青年在农闲时手工打磨，每一件纹理各不相同。复活节礼物首选。',tag:'节日圣物'},
-  {id:'p4',coop:'vn-bmt',name:'复活节晨祷礼盒',en:'Easter Morning Gift Box',price:46,unit:'咖啡×2 + 十字架',ico:'gift',tone:['#47402E','#7B6F54'],story:'两包咖啡豆、一枚木十字架与一张越南牧者代祷卡，适合教会团契批量采购。',tag:'节日圣物'},
+  {id:'p3',coop:'vn-bmt',name:'手工橄榄木十字架',en:'Hand-carved Olive Wood Cross',price:24,unit:'12cm',ico:'cross',tone:['#6B4E32','#9A7A52'],story:'由合作社青年在农闲时手工打磨，每一件纹理各不相同。复活节礼物首选。',tag:'节日宣教好物'},
+  {id:'p4',coop:'vn-bmt',name:'复活节晨祷礼盒',en:'Easter Morning Gift Box',price:46,unit:'咖啡×2 + 十字架',ico:'gift',tone:['#47402E','#7B6F54'],story:'两包咖啡豆、一枚木十字架与一张越南牧者代祷卡，适合教会团契批量采购。',tag:'节日宣教好物'},
   {id:'p5',coop:'vn-hmong',name:'苗绣圣经书签（三枚）',en:'Hmong Embroidered Bookmarks',price:16,unit:'3 枚',ico:'stitch',tone:['#47402E','#7B6F54'],story:'传统几何纹样与十字架图案交织，每一枚约需 6 小时手工。',tag:'手工挂饰'},
   {id:'p6',coop:'vn-hmong',name:'蜡染祷告巾',en:'Batik Prayer Cloth',price:32,unit:'60×60cm',ico:'stitch',tone:['#59402C','#88663C'],story:'靛蓝蜡染，可作为家庭祷告角的桌巾。',tag:'手工挂饰'},
   {id:'p7',coop:'vn-hue',name:'香茅乳香 · 灵修香薰',en:'Lemongrass & Frankincense Aroma',price:22,unit:'100ml',ico:'incense',tone:['#5C4630','#8B6F4E'],story:'安静而温暖的香气，适合清晨读经。',tag:'乳香香薰'},
   {id:'p8',coop:'vn-dalat',name:'果木念珠收纳盒',en:'Fruitwood Keepsake Box',price:28,unit:'1 件',ico:'cross',tone:['#6B4E32','#9A7A52'],story:'可收纳念珠、小圣经或代祷卡。',tag:'手工挂饰'},
   {id:'p9',coop:'lk-kandy',name:'康提高地锡兰红茶',en:'Kandy Highland Ceylon Tea',price:14,unit:'100g',ico:'leaf',tone:['#5B523E','#8B7C59'],story:'手采一芽二叶，明亮的柑橘香。',tag:'灵修茶饮'},
-  {id:'p10',coop:'ng-shea',name:'冷压乳木果膏',en:'Cold-pressed Shea Butter',price:19,unit:'120g',ico:'drop',tone:['#7A5A30','#B08848'],story:'妇女团契手工制作，无添加。',tag:'生活圣物'},
+  {id:'p10',coop:'ng-shea',name:'冷压乳木果膏',en:'Cold-pressed Shea Butter',price:19,unit:'120g',ico:'drop',tone:['#7A5A30','#B08848'],story:'妇女团契手工制作，无添加。',tag:'生活宣教好物'},
   {id:'p11',coop:'gt-coffee',name:'韦韦特南戈 · 高地咖啡',en:'Huehuetenango Highland Coffee',price:20,unit:'250g',ico:'coffee',tone:['#4A3525','#6E4F34'],story:'明亮果酸与焦糖甜感。',tag:'读经咖啡'},
   {id:'p12',coop:'jo-frank',name:'马达巴乳香香薰蜡烛',en:'Madaba Frankincense Candle',price:26,unit:'180g',ico:'incense',tone:['#7A6040','#B09468'],story:'乳香与没药的古老香气，难民妇女手工浇筑。',tag:'乳香香薰'},
 ];
@@ -3775,7 +3775,7 @@ const MODES = [
     how:'{L}或堂会在年初预存全年灵修采购款（如复活节、圣诞节礼品、团契咖啡），平台提前向产地教会下单。',
     effect:'产地教会提前约 3 个月获得无息采购订单，可安心备货；预存方享会员采购价（具体比例待合规评估后确定）。',
     flow:['堂会/信徒预存年度采购款','进入独立托管的采购专户','提前向产地下无息采购订单','按季度发货并抵扣预存额'],
-    fields:['堂会或个人名称','所在城市/国家','预计年度采购规模','主要采购品类（咖啡/香薰/节日圣物）'],
+    fields:['堂会或个人名称','所在城市/国家','预计年度采购规模','主要采购品类（咖啡/香薰/节日宣教好物）'],
     cta:'登记预存意向'},
   {id:2,name:'慈善典当池',sub:'收成预付金',en:'Harvest Advance · Monte di Pietà',ico:'seed',
     who:'缺乏启动资金的亚非拉农户与工匠（经当地教会认证）',
@@ -4268,7 +4268,7 @@ const PARISH_GROUPS=[
     intro:'多伦多华人肢体的线上团契，每周五一起参加全球联祷直播。',rules:'1. 尊重隐私，代祷内容不截图外传。\n2. 牧者与管理员负责内容审核。',
     tone:['#4A3525','#7A5A3E'],unread:0},
   {id:'g3',name:'示例 · 产地宣教伙伴群（越南西原）',city:'邦美蜀',members:64,owner:'示例牧者 阮氏兰',admins:[],threshold:'需认证平信徒',status:'pending',hot:70,
-    intro:'连接消费国平信徒与越南西原产地教会，彼此代祷、了解圣物背后的故事。',rules:'1. 以爱心交流，尊重当地文化。\n2. 代祷与感谢回传经牧者整理。',
+    intro:'连接消费国平信徒与越南西原产地教会，彼此代祷、了解宣教好物背后的故事。',rules:'1. 以爱心交流，尊重当地文化。\n2. 代祷与感谢回传经牧者整理。',
     tone:['#5B523C','#92866B'],unread:0},
   {id:'g4',name:'示例 · 青年职场祷告群',city:'线上',members:210,owner:'示例牧者 王以琳',admins:['示例 · 陈弟兄','示例 · 许姊妹'],threshold:'任何人可申请',status:'none',hot:81,
     intro:'为职场中的青年基督徒彼此代祷，每月一次线上分享。',rules:'1. 不讨论公司机密。\n2. 鼓励见证与代祷。',
@@ -8822,7 +8822,7 @@ I18N.zh={
   'parish.leaderQueue':'组长申请审核','parish.cert':'牧师认证','parish.certApply':'申请牧师认证','parish.multiPastor':'本牧区有多位认证牧师',
   'shop.cats':'产品分类','shop.all':'全部','shop.story':'机构故事与影响','shop.impact':'影响力','shop.specs':'商品说明','shop.maker':'工匠与产地',
   'shop.priceSag':'圣爱果价','shop.add':'加入购物车','shop.buy':'立即购买','shop.cart':'购物车',
-  'cat.craft':'手作工艺','cat.coffee':'咖啡茶饮','cat.textile':'布艺服饰','cat.home':'家居装饰','cat.gift':'圣物礼品','cat.food':'食品','cat.book':'书籍乐器',
+  'cat.craft':'手作工艺','cat.coffee':'咖啡茶饮','cat.textile':'布艺服饰','cat.home':'家居装饰','cat.gift':'宣教好物礼品','cat.food':'食品','cat.book':'书籍乐器',
   'chat.translate':'翻译','chat.hideTr':'收起译文','chat.trDemo':'（演示翻译）','chat.hold':'按住说话','chat.release':'松开发送','chat.photo':'图片','chat.video':'视频',
   'me.lang':'语言','me.earnEntry':'获得恩典',
   'map.hint':'点标记进入牧区 · 金线为牧区之间的守望连结（示意）',
@@ -11572,7 +11572,7 @@ if(typeof defRoute==='function'){
 /* ===== App v8（t32u）：角色精简 · 同工 · 牧区节点协作（购物奉献 × 线下牧区分发）
    一、角色：主任牧师（牧养与运营）→ 组长/助理牧师（合并区牧、助理牧师、牧师助理、组长）→ 注册宣教士 → 宣教士 · 非正式（只是标签，引导认证）
    二、同工：牧区管理员（主任牧师可申请）· 牧区执事（组长可申请）· 平台运营与客服（客服 + 平台运营合并）
-   三、节点协作：产地牧区「圣物认领提案」→ 消费牧区【申请本区认领】/ 信徒【参与本堂会拼单】→ 满额整箱集货 → 本地执事三大功能
+   三、节点协作：产地牧区「宣教好物认领提案」→ 消费牧区【申请本区认领】/ 信徒【参与本堂会拼单】→ 满额整箱集货 → 本地执事三大功能
        A 整箱签收与主日分发（扫码核销）· B 本地退换 / 寄往宣教地取件点 · C 教会恩典角（恩典兑换现货灵修用品）
    合规：产地节点「演示，尚未签约」；恩典按奉献额 100% 返还、圣爱果 1/10（v9）；演示，未上链；恩典不能提现、不能转让换钱。 ===== */
 
@@ -11606,7 +11606,7 @@ function v8Patch(oldFn,newFn){ROUTES.forEach(r=>{if(r.render===oldFn)r.render=ne
   Object.keys(MSN).forEach(l=>{if(!I18N[l])I18N[l]={};I18N[l]['eco.formalMsn']=MSN[l][0];I18N[l]['eco.pioneer']=MSN[l][1]});
   const K=['section','sub','claimed','nodes','apply','join','need','noAddr','grace','desk','corner','myClaims','origin','steward','notSigned','noCash','coworker','hasPoint','noPoint','pickup','scan','dist','boxes','returns','redeem','detail','flow','leader','deacon','steward2','senior'];
   const T={
-    zh:['圣物认领提案 · 牧区节点协作','产地牧区整批提案，海外牧区认领，本地执事主日分发','已认领 {pct}%（{n}/{t} 份）','已有 {k} 个海外牧区节点参与','申请本区认领','参与本堂会拼单','本季需求','无需填写国际地址','恩典 100% · 圣爱果 1/10','节点核销台','教会恩典角','我的认领与领取码','产地牧区节点','认领与恩典兑换点','演示，尚未签约','恩典只能在教会恩典角兑换实物灵修用品，不能提现，也不能转让换钱','同工','有认证的线下认领与恩典兑换点','还没有认证的兑换点','主日在本堂领取','扫码核销','主日分发','整箱签收','退换 · 寄宣教地','恩典兑换','查看详情','整批认领流程','组长/助理牧师','牧区执事','牧区管理员','主任牧师'],
+    zh:['宣教好物认领提案 · 牧区节点协作','产地牧区整批提案，海外牧区认领，本地执事主日分发','已认领 {pct}%（{n}/{t} 份）','已有 {k} 个海外牧区节点参与','申请本区认领','参与本堂会拼单','本季需求','无需填写国际地址','恩典 100% · 圣爱果 1/10','节点核销台','教会恩典角','我的认领与领取码','产地牧区节点','认领与恩典兑换点','演示，尚未签约','恩典只能在教会恩典角兑换实物灵修用品，不能提现，也不能转让换钱','同工','有认证的线下认领与恩典兑换点','还没有认证的兑换点','主日在本堂领取','扫码核销','主日分发','整箱签收','退换 · 寄宣教地','恩典兑换','查看详情','整批认领流程','组长/助理牧师','牧区执事','牧区管理员','主任牧师'],
     zh_TW:['聖物認領提案 · 牧區節點協作','產地牧區整批提案，海外牧區認領，本地執事主日分發','已認領 {pct}%（{n}/{t} 份）','已有 {k} 個海外牧區節點參與','申請本區認領','參與本堂會拼單','本季需求','無需填寫國際地址','恩典 100% · 聖愛果 1/10','節點核銷台','教會恩典角','我的認領與領取碼','產地牧區節點','認領與恩典兌換點','演示，尚未簽約','恩典只能在教會恩典角兌換實物靈修用品，不能提現，也不能轉讓換錢','同工','有認證的線下認領與恩典兌換點','還沒有認證的兌換點','主日在本堂領取','掃碼核銷','主日分發','整箱簽收','退換 · 寄宣教地','恩典兌換','查看詳情','整批認領流程','組長/助理牧師','牧區執事','牧區管理員','主任牧師'],
     vi:['Đề xuất nhận hàng · Mạng lưới giáo xứ','Giáo xứ nơi sản xuất đề xuất cả lô, giáo xứ hải ngoại nhận, chấp sự địa phương phân phát vào Chúa nhật','Đã nhận {pct}% ({n}/{t} phần)','{k} điểm giáo xứ hải ngoại đã tham gia','Đăng ký nhận cho giáo xứ','Tham gia đặt chung của Hội thánh','Nhu cầu mùa này','Không cần nhập địa chỉ quốc tế','Ân điển: tỷ lệ demo, chưa xác định','Bàn xác nhận điểm','Góc Ân điển của Hội thánh','Phần nhận & mã nhận hàng','Điểm giáo xứ sản xuất','Điểm nhận hàng & đổi Ân điển','Demo, chưa ký kết','Ân điển chỉ đổi lấy vật phẩm tĩnh nguyện tại Góc Ân điển, không rút tiền, không chuyển nhượng lấy tiền','Đồng công','Có điểm nhận & đổi Ân điển đã chứng nhận','Chưa có điểm đổi đã chứng nhận','Nhận tại Hội thánh vào Chúa nhật','Quét mã xác nhận','Phân phát Chúa nhật','Nhận thùng hàng','Đổi trả · gửi vùng truyền giáo','Đổi Ân điển','Xem chi tiết','Quy trình nhận cả lô','Trưởng nhóm/Mục sư phụ tá','Chấp sự giáo xứ','Quản trị giáo xứ','Mục sư quản nhiệm'],
     en:['Batch claims · Parish node network','Origin parishes post whole batches, overseas parishes claim, local deacons hand out on Sunday','Claimed {pct}% ({n}/{t} units)','{k} overseas parish nodes joined','Claim for our parish','Join our church\'s group order','This season\'s need','No international address needed','Grace: demo rate, to be decided','Node check-off desk','Church Grace Corner','My claims & pickup codes','Origin parish node','Claim & grace redemption point','Demo, not yet signed','Grace can only be redeemed for devotional items at the Grace Corner; it cannot be cashed out or transferred for money','Co-workers','Has a certified pickup & grace redemption point','No certified point yet','Pick up at church on Sunday','Scan to check off','Sunday hand-out','Box receipt','Returns · mission shipments','Grace redemption','Details','How a batch claim works','Group leader / Assistant pastor','Parish deacon','Parish administrator','Senior pastor'],
@@ -11887,8 +11887,8 @@ const V9T={
  "legend.mer":["商家分发","商家分發","Merchant","Thương gia","상점","商店","ร้านค้า"],
  "shop.gone":["零售商城已取消","零售商城已取消","The retail mall has been retired","Cửa hàng bán lẻ đã ngừng","소매 쇼핑몰은 종료되었습니다","小売モールは終了しました","ยกเลิกร้านค้าปลีกแล้ว"],
  "shop.goneSub":["现在只有一条路：产地牧区发布整批提案 → 牧区认领 / 本堂拼单 → 主日领取。","現在只有一條路：產地牧區發布整批提案 → 牧區認領 / 本堂拼單 → 主日領取。","There is one path now: origin parishes post whole-batch proposals → parishes claim / church group orders → pick up on Sunday.","Nay chỉ còn một con đường: giáo xứ sản xuất đăng lô hàng → giáo xứ nhận / đặt chung → nhận vào Chúa nhật.","이제 길은 하나입니다: 산지 교구의 묶음 제안 → 교구 인수/교회 공동구매 → 주일 수령.","今は一本道です：産地教区の一括提案 → 教区が引受／教会で共同購入 → 主日に受け取り。","ตอนนี้เหลือทางเดียว: เขตต้นทางเสนอทั้งล็อต → เขตรับ/สั่งร่วมในคริสตจักร → รับวันอาทิตย์"],
- "shop.goBack":["去看圣物认领提案","去看聖物認領提案","See the claim proposals","Xem các đề xuất nhận hàng","성물 인수 제안 보기","聖物の引受提案を見る","ดูข้อเสนอรับสินค้า"],
- "tab.mall":["圣物认领","聖物認領","Claims","Nhận hàng","성물 인수","聖物の引受","รับสินค้า"],
+ "shop.goBack":["去看宣教好物认领提案","去看聖物認領提案","See the claim proposals","Xem các đề xuất nhận hàng","성물 인수 제안 보기","聖物の引受提案を見る","ดูข้อเสนอรับสินค้า"],
+ "tab.mall":["宣教好物认领","聖物認領","Claims","Nhận hàng","성물 인수","聖物の引受","รับสินค้า"],
  "me.claimsSub":["{n} 份待领取 · 主日在本堂出示","{n} 份待領取 · 主日在本堂出示","{n} waiting · show the code at church on Sunday","{n} phần chờ nhận · xuất trình mã tại Hội thánh","{n}개 수령 대기 · 주일에 교회에서 제시","{n} 件が受取待ち・主日に教会で提示","รอรับ {n} ชิ้น · แสดงรหัสที่คริสตจักรวันอาทิตย์"]
 };
 (function(){const L=['zh','zh_TW','en','vi','ko','ja','th'];Object.keys(V9T).forEach(k=>V9T[k].forEach((s,i)=>{const l=L[i];if(!I18N[l])I18N[l]={};I18N[l]['v9.'+k]=s}))})();
@@ -12423,7 +12423,7 @@ const V10T={
  "w.addrT":["我的收款地址","我的收款地址","My receiving address","Địa chỉ nhận của tôi","내 수신 주소","受取アドレス","ที่อยู่รับของฉัน"],
  "w.addrNote":["只接收 BSC 网络上的 AGP / USDT（演示）；GRC 不能转入转出","只接收 BSC 網路上的 AGP / USDT（演示）；GRC 不能轉入轉出","Receives AGP / USDT on BSC only (demo); GRC cannot be sent or received","Chỉ nhận AGP / USDT trên BSC (demo); GRC không thể chuyển","BSC의 AGP / USDT만 수신 (데모); GRC는 송수신 불가","BSC上のAGP / USDTのみ受取（デモ）。GRCは送受信不可","รับเฉพาะ AGP / USDT บน BSC (สาธิต) GRC โอนเข้าออกไม่ได้"],
  "w.copy":["复制地址","複製地址","Copy address","Sao chép địa chỉ","주소 복사","アドレスをコピー","คัดลอกที่อยู่"],
- "tx.claim":["圣物认领","聖物認領","Batch claim","Nhận hàng","성물 인수","聖物の引受","รับสินค้า"],
+ "tx.claim":["宣教好物认领","聖物認領","Batch claim","Nhận hàng","성물 인수","聖物の引受","รับสินค้า"],
  "tx.grc":["恩典返还","恩典返還","Grace returned","Ân điển hoàn lại","은혜 환원","恵みの還元","พระคุณคืนกลับ"],
  "tx.fruit":["圣爱果","聖愛果","Agape Fruit","Thánh Ái quả","성애과","聖愛果","ผลรักบริสุทธิ์"],
  "tx.topup":["法币充值","法幣充值","Fiat top-up","Nạp tiền pháp định","법정화폐 충전","法定通貨チャージ","เติมด้วยเงินจริง"],
@@ -12501,19 +12501,19 @@ const V10T={
  "lg2.recent":["最近公示记录","最近公示記錄","Recent published entries","Mục công khai gần đây","최근 공개 기록","最近の公開記録","รายการเปิดเผยล่าสุด"],
  "lg2.donut":["本期列支","本期列支","Spent this period","Chi kỳ này","이번 기간 집행","今期の支出","ใช้จ่ายงวดนี้"],
  "lg2.allowT":["主任牧师双轨牧养津贴","主任牧師雙軌牧養津貼","Senior pastor dual-track allowance","Trợ cấp mục vụ hai tuyến cho mục sư quản nhiệm","담임목사 이중 목양 수당","主任牧師の二本立て牧会手当","เบี้ยเลี้ยงสองทางของศิษยาภิบาลหลัก"],
- "lg2.allowS":["基础牧养保障 10% + 堂会流通绩效 15% = 本牧区净留存的 25%；其余 10% 归助理牧师与宣教士拓荒津贴","基礎牧養保障 10% + 堂會流通績效 15% = 本牧區淨留存的 25%；其餘 10% 歸助理牧師與宣教士拓荒津貼","Base 10% + parish activity 15% = 25% of the parish's net; the other 10% supports assistant pastors and missionaries","Cơ bản 10% + hiệu quả 15% = 25% phần ròng của giáo xứ; 10% còn lại cho mục sư phụ tá và giáo sĩ","기본 10% + 활동 15% = 교구 순유보의 25%; 나머지 10%는 부목사·선교사 수당","基本10%＋活動15%＝教区純留保の25%。残り10%は副牧師・宣教師手当","พื้นฐาน 10% + ผลงาน 15% = 25% ของส่วนสุทธิ อีก 10% สำหรับผู้ช่วยศิษยาภิบาลและมิชชันนารี"],
+ "lg2.allowS":["基础牧养保障 10% + 堂会流通牧养津贴 15% = 本牧区净留存的 25%；其余 10% 归助理牧师与宣教士拓荒津贴","基礎牧養保障 10% + 堂會流通績效 15% = 本牧區淨留存的 25%；其餘 10% 歸助理牧師與宣教士拓荒津貼","Base 10% + parish activity 15% = 25% of the parish's net; the other 10% supports assistant pastors and missionaries","Cơ bản 10% + hiệu quả 15% = 25% phần ròng của giáo xứ; 10% còn lại cho mục sư phụ tá và giáo sĩ","기본 10% + 활동 15% = 교구 순유보의 25%; 나머지 10%는 부목사·선교사 수당","基本10%＋活動15%＝教区純留保の25%。残り10%は副牧師・宣教師手当","พื้นฐาน 10% + ผลงาน 15% = 25% ของส่วนสุทธิ อีก 10% สำหรับผู้ช่วยศิษยาภิบาลและมิชชันนารี"],
  "pool.p1":["主任牧师及牧养同工薪资池","主任牧師及牧養同工薪資池","Pastors & co-workers support pool","Quỹ cung ứng mục sư & đồng công","목회자·동역자 사례 풀","牧師・同労者の生活支援プール","กองทุนเลี้ยงชีพศิษยาภิบาลและผู้รับใช้"],
  "pool.p2":["宣教与纯爱救助预备池","宣教與純愛救助預備池","Mission & pure-love relief reserve","Quỹ dự trữ truyền giáo & cứu trợ","선교·순수 사랑 구호 예비 풀","宣教と純愛救助の予備プール","กองทุนสำรองพันธกิจและช่วยเหลือ"],
  "pool.p3":["平台技术与圣约基建运维","平台技術與聖約基建運維","Platform tech & covenant infrastructure","Công nghệ & hạ tầng giao ước","플랫폼 기술·언약 인프라","技術と聖約インフラ運用","เทคโนโลยีและโครงสร้างพันธสัญญา"],
  "pool.p4":["线下牧区活动与恩典角补贴","線下牧區活動與恩典角補貼","Parish gatherings & Grace Corner","Sinh hoạt giáo xứ & Góc Ân điển","교구 모임·은혜 코너 보조","教区の集いと恵みコーナー補助","กิจกรรมเขตและมุมพระคุณ"],
  "pool.p5":["普世宣教拓荒机动基金","普世宣教拓荒機動基金","Global mission pioneering fund","Quỹ khai phá truyền giáo","세계 선교 개척 기동 기금","世界宣教開拓機動基金","กองทุนบุกเบิกพันธกิจสากล"],
- "pool.p1d":["同工生活供应：主任牧师约 25%（基础 10% + 绩效 15%），助理牧师与宣教士拓荒津贴约 10%","同工生活供應：主任牧師約 25%（基礎 10% + 績效 15%），助理牧師與宣教士拓荒津貼約 10%","Worker support: senior pastors ~25% (base 10% + activity 15%), assistants & missionaries ~10%","Cung ứng: mục sư ~25% (10% + 15%), phụ tá & giáo sĩ ~10%","생활 공급: 담임 ~25% (기본 10% + 활동 15%), 부목사·선교사 ~10%","生活支援：主任牧師約25%（10%＋15%）、副牧師・宣教師約10%","เลี้ยงชีพ: ศิษยาภิบาลหลัก ~25% ผู้ช่วยและมิชชันนารี ~10%"],
+ "pool.p1d":["同工生活供应：主任牧师约 25%（基础 10% + 牧养津贴 15%），助理牧师与宣教士拓荒津贴约 10%","同工生活供應：主任牧師約 25%（基礎 10% + 績效 15%），助理牧師與宣教士拓荒津貼約 10%","Worker support: senior pastors ~25% (base 10% + activity 15%), assistants & missionaries ~10%","Cung ứng: mục sư ~25% (10% + 15%), phụ tá & giáo sĩ ~10%","생활 공급: 담임 ~25% (기본 10% + 활동 15%), 부목사·선교사 ~10%","生活支援：主任牧師約25%（10%＋15%）、副牧師・宣教師約10%","เลี้ยงชีพ: ศิษยาภิบาลหลัก ~25% ผู้ช่วยและมิชชันนารี ~10%"],
  "pool.p2d":["GRC 实物兑付储备 · 产地教会无息生产预付款 · 突发急难救助","GRC 實物兌付儲備 · 產地教會無息生產預付款 · 突發急難救助","GRC redemption reserve · interest-free advances to origin churches · emergency relief","Dự trữ đổi GRC · ứng trước không lãi · cứu trợ khẩn cấp","GRC 교환 준비금 · 산지 무이자 선급 · 긴급 구호","GRC交換準備・産地教会への無利子前払い・緊急救助","สำรองแลก GRC · เงินล่วงหน้าไร้ดอกเบี้ย · ช่วยเหลือฉุกเฉิน"],
  "pool.p3d":["恩典服务器 · 区块链 Gas 代付 · 全球网络与审计（如同教会的房租与水电）","恩典伺服器 · 區塊鏈 Gas 代付 · 全球網路與審計（如同教會的房租與水電）","Servers · gas sponsorship · network & audit (like a church's rent and utilities)","Máy chủ · trả gas · mạng & kiểm toán (như tiền thuê, điện nước)","서버 · 가스 대납 · 네트워크·감사 (교회의 임대료·공과금처럼)","サーバー・ガス代負担・ネットワークと監査（教会の家賃・光熱費のように）","เซิร์ฟเวอร์ · ค่าแก๊ส · เครือข่ายและตรวจสอบ (เหมือนค่าเช่าและสาธารณูปโภค)"],
  "pool.p4d":["主日茶歇 · 爱宴 · 恩典角日常物资周转损耗","主日茶歇 · 愛宴 · 恩典角日常物資周轉損耗","Sunday tea · love feasts · Grace Corner stock turnover","Trà Chúa nhật · tiệc yêu thương · hao hụt Góc Ân điển","주일 다과 · 애찬 · 은혜 코너 회전 손실","主日のお茶・愛餐・恵みコーナーの在庫ロス","ชาวันอาทิตย์ · งานเลี้ยงรัก · การหมุนเวียนมุมพระคุณ"],
  "pool.p5d":["扶持首批 10 个创世牧区冷启动与跨区福音推广","扶持首批 10 個創世牧區冷啟動與跨區福音推廣","Helping the first 10 founding parishes start, and cross-region outreach","Hỗ trợ 10 giáo xứ khởi đầu và truyền giáo liên vùng","첫 10개 창립 교구의 시작과 지역 간 복음 전파 지원","最初の10の創設教区の立ち上げと地域横断の伝道","สนับสนุน 10 เขตแรกเริ่มต้นและประกาศข้ามเขต"],
  "cat.offer":["信徒奉献","信徒奉獻","Believers' offerings","Dâng hiến tín hữu","성도 헌금","信徒の献金","การถวายของผู้เชื่อ"],
- "cat.claim":["圣物认领","聖物認領","Batch claims","Nhận hàng","성물 인수","聖物の引受","รับสินค้า"],
+ "cat.claim":["宣教好物认领","聖物認領","Batch claims","Nhận hàng","성물 인수","聖物の引受","รับสินค้า"],
  "cat.special":["专项奉献","專項奉獻","Special offerings","Dâng đặc biệt","특별 헌금","特別献金","ถวายพิเศษ"],
  "cat.originpay":["产地合作社结汇货款","產地合作社結匯貨款","Origin co-op payment","Thanh toán hợp tác xã","산지 협동조합 대금","産地協同組合への代金","ชำระสหกรณ์ต้นทาง"],
  "cat.logi":["国际物流专项池","國際物流專項池","Logistics pool","Quỹ vận chuyển","물류 풀","物流プール","กองทุนขนส่ง"],
@@ -12528,7 +12528,7 @@ const V10T={
  "al.sub":["全职 / 带职牧养津贴 · 按月以 AGP 发放 · 账本公示","全職 / 帶職牧養津貼 · 按月以 AGP 發放 · 帳本公示","Full- or part-time pastoral allowance · paid monthly in AGP · published","Trợ cấp toàn / bán thời gian · trả hàng tháng bằng AGP · công khai","전임/겸직 목양 수당 · 매월 AGP 지급 · 장부 공개","専任・兼任の牧会手当・毎月AGPで支給・台帳で公開","เบี้ยเลี้ยงเต็มเวลา/บางเวลา · จ่ายรายเดือนเป็น AGP · เปิดเผย"],
  "al.base":["基础牧养保障","基礎牧養保障","Base pastoral support","Bảo đảm mục vụ cơ bản","기본 목양 보장","基本牧会保障","การดูแลพื้นฐาน"],
  "al.baseD":["本牧区净留存 × 10%（≥30 人正常聚会与灵粮打卡）","本牧區淨留存 × 10%（≥30 人正常聚會與靈糧打卡）","Parish net × 10% (≥30 members gathering & Daily Bread check-ins)","Phần ròng × 10% (≥30 người nhóm & điểm danh)","교구 순유보 × 10% (30명 이상 정기 모임·체크인)","教区純留保 × 10%（30人以上の集会と霊の糧）","ส่วนสุทธิ × 10% (≥30 คน ประชุมและเช็กอิน)"],
- "al.perf":["堂会流通绩效津贴","堂會流通績效津貼","Parish activity allowance","Trợ cấp hiệu quả giáo xứ","교회 활동 수당","教会活動手当","เบี้ยตามกิจกรรมของคริสตจักร"],
+ "al.perf":["堂会流通牧养津贴","堂會流通績效津貼","Parish activity allowance","Trợ cấp hiệu quả giáo xứ","교회 활동 수당","教会活動手当","เบี้ยตามกิจกรรมของคริสตจักร"],
  "al.perfD":["认领与专项奉献净留存 × 15%","認領與專項奉獻淨留存 × 15%","Net from claims & special offerings × 15%","Phần ròng từ nhận hàng & dâng đặc biệt × 15%","인수·특별 헌금 순유보 × 15%","引受・特別献金の純留保 × 15%","ส่วนสุทธิจากรับสินค้าและถวายพิเศษ × 15%"],
  "al.total":["本月合计","本月合計","This month","Tháng này","이번 달 합계","今月の合計","รวมเดือนนี้"],
  "al.net":["本牧区本月净留存","本牧區本月淨留存","Parish net this month","Phần ròng giáo xứ tháng này","이번 달 교구 순유보","今月の教区純留保","ส่วนสุทธิของเขตเดือนนี้"],
@@ -12541,7 +12541,7 @@ const V10T={
  "al.asst":["其余 10% 归助理牧师与宣教士拓荒津贴","其餘 10% 歸助理牧師與宣教士拓荒津貼","The other 10% supports assistant pastors and missionaries","10% còn lại cho mục sư phụ tá và giáo sĩ","나머지 10%는 부목사·선교사 수당","残り10%は副牧師・宣教師手当","อีก 10% สำหรับผู้ช่วยศิษยาภิบาลและมิชชันนารี"],
  "al.leader":["助理牧师 / 宣教士拓荒津贴","助理牧師 / 宣教士拓荒津貼","Assistant pastor / missionary allowance","Trợ cấp mục sư phụ tá / giáo sĩ","부목사 / 선교사 개척 수당","副牧師・宣教師開拓手当","เบี้ยผู้ช่วยศิษยาภิบาล / มิชชันนารี"],
  "al.leaderD":["同工薪资池中约 10% 用于助理牧师与宣教士拓荒津贴，按带领小组与拓荒情况分配，账本公示。","同工薪資池中約 10% 用於助理牧師與宣教士拓荒津貼，按帶領小組與拓荒情況分配，帳本公示。","About 10% of the worker support pool goes to assistant pastors and missionaries, by small groups led and pioneering work; published in the ledger.","Khoảng 10% quỹ cung ứng dành cho mục sư phụ tá và giáo sĩ, theo nhóm nhỏ và công tác khai phá; công khai trong sổ.","동역자 풀의 약 10%가 부목사·선교사에게, 인도 소그룹과 개척 사역에 따라 배분, 장부 공개.","同労者プールの約10%は副牧師・宣教師へ。小グループと開拓に応じ配分し台帳で公開。","ราว 10% ของกองเลี้ยงชีพมอบให้ผู้ช่วยและมิชชันนารี ตามกลุ่มย่อยและงานบุกเบิก เปิดเผยในบัญชี"],
- "al.example":["例：本堂当月认领 10,000 AGP → 扣除产地货款与运费后净留存 4,000 AGP → 基础 400 + 绩效 600 = 1,000 AGP（占净留存 25%）","例：本堂當月認領 10,000 AGP → 扣除產地貨款與運費後淨留存 4,000 AGP → 基礎 400 + 績效 600 = 1,000 AGP（占淨留存 25%）","Example: 10,000 AGP claimed → 4,000 AGP net after origin payment & freight → base 400 + activity 600 = 1,000 AGP (25% of net)","Ví dụ: nhận 10.000 AGP → ròng 4.000 AGP → 400 + 600 = 1.000 AGP (25% phần ròng)","예: 10,000 AGP 인수 → 순유보 4,000 AGP → 기본 400 + 활동 600 = 1,000 AGP (25%)","例：引受 10,000 AGP → 純留保 4,000 AGP → 基本 400＋活動 600＝1,000 AGP（25%）","ตัวอย่าง: รับ 10,000 AGP → สุทธิ 4,000 AGP → 400 + 600 = 1,000 AGP (25%)"],
+ "al.example":["例：本堂当月认领 10,000 AGP → 扣除产地货款与运费后净留存 4,000 AGP → 基础 400 + 牧养津贴 600 = 1,000 AGP（占净留存 25%）","例：本堂當月認領 10,000 AGP → 扣除產地貨款與運費後淨留存 4,000 AGP → 基礎 400 + 績效 600 = 1,000 AGP（占淨留存 25%）","Example: 10,000 AGP claimed → 4,000 AGP net after origin payment & freight → base 400 + activity 600 = 1,000 AGP (25% of net)","Ví dụ: nhận 10.000 AGP → ròng 4.000 AGP → 400 + 600 = 1.000 AGP (25% phần ròng)","예: 10,000 AGP 인수 → 순유보 4,000 AGP → 기본 400 + 활동 600 = 1,000 AGP (25%)","例：引受 10,000 AGP → 純留保 4,000 AGP → 基本 400＋活動 600＝1,000 AGP（25%）","ตัวอย่าง: รับ 10,000 AGP → สุทธิ 4,000 AGP → 400 + 600 = 1,000 AGP (25%)"],
  "gv.wallet":["圣约钱包","聖約錢包","Wallet","Ví","지갑","ウォレット","กระเป๋า"]
 };
 /* v9 文案在 v10 的更新：恩典 → 恩典金（GRC），金额单位 AGP */
@@ -12559,7 +12559,7 @@ const V10_V9={
  "cn.short":["恩典金不足","恩典金不足","Not enough GRC","Không đủ GRC","은혜금 부족","恵み金が足りません","GRC ไม่พอ"],
  "lg.title":V10T["lg2.title"],"lg.where":V10T["lg2.title"],
  "lg.entry":["五项公示科目 · 圣约主金库","五項公示科目 · 聖約主金庫","Five budget lines · Covenant Treasury","Năm mục · Kho Giao ước","5개 항목 · 언약 주금고","5科目・聖約主金庫","ห้าหมวด · คลังพันธสัญญา"],
- "cn.n.origin":["模式 A · 与圣物认领同源，不提前备货：GRC 兑换后并入本堂下一批整箱集货名单，到货后在本堂分发。","模式 A · 與聖物認領同源，不提前備貨：GRC 兌換後併入本堂下一批整箱集貨名單，到貨後在本堂分發。","Mode A · same source as batch claims, no pre-stock: joins the next bulk box, handed out on arrival.","Chế độ A · cùng nguồn với nhận hàng: gộp vào lô thùng tiếp theo, phát khi đến.","모드 A · 성물 인수와 같은 출처, 사전 재고 없음: 다음 박스에 합류해 도착 후 배부.","モードA・引受と同じ産地、事前在庫なし：次の一括箱に加わり到着後に配布。","โหมด A · แหล่งเดียวกับการรับสินค้า ไม่ต้องสต็อก: รวมเข้ากล่องรอบถัดไป แจกเมื่อมาถึง"],
+ "cn.n.origin":["模式 A · 与宣教好物认领同源，不提前备货：GRC 兑换后并入本堂下一批整箱集货名单，到货后在本堂分发。","模式 A · 與聖物認領同源，不提前備貨：GRC 兌換後併入本堂下一批整箱集貨名單，到貨後在本堂分發。","Mode A · same source as batch claims, no pre-stock: joins the next bulk box, handed out on arrival.","Chế độ A · cùng nguồn với nhận hàng: gộp vào lô thùng tiếp theo, phát khi đến.","모드 A · 성물 인수와 같은 출처, 사전 재고 없음: 다음 박스에 합류해 도착 후 배부.","モードA・引受と同じ産地、事前在庫なし：次の一括箱に加わり到着後に配布。","โหมด A · แหล่งเดียวกับการรับสินค้า ไม่ต้องสต็อก: รวมเข้ากล่องรอบถัดไป แจกเมื่อมาถึง"],
  "cn.n.daily":["模式 B（默认主推）· 牧区自备的米、油、盐等：扣减 GRC 后，按约 10 GRC ≈ 1 AGP 给本牧区记入 AGP 物资核销额度，按月 / 季结算。","模式 B（預設主推）· 牧區自備的米、油、鹽等：扣減 GRC 後，按約 10 GRC ≈ 1 AGP 給本牧區記入 AGP 物資核銷額度，按月 / 季結算。","Mode B (default) · the parish's own rice, oil, salt: GRC deducted, the parish is credited AGP at ~10 GRC ≈ 1 AGP, settled monthly / quarterly.","Chế độ B (mặc định) · gạo, dầu, muối của giáo xứ: trừ GRC, ghi AGP cho giáo xứ theo ~10 GRC ≈ 1 AGP, thanh toán tháng / quý.","모드 B (기본) · 교구가 준비한 쌀·기름·소금: GRC 차감 후 약 10 GRC ≈ 1 AGP로 교구에 AGP 정산 한도 기록, 월/분기 정산.","モードB（標準）・教区が用意した米・油・塩：GRCを差し引き、約10 GRC ≈ 1 AGPで教区にAGP精算枠を記録し月次・四半期で精算。","โหมด B (ค่าเริ่มต้น) · ข้าว น้ำมัน เกลือของเขต: หัก GRC แล้วบันทึก AGP ให้เขตที่ราว 10 GRC ≈ 1 AGP ชำระรายเดือน/ไตรมาส"],
  "cn.n.merchant":["模式 C（模式待讨论）· 外部合作商家货源：平台以圣约主金库 AGP 直接与商家结算，教会只见证与分发；商家也可作为地图上的赭红色分发节点。","模式 C（模式待討論）· 外部合作商家貨源：平台以聖約主金庫 AGP 直接與商家結算，教會只見證與分發；商家也可作為地圖上的赭紅色分發節點。","Mode C (under discussion) · partner merchants: the platform settles in AGP from the treasury; the church only witnesses and hands out; merchants can be terracotta nodes on the map.","Chế độ C (đang thảo luận) · thương nhân đối tác: nền tảng thanh toán AGP từ Kho; hội thánh chỉ chứng kiến và phát.","모드 C (논의 중) · 외부 협력 상인: 플랫폼이 금고 AGP로 직접 정산, 교회는 증인·배부만.","モードC（検討中）・外部協力商家：金庫のAGPで直接精算し、教会は立会いと配布のみ。","โหมด C (รอหารือ) · ร้านค้าพันธมิตร: แพลตฟอร์มชำระ AGP จากคลัง คริสตจักรเพียงเป็นพยานและแจก"]
 };
@@ -12655,12 +12655,12 @@ function w10Tx(k,v,sub,time,extra){const K=W10_KIND[k];const id='w'+(++w10Seq)+'
 function w10SeedTx(){
   w10Seq=0;const T=[];const p=(k,v,s,t,x)=>{const tx=w10Tx(k,v,s,t,x);tx.h=w10Hash('seed'+T.length);tx.b=44871230-T.length*1873;T.push(tx)};
   p('bread',0.5,'今日灵粮 · 诗篇 23','2026-12-12 06:02');
-  p('claim',-26,'西原精品咖啡 × 2 · 悉尼恩典堂','2026-12-11 19:41');p('grc',26,'圣物认领 100% 返还','2026-12-11 19:41');p('fruit',2.6,'十一奉献果子 · 10%','2026-12-11 19:41');
+  p('claim',-26,'西原精品咖啡 × 2 · 悉尼恩典堂','2026-12-11 19:41');p('grc',26,'宣教好物认领 100% 返还','2026-12-11 19:41');p('fruit',2.6,'十一奉献果子 · 10%','2026-12-11 19:41');
   p('topup',100,'银行卡（演示）· 1 USD = 1 AGP','2026-12-11 19:38');
   p('bread',0.5,'今日灵粮 · 约翰福音 15','2026-12-11 06:10');
   p('redeem',-120,'恩典角 · 大米 5kg · 模式 B','2026-12-08 12:31');
   p('special',-50,'圣诞关怀专项','2026-12-06 21:05');p('grc',50,'专项奉献 100% 返还','2026-12-06 21:05');p('fruit',5,'十一奉献果子 · 10%','2026-12-06 21:05');
-  p('allow',1000,'2026-11 · 基础 400 + 绩效 600','2026-12-01 09:00',{pastor:1});
+  p('allow',1000,'2026-11 · 基础 400 + 牧养津贴 600','2026-12-01 09:00',{pastor:1});
   p('usdt',200,'USDT（BEP-20）转入','2026-11-28 15:22');
   return T;
 }
@@ -12676,7 +12676,7 @@ function w10Add(tx){w10().txs.unshift(tx);appSave();return tx}
 function w10Give(kind,amt,sub,ledgerT){
   const W=w10();W.agp=Math.round((W.agp-amt)*100)/100;const t=w10Now();
   const a=w10Add(w10Tx(kind,-amt,sub,t));const g=ndGrace(amt),f=ndFruit(amt);
-  w10Add(w10Tx('grc',g,kind==='claim'?'圣物认领 100% 返还':'奉献 100% 返还',t));w10Add(w10Tx('fruit',f,'十一奉献果子 · 10%',t));
+  w10Add(w10Tx('grc',g,kind==='claim'?'宣教好物认领 100% 返还':'奉献 100% 返还',t));w10Add(w10Tx('fruit',f,'十一奉献果子 · 10%',t));
   APP.wallet.bal.builtin=Math.round((APP.wallet.bal.builtin+f)*100)/100;
   APP.ledger.unshift({t:ledgerT||sub,g,f,date:dayKey(),src:kind==='claim'?'shop':'special'});appSave();
   return a;
@@ -12977,7 +12977,7 @@ function v8JoinSheet(p){
       const amt=qty*p.perUnit;if(w10Agp()<amt){toast(n10('send.short'));return}
       ndR();const code=ndNextCode(ND,nid);
       ND.joins.push({id:'j'+Date.now(),prop:p.id,node:nid,who:'me',name:'示例 · 陈恩慈',qty,status:'paid',code,date:dayKey(),amt});
-      const jid='j'+Date.now();ND.joins[ND.joins.length-1].id=jid;const tx=w10Give('claim',amt,`${p.title} × ${qty} · ${n.name}`,`圣物认领 · ${p.title} × ${qty}`);tx.jid=jid;appSave();
+      const jid='j'+Date.now();ND.joins[ND.joins.length-1].id=jid;const tx=w10Give('claim',amt,`${p.title} × ${qty} · ${n.name}`,`宣教好物认领 · ${p.title} × ${qty}`);tx.jid=jid;appSave();
       ndLog(ND,'示例 · 陈恩慈',`参与「${n.name}」拼单「${p.title}」${qty} ${p.unit}（${ndUsd(amt)}，圣约钱包支付）`);ndW();
       done={qty,amt,code,tx,jid};box.innerHTML=render();
     }
@@ -13175,7 +13175,7 @@ const W10_CT_SPEC={
   agp:{std:'BEP-20 · decimals 2 · 1 AGP = 1 USD / USDT（演示锚定）',fns:['mintFromFiat(address to,uint256 amt) — 法币通道到账后铸造','depositUSDT(uint256 amt) — USDT 1:1 换入','transfer(address to,uint256 amt) — 仅限白名单合约（奉献 / 认领）','burn(uint256 amt) — 赎回时销毁（合规方案待定）'],ev:['Transfer(from,to,value)','FiatMinted(to,value,channelRef)']},
   grc:{std:'不可转让凭证（Soulbound）· 仅 redeem 可减少',fns:['mintGrace(address to,uint256 amt) — 奉献 / 认领时按 100% 铸造','redeem(uint256 item,uint16 qty) — 恩典角核销，记入结算单','transfer() — 已禁用（revert）'],ev:['GraceMinted(to,amt,srcTx)','GraceRedeemed(from,item,qty,amt,settleId)']},
   treasury:{std:'多签金库 · 五项公示科目按比例拨付',fns:['give(uint256 fund,uint256 amt) — 奉献 / 专项奉献入库','setAlloc(uint8[5] pct) — 比例合计必须 = 100','payAllowance(address to,uint256 amt) — 牧养津贴发放','settleCorner(uint256 settleId) — 恩典角结算'],ev:['Offered(from,fund,amt)','AllocChanged(pct[5],by)','PoolPaid(pool,to,amt,voucher)']},
-  claim:{std:'圣物认领 · 价格链拆分（物流池 / 主金库）',fns:['claim(uint256 prop,uint16 qty) — 扣 AGP，拆分到物流池与主金库','payOrigin(uint256 prop) — 满额后结汇产地货款（硬性扣除）','pickup(bytes32 code) — 执事核销取货'],ev:['Claimed(from,prop,qty,amt)','SplitLogistics(prop,amt)','OriginPaid(prop,amt)']},
+  claim:{std:'宣教好物认领 · 价格链拆分（物流池 / 主金库）',fns:['claim(uint256 prop,uint16 qty) — 扣 AGP，拆分到物流池与主金库','payOrigin(uint256 prop) — 满额后结汇产地货款（硬性扣除）','pickup(bytes32 code) — 执事核销取货'],ev:['Claimed(from,prop,qty,amt)','SplitLogistics(prop,amt)','OriginPaid(prop,amt)']},
 };
 function w10CtSheet(addr){
   const c=W10_CONTRACTS.find(x=>x[2]===addr);if(!c)return;const sp=W10_CT_SPEC[c[0]];
@@ -13822,12 +13822,12 @@ route();
 
 
 /* App v11 · 文案守则（在全部路由定义之后执行）：
-   用户可见的「圣物」→「宣教好物」；「绩效 / 提成 / 返佣 / 抽成」不出现在信徒端；经文出处统一为哥林多后书 9:6–11 */
+   用户可见的旧称已换成宣教好物；考核与分成类旧称不出现在信徒端；经文出处统一为哥林多后书 9:6–11 */
 const V11_COPY=[
-  [/圣物认领/g,'宣教好物认领'],[/聖物認領/g,'宣教好物認領'],[/圣物/g,'宣教好物'],[/聖物/g,'宣教好物'],
+  [/宣教好物认领/g,'宣教好物认领'],[/聖物認領/g,'宣教好物認領'],[/宣教好物/g,'宣教好物'],[/聖物/g,'宣教好物'],
   [/성물 인수/g,'선교 물품 인수'],[/성물/g,'선교 물품'],[/聖物の引受/g,'宣教の品の引受'],
-  [/堂会流通绩效津贴/g,'堂会流通同工供应'],[/堂會流通績效津貼/g,'堂會流通同工供應'],[/绩效津贴/g,'同工供应'],[/績效津貼/g,'同工供應'],[/绩效/g,'流通供应'],[/績效/g,'流通供應'],
-  [/提成|返佣/g,'同工生活供应'],[/平台是否抽成/g,'平台是否收取服务费'],[/抽成/g,'服务费'],
+  [/堂会流通牧养津贴/g,'堂会流通同工供应'],[/堂會流通績效津貼/g,'堂會流通同工供應'],[/牧养津贴/g,'同工供应'],[/績效津貼/g,'同工供應'],[/牧养津贴/g,'流通供应'],[/績效/g,'流通供應'],
+  [/同工生活供应|返佣/g,'同工生活供应'],[/平台是否抽成/g,'平台是否收取服务费'],[/抽成/g,'服务费'],
   [/马太福音 25:29/g,'哥林多后书 9:6–11'],[/馬太福音 25:29/g,'哥林多後書 9:6–11'],[/Matthew 25:29/g,'2 Corinthians 9:6–11'],[/Ma-thi-ơ 25:29/g,'2 Cô-rinh-tô 9:6–11'],
   [/마태복음 25:29/g,'고린도후서 9:6–11'],[/マタイによる福音書 25:29/g,'コリント人への第二の手紙 9:6–11'],[/มัทธิว 25:29/g,'2 โครินธ์ 9:6–11'],[/マタイ ?25:29/g,'Ⅱコリント 9:6–11'],
 ];

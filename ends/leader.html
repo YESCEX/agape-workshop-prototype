@@ -1047,7 +1047,7 @@ function cmTrackingNo(carrierId){
      · 主金库净留存（扣除硬性产地货款与国际运费后）按五项公示科目列支：同工薪资池 35% · 宣教与纯爱救助预备池 25% ·
        平台技术与圣约基建运维 20% · 线下牧区活动与恩典角补贴 15% · 普世宣教拓荒机动基金 5%（后台可调，合计必须 100%）。
      · 主任牧师「全职/带职牧养津贴（同工生活供应）」双轨：基础牧养保障 = 本牧区净留存 × 10%（≥30 人正常聚会与灵粮打卡）；
-       堂会流通绩效津贴 = 本牧区认领与专项奉献净留存 × 15%；其余 10% 为助理牧师与宣教士拓荒津贴。
+       堂会流通牧养津贴 = 本牧区认领与专项奉献净留存 × 15%；其余 10% 为助理牧师与宣教士拓荒津贴。
      · 恩典角三种结算：A 产地合作物品（并入下一批整箱）· B 牧区自备日常物资（默认，GRC 核销记入牧区 AGP 物资核销额度，按月 / 季结算）·
        C 外部合作商家货源（平台以金库 AGP 直接结算商家，教会只见证与分发；模式待讨论）。
    全部为示例数据：同工机构 / 产地节点「演示，尚未签约」；演示，未上链；实际法币结算与合规方案待定。
@@ -1241,8 +1241,8 @@ const ndClone=o=>JSON.parse(JSON.stringify(o));
 const ND_L_IN=[['offer','信徒奉献'],['claim','宣教好物认领'],['special','专项奉献']];
 const ND_L_HARD=[['originpay','产地合作社结汇货款'],['logi','国际物流专项池']];
 const ND_POOLS=[
-  {k:'p1',name:'主任牧师及牧养同工薪资池',sub:'同工生活供应',pct:35,min:35,max:40,color:'#7A5A22',subs:[['pst','主任牧师牧养津贴（基础 + 绩效）'],['asst','助理牧师 / 宣教士拓荒津贴']],
-    desc:'全职 / 带职牧养津贴：主任牧师约 25%（基础牧养保障 10% + 堂会流通绩效 15%），助理牧师与宣教士拓荒津贴约 10%，按月以 AGP 发放并公示。'},
+  {k:'p1',name:'主任牧师及牧养同工薪资池',sub:'同工生活供应',pct:35,min:35,max:40,color:'#7A5A22',subs:[['pst','主任牧师牧养津贴（基础 + 牧养津贴）'],['asst','助理牧师 / 宣教士拓荒津贴']],
+    desc:'全职 / 带职牧养津贴：主任牧师约 25%（基础牧养保障 10% + 堂会流通牧养津贴 15%），助理牧师与宣教士拓荒津贴约 10%，按月以 AGP 发放并公示。'},
   {k:'p2',name:'宣教与纯爱救助预备池',sub:'GRC 实物兑付储备',pct:25,min:25,max:30,color:'#B5603A',subs:[['grc','GRC 实物兑付储备'],['advance','产地教会无息生产预付款'],['relief','突发急难纯爱救助']],
     desc:'支撑恩典金（GRC）在恩典角的实物兑付、亚非拉产地教会的无息生产预付款，以及突发灾情时的纯爱急难救助。'},
   {k:'p3',name:'平台技术与圣约基建运维',sub:'如同教会的房租与水电',pct:20,min:15,max:20,color:'#C9A24E',subs:[['srv','恩典服务器成本'],['gas','区块链 Gas 代付'],['audit','全球网络与审计费']],
@@ -1264,7 +1264,7 @@ function ndLedgerSeed(){
   const offer=[18200,19400,20100,21600,23800,14200],claim=[13000,16900,19500,26000,32500,15600],special=[4200,3800,6100,5200,7400,3100];
   const F={p1:.97,p2:.55,p3:.93,p4:.9,p5:.72},FD={p1:0,p2:.22,p3:.6,p4:.45,p5:.3};
   const W={pst:.714,asst:.286,grc:.62,advance:.28,relief:.1,srv:.46,gas:.18,audit:.36,tea:.58,corner:.42,genesis:.7,outreach:.3};
-  const T={pst:'主任牧师牧养津贴 · 创世牧区（双轨：基础 10% + 绩效 15%）',asst:'助理牧师 / 宣教士拓荒津贴',grc:'GRC 实物兑付储备 · 恩典角结算',advance:'产地教会无息生产预付款',relief:'纯爱急难救助',
+  const T={pst:'主任牧师牧养津贴 · 创世牧区（双轨：基础 10% + 牧养津贴 15%）',asst:'助理牧师 / 宣教士拓荒津贴',grc:'GRC 实物兑付储备 · 恩典角结算',advance:'产地教会无息生产预付款',relief:'纯爱急难救助',
     srv:'恩典服务器 · 云主机与数据库',gas:'区块链 Gas 代付（信徒零手续费）',audit:'全球网络与第三方审计',tea:'主日茶歇与爱宴补贴',corner:'恩典角日常物资周转损耗',genesis:'创世牧区冷启动宣教活动',outreach:'跨区福音推广'};
   const MEMO={pst:'按公示标准发放，详见牧养津贴核算',asst:'12 位注册宣教士与助理牧师',grc:'模式 B 牧区物资核销额度 / 模式 C 商家集采',advance:'邦美蜀西原教会 · 雨季育苗',relief:'',srv:'',gas:'BSC 演示网络',audit:'',tea:'各认证牧区',corner:'',genesis:'',outreach:''};
   const DAY={pst:28,asst:28,grc:10,advance:16,relief:22,srv:3,gas:5,audit:12,tea:19,corner:24,genesis:14,outreach:26};
@@ -1302,11 +1302,11 @@ function ndPoolStats(db,month,pubOnly=true){
 }
 function ndLedgerCats(db,month,pubOnly=true){return ndPoolStats(db,month,pubOnly).map(p=>({k:p.k,l:p.name,v:p.spent,c:p.color})).filter(x=>x.v>0)}
 function ndLedgerBalance(db,pubOnly=true){const ms=ndLedgerMonths(db,pubOnly);return (db.ledger?db.ledger.opening:ND_L_OPEN)+ms.reduce((a,x)=>a+x.net-x.out,0)}
-/* 主任牧师双轨牧养津贴：基础 10%（≥30 人 + 正常聚会 + 灵粮打卡）+ 绩效 15%（认领与专项奉献净留存） */
+/* 主任牧师双轨牧养津贴：基础 10%（≥30 人 + 正常聚会 + 灵粮打卡）+ 牧养津贴 15%（认领与专项奉献净留存） */
 const ND_ALLOW={base:10,perf:15,asst:10,minMembers:30,minCheckin:50};
 function ndAllowCalc(o,simMonth){
   const net=+o.net||0,perfNet=o.perfNet==null?net:+o.perfNet;const ok=(+o.members||0)>=ND_ALLOW.minMembers&&o.gather!==false&&(+o.checkin||0)>=ND_ALLOW.minCheckin;
-  /* v6 宽限期：首次未达标的当月为宽限期（第 1 个月），基础牧养保障照常发放并发关怀预警；连续第 2 个月仍未达标，基础部分暂停（绩效部分照常） */
+  /* v6 宽限期：首次未达标的当月为宽限期（第 1 个月），基础牧养保障照常发放并发关怀预警；连续第 2 个月仍未达标，基础部分暂停（牧养津贴部分照常） */
   const gm=simMonth||(o.grace&&o.grace.month)||0;const graceProtect=!ok&&gm===1;
   const base=(ok||graceProtect)?Math.round(net*ND_ALLOW.base)/100:0,perf=Math.round(perfNet*ND_ALLOW.perf)/100,asst=Math.round(net*ND_ALLOW.asst)/100;
   return {ok,graceProtect,graceMonth:ok?0:gm,base,perf,total:Math.round((base+perf)*100)/100,asst,pct:net?Math.round((base+perf)/net*1000)/10:0};
@@ -4181,7 +4181,7 @@ topbarHtml=function(cur){let h=_tbHtml(cur);if(isMsnRole())h=h.replace(/<span cl
    一、角色精简：主任牧师（牧养与运营）→ 组长/助理牧师 → 注册宣教士 → 宣教士 · 非正式（标签）
    二、同工机构管理端并入牧区后台：牧区管理员（原机构管理员，主任牧师可申请）、牧区执事（原店员 / 发货，组长可申请）、
        平台运营与客服（客服 + 平台运营合并）
-   三、牧区节点协作：圣物认领提案 · 节点认领 · 整箱发运 · 主日分发核销 · 教会恩典角 · 退换与寄往宣教地
+   三、牧区节点协作：宣教好物认领提案 · 节点认领 · 整箱发运 · 主日分发核销 · 教会恩典角 · 退换与寄往宣教地
    四、（v4 已移除零售商城：商品、运费模板、零售订单、售后、结算全部下线；认领是唯一的购物奉献路径。）
    共享数据：sag_nodes_v2（节点，与 App v9 同源共享）；旧版 v3 / v2 的零售保留在各自的旧页面
    ===================================================================== */
@@ -4245,7 +4245,7 @@ Object.assign(ICONS,{
   const i=MENU.findIndex(g=>g.group==='同工');if(i>=0)MENU.splice(i,1);
   const j=MENU.findIndex(g=>g.group==='沟通与系统');
   MENU.splice(j<0?MENU.length:j,0,
-    {group:'同工 · 节点协作',items:[{id:'tg_team',label:'同工与申请',icon:'hands'},{id:'nd_props',label:'圣物认领提案',icon:'tagi'},{id:'nd_claims',label:'节点认领与拼单',icon:'church'},
+    {group:'同工 · 节点协作',items:[{id:'tg_team',label:'同工与申请',icon:'hands'},{id:'nd_props',label:'宣教好物认领提案',icon:'tagi'},{id:'nd_claims',label:'节点认领与拼单',icon:'church'},
       {id:'nd_boxes',label:'整箱发运',icon:'truck'},{id:'nd_dist',label:'主日分发核销',icon:'scan'},{id:'nd_corner',label:'教会恩典角',icon:'gift'},{id:'nd_returns',label:'退换 · 寄往宣教地',icon:'undo'}]},
     {group:'恩典币 · 公示账本',items:[{id:'nd_ledger',label:'恩典币公示账本',icon:'coin'}]});
   const pg=MENU.find(g=>g.group==='平台');if(pg)pg.items.push({id:'nd_cs',label:'客服工单',icon:'headset'});
@@ -4295,7 +4295,7 @@ VIEWS.tg_team=function(){
       </div></div>
       <div class="card"><div class="card-h"><h2><span class="orn"></span>同工板块</h2></div><div class="card-b v3-tg">
         <p class="small" style="margin-top:0">同工的意思：大家一同为教会工作。牧师、组长、执事都是同工。</p>
-        ${[['shop','牧区管理员','由主任牧师申请','购物奉献合作的牧区组织：上架本牧区线上认领物品、发布圣物认领提案、整箱发货'],['scan','牧区执事','由组长申请 · 主任牧师审批','本牧区主任牧师审批、平台备案（待 Eddie 确认）；整箱签收、主日分发扫码核销、教会恩典角兑换、本地退换与寄往宣教地'],['headset','平台运营与客服','平台','客服与平台运营合并：先接待用户再转单、售后、牧师认证、牧区争议仲裁']].map(([i,a,b,c])=>`<div class="v3-tgi"><span class="k-ico">${ic(i)}</span><div><b>${a}</b> ${v3Tag(b)}<small>${c}</small></div></div>`).join('')}
+        ${[['shop','牧区管理员','由主任牧师申请','购物奉献合作的牧区组织：上架本牧区线上认领物品、发布宣教好物认领提案、整箱发货'],['scan','牧区执事','由组长申请 · 主任牧师审批','本牧区主任牧师审批、平台备案（待 Eddie 确认）；整箱签收、主日分发扫码核销、教会恩典角兑换、本地退换与寄往宣教地'],['headset','平台运营与客服','平台','客服与平台运营合并：先接待用户再转单、售后、牧师认证、牧区争议仲裁']].map(([i,a,b,c])=>`<div class="v3-tgi"><span class="k-ico">${ic(i)}</span><div><b>${a}</b> ${v3Tag(b)}<small>${c}</small></div></div>`).join('')}
       </div></div></div>
       <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>原角色 → 新角色</h2></div><div class="table-wrap"><table class="tbl resp"><thead><tr><th>原来</th><th>现在</th><th>说明</th></tr></thead><tbody>
         ${[['主任牧师','主任牧师','核心角色，负责牧区的牧养与运营'],['区牧 / 助理牧师、牧师助理、组长','组长/助理牧师','职能相近，合并为一个标签'],['正式差派宣教士','注册宣教士','引流板块的主要角色'],['基层拓荒同工（非注册）','宣教士 + 「非正式」标签','不再是单独角色；引导认证为注册宣教士'],['机构管理员（同工机构管理端）','牧区管理员','主任牧师可申请；并入牧区后台'],['店员、发货','牧区执事','组长可申请，本牧区主任牧师审批、平台备案；整箱签收与线下核销'],['客服、平台运营','平台运营与客服','合并为一个平台角色']].map(r=>`<tr><td data-l="原来">${r[0]}</td><td data-l="现在"><b>${r[1]}</b></td><td data-l="说明" class="small muted">${r[2]}</td></tr>`).join('')}</tbody></table></div></div>`;
@@ -4315,7 +4315,7 @@ VIEWS.tg_team=function(){
   return `<div class="tabs">${tabs.map(([k,l,n])=>`<button class="${TG_UI.tab===k?'on':''}" data-tg-tab="${k}">${l}${n?`<span class="cnt">${n}</span>`:''}</button>`).join('')}</div>${body}`;
 };
 
-/* ===================== 圣物认领提案 ===================== */
+/* ===================== 宣教好物认领提案 ===================== */
 
 /* ===================== 节点认领与拼单 ===================== */
 const CL_UI={tab:'claims'};
@@ -4362,7 +4362,7 @@ function bxLabel(b){
   const p=ndProp(NDB,b.prop);const n=ndNode(NDB,b.node);const o=ndNode(NDB,p.origin);
   modal({title:'整箱面单（演示）',size:'narrow',body:`<div class="v3-label">${Array.from({length:Math.min(b.n,3)}).map((_,i)=>`<div class="v3-lbl"><div class="v3-lbl-h"><b>${esc(cmCarrierName(b.courier))}</b><span>B2B 整箱 · ${i+1}/${b.n}</span></div>
     <div class="v3-lbl-r"><small>寄件</small><span>${esc(o.full.replace('示例 · ',''))}<br>${esc(o.addr)}</span></div><div class="v3-lbl-r"><small>收件</small><span><b>${esc(n.lead)}</b>（${esc(n.leadRole)}）<br>${esc(n.addr)}</span></div>
-    <div class="v3-lbl-r"><small>内件</small><span>${esc(p.title)} · 约 ${Math.round(b.kg/b.n)} kg · 圣物认领</span></div><div class="v3-bar">${'▌▍▎▏▌▍▌▎▍▏▌▍▎▌▍▏▌▎'.split('').join('')}</div><code>${esc(b.tracking||'待生成运单号')}-${i+1}</code></div>`).join('')}</div><p class="xs muted">演示面单，不能用于真实寄件。</p>`,
+    <div class="v3-lbl-r"><small>内件</small><span>${esc(p.title)} · 约 ${Math.round(b.kg/b.n)} kg · 宣教好物认领</span></div><div class="v3-bar">${'▌▍▎▏▌▍▌▎▍▏▌▍▎▌▍▏▌▎'.split('').join('')}</div><code>${esc(b.tracking||'待生成运单号')}-${i+1}</code></div>`).join('')}</div><p class="xs muted">演示面单，不能用于真实寄件。</p>`,
     footer:`<button class="btn ghost" data-close-overlay>关闭</button><button class="btn primary" onclick="toast('已发送到打印机（演示）')">${ic('print',14)} 打印</button>`});
 }
 
@@ -4396,7 +4396,7 @@ VIEWS.eco_rules=function(){
   const caps=[
     ['牧养与运营（讲道、圣礼、深度牧养）','y','p','n','n','n','n','n'],['带领小组、关怀跟进','y','y','n','n','n','n','n'],
     ['跨牧区 / 跨地域引流','n','n','y','n','n','n','n'],['只在指定区域引流','n','n','n','y','n','n','n'],['申请拓荒预算','n','n','y','n','n','n','n'],
-    ['授权跨区探访、审批转会','y','n','n','n','n','n','n'],['发布圣物认领提案 · 上架线上认领物品','n','n','n','n','y','n','n'],
+    ['授权跨区探访、审批转会','y','n','n','n','n','n','n'],['发布宣教好物认领提案 · 上架线上认领物品','n','n','n','n','y','n','n'],
     ['申请本区认领','y','n','n','n','n','y','n'],['整箱签收 · 主日核销','n','n','n','n','n','y','n'],['恩典角兑换核销','n','n','n','n','n','y','n'],
     ['客服工单接待 · 牧区争议仲裁 · 申请审核','n','n','n','n','n','n','y'],['申请执事审批（主任牧师）· 平台备案（待 Eddie 确认）','y','n','n','n','n','n','p'],['维护恩典币公示账本（录入 · 发布）','n','n','n','n','n','n','y'],['查看恩典币公示账本','y','y','n','n','y','y','y'],['私信 / 邀请其他牧区的正式会员','n','n','n','n','n','n','n']];
   const q=RULE_UI.q.trim();const ppl=ECO.cross.filter(c=>!q||c.name.includes(q));
@@ -4563,7 +4563,7 @@ function v4AppAct(id,ok){
 }
 function v4AppRec(id){ndr();const a=NDB.apps.find(x=>x.id===id);if(!a)return;a.rec=true;ndLog(NDB,role().person,`备案 ${a.who} 的执事任命`);ndw();logAction('备案执事任命：'+a.who);route();toast('已备案（演示）')}
 
-/* ===================== 圣物认领提案：产地价 → 销货价 ===================== */
+/* ===================== 宣教好物认领提案：产地价 → 销货价 ===================== */
 VIEWS.nd_props=function(rt){
   ndr();const ed=canEdit('nd_props');const r=DB.session.role;
   const list=NDB.proposals.filter(p=>r!=='steward'||p.origin===ROLES.steward.node);
@@ -4617,7 +4617,7 @@ function propDetail(p){
 function propNewModal(){
   const imgs=[['node-coffee-batch','咖啡'],['node-weave','织布'],['node-honey','蜂蜜']];
   const inp=(n,l,v)=>`<div class="field"><label>${l}</label><input class="input" type="number" step="0.1" min="0" name="${n}" value="${v}" data-chain-in></div>`;
-  modal({title:'发布圣物认领提案',size:'',body:`<div class="form-grid">
+  modal({title:'发布宣教好物认领提案',size:'',body:`<div class="form-grid">
     <div class="field full"><label>提案名称 <span class="req">*</span></label><input class="input" name="title" value="2027 雨季西原埃德族教会罗布斯塔咖啡"></div>
     <div class="field"><label>单位</label><input class="input" name="unit" value="包"></div><div class="field"><label>规格</label><input class="input" name="unitFull" value="包（250g 烘焙豆）"></div>
     <div class="field"><label>整批数量</label><input class="input" name="total" type="number" value="600" data-chain-total></div><div class="field"><label>总重量</label><input class="input" name="weight" value="150 kg"></div>
@@ -4649,7 +4649,7 @@ function v4PropSave(){
   const total=+f.total||100;const id='np'+Date.now().toString(36);
   NDB.proposals.unshift({id,origin:'o-bmt',title:f.title,en:'',img:f.img||'node-coffee-batch',eyebrow:'CERTIFIED CHURCH CO-OP',coop:'西原邦美蜀咖啡合作社',coopEn:'Buôn Ma Thuột Highland Coffee Co-op',story:'由邦美蜀西原教会信徒家庭整批供应（示例）。',members:86,unit:f.unit,unitFull:f.unitFull,total,weight:f.weight,perUnit:per,target:r2(per*total),chain,purpose:f.purpose,
     use:[[(f.purpose||'用途').split('·')[0].trim()||'用途',Math.round(chain[0][1]*total)]],deadline:f.deadline,status:'claiming',boxPlan:'满额后按认领节点分箱；国际整箱运费由认领牧区承担',cert:'牧区认证 · 示例：阮文恩 牧师',audit:'待审计'});
-  ndLog(NDB,role().person,'发布认领提案「'+f.title+'」（产地价 '+ndUsd(chain[0][1])+' → 销货价 '+ndUsd(per)+'）');ndw();logAction('发布圣物认领提案：'+f.title);closeAllOverlays();location.hash='#/nd_props/'+id;toast('已发布（演示）');
+  ndLog(NDB,role().person,'发布认领提案「'+f.title+'」（产地价 '+ndUsd(chain[0][1])+' → 销货价 '+ndUsd(per)+'）');ndw();logAction('发布宣教好物认领提案：'+f.title);closeAllOverlays();location.hash='#/nd_props/'+id;toast('已发布（演示）');
 }
 
 /* ===================== 整箱发运：补充快递接口卡（原「运费模板与快递接口」里整箱用得到的部分） ===================== */
@@ -4657,7 +4657,7 @@ const _v3bx=VIEWS.nd_boxes;
 VIEWS.nd_boxes=function(rt){
   let h=_v3bx.call(this,rt);cmr();
   const card=`<div class="card mt16"><div class="card-h"><h2><span class="orn"></span>平台第三方快递接口（演示，尚未对接）</h2></div><div class="card-b v3-ints">${(CDB.integrations||[]).map(x=>{const c=cmCarrier(x.carrierId);return `<div class="v3-int"><b>${esc(c?c.name:x.carrierId)}</b><small>${esc(c?c.group:'')}</small><div class="xs">${x.features.map(f=>`<span class="tag outline">${esc(f)}</span>`).join(' ')}</div></div>`}).join('')}</div>
-    <div class="card-b" style="padding-top:0"><p class="xs muted" style="margin:0">整箱国际运费由<b>认领牧区</b>承担，已计入提案的销货价（见「圣物认领提案 · 价格链」）。DHL / UPS / FedEx 上门揽收，直发海外牧区负责人。</p></div></div>`;
+    <div class="card-b" style="padding-top:0"><p class="xs muted" style="margin:0">整箱国际运费由<b>认领牧区</b>承担，已计入提案的销货价（见「宣教好物认领提案 · 价格链」）。DHL / UPS / FedEx 上门揽收，直发海外牧区负责人。</p></div></div>`;
   return h+card;
 };
 
@@ -4793,7 +4793,7 @@ document.addEventListener('click',e=>{
    1 三种单位：AGP 圣爱币（1:1 演示锚定 USD/USDT）· GRC 恩典金（奉献 100% 返还，仅兑实物，约 10 GRC ≈ 1 AGP 实物）· 圣爱果（奉献 10% + 灵粮打卡）
    2 恩典币公示公用账本：流入 − 硬性扣除（产地合作社结汇货款 + 国际物流专项池）= 主金库净留存 → 五项公示科目 35/25/20/15/5
    3 五项科目配置：比例合计必须 = 100%，否则禁止保存；推荐区间仅提示
-   4 主任牧师双轨牧养津贴：基础 10%（≥30 人 + 正常聚会 + 灵粮打卡 ≥50%）+ 绩效 15% = 净留存 25%；助理牧师 / 宣教士 10%
+   4 主任牧师双轨牧养津贴：基础 10%（≥30 人 + 正常聚会 + 灵粮打卡 ≥50%）+ 牧养津贴 15% = 净留存 25%；助理牧师 / 宣教士 10%
    5 恩典角三种结算：A 并入整箱 · B 牧区物资核销额度（默认）· C 平台直接结算商家（模式待讨论）
    全部为演示：未上链、无真实资金；实际法币结算与合规方案待定。
    ===================================================================== */
@@ -4828,7 +4828,7 @@ V3_REPL.push(['恩典仅可兑换实物，不可提现、不可转让',V5_RULE],
 function v5Formula(mo){
   const by=k=>mo.by[k]||0;const al=ndAlloc(NDB);
   return `<div class="v5-fx">
-    ${v5Kv('信徒奉献 + 圣物认领 + 专项奉献',`${ndNum(by('offer'))} + ${ndNum(by('claim'))} + ${ndNum(by('special'))} = <b>${v5A(mo.inc)}</b>`)}
+    ${v5Kv('信徒奉献 + 宣教好物认领 + 专项奉献',`${ndNum(by('offer'))} + ${ndNum(by('claim'))} + ${ndNum(by('special'))} = <b>${v5A(mo.inc)}</b>`)}
     ${v5Kv('− 产地合作社结汇货款（硬性）',v5A(by('originpay')),'m')}
     ${v5Kv('− 国际物流专项池（硬性）',v5A(by('logi')),'m')}
     ${v5Kv('= 主金库净留存',v5A(mo.net),'eq')}
@@ -4852,7 +4852,7 @@ VIEWS.nd_ledger=function(){
   return `<div class="banner">${ic('coin')} <span><b>恩典币公示公用账本 · 平台承担教会职能，不另收费用。</b>奉献与认领共助的资金归集到圣约主金库，先扣除硬性的产地合作社结汇货款与国际物流专项池，<b>主金库净留存</b>再按五项公示科目比例列支。单位 AGP（1:1 演示锚定 USD / USDT）· ${V5_DEMO}。</span></div>
   <div class="flex between wrap mb12"><div class="v4-chips">${ms.map(m=>chip('data-l5-m',m.m,lgMM(m.m),m.m===L5.month)).join('')}</div>
     <div class="btn-row"><button class="btn sm ghost" data-l5-month="${L5.month}">${ic('report',14)} 本月公式与明细</button><button class="btn sm ghost" data-go="nd_alloc">${ic('gear',14)} 五项科目配置</button>${adm?`<button class="btn sm primary" data-l5-new>${ic('plus',14)} 新增记录</button>`:''}</div></div>
-  <div class="grid g4">${v3Kpi('本月流入 '+lgMM(mo.m),fmt(mo.inc),' AGP','信徒奉献 + 圣物认领 + 专项奉献','plus','money')}${v3Kpi('硬性扣除',fmt(mo.hard),' AGP','产地结汇货款 + 国际物流专项池','truck')}${v3Kpi('主金库净留存',fmt(mo.net),' AGP','进入五项公示科目','coin')}${v3Kpi('累计结余',fmt(bal),' AGP',`含期初 ${fmt(NDB.ledger.opening)}${adm&&drafts?` · 草稿 ${drafts} 条`:''}`,'ledger')}</div>
+  <div class="grid g4">${v3Kpi('本月流入 '+lgMM(mo.m),fmt(mo.inc),' AGP','信徒奉献 + 宣教好物认领 + 专项奉献','plus','money')}${v3Kpi('硬性扣除',fmt(mo.hard),' AGP','产地结汇货款 + 国际物流专项池','truck')}${v3Kpi('主金库净留存',fmt(mo.net),' AGP','进入五项公示科目','coin')}${v3Kpi('累计结余',fmt(bal),' AGP',`含期初 ${fmt(NDB.ledger.opening)}${adm&&drafts?` · 草稿 ${drafts} 条`:''}`,'ledger')}</div>
   <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>资金怎么走 · ${lgMM(mo.m)}</h2>${v3Tag(V5_DEMO,'terra')}</div><div class="card-b v5-flow">
     <div class="v5-fcol"><small>流入</small>${['offer','claim','special'].map(k=>`<div class="v5-fbox" style="border-color:${ND_L_COLOR[k]}"><span>${esc(ND_L_NAME[k])}</span><b>${fmt(mo.by[k]||0)}</b></div>`).join('')}<div class="v5-fbox t"><span>合计</span><b>${fmt(mo.inc)}</b></div></div>
     <div class="v5-farr">→</div>
@@ -4934,7 +4934,7 @@ VIEWS.nd_alloc=function(){
     </div></div>
     <div><div class="card"><div class="card-h"><h2><span class="orn"></span>当前生效</h2></div><div class="card-b"><div class="v5-allocbar">${ND_POOLS.map(p=>`<i style="flex:${cur[p.k]};background:${p.color}"><em>${cur[p.k]}%</em></i>`).join('')}</div>
       <div class="v5-kvs mt12">${ND_POOLS.map(p=>v5Kv(`${v4Sw(p.color)}${esc(p.name)}`,cur[p.k]+'%')).join('')}</div>
-      <p class="xs muted">主任牧师双轨津贴（基础 10% + 绩效 15%）与助理 / 宣教士 10% 都在「同工薪资池」内列支。</p></div></div>
+      <p class="xs muted">主任牧师双轨津贴（基础 10% + 牧养津贴 15%）与助理 / 宣教士 10% 都在「同工薪资池」内列支。</p></div></div>
       <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>变更记录</h2></div><div class="card-b">${(NDB.allocLog||[]).map(l=>`<div class="v5-log"><small>${esc(l.time)} · ${esc(l.who)}</small><span>${esc(l.text)}</span></div>`).join('')||'<p class="muted small">暂无</p>'}</div></div></div>
   </div>`;
 };
@@ -4958,7 +4958,7 @@ VIEWS.nd_allow=function(){
   ndr();const ed=canEdit('nd_allow');const r=w5Result(W5);const list=NDB.allow||[];
   const sumT=list.reduce((a,x)=>a+ndAllowCalc(x).total,0),sumA=list.reduce((a,x)=>a+ndAllowCalc(x).asst,0);
   const inp=(k,l,step=1)=>`<div class="field"><label>${l}</label><input class="input" type="number" min="0" step="${step}" value="${W5[k]}" data-w5="${k}"></div>`;
-  return `<div class="banner">${ic('people')} <span><b>全职 / 带职牧养津贴（同工生活供应）· 双轨制。</b>基础牧养保障 = 本牧区净留存 × 10%（需 ≥30 位正式会籍、正常主日聚会、灵粮打卡活跃 ≥50%）；堂会流通绩效津贴 = 认领与专项奉献净留存 × 15%；合计占净留存 25%。其余 10% 归助理牧师与宣教士拓荒津贴。都在「同工薪资池 35%」内列支。「工人得工价，是应当的。」— 路加福音 10:7</span></div>
+  return `<div class="banner">${ic('people')} <span><b>全职 / 带职牧养津贴（同工生活供应）· 双轨制。</b>基础牧养保障 = 本牧区净留存 × 10%（需 ≥30 位正式会籍、正常主日聚会、灵粮打卡活跃 ≥50%）；堂会流通牧养津贴 = 认领与专项奉献净留存 × 15%；合计占净留存 25%。其余 10% 归助理牧师与宣教士拓荒津贴。都在「同工薪资池 35%」内列支。「工人得工价，是应当的。」— 路加福音 10:7</span></div>
   <div class="grid cols-2-1">
     <div class="card"><div class="card-h"><h2><span class="orn"></span>核算器（可修改试算）</h2>${v3Tag('示例：新加坡河畔福音堂')}</div><div class="card-b">
       <div class="form-grid">${inp('gross','认领与专项奉献流水（AGP）')}${inp('originpay','− 产地合作社结汇货款')}${inp('logi','− 国际物流专项池')}${inp('members','正式会籍人数')}${inp('checkin','灵粮打卡活跃率（%）')}
@@ -4968,9 +4968,9 @@ VIEWS.nd_allow=function(){
       <div class="v5-kvs">${v5Kv('参与核算牧区',list.length+' 个')}${v5Kv('主任牧师津贴合计',v5A(sumT))}${v5Kv('助理 / 宣教士 10% 合计',v5A(sumA))}${v5Kv('基础保障未满足',list.filter(x=>!ndAllowCalc(x).ok).length+' 个','m')}</div>
       <p class="xs muted">发放后生成「同工薪资池 · 主任牧师牧养津贴」草稿记录，经平台财务发布后在 App 公示；牧者在圣约钱包收到 AGP（演示）。</p></div></div>
   </div>
-  <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>各牧区 2026-11 津贴核算</h2><small class="muted">点击行查看明细</small></div><div class="table-wrap"><table class="tbl resp"><thead><tr><th>牧区 · 主任牧师</th><th class="r">流水</th><th class="r">硬性扣除</th><th class="r">净留存</th><th>基础资格</th><th class="r">基础 10%</th><th class="r">绩效 15%</th><th class="r">合计</th><th class="r">助理/宣教 10%</th><th>状态</th><th></th></tr></thead><tbody>
+  <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>各牧区 2026-11 津贴核算</h2><small class="muted">点击行查看明细</small></div><div class="table-wrap"><table class="tbl resp"><thead><tr><th>牧区 · 主任牧师</th><th class="r">流水</th><th class="r">硬性扣除</th><th class="r">净留存</th><th>基础资格</th><th class="r">基础 10%</th><th class="r">牧养津贴 15%</th><th class="r">合计</th><th class="r">助理/宣教 10%</th><th>状态</th><th></th></tr></thead><tbody>
     ${list.map(a=>{const c=ndAllowCalc(a);return `<tr class="v5-row" data-w5-row="${a.node}"><td data-l="牧区"><b class="small">${esc(a.name)}</b><div class="xs muted">${esc(a.pastor)}</div></td><td class="r" data-l="流水">${fmt(a.gross)}</td><td class="r" data-l="硬性">−${fmt((a.originpay||0)+(a.logi||0))}</td><td class="r" data-l="净留存"><b>${fmt(a.net)}</b></td>
-      <td data-l="资格">${c.ok?v3Tag('已满足','sage'):v3Tag(a.members<ND_ALLOW.minMembers?'会籍 '+a.members+' < 30':'打卡 '+a.checkin+'% < 50%','terra')}</td><td class="r" data-l="基础">${c.ok?fmt(c.base):'—'}</td><td class="r" data-l="绩效">${fmt(c.perf)}</td><td class="r" data-l="合计"><b>${fmt(c.total)}</b><div class="xs muted">${c.pct}%</div></td><td class="r" data-l="助理">${fmt(c.asst)}</td>
+      <td data-l="资格">${c.ok?v3Tag('已满足','sage'):v3Tag(a.members<ND_ALLOW.minMembers?'会籍 '+a.members+' < 30':'打卡 '+a.checkin+'% < 50%','terra')}</td><td class="r" data-l="基础">${c.ok?fmt(c.base):'—'}</td><td class="r" data-l="牧养津贴">${fmt(c.perf)}</td><td class="r" data-l="合计"><b>${fmt(c.total)}</b><div class="xs muted">${c.pct}%</div></td><td class="r" data-l="助理">${fmt(c.asst)}</td>
       <td data-l="状态">${a.paid?v3Tag('已发放','sage'):v3Tag('待发放')}</td><td class="r">${ed&&!a.paid?`<button class="btn xs primary" data-w5-pay="${a.node}">发放（演示）</button>`:''}</td></tr>`}).join('')}</tbody></table></div></div>
   ${v3Note(`演示数据 · ${V5_DEMO} · ${V5_FIAT}。门槛（30 人 / 50%）与比例来自 Eddie 2026-12-11 方案。`)}`;
 };
@@ -4978,7 +4978,7 @@ function w5OutHtml(r){
   const ck=(ok,l)=>`<div class="v5-ck ${ok?'ok':'no'}">${ic(ok?'check':'lock',13)} ${l}</div>`;
   return `<div class="v5-fx mt12">${v5Kv('认领与专项奉献流水',v5A(W5.gross))}${v5Kv('− 产地合作社结汇货款',v5A(W5.originpay),'m')}${v5Kv('− 国际物流专项池',v5A(W5.logi),'m')}${v5Kv('= 本牧区净留存',v5A(r.net),'eq')}</div>
     <h4 class="v5-h">基础保障资格核对</h4><div class="v5-cks">${ck(W5.members>=ND_ALLOW.minMembers,`正式会籍 ${W5.members} ≥ 30`)}${ck(W5.gather,'正常主日聚会')}${ck(W5.checkin>=ND_ALLOW.minCheckin,`灵粮打卡活跃 ${W5.checkin}% ≥ 50%`)}</div>
-    <div class="v5-fx">${v5Kv(`基础牧养保障 = ${fmt(r.net)} × 10%`,r.ok?v5A(r.base):'不发放（资格未满足）')}${v5Kv(`堂会流通绩效津贴 = ${fmt(r.net)} × 15%`,v5A(r.perf))}${v5Kv('主任牧师本月合计',`${v5A(r.total)} · 占净留存 ${r.pct}%`,'eq')}${v5Kv(`助理牧师 / 宣教士拓荒津贴 = ${fmt(r.net)} × 10%`,v5A(r.asst),'p')}</div>`;
+    <div class="v5-fx">${v5Kv(`基础牧养保障 = ${fmt(r.net)} × 10%`,r.ok?v5A(r.base):'不发放（资格未满足）')}${v5Kv(`堂会流通牧养津贴 = ${fmt(r.net)} × 15%`,v5A(r.perf))}${v5Kv('主任牧师本月合计',`${v5A(r.total)} · 占净留存 ${r.pct}%`,'eq')}${v5Kv(`助理牧师 / 宣教士拓荒津贴 = ${fmt(r.net)} × 10%`,v5A(r.asst),'p')}</div>`;
 }
 function w5Drawer(node){
   ndr();const a=(NDB.allow||[]).find(x=>x.node===node);if(!a)return;const c=ndAllowCalc(a);
@@ -4986,7 +4986,7 @@ function w5Drawer(node){
   drawer({title:`牧养津贴明细 · ${esc(a.name)}`,body:`<div class="small muted">${esc(a.pastor)} · 核算期间 2026-11（12-01 发放）</div>
     <h4 class="v5-h">计算公式</h4><div class="v5-fx">${v5Kv('认领与专项奉献流水',v5A(a.gross))}${v5Kv('− 产地合作社结汇货款',v5A(a.originpay||0),'m')}${v5Kv('− 国际物流专项池',v5A(a.logi||0),'m')}${v5Kv('= 本牧区净留存',v5A(a.net),'eq')}</div>
     <h4 class="v5-h">基础保障资格核对</h4><div class="v5-cks">${ck(a.members>=ND_ALLOW.minMembers,'正式会籍 ≥ 30',a.members)}${ck(a.gather!==false,'正常主日聚会',a.gather!==false?'已满足':'未满足')}${ck(a.checkin>=ND_ALLOW.minCheckin,'灵粮打卡活跃 ≥ 50%',a.checkin+'%')}</div>
-    <div class="v5-fx">${v5Kv(`基础牧养保障 10%`,c.ok?v5A(c.base):'本月不发放')}${v5Kv('堂会流通绩效津贴 15%',v5A(c.perf))}${v5Kv('主任牧师合计',`${v5A(c.total)} · ${c.pct}%`,'eq')}${v5Kv('助理牧师 / 宣教士拓荒津贴 10%',v5A(c.asst),'p')}${v5Kv('同工薪资池内其余',v5A(Math.max(0,Math.round(a.net*.35-c.total-c.asst))))}</div>
+    <div class="v5-fx">${v5Kv(`基础牧养保障 10%`,c.ok?v5A(c.base):'本月不发放')}${v5Kv('堂会流通牧养津贴 15%',v5A(c.perf))}${v5Kv('主任牧师合计',`${v5A(c.total)} · ${c.pct}%`,'eq')}${v5Kv('助理牧师 / 宣教士拓荒津贴 10%',v5A(c.asst),'p')}${v5Kv('同工薪资池内其余',v5A(Math.max(0,Math.round(a.net*.35-c.total-c.asst))))}</div>
     <h4 class="v5-h">发放</h4><div class="v5-kvs">${v5Kv('状态',a.paid?v3Tag('已发放','sage'):v3Tag('待发放'))}${v5Kv('收款',`圣约钱包 <code>0x71C9...8E4A</code>（演示）`)}${v5Kv('账本科目','同工薪资池 · 主任牧师牧养津贴')}${v5Kv('Gas','0（平台圣约基建池代付）')}</div>
     <p class="xs muted">「工人得工价，是应当的。」— 路加福音 10:7 · ${V5_DEMO}</p>`,
     footer:canEdit('nd_allow')&&!a.paid?`<button class="btn primary" data-w5-pay="${a.node}">发放（演示）</button>`:'<span class="xs muted">'+(a.paid?'已发放':'只读')+'</span>'});
@@ -5012,7 +5012,7 @@ VIEWS.nd_settle=function(){
   const card=(m,l,d,cls)=>{const xs=tot(m);const g=xs.reduce((a,s)=>a+s.grc,0),p=xs.filter(s=>s.status!=='done').reduce((a,s)=>a+s.grc,0);
     return `<button class="card v5-mcard ${cls} ${S5.mode===m?'on':''}" data-s5-mode="${m}"><div class="card-b">${v5ModeTag(m)}<b>${l}</b><p class="xs muted">${d}</p>${v5Kv('累计 GRC',fmt(g)+' GRC ≈ '+v5A(g/10))}${v5Kv('未结算',fmt(p)+' GRC ≈ '+v5A(p/10))}</div></button>`};
   return `<div class="banner">${ic('gift')} <span><b>恩典角结算：约 10 GRC ≈ 1 AGP 实物。</b>信徒用 GRC 兑换实物 → 恩典角按模式结算：A 随整箱、B 给牧区记入 AGP 物资核销额度（按月 / 季）、C 平台从圣约主金库直接结算商家。结算款计入「宣教与纯爱救助预备池 · GRC 实物兑付储备」。${V5_RULE}。</span></div>
-  <div class="grid g3">${card('daily','牧区自备（默认）','米、油、盐等由牧区备货；扣 GRC 后按 10:1 记入 AGP 物资核销额度','b')}${card('origin','产地合作物品','与圣物认领同源；兑换登记并入下一批整箱，不单独付款','a')}${card('merchant','外部商家货源','平台以主金库 AGP 直接结算商家；教会只见证与分发 · 模式待讨论','c')}</div>
+  <div class="grid g3">${card('daily','牧区自备（默认）','米、油、盐等由牧区备货；扣 GRC 后按 10:1 记入 AGP 物资核销额度','b')}${card('origin','产地合作物品','与宣教好物认领同源；兑换登记并入下一批整箱，不单独付款','a')}${card('merchant','外部商家货源','平台以主金库 AGP 直接结算商家；教会只见证与分发 · 模式待讨论','c')}</div>
   <div class="card mt16"><div class="card-h"><h2><span class="orn"></span>结算单 <small class="muted">${list.length} 张</small></h2><div class="v4-chips"><button class="v4-chip ${S5.mode==='all'?'on':''}" data-s5-mode="all">全部</button>${['daily','origin','merchant'].map(m=>`<button class="v4-chip ${S5.mode===m?'on':''}" data-s5-mode="${m}">${ND_MODE[m]} · ${esc(ND_SRC[m])}</button>`).join('')}</div></div>
     <div class="table-wrap"><table class="tbl resp"><thead><tr><th>结算单</th><th>模式</th><th>结算对象</th><th>期间</th><th class="r">GRC</th><th class="r">折合 AGP</th><th>状态</th><th></th></tr></thead><tbody>
     ${list.map(s=>`<tr class="v5-row" data-s5-row="${s.id}"><td data-l="结算单"><code>${s.id.toUpperCase()}</code></td><td data-l="模式">${v5ModeTag(s.mode)}</td><td data-l="对象"><b class="small">${esc(v5Party(s.party))}</b><div class="xs muted">${s.mode==='merchant'?'商家节点（赭红）':'牧区节点'}</div></td><td data-l="期间" class="small">${esc(s.period)}</td>
@@ -5062,7 +5062,7 @@ document.addEventListener('click',e=>{
     A5.draft=Object.assign({},NDB.alloc);ndw();logAction('五项科目比例：'+ND_POOLS.map(p=>NDB.alloc[p.k]).join('/'));route();toast('已保存，App 公示账本同步生效');return}
   /* 津贴 */
   if((b=t.closest('[data-w5-pay]'))){ndr();const a=NDB.allow.find(x=>x.node===b.dataset.w5Pay);if(!a)return;const c=ndAllowCalc(a);a.paid=true;
-    NDB.ledger.entries.unshift({id:'L'+Date.now().toString(36),date:'2026-12-01',dir:'out',cat:'pst',title:`主任牧师牧养津贴 · ${a.name}（基础 ${ndNum(c.base)} + 绩效 ${ndNum(c.perf)}）`,amt:Math.round(c.total),memo:'2026-11 核算 · 草稿：待平台财务发布',by:role().person,pub:false});
+    NDB.ledger.entries.unshift({id:'L'+Date.now().toString(36),date:'2026-12-01',dir:'out',cat:'pst',title:`主任牧师牧养津贴 · ${a.name}（基础 ${ndNum(c.base)} + 牧养津贴 ${ndNum(c.perf)}）`,amt:Math.round(c.total),memo:'2026-11 核算 · 草稿：待平台财务发布',by:role().person,pub:false});
     if(c.asst>0)NDB.ledger.entries.unshift({id:'L'+(Date.now()+1).toString(36),date:'2026-12-01',dir:'out',cat:'asst',title:`助理牧师 / 宣教士拓荒津贴 · ${a.name}`,amt:Math.round(c.asst),memo:'2026-11 核算 · 草稿',by:role().person,pub:false});
     ndw();logAction('发放牧养津贴（演示）：'+a.name);closeAllOverlays();route();toast('已生成账本草稿（演示）');return}
   if((b=t.closest('[data-w5-row]'))&&!t.closest('button')){w5Drawer(b.dataset.w5Row);return}
@@ -5075,7 +5075,7 @@ document.addEventListener('click',e=>{
   if((b=t.closest('[data-s5-row]'))&&!t.closest('button')){s5Drawer(b.dataset.s5Row);return}
 });
 
-/* ===================== 圣物认领提案：价格链 + 资金流向 ===================== */
+/* ===================== 宣教好物认领提案：价格链 + 资金流向 ===================== */
 function v5Split(p){const o=(p.chain.find(c=>c[0]==='origin')||[0,0])[1],f=(p.chain.find(c=>c[0]==='freight')||[0,0])[1];const pay=p.pay!=null?p.pay:Math.round(o*.6*100)/100;return {o,f,pay,net:Math.round((o-pay)*100)/100}}
 function v5FlowCard(p){
   const s=v5Split(p);const al=ndAlloc(NDB);const T=p.total;
@@ -5123,7 +5123,7 @@ function propDetail(p){
 function propNewModal(){
   const imgs=[['node-coffee-batch','咖啡'],['node-weave','织布'],['node-honey','蜂蜜']];
   const inp=(n,l,v)=>`<div class="field"><label>${l}</label><input class="input" type="number" step="0.1" min="0" name="${n}" value="${v}" data-chain-in></div>`;
-  modal({title:'发布圣物认领提案',body:`<div class="form-grid">
+  modal({title:'发布宣教好物认领提案',body:`<div class="form-grid">
     <div class="field full"><label>提案名称 <span class="req">*</span></label><input class="input" name="title" value="2027 雨季西原埃德族教会罗布斯塔咖啡"></div>
     <div class="field"><label>单位</label><input class="input" name="unit" value="包"></div><div class="field"><label>规格</label><input class="input" name="unitFull" value="包（250g 烘焙豆）"></div>
     <div class="field"><label>整批数量</label><input class="input" name="total" type="number" value="600" data-chain-total></div><div class="field"><label>总重量</label><input class="input" name="weight" value="150 kg"></div>
@@ -5153,7 +5153,7 @@ function v4PropSave(){
   const total=+f.total||100;const id='np'+Date.now().toString(36);const per=r2(o+fr);
   NDB.proposals.unshift({id,origin:'o-bmt',title:f.title,en:'',img:f.img||'node-coffee-batch',eyebrow:'CERTIFIED CHURCH CO-OP',coop:'西原邦美蜀咖啡合作社',coopEn:'Buôn Ma Thuột Highland Coffee Co-op',story:'由邦美蜀西原教会信徒家庭整批供应（示例）。',members:86,unit:f.unit,unitFull:f.unitFull,total,weight:f.weight,
     perUnit:per,target:r2(per*total),pay,chain:[['origin',o],['freight',fr]],purpose:f.purpose,use:[[(f.purpose||'用途').split('·')[0].trim()||'用途',Math.round(pay*total)]],deadline:f.deadline,status:'claiming',boxPlan:'满额后按认领节点分箱；国际整箱运费由认领牧区承担',cert:'牧区认证 · 示例：阮文恩 牧师',audit:'待审计'});
-  ndLog(NDB,role().person,`发布认领提案「${f.title}」（产地价 ${v5A(o)} + 物流 ${v5A(fr)} = ${v5A(per)}）`);ndw();logAction('发布圣物认领提案：'+f.title);closeAllOverlays();location.hash='#/nd_props/'+id;toast('已发布（演示）');
+  ndLog(NDB,role().person,`发布认领提案「${f.title}」（产地价 ${v5A(o)} + 物流 ${v5A(fr)} = ${v5A(per)}）`);ndw();logAction('发布宣教好物认领提案：'+f.title);closeAllOverlays();location.hash='#/nd_props/'+id;toast('已发布（演示）');
 }
 /* 提案列表卡：价格行 */
 {const _props5=VIEWS.nd_props;VIEWS.nd_props=function(rt){let h=_props5.apply(this,arguments);
@@ -5204,9 +5204,9 @@ PERMS.nd_cal={admin:'edit',senior:'edit',leader:'view',missionary:'view',pioneer
   const g=MENU.find(x=>x.group==='恩典币 · 公示公用账本');
   const ev=MENU.find(x=>x.group==='事工')||g;
   if(ev&&!ev.items.some(i=>i.id==='nd_cal'))ev.items.unshift({id:'nd_cal',label:'教会节期运营日历',icon:'calendar'});
-  MENU.forEach(g=>{g.group=g.group.replace(/圣物/g,'宣教好物');g.items.forEach(x=>{x.label=x.label.replace(/圣物/g,'宣教好物');MOD_LABEL[x.id]=x.label;MOD_GROUP[x.id]=g.group})});
+  MENU.forEach(g=>{g.group=g.group.replace(/宣教好物/g,'宣教好物');g.items.forEach(x=>{x.label=x.label.replace(/宣教好物/g,'宣教好物');MOD_LABEL[x.id]=x.label;MOD_GROUP[x.id]=g.group})});
 })();
-V3_REPL.push(['圣物认领','宣教好物认领'],['圣物','宣教好物'],['马太福音 25:29','哥林多后书 9:6–11']);
+V3_REPL.push(['宣教好物认领','宣教好物认领'],['宣教好物','宣教好物'],['马太福音 25:29','哥林多后书 9:6–11']);
 {const _sb6=sidebarHtml;sidebarHtml=function(cur){return _sb6(cur).replace('牧区后台 v5 · 含同工','牧区后台 v6 · 含同工与长执')}}
 
 /* ---------- 二、两步确认 ---------- */
@@ -5360,10 +5360,10 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-close-overlay]'
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v6-vdone]');if(!b)return;ndr();const r=(NDB.redeems||[]).find(x=>x.id===b.dataset.v6Vdone);if(!r)return;
   r.visit.status='delivered';r.visit.by=role().person;r.visit.at=w6Now();r.status='done';ndLog(NDB,role().person,`探访关怀单 ${r.code} 已送达`);ndw();logAction('探访关怀单已送达：'+r.code);route();toast('已标记送达')});
 
-/* ---------- 全局文案：用户可见「圣物」→「宣教好物」；经文出处 ---------- */
-Object.keys(VIEWS).forEach(k=>{const f=VIEWS[k];if(f._v6)return;const g=function(){const h=f.apply(this,arguments);return typeof h==='string'?h.replace(/圣物认领/g,'宣教好物认领').replace(/圣物/g,'宣教好物').replace(/马太福音 25:29/g,'哥林多后书 9:6–11').replace(/堂会流通绩效津贴/g,'堂会流通同工供应').replace(/绩效 15%/g,'堂会流通 15%').replace(/\+ 绩效/g,'+ 堂会流通'):h};g._v6=1;VIEWS[k]=g});
-{const _m6=modal;modal=function(o){if(o&&o.title)o.title=o.title.replace(/圣物/g,'宣教好物');if(o&&o.body)o.body=o.body.replace(/圣物/g,'宣教好物').replace(/马太福音 25:29/g,'哥林多后书 9:6–11');return _m6(o)}}
-{const _d6=drawer;drawer=function(o){if(o&&o.body)o.body=o.body.replace(/堂会流通绩效津贴/g,'堂会流通同工供应').replace(/绩效 15%/g,'堂会流通 15%').replace(/圣物/g,'宣教好物').replace(/马太福音 25:29/g,'哥林多后书 9:6–11');return _d6(o)}}
+/* ---------- 全局文案：用户可见旧称换成宣教好物；经文出处 ---------- */
+Object.keys(VIEWS).forEach(k=>{const f=VIEWS[k];if(f._v6)return;const g=function(){const h=f.apply(this,arguments);return typeof h==='string'?h.replace(/宣教好物认领/g,'宣教好物认领').replace(/宣教好物/g,'宣教好物').replace(/马太福音 25:29/g,'哥林多后书 9:6–11').replace(/堂会流通牧养津贴/g,'堂会流通同工供应').replace(/牧养津贴 15%/g,'堂会流通 15%').replace(/\+ 牧养津贴/g,'+ 堂会流通'):h};g._v6=1;VIEWS[k]=g});
+{const _m6=modal;modal=function(o){if(o&&o.title)o.title=o.title.replace(/宣教好物/g,'宣教好物');if(o&&o.body)o.body=o.body.replace(/宣教好物/g,'宣教好物').replace(/马太福音 25:29/g,'哥林多后书 9:6–11');return _m6(o)}}
+{const _d6=drawer;drawer=function(o){if(o&&o.body)o.body=o.body.replace(/堂会流通牧养津贴/g,'堂会流通同工供应').replace(/牧养津贴 15%/g,'堂会流通 15%').replace(/宣教好物/g,'宣教好物').replace(/马太福音 25:29/g,'哥林多后书 9:6–11');return _d6(o)}}
 
 /* ===== 牧区后台 · 外壳布局与路由 ===== */
 

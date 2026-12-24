@@ -3239,7 +3239,7 @@ function ndLedgerSeed(){
   const day={srv:3,net:3,rent:1,util:15,food:18,act:20,msn:28,pst:28,corner:12};
   const ttl={srv:'恩典服务器 · 云主机与数据库',net:'恩典网络 · CDN 与链上节点（演示）',rent:'场地房租 · 平台办公与线下堂点',util:'水电 · 办公与堂点',food:'日用饮食 · 同工餐与探访',
     act:['宣教士培训营','夏季青年营','秋季感恩崇拜','牧区联合祷告会','圣诞崇拜与关怀','平安夜音乐崇拜'],msn:'宣教士同工津贴 · 注册宣教士',pst:'主任牧师薪资 · 各牧区',corner:'恩典角物资补给 · 米油盐与商家供货'};
-  const shopT=['圣物认领拼单 · K\'Ho 手织圣经书套','圣物认领拼单 · 西原精品咖啡','圣物认领拼单 · 咖啡花季野生蜂蜜'];
+  const shopT=['宣教好物认领拼单 · K\'Ho 手织圣经书套','宣教好物认领拼单 · 西原精品咖啡','宣教好物认领拼单 · 咖啡花季野生蜂蜜'];
   const E=[];let n=0;const add=(m,d,dir,cat,title,amt,memo)=>{if(amt>0)E.push({id:'L'+String(++n).padStart(3,'0'),date:m+'-'+String(d).padStart(2,'0'),dir,cat,title,amt,memo:memo||'',by:'示例 · 平台财务',pub:true})};
   M.forEach((m,i)=>{
     const dec=i===5;const wk=dec?[[2,.47],[9,.53]]:[[7,.24],[14,.26],[21,.25],[28,.25]];
@@ -3249,7 +3249,7 @@ function ndLedgerSeed(){
       else add(m,dec&&c==='food'?8:dec&&c==='corner'?6:day[c],'out',c,ttl[c],a,c==='pst'?'8 个牧区，按公示标准':c==='msn'?'12 位注册宣教士':'')});
   });
   E.push({id:'L'+String(++n).padStart(3,'0'),date:'2026-12-08',dir:'out',cat:'act',title:'圣诞崇拜场地定金（待核）',amt:1800,memo:'草稿：待平台财务核对发票后公示',by:'示例 · 平台财务',pub:false});
-  E.push({id:'L'+String(++n).padStart(3,'0'),date:'2026-12-08',dir:'in',cat:'shop',title:'圣物认领拼单 · 野生蜂蜜（待到账）',amt:900,memo:'草稿：拼单款确认后公示',by:'示例 · 平台财务',pub:false});
+  E.push({id:'L'+String(++n).padStart(3,'0'),date:'2026-12-08',dir:'in',cat:'shop',title:'宣教好物认领拼单 · 野生蜂蜜（待到账）',amt:900,memo:'草稿：拼单款确认后公示',by:'示例 · 平台财务',pub:false});
   E.sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
   return {opening:ND_L_OPEN,entries:E};
 }
@@ -3388,14 +3388,14 @@ const COOPS = {
 const PRODUCTS = [
   {id:'p1',coop:'vn-bmt',name:'西原晨祷 · 阿拉比卡咖啡豆',en:'Highland Morning Prayer Arabica',price:18,unit:'250g',ico:'coffee',tone:['#4A3525','#7A5A3C'],story:'火山红土上缓慢成熟的阿拉比卡，中烘，带可可与红糖尾韵。每包附一张手写代祷卡。',tag:'读经咖啡'},
   {id:'p2',coop:'vn-bmt',name:'罗布斯塔 · 守夜浓醇',en:'Vigil Robusta',price:15,unit:'250g',ico:'bean',tone:['#3A2A1E','#5E4430'],story:'适合越式滴滤或炼乳咖啡，醇厚、低酸。',tag:'读经咖啡'},
-  {id:'p3',coop:'vn-bmt',name:'手工橄榄木十字架',en:'Hand-carved Olive Wood Cross',price:24,unit:'12cm',ico:'cross',tone:['#6B4E32','#9A7A52'],story:'由合作社青年在农闲时手工打磨，每一件纹理各不相同。复活节礼物首选。',tag:'节日圣物'},
-  {id:'p4',coop:'vn-bmt',name:'复活节晨祷礼盒',en:'Easter Morning Gift Box',price:46,unit:'咖啡×2 + 十字架',ico:'gift',tone:['#47402E','#7B6F54'],story:'两包咖啡豆、一枚木十字架与一张越南牧者代祷卡，适合教会团契批量采购。',tag:'节日圣物'},
+  {id:'p3',coop:'vn-bmt',name:'手工橄榄木十字架',en:'Hand-carved Olive Wood Cross',price:24,unit:'12cm',ico:'cross',tone:['#6B4E32','#9A7A52'],story:'由合作社青年在农闲时手工打磨，每一件纹理各不相同。复活节礼物首选。',tag:'节日宣教好物'},
+  {id:'p4',coop:'vn-bmt',name:'复活节晨祷礼盒',en:'Easter Morning Gift Box',price:46,unit:'咖啡×2 + 十字架',ico:'gift',tone:['#47402E','#7B6F54'],story:'两包咖啡豆、一枚木十字架与一张越南牧者代祷卡，适合教会团契批量采购。',tag:'节日宣教好物'},
   {id:'p5',coop:'vn-hmong',name:'苗绣圣经书签（三枚）',en:'Hmong Embroidered Bookmarks',price:16,unit:'3 枚',ico:'stitch',tone:['#47402E','#7B6F54'],story:'传统几何纹样与十字架图案交织，每一枚约需 6 小时手工。',tag:'手工挂饰'},
   {id:'p6',coop:'vn-hmong',name:'蜡染祷告巾',en:'Batik Prayer Cloth',price:32,unit:'60×60cm',ico:'stitch',tone:['#59402C','#88663C'],story:'靛蓝蜡染，可作为家庭祷告角的桌巾。',tag:'手工挂饰'},
   {id:'p7',coop:'vn-hue',name:'香茅乳香 · 灵修香薰',en:'Lemongrass & Frankincense Aroma',price:22,unit:'100ml',ico:'incense',tone:['#5C4630','#8B6F4E'],story:'安静而温暖的香气，适合清晨读经。',tag:'乳香香薰'},
   {id:'p8',coop:'vn-dalat',name:'果木念珠收纳盒',en:'Fruitwood Keepsake Box',price:28,unit:'1 件',ico:'cross',tone:['#6B4E32','#9A7A52'],story:'可收纳念珠、小圣经或代祷卡。',tag:'手工挂饰'},
   {id:'p9',coop:'lk-kandy',name:'康提高地锡兰红茶',en:'Kandy Highland Ceylon Tea',price:14,unit:'100g',ico:'leaf',tone:['#5B523E','#8B7C59'],story:'手采一芽二叶，明亮的柑橘香。',tag:'灵修茶饮'},
-  {id:'p10',coop:'ng-shea',name:'冷压乳木果膏',en:'Cold-pressed Shea Butter',price:19,unit:'120g',ico:'drop',tone:['#7A5A30','#B08848'],story:'妇女团契手工制作，无添加。',tag:'生活圣物'},
+  {id:'p10',coop:'ng-shea',name:'冷压乳木果膏',en:'Cold-pressed Shea Butter',price:19,unit:'120g',ico:'drop',tone:['#7A5A30','#B08848'],story:'妇女团契手工制作，无添加。',tag:'生活宣教好物'},
   {id:'p11',coop:'gt-coffee',name:'韦韦特南戈 · 高地咖啡',en:'Huehuetenango Highland Coffee',price:20,unit:'250g',ico:'coffee',tone:['#4A3525','#6E4F34'],story:'明亮果酸与焦糖甜感。',tag:'读经咖啡'},
   {id:'p12',coop:'jo-frank',name:'马达巴乳香香薰蜡烛',en:'Madaba Frankincense Candle',price:26,unit:'180g',ico:'incense',tone:['#7A6040','#B09468'],story:'乳香与没药的古老香气，难民妇女手工浇筑。',tag:'乳香香薰'},
 ];
@@ -3419,7 +3419,7 @@ const MODES = [
     how:'{L}或堂会在年初预存全年灵修采购款（如复活节、圣诞节礼品、团契咖啡），平台提前向产地教会下单。',
     effect:'产地教会提前约 3 个月获得无息采购订单，可安心备货；预存方享会员采购价（具体比例待合规评估后确定）。',
     flow:['堂会/信徒预存年度采购款','进入独立托管的采购专户','提前向产地下无息采购订单','按季度发货并抵扣预存额'],
-    fields:['堂会或个人名称','所在城市/国家','预计年度采购规模','主要采购品类（咖啡/香薰/节日圣物）'],
+    fields:['堂会或个人名称','所在城市/国家','预计年度采购规模','主要采购品类（咖啡/香薰/节日宣教好物）'],
     cta:'登记预存意向'},
   {id:2,name:'慈善典当池',sub:'收成预付金',en:'Harvest Advance · Monte di Pietà',ico:'seed',
     who:'缺乏启动资金的亚非拉农户与工匠（经当地教会认证）',
@@ -3912,7 +3912,7 @@ const PARISH_GROUPS=[
     intro:'多伦多华人肢体的线上团契，每周五一起参加全球联祷直播。',rules:'1. 尊重隐私，代祷内容不截图外传。\n2. 牧者与管理员负责内容审核。',
     tone:['#4A3525','#7A5A3E'],unread:0},
   {id:'g3',name:'示例 · 产地宣教伙伴群（越南西原）',city:'邦美蜀',members:64,owner:'示例牧者 阮氏兰',admins:[],threshold:'需认证平信徒',status:'pending',hot:70,
-    intro:'连接消费国平信徒与越南西原产地教会，彼此代祷、了解圣物背后的故事。',rules:'1. 以爱心交流，尊重当地文化。\n2. 代祷与感谢回传经牧者整理。',
+    intro:'连接消费国平信徒与越南西原产地教会，彼此代祷、了解宣教好物背后的故事。',rules:'1. 以爱心交流，尊重当地文化。\n2. 代祷与感谢回传经牧者整理。',
     tone:['#5B523C','#92866B'],unread:0},
   {id:'g4',name:'示例 · 青年职场祷告群',city:'线上',members:210,owner:'示例牧者 王以琳',admins:['示例 · 陈弟兄','示例 · 许姊妹'],threshold:'任何人可申请',status:'none',hot:81,
     intro:'为职场中的青年基督徒彼此代祷，每月一次线上分享。',rules:'1. 不讨论公司机密。\n2. 鼓励见证与代祷。',
@@ -8466,7 +8466,7 @@ I18N.zh={
   'parish.leaderQueue':'组长申请审核','parish.cert':'牧师认证','parish.certApply':'申请牧师认证','parish.multiPastor':'本牧区有多位认证牧师',
   'shop.cats':'产品分类','shop.all':'全部','shop.story':'机构故事与影响','shop.impact':'影响力','shop.specs':'商品说明','shop.maker':'工匠与产地',
   'shop.priceSag':'圣爱果价','shop.add':'加入购物车','shop.buy':'立即购买','shop.cart':'购物车',
-  'cat.craft':'手作工艺','cat.coffee':'咖啡茶饮','cat.textile':'布艺服饰','cat.home':'家居装饰','cat.gift':'圣物礼品','cat.food':'食品','cat.book':'书籍乐器',
+  'cat.craft':'手作工艺','cat.coffee':'咖啡茶饮','cat.textile':'布艺服饰','cat.home':'家居装饰','cat.gift':'宣教好物礼品','cat.food':'食品','cat.book':'书籍乐器',
   'chat.translate':'翻译','chat.hideTr':'收起译文','chat.trDemo':'（演示翻译）','chat.hold':'按住说话','chat.release':'松开发送','chat.photo':'图片','chat.video':'视频',
   'me.lang':'语言','me.earnEntry':'获得恩典',
   'map.hint':'点标记进入牧区 · 金线为牧区之间的守望连结（示意）',
@@ -11216,7 +11216,7 @@ if(typeof defRoute==='function'){
 /* ===== App v8（t32u）：角色精简 · 同工 · 牧区节点协作（购物奉献 × 线下牧区分发）
    一、角色：主任牧师（牧养与运营）→ 组长/助理牧师（合并区牧、助理牧师、牧师助理、组长）→ 注册宣教士 → 宣教士 · 非正式（只是标签，引导认证）
    二、同工：牧区管理员（主任牧师可申请）· 牧区执事（组长可申请）· 平台运营与客服（客服 + 平台运营合并）
-   三、节点协作：产地牧区「圣物认领提案」→ 消费牧区【申请本区认领】/ 信徒【参与本堂会拼单】→ 满额整箱集货 → 本地执事三大功能
+   三、节点协作：产地牧区「宣教好物认领提案」→ 消费牧区【申请本区认领】/ 信徒【参与本堂会拼单】→ 满额整箱集货 → 本地执事三大功能
        A 整箱签收与主日分发（扫码核销）· B 本地退换 / 寄往宣教地取件点 · C 教会恩典角（恩典兑换现货灵修用品）
    合规：产地节点「演示，尚未签约」；恩典按奉献额 100% 返还、圣爱果 1/10（v9）；演示，未上链；恩典不能提现、不能转让换钱。 ===== */
 
@@ -11250,7 +11250,7 @@ function v8Patch(oldFn,newFn){ROUTES.forEach(r=>{if(r.render===oldFn)r.render=ne
   Object.keys(MSN).forEach(l=>{if(!I18N[l])I18N[l]={};I18N[l]['eco.formalMsn']=MSN[l][0];I18N[l]['eco.pioneer']=MSN[l][1]});
   const K=['section','sub','claimed','nodes','apply','join','need','noAddr','grace','desk','corner','myClaims','origin','steward','notSigned','noCash','coworker','hasPoint','noPoint','pickup','scan','dist','boxes','returns','redeem','detail','flow','leader','deacon','steward2','senior'];
   const T={
-    zh:['圣物认领提案 · 牧区节点协作','产地牧区整批提案，海外牧区认领，本地执事主日分发','已认领 {pct}%（{n}/{t} 份）','已有 {k} 个海外牧区节点参与','申请本区认领','参与本堂会拼单','本季需求','无需填写国际地址','恩典 100% · 圣爱果 1/10','节点核销台','教会恩典角','我的认领与领取码','产地牧区节点','认领与恩典兑换点','演示，尚未签约','恩典只能在教会恩典角兑换实物灵修用品，不能提现，也不能转让换钱','同工','有认证的线下认领与恩典兑换点','还没有认证的兑换点','主日在本堂领取','扫码核销','主日分发','整箱签收','退换 · 寄宣教地','恩典兑换','查看详情','整批认领流程','组长/助理牧师','牧区执事','牧区管理员','主任牧师'],
+    zh:['宣教好物认领提案 · 牧区节点协作','产地牧区整批提案，海外牧区认领，本地执事主日分发','已认领 {pct}%（{n}/{t} 份）','已有 {k} 个海外牧区节点参与','申请本区认领','参与本堂会拼单','本季需求','无需填写国际地址','恩典 100% · 圣爱果 1/10','节点核销台','教会恩典角','我的认领与领取码','产地牧区节点','认领与恩典兑换点','演示，尚未签约','恩典只能在教会恩典角兑换实物灵修用品，不能提现，也不能转让换钱','同工','有认证的线下认领与恩典兑换点','还没有认证的兑换点','主日在本堂领取','扫码核销','主日分发','整箱签收','退换 · 寄宣教地','恩典兑换','查看详情','整批认领流程','组长/助理牧师','牧区执事','牧区管理员','主任牧师'],
     zh_TW:['聖物認領提案 · 牧區節點協作','產地牧區整批提案，海外牧區認領，本地執事主日分發','已認領 {pct}%（{n}/{t} 份）','已有 {k} 個海外牧區節點參與','申請本區認領','參與本堂會拼單','本季需求','無需填寫國際地址','恩典 100% · 聖愛果 1/10','節點核銷台','教會恩典角','我的認領與領取碼','產地牧區節點','認領與恩典兌換點','演示，尚未簽約','恩典只能在教會恩典角兌換實物靈修用品，不能提現，也不能轉讓換錢','同工','有認證的線下認領與恩典兌換點','還沒有認證的兌換點','主日在本堂領取','掃碼核銷','主日分發','整箱簽收','退換 · 寄宣教地','恩典兌換','查看詳情','整批認領流程','組長/助理牧師','牧區執事','牧區管理員','主任牧師'],
     vi:['Đề xuất nhận hàng · Mạng lưới giáo xứ','Giáo xứ nơi sản xuất đề xuất cả lô, giáo xứ hải ngoại nhận, chấp sự địa phương phân phát vào Chúa nhật','Đã nhận {pct}% ({n}/{t} phần)','{k} điểm giáo xứ hải ngoại đã tham gia','Đăng ký nhận cho giáo xứ','Tham gia đặt chung của Hội thánh','Nhu cầu mùa này','Không cần nhập địa chỉ quốc tế','Ân điển: tỷ lệ demo, chưa xác định','Bàn xác nhận điểm','Góc Ân điển của Hội thánh','Phần nhận & mã nhận hàng','Điểm giáo xứ sản xuất','Điểm nhận hàng & đổi Ân điển','Demo, chưa ký kết','Ân điển chỉ đổi lấy vật phẩm tĩnh nguyện tại Góc Ân điển, không rút tiền, không chuyển nhượng lấy tiền','Đồng công','Có điểm nhận & đổi Ân điển đã chứng nhận','Chưa có điểm đổi đã chứng nhận','Nhận tại Hội thánh vào Chúa nhật','Quét mã xác nhận','Phân phát Chúa nhật','Nhận thùng hàng','Đổi trả · gửi vùng truyền giáo','Đổi Ân điển','Xem chi tiết','Quy trình nhận cả lô','Trưởng nhóm/Mục sư phụ tá','Chấp sự giáo xứ','Quản trị giáo xứ','Mục sư quản nhiệm'],
     en:['Batch claims · Parish node network','Origin parishes post whole batches, overseas parishes claim, local deacons hand out on Sunday','Claimed {pct}% ({n}/{t} units)','{k} overseas parish nodes joined','Claim for our parish','Join our church\'s group order','This season\'s need','No international address needed','Grace: demo rate, to be decided','Node check-off desk','Church Grace Corner','My claims & pickup codes','Origin parish node','Claim & grace redemption point','Demo, not yet signed','Grace can only be redeemed for devotional items at the Grace Corner; it cannot be cashed out or transferred for money','Co-workers','Has a certified pickup & grace redemption point','No certified point yet','Pick up at church on Sunday','Scan to check off','Sunday hand-out','Box receipt','Returns · mission shipments','Grace redemption','Details','How a batch claim works','Group leader / Assistant pastor','Parish deacon','Parish administrator','Senior pastor'],
@@ -11531,8 +11531,8 @@ const V9T={
  "legend.mer":["商家分发","商家分發","Merchant","Thương gia","상점","商店","ร้านค้า"],
  "shop.gone":["零售商城已取消","零售商城已取消","The retail mall has been retired","Cửa hàng bán lẻ đã ngừng","소매 쇼핑몰은 종료되었습니다","小売モールは終了しました","ยกเลิกร้านค้าปลีกแล้ว"],
  "shop.goneSub":["现在只有一条路：产地牧区发布整批提案 → 牧区认领 / 本堂拼单 → 主日领取。","現在只有一條路：產地牧區發布整批提案 → 牧區認領 / 本堂拼單 → 主日領取。","There is one path now: origin parishes post whole-batch proposals → parishes claim / church group orders → pick up on Sunday.","Nay chỉ còn một con đường: giáo xứ sản xuất đăng lô hàng → giáo xứ nhận / đặt chung → nhận vào Chúa nhật.","이제 길은 하나입니다: 산지 교구의 묶음 제안 → 교구 인수/교회 공동구매 → 주일 수령.","今は一本道です：産地教区の一括提案 → 教区が引受／教会で共同購入 → 主日に受け取り。","ตอนนี้เหลือทางเดียว: เขตต้นทางเสนอทั้งล็อต → เขตรับ/สั่งร่วมในคริสตจักร → รับวันอาทิตย์"],
- "shop.goBack":["去看圣物认领提案","去看聖物認領提案","See the claim proposals","Xem các đề xuất nhận hàng","성물 인수 제안 보기","聖物の引受提案を見る","ดูข้อเสนอรับสินค้า"],
- "tab.mall":["圣物认领","聖物認領","Claims","Nhận hàng","성물 인수","聖物の引受","รับสินค้า"],
+ "shop.goBack":["去看宣教好物认领提案","去看聖物認領提案","See the claim proposals","Xem các đề xuất nhận hàng","성물 인수 제안 보기","聖物の引受提案を見る","ดูข้อเสนอรับสินค้า"],
+ "tab.mall":["宣教好物认领","聖物認領","Claims","Nhận hàng","성물 인수","聖物の引受","รับสินค้า"],
  "me.claimsSub":["{n} 份待领取 · 主日在本堂出示","{n} 份待領取 · 主日在本堂出示","{n} waiting · show the code at church on Sunday","{n} phần chờ nhận · xuất trình mã tại Hội thánh","{n}개 수령 대기 · 주일에 교회에서 제시","{n} 件が受取待ち・主日に教会で提示","รอรับ {n} ชิ้น · แสดงรหัสที่คริสตจักรวันอาทิตย์"]
 };
 (function(){const L=['zh','zh_TW','en','vi','ko','ja','th'];Object.keys(V9T).forEach(k=>V9T[k].forEach((s,i)=>{const l=L[i];if(!I18N[l])I18N[l]={};I18N[l]['v9.'+k]=s}))})();

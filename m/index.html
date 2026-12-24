@@ -1709,14 +1709,14 @@ const COOPS = {
 const PRODUCTS = [
   {id:'p1',coop:'vn-bmt',name:'西原晨祷 · 阿拉比卡咖啡豆',en:'Highland Morning Prayer Arabica',price:18,unit:'250g',ico:'coffee',tone:['#4D2229','#7F3741'],story:'火山红土上缓慢成熟的阿拉比卡，中烘，带可可与红糖尾韵。每包附一张手写代祷卡。',tag:'读经咖啡'},
   {id:'p2',coop:'vn-bmt',name:'罗布斯塔 · 守夜浓醇',en:'Vigil Robusta',price:15,unit:'250g',ico:'bean',tone:['#3C1C21','#612D35'],story:'适合越式滴滤或炼乳咖啡，醇厚、低酸。',tag:'读经咖啡'},
-  {id:'p3',coop:'vn-bmt',name:'手工橄榄木十字架',en:'Hand-carved Olive Wood Cross',price:24,unit:'12cm',ico:'cross',tone:['#6F2E37','#9A7A52'],story:'由合作社青年在农闲时手工打磨，每一件纹理各不相同。复活节礼物首选。',tag:'节日圣物'},
-  {id:'p4',coop:'vn-bmt',name:'复活节晨祷礼盒',en:'Easter Morning Gift Box',price:46,unit:'咖啡×2 + 十字架',ico:'gift',tone:['#242F4E','#445785'],story:'两包咖啡豆、一枚木十字架与一张越南牧者代祷卡，适合教会团契批量采购。',tag:'节日圣物'},
+  {id:'p3',coop:'vn-bmt',name:'手工橄榄木十字架',en:'Hand-carved Olive Wood Cross',price:24,unit:'12cm',ico:'cross',tone:['#6F2E37','#9A7A52'],story:'由合作社青年在农闲时手工打磨，每一件纹理各不相同。复活节礼物首选。',tag:'节日宣教好物'},
+  {id:'p4',coop:'vn-bmt',name:'复活节晨祷礼盒',en:'Easter Morning Gift Box',price:46,unit:'咖啡×2 + 十字架',ico:'gift',tone:['#242F4E','#445785'],story:'两包咖啡豆、一枚木十字架与一张越南牧者代祷卡，适合教会团契批量采购。',tag:'节日宣教好物'},
   {id:'p5',coop:'vn-hmong',name:'苗绣圣经书签（三枚）',en:'Hmong Embroidered Bookmarks',price:16,unit:'3 枚',ico:'stitch',tone:['#242F4E','#445785'],story:'传统几何纹样与十字架图案交织，每一枚约需 6 小时手工。',tag:'手工挂饰'},
   {id:'p6',coop:'vn-hmong',name:'蜡染祷告巾',en:'Batik Prayer Cloth',price:32,unit:'60×60cm',ico:'stitch',tone:['#2C4256','#4F6C86'],story:'靛蓝蜡染，可作为家庭祷告角的桌巾。',tag:'手工挂饰'},
   {id:'p7',coop:'vn-hue',name:'香茅乳香 · 灵修香薰',en:'Lemongrass & Frankincense Aroma',price:22,unit:'100ml',ico:'incense',tone:['#5F2D34','#8B6F4E'],story:'安静而温暖的香气，适合清晨读经。',tag:'乳香香薰'},
   {id:'p8',coop:'vn-dalat',name:'果木念珠收纳盒',en:'Fruitwood Keepsake Box',price:28,unit:'1 件',ico:'cross',tone:['#6F2E37','#9A7A52'],story:'可收纳念珠、小圣经或代祷卡。',tag:'手工挂饰'},
   {id:'p9',coop:'lk-kandy',name:'康提高地锡兰红茶',en:'Kandy Highland Ceylon Tea',price:14,unit:'100g',ico:'leaf',tone:['#334562','#6E8A5A'],story:'手采一芽二叶，明亮的柑橘香。',tag:'灵修茶饮'},
-  {id:'p10',coop:'ng-shea',name:'冷压乳木果膏',en:'Cold-pressed Shea Butter',price:19,unit:'120g',ico:'drop',tone:['#7A5A30','#B08548'],story:'妇女团契手工制作，无添加。',tag:'生活圣物'},
+  {id:'p10',coop:'ng-shea',name:'冷压乳木果膏',en:'Cold-pressed Shea Butter',price:19,unit:'120g',ico:'drop',tone:['#7A5A30','#B08548'],story:'妇女团契手工制作，无添加。',tag:'生活宣教好物'},
   {id:'p11',coop:'gt-coffee',name:'韦韦特南戈 · 高地咖啡',en:'Huehuetenango Highland Coffee',price:20,unit:'250g',ico:'coffee',tone:['#4D2229','#723039'],story:'明亮果酸与焦糖甜感。',tag:'读经咖啡'},
   {id:'p12',coop:'jo-frank',name:'马达巴乳香香薰蜡烛',en:'Madaba Frankincense Candle',price:26,unit:'180g',ico:'incense',tone:['#7E3C44','#B09268'],story:'乳香与没药的古老香气，难民妇女手工浇筑。',tag:'乳香香薰'},
 ];
@@ -1740,7 +1740,7 @@ const MODES = [
     how:'{L}或堂会在年初预存全年灵修采购款（如复活节、圣诞节礼品、团契咖啡），平台提前向产地教会下单。',
     effect:'产地教会提前约 3 个月获得无息采购订单，可安心备货；预存方享会员采购价（具体比例待合规评估后确定）。',
     flow:['堂会/信徒预存年度采购款','进入独立托管的采购专户','提前向产地下无息采购订单','按季度发货并抵扣预存额'],
-    fields:['堂会或个人名称','所在城市/国家','预计年度采购规模','主要采购品类（咖啡/香薰/节日圣物）'],
+    fields:['堂会或个人名称','所在城市/国家','预计年度采购规模','主要采购品类（咖啡/香薰/节日宣教好物）'],
     cta:'登记预存意向'},
   {id:2,name:'慈善典当池',sub:'收成预付金',en:'Harvest Advance · Monte di Pietà',ico:'seed',
     who:'缺乏启动资金的亚非拉农户与工匠（经当地教会认证）',
@@ -2173,7 +2173,7 @@ function pgHome(){
   <section class="sec"><div class="wrap">
     <div class="sec-head center"><div class="eyebrow">Phase One · Two ways to receive grace</div><h2>{SHOPG} · {GIVEG}</h2><div class="en">Every purchase and every offering is recorded as {C} ({VC})</div></div>
     <div class="grid g3">
-      <a class="card phase hover-up" href="#/map"><span class="src-tag" style="background:#242F4E;align-self:flex-start">${ic('cart',13)} 功能一 · 购物</span><div class="big">$100 → ${cr(100*RATES.shop)}</div><p class="muted small">{L}在世界教区联通选购产地教会的灵修圣物，按 1 : ${RATES.shop} 得{C}。</p><span class="link" style="align-self:flex-start">去购物 →</span></a>
+      <a class="card phase hover-up" href="#/map"><span class="src-tag" style="background:#242F4E;align-self:flex-start">${ic('cart',13)} 功能一 · 购物</span><div class="big">$100 → ${cr(100*RATES.shop)}</div><p class="muted small">{L}在世界教区联通选购产地教会的灵修宣教好物，按 1 : ${RATES.shop} 得{C}。</p><span class="link" style="align-self:flex-start">去购物 →</span></a>
       <a class="card phase hover-up" href="#/give/special"><span class="src-tag" style="background:#C8963C;align-self:flex-start">${ic('heart',13)} 功能二 · {SP}</span><div class="big">$100 → ${cr(100*ratioOf(MERCY[0]))}<small class="muted" style="font-size:14px;font-weight:400"> 起</small></div><p class="muted small">为认证项目纯奉献，每个项目有自己的{C}比例（示例 1 : ${Math.min(...MERCY.map(ratioOf))}–${Math.max(...MERCY.map(ratioOf))}）。</p><span class="link" style="align-self:flex-start">选择专项 →</span></a>
       <a class="card phase hover-up" href="#/give/fixed"><span class="src-tag" style="background:#4D2229;align-self:flex-start">${ic('dove',13)} 功能二 · {FX}</span><div class="big">$100 → ${cr(100*RATES.fixed)}</div><p class="muted small">奉献进入总奉献池，按公开去向分配，固定 1 : ${RATES.fixed} 得{C}。</p><span class="link" style="align-self:flex-start">开始奉献 →</span></a>
     </div>
@@ -2193,7 +2193,7 @@ function pgHome(){
   <section class="sec" style="background:var(--paper2);border-block:1px solid var(--line)"><div class="wrap">
     <div class="sec-head center"><div class="eyebrow">The Covenant Flow</div><h2>圣约运行图解 · 五步属灵流通</h2><div class="en">From daily purchase to released love</div></div>
     <div class="steps">
-      ${[['消费即奉献','{SHOPG}','购买读经咖啡、香薰与节日圣物，1 美元得 1 {C}。','#/map'],
+      ${[['消费即奉献','{SHOPG}','购买读经咖啡、香薰与节日宣教好物，1 美元得 1 {C}。','#/map'],
          ['奉献得恩典','{SP} · {FX}','纯奉献按比例得{CF}，扫码查收凭证与款项去向。','#/give'],
          ['恩典行互助','{TREAS} · 即将开放','互助资金进入五饼二鱼池，化作产地无息生产预付。','#/treasury'],
          ['互助受圣爱','纯爱事工 · 牧区节点','急难地区获得救助，各节点在基督里均平。','#/mercy'],
@@ -2204,7 +2204,7 @@ function pgHome(){
 
   <section class="sec"><div class="wrap">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:40px">
-      <div class="sec-head" style="margin:0"><div class="eyebrow">From the Parishes</div><h2>来自产地教会的圣物</h2><div class="en">Each item carries a prayer card from its makers</div></div>
+      <div class="sec-head" style="margin:0"><div class="eyebrow">From the Parishes</div><h2>来自产地教会的宣教好物</h2><div class="en">Each item carries a prayer card from its makers</div></div>
       <a class="link" href="#/map">浏览五大宣教板块 →</a>
     </div>
     <div class="grid g4">${feat.map(prodCard).join('')}</div>
@@ -2236,7 +2236,7 @@ function pgMap(q){
   REGIONS.forEach(g=>{const on=g.id===r;ex+=`<g class="region-pin ${on?'on':''}" data-region="${g.id}"><circle class="halo" cx="${g.pos[0]}" cy="${g.pos[1]}" r="34"/><circle cx="${g.pos[0]}" cy="${g.pos[1]}" r="6" fill="${on?'#242F4E':'#C8963C'}"/><text x="${g.pos[0]}" y="${g.lab?g.pos[1]+52:g.pos[1]-42}" text-anchor="middle">${g.name}</text></g>`});
   R.countries.forEach((k,i)=>{const c=COUNTRIES[k];ex+=`<a href="#/country/${k}"><circle cx="${c.pos[0]}" cy="${c.pos[1]}" r="3.2" fill="#242F4E" stroke="#F9F6F0" stroke-width="1.2"/></a>`});
   return pageHead('<a href="#/">圣爱殿堂</a> / 世界教区联通','Global Missions Map','世界教区联通','Five mission regions · Nations · Certified church co-ops',
-    '大洲教区 → 国家 → 5–10 个经信仰与财务双重背书的认证教会合作社。点击地图上的板块，进入国家主页，挑选来自真实肢体的灵修圣物。')+
+    '大洲教区 → 国家 → 5–10 个经信仰与财务双重背书的认证教会合作社。点击地图上的板块，进入国家主页，挑选来自真实肢体的灵修宣教好物。')+
   `<section class="sec tight"><div class="wrap">
     <div class="worldmap">${dotMap({dot:'#4D2229',op:.22,r:1.9,extra:ex})}</div>
     <div class="region-tabs">${REGIONS.map(g=>`<button class="${g.id===r?'on':''}" data-region="${g.id}">${g.name}<small>${g.en}</small></button>`).join('')}</div>
@@ -2278,7 +2278,7 @@ function pgCoop(id){
     <div class="card" style="border-radius:20px">${art(v.ico,v.tone,v.en,'aspect-ratio:16/10')}<div style="padding:18px 22px"><div class="small muted">本季需求</div><div style="font-family:var(--serif);color:var(--cedar)">${v.needs}</div><div class="prog gold" style="margin-top:10px"><i style="width:62%"></i></div><div class="small muted" style="margin-top:6px">已由奉献与货款覆盖 62%（示例）</div></div></div>
    </div></div></section>
   <section class="sec tight"><div class="wrap">
-    <div class="sec-head"><div class="eyebrow">Offerings from this parish</div><h2 style="font-size:28px">本合作社圣物</h2></div>
+    <div class="sec-head"><div class="eyebrow">Offerings from this parish</div><h2 style="font-size:28px">本合作社宣教好物</h2></div>
     <div class="grid g4">${ps.length?ps.map(prodCard).join(''):'<div class="card pad muted">新品筹备中（示例）</div>'}</div>
   </div></section>`;
 }
@@ -4740,7 +4740,7 @@ const PARISH_GROUPS=[
     intro:'多伦多华人肢体的线上团契，每周五一起参加全球联祷直播。',rules:'1. 尊重隐私，代祷内容不截图外传。\n2. 牧者与管理员负责内容审核。',
     tone:['#4D2229','#7E3944'],unread:0},
   {id:'g3',name:'示例 · 产地宣教伙伴群（越南西原）',city:'邦美蜀',members:64,owner:'示例牧者 阮氏兰',admins:[],threshold:'需认证平信徒',status:'pending',hot:70,
-    intro:'连接消费国平信徒与越南西原产地教会，彼此代祷、了解圣物背后的故事。',rules:'1. 以爱心交流，尊重当地文化。\n2. 代祷与感谢回传经牧者整理。',
+    intro:'连接消费国平信徒与越南西原产地教会，彼此代祷、了解宣教好物背后的故事。',rules:'1. 以爱心交流，尊重当地文化。\n2. 代祷与感谢回传经牧者整理。',
     tone:['#303E62','#5B6F9A'],unread:0},
   {id:'g4',name:'示例 · 青年职场祷告群',city:'线上',members:210,owner:'示例牧者 王以琳',admins:['示例 · 陈弟兄','示例 · 许姊妹'],threshold:'任何人可申请',status:'none',hot:81,
     intro:'为职场中的青年基督徒彼此代祷，每月一次线上分享。',rules:'1. 不讨论公司机密。\n2. 鼓励见证与代祷。',
@@ -6472,7 +6472,7 @@ function mBack(){
   const {parts}=parse();const p=mParentOf(parts);if(p){mGoingBack=true;location.hash=p}
 }
 const M_TITLES={
-  'map':'{SHOPG}','country':'国家教区','coop':'教会合作社','product':'圣物详情','cart':'圣约购物车','checkout':'结算','voucher':'{VOUCHER}',
+  'map':'{SHOPG}','country':'国家教区','coop':'教会合作社','product':'宣教好物详情','cart':'圣约购物车','checkout':'结算','voucher':'{VOUCHER}',
   'give':'{GIVEG}','give/special':'{SP}','give/fixed':'{FX}','give/done':'奉献完成','mercy':'{SP}',
   'treasury':'{TREAS}','ledger':'{LEDGER}','about':'关于与透明','nodes':'牧区节点',
   'me':'个人中心','me/wallet':'VC 链上钱包','me/wallet/builtin':'内置钱包','me/wallet/external':'外部钱包','me/wallet/receive':'收款','me/wallet/send':'转账','me/wallet/onchain':'链上数据',

@@ -114,9 +114,38 @@ window.STUDIO_CONTENT = {
     { name: '何姊妹', group: '待编组', status: '转入面谈', img: 'av-he' }
   ],
   groups: [
-    { name: '晨更小组', lead: '林弟兄', n: 36, img: 'grp-g1' },
-    { name: '青年小组', lead: '许姊妹', n: 24, img: 'grp-g2' },
-    { name: '姊妹祷告会', lead: '周姊妹', n: 18, img: 'chapel-quiet' }
+    { id: 'g1', name: '晨更小组', lead: '林弟兄', n: 36, img: 'grp-g1', meet: '周二 06:30', seats: 4, place: '线上与副堂' },
+    { id: 'g2', name: '青年小组', lead: '许姊妹', n: 24, img: 'grp-g2', meet: '周五 19:30', seats: 6, place: '青年厅' },
+    { id: 'g3', name: '姊妹祷告会', lead: '周姊妹', n: 18, img: 'chapel-quiet', meet: '周四 10:00', seats: 2, place: '祷告室' }
+  ],
+  week: [
+    { id: 'w1', title: '线上晨更', sub: '周二 06:30 · 已报名', open: 'group', oid: 'g1' },
+    { id: 'w2', title: '手织圣经书套', sub: '主日待领取 · SO-2601', open: 'order', oid: 'SO-2601' },
+    { id: 'w3', title: '恩典角兑换', sub: '待核销 · GRACE-BNE-2218', open: 'order', oid: 'SO-2607' },
+    { id: 'w4', title: '全球联祷直播', sub: '周五 20:00 · 已预约', open: 'live', oid: '' }
+  ],
+  notices: [
+    { level: 1, title: '手织圣经书套可在主日领取', sub: '领取提醒 · SO-2601', open: 'order', oid: 'SO-2601' },
+    { level: 1, title: '西贡手作样品仍在运送', sub: '供货到货 · SO-2606', open: 'order', oid: 'SO-2606' },
+    { level: 1, title: '转会申请仍在原牧师面谈', sub: '转会进度', open: 'transfer', oid: '' },
+    { level: 2, title: '周姊妹回应了你的代祷', sub: '代祷回应', open: 'prayer', oid: 'w3' },
+    { level: 2, title: '林弟兄：今晚晨更一起祷告', sub: '小组消息', open: 'chat', oid: 'lin' },
+    { level: 3, title: '本周五全球联祷直播', sub: '公告', open: 'notice', oid: '' }
+  ],
+  journal: [
+    { id: 'J1', date: '2026-12-02', title: '信徒奉献 · 第 1 周汇总', debit: '主金库', credit: '奉献汇总', amt: '6,700', link: 'money' },
+    { id: 'J2', date: '2026-12-04', title: '宣教好物认领 · 西原精品咖啡', debit: '主金库', credit: '认领汇总', amt: '9,360', link: 'SO-2604' },
+    { id: 'J3', date: '2026-12-08', title: '冲正 · 蜂蜜破损暂记', debit: '认领汇总', credit: '主金库', amt: '15', link: 'SO-2603', reverse: true },
+    { id: 'J4', date: '2026-11-28', title: '主任牧师牧养津贴', debit: '同工薪资池', credit: '主金库', amt: '4,200', link: 'allow' }
+  ],
+  auditQueue: [
+    { id: 'aq1', role: '主任牧师', title: '开设牧区申请', who: '墨尔本兑换点', due: '今天 18:00' },
+    { id: 'aq2', role: '平台', title: '牧师认证', who: '示例申请', due: '明天 12:00' },
+    { id: 'aq3', role: '合作商家', title: '供货单待审', who: 'SO-2608', due: '今天 16:00', order: 'SO-2608' }
+  ],
+  opLog: [
+    { who: '平台运营', at: '2026-12-16 15:40', src: '供货审核', reason: '样品箱已满额', change: 'SO-2610 待平台审核 → 待产地接单' },
+    { who: '示例牧者 林恩慈', at: '2026-12-12 09:10', src: '转会', reason: '本人已同意', change: '何姊妹档案同步到悉尼恩典堂' }
   ],
   seekers: [
     { id: 'sk5', name: '示例 · Minh', area: '胡志明市 第七郡', status: '待牧师确认', ms: 'ms1', img: 'eco-seeker', bg: '英语角认识，已决志，想加入青年小组。' },

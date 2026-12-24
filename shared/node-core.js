@@ -10,7 +10,7 @@
      · 主金库净留存（扣除硬性产地货款与国际运费后）按五项公示科目列支：同工薪资池 35% · 宣教与纯爱救助预备池 25% ·
        平台技术与圣约基建运维 20% · 线下牧区活动与恩典角补贴 15% · 普世宣教拓荒机动基金 5%（后台可调，合计必须 100%）。
      · 主任牧师「全职/带职牧养津贴（同工生活供应）」双轨：基础牧养保障 = 本牧区净留存 × 10%（≥30 人正常聚会与灵粮打卡）；
-       堂会流通绩效津贴 = 本牧区认领与专项奉献净留存 × 15%；其余 10% 为助理牧师与宣教士拓荒津贴。
+       堂会流通牧养津贴 = 本牧区认领与专项奉献净留存 × 15%；其余 10% 为助理牧师与宣教士拓荒津贴。
      · 恩典角三种结算：A 产地合作物品（并入下一批整箱）· B 牧区自备日常物资（默认，GRC 核销记入牧区 AGP 物资核销额度，按月 / 季结算）·
        C 外部合作商家货源（平台以金库 AGP 直接结算商家，教会只见证与分发；模式待讨论）。
    全部为示例数据：同工机构 / 产地节点「演示，尚未签约」；演示，未上链；实际法币结算与合规方案待定。
@@ -204,8 +204,8 @@ const ndClone=o=>JSON.parse(JSON.stringify(o));
 const ND_L_IN=[['offer','信徒奉献'],['claim','宣教好物认领'],['special','专项奉献']];
 const ND_L_HARD=[['originpay','产地合作社结汇货款'],['logi','国际物流专项池']];
 const ND_POOLS=[
-  {k:'p1',name:'主任牧师及牧养同工薪资池',sub:'同工生活供应',pct:35,min:35,max:40,color:'#7A5A22',subs:[['pst','主任牧师牧养津贴（基础 + 绩效）'],['asst','助理牧师 / 宣教士拓荒津贴']],
-    desc:'全职 / 带职牧养津贴：主任牧师约 25%（基础牧养保障 10% + 堂会流通绩效 15%），助理牧师与宣教士拓荒津贴约 10%，按月以 AGP 发放并公示。'},
+  {k:'p1',name:'主任牧师及牧养同工薪资池',sub:'同工生活供应',pct:35,min:35,max:40,color:'#7A5A22',subs:[['pst','主任牧师牧养津贴（基础 + 牧养津贴）'],['asst','助理牧师 / 宣教士拓荒津贴']],
+    desc:'全职 / 带职牧养津贴：主任牧师约 25%（基础牧养保障 10% + 堂会流通牧养津贴 15%），助理牧师与宣教士拓荒津贴约 10%，按月以 AGP 发放并公示。'},
   {k:'p2',name:'宣教与纯爱救助预备池',sub:'GRC 实物兑付储备',pct:25,min:25,max:30,color:'#B5603A',subs:[['grc','GRC 实物兑付储备'],['advance','产地教会无息生产预付款'],['relief','突发急难纯爱救助']],
     desc:'支撑恩典金（GRC）在恩典角的实物兑付、亚非拉产地教会的无息生产预付款，以及突发灾情时的纯爱急难救助。'},
   {k:'p3',name:'平台技术与圣约基建运维',sub:'如同教会的房租与水电',pct:20,min:15,max:20,color:'#C9A24E',subs:[['srv','恩典服务器成本'],['gas','区块链 Gas 代付'],['audit','全球网络与审计费']],
@@ -227,7 +227,7 @@ function ndLedgerSeed(){
   const offer=[18200,19400,20100,21600,23800,14200],claim=[13000,16900,19500,26000,32500,15600],special=[4200,3800,6100,5200,7400,3100];
   const F={p1:.97,p2:.55,p3:.93,p4:.9,p5:.72},FD={p1:0,p2:.22,p3:.6,p4:.45,p5:.3};
   const W={pst:.714,asst:.286,grc:.62,advance:.28,relief:.1,srv:.46,gas:.18,audit:.36,tea:.58,corner:.42,genesis:.7,outreach:.3};
-  const T={pst:'主任牧师牧养津贴 · 创世牧区（双轨：基础 10% + 绩效 15%）',asst:'助理牧师 / 宣教士拓荒津贴',grc:'GRC 实物兑付储备 · 恩典角结算',advance:'产地教会无息生产预付款',relief:'纯爱急难救助',
+  const T={pst:'主任牧师牧养津贴 · 创世牧区（双轨：基础 10% + 牧养津贴 15%）',asst:'助理牧师 / 宣教士拓荒津贴',grc:'GRC 实物兑付储备 · 恩典角结算',advance:'产地教会无息生产预付款',relief:'纯爱急难救助',
     srv:'恩典服务器 · 云主机与数据库',gas:'区块链 Gas 代付（信徒零手续费）',audit:'全球网络与第三方审计',tea:'主日茶歇与爱宴补贴',corner:'恩典角日常物资周转损耗',genesis:'创世牧区冷启动宣教活动',outreach:'跨区福音推广'};
   const MEMO={pst:'按公示标准发放，详见牧养津贴核算',asst:'12 位注册宣教士与助理牧师',grc:'模式 B 牧区物资核销额度 / 模式 C 商家集采',advance:'邦美蜀西原教会 · 雨季育苗',relief:'',srv:'',gas:'BSC 演示网络',audit:'',tea:'各认证牧区',corner:'',genesis:'',outreach:''};
   const DAY={pst:28,asst:28,grc:10,advance:16,relief:22,srv:3,gas:5,audit:12,tea:19,corner:24,genesis:14,outreach:26};
@@ -265,11 +265,11 @@ function ndPoolStats(db,month,pubOnly=true){
 }
 function ndLedgerCats(db,month,pubOnly=true){return ndPoolStats(db,month,pubOnly).map(p=>({k:p.k,l:p.name,v:p.spent,c:p.color})).filter(x=>x.v>0)}
 function ndLedgerBalance(db,pubOnly=true){const ms=ndLedgerMonths(db,pubOnly);return (db.ledger?db.ledger.opening:ND_L_OPEN)+ms.reduce((a,x)=>a+x.net-x.out,0)}
-/* 主任牧师双轨牧养津贴：基础 10%（≥30 人 + 正常聚会 + 灵粮打卡）+ 绩效 15%（认领与专项奉献净留存） */
+/* 主任牧师双轨牧养津贴：基础 10%（≥30 人 + 正常聚会 + 灵粮打卡）+ 牧养津贴 15%（认领与专项奉献净留存） */
 const ND_ALLOW={base:10,perf:15,asst:10,minMembers:30,minCheckin:50};
 function ndAllowCalc(o,simMonth){
   const net=+o.net||0,perfNet=o.perfNet==null?net:+o.perfNet;const ok=(+o.members||0)>=ND_ALLOW.minMembers&&o.gather!==false&&(+o.checkin||0)>=ND_ALLOW.minCheckin;
-  /* v6 宽限期：首次未达标的当月为宽限期（第 1 个月），基础牧养保障照常发放并发关怀预警；连续第 2 个月仍未达标，基础部分暂停（绩效部分照常） */
+  /* v6 宽限期：首次未达标的当月为宽限期（第 1 个月），基础牧养保障照常发放并发关怀预警；连续第 2 个月仍未达标，基础部分暂停（牧养津贴部分照常） */
   const gm=simMonth||(o.grace&&o.grace.month)||0;const graceProtect=!ok&&gm===1;
   const base=(ok||graceProtect)?Math.round(net*ND_ALLOW.base)/100:0,perf=Math.round(perfNet*ND_ALLOW.perf)/100,asst=Math.round(net*ND_ALLOW.asst)/100;
   return {ok,graceProtect,graceMonth:ok?0:gm,base,perf,total:Math.round((base+perf)*100)/100,asst,pct:net?Math.round((base+perf)/net*1000)/10:0};

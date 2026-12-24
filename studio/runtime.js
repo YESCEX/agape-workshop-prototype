@@ -24,7 +24,7 @@
     toastEl.textContent = text;
     toastEl.classList.add('show');
     clearTimeout(toast._t);
-    toast._t = setTimeout(hideToast, 900);
+    toast._t = setTimeout(hideToast, 2000);
   }
 
   function icon(name) {
@@ -79,11 +79,24 @@
     if (window.StudioAfterPaint) window.StudioAfterPaint();
   }
 
+  let histLock = false;
+  let histReady = false;
+  function snap() {
+    return { sag: 1, stack: stack.map(function (item) { return Object.assign({}, item); }) };
+  }
+  function writeHistory(mode) {
+    if (!window.history || !history.pushState) return;
+    if (mode === 'replace' || !histReady) history.replaceState(snap(), '');
+    else history.pushState(snap(), '');
+    histReady = true;
+  }
+
   function push(item) {
     if (animating) return;
     hideToast();
     const prev = stage.querySelector('.screen:last-child');
     stack.push(item);
+    if (!histLock) writeHistory('push');
     stage.querySelectorAll('.screen.under').forEach(function (node) {
       node.classList.remove('under', 'under-back');
       node.style.display = 'none';
@@ -111,8 +124,12 @@
     });
   }
 
-  function pop() {
+  function pop(fromHistory) {
     if (stack.length < 2 || animating) return;
+    if (!fromHistory && window.history && history.state && history.state.sag) {
+      history.back();
+      return;
+    }
     hideToast();
     const screens = stage.querySelectorAll('.screen');
     const top = screens[screens.length - 1];
@@ -153,12 +170,28 @@
     }
   }
 
-  function goTab(id) {
+  function goTab(id, replace) {
     hideToast();
     const tab = tabs.find(function (t) { return t.id === id; }) || tabs[0];
     stack.length = 0;
     stack.push({ tab: tab.id, name: tab.root, title: tab.title, hero: !!tab.hero });
     show('tab');
+    if (!histLock) writeHistory(replace ? 'replace' : 'push');
+  }
+
+  function confirmSheet(opt) {
+    const verb = opt.verb || '确认';
+    openSheet(
+      '<h2>确认' + verb + '？</h2><p>' + (opt.body || '') + '</p><p class="fine" style="padding-left:0">' + (opt.undo || '确认后按演示记录，不能在本页撤销。') + '</p>'
+      + '<div class="acts"><button class="linebtn" data-sheet-back>返回</button><button class="goldbtn" data-sheet-go>' + verb + '</button></div>',
+      function (box) {
+        box.querySelector('[data-sheet-back]').onclick = function () { closeSheet(); };
+        box.querySelector('[data-sheet-go]').onclick = function () {
+          closeSheet();
+          if (opt.onYes) opt.onYes();
+        };
+      }
+    );
   }
 
   function openSheet(html, onReady) {
@@ -271,7 +304,7 @@
     const dx = e.changedTouches[0].clientX - sx;
     const top = stage.querySelector('.screen:last-child');
     if (top) { top.classList.remove('drag'); top.style.transform = ''; }
-    if (dx > 80) pop();
+    if (dx > 80) pop(false);
   });
 
   let sheetY = 0, sheetDrag = false;
@@ -315,10 +348,29 @@
   phone.addEventListener('pointerleave', clearPress);
 
   phone.addEventListener('click', function (e) {
-    if (e.target.closest('[data-back]')) { pop(); return; }
+    if (e.target.closest('[data-back]')) { pop(false); return; }
     const tab = e.target.closest('[data-tab]');
     if (tab) { goTab(tab.dataset.tab); return; }
     if (e.target.closest('.scrim')) closeSheet();
+  });
+
+  window.addEventListener('popstate', function (e) {
+    if (layer.classList.contains('open')) {
+      closeSheet();
+      if (window.history && history.pushState) history.pushState(snap(), '');
+      return;
+    }
+    const next = e.state && e.state.sag && e.state.stack;
+    if (!next || !next.length) return;
+    histLock = true;
+    if (stack.length > next.length && stack.length > 1) {
+      pop(true);
+    } else {
+      stack.length = 0;
+      next.forEach(function (item) { stack.push(item); });
+      show('pop');
+    }
+    histLock = false;
   });
 
   setTimeout(function () {
@@ -331,13 +383,14 @@
     start: function (opt) {
       tabs = opt.tabs;
       renderScreen = opt.render;
-      goTab(tabs[0].id);
+      goTab(tabs[0].id, true);
     },
     push: push,
-    pop: pop,
+    pop: function () { pop(false); },
     toast: toast,
     hideToast: hideToast,
     sheet: openSheet,
+    confirm: confirmSheet,
     closeSheet: closeSheet,
     refresh: function () {
       const body = stage.querySelector('.screen:last-child .body');
